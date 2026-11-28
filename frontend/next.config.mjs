@@ -30,6 +30,11 @@ if (
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // A proxied production build must send browser requests to the origin that owns
+  // the session and guest cookies, even if an older Railway variable names the API host.
+  env: process.env.NODE_ENV === "production" && process.env.API_PROXY_TARGET
+    ? { NEXT_PUBLIC_API_URL: "/api" }
+    : {},
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${apiProxyTarget}/:path*` }];
   },

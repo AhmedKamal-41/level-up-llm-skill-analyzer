@@ -22,6 +22,7 @@ from app.llm.client import chat
 from app.nlp.taxonomy import get_skill_by_id
 from app.pipeline_one.state import PipelineState
 
+from . import showcase
 from .schemas import GenerateResult
 
 MODEL = "gpt-4o"
@@ -62,11 +63,18 @@ async def generate_projects(state: PipelineState) -> GenerateResult:
         )
         if title and covered
     ]
-    context = json.dumps(
+    strengths = {
+        "resume_skills": _display_names(state.resume_skill_ids),
+        "matched_skills": _display_names(state.matched_ids or []),
+    }
+    showcase_evidence = {
+        **strengths,
+        "role_context": showcase.role_context(state.jd_text, missing),
+    }
+    learning_context = json.dumps(
         {
+            **strengths,
             "job_description": state.jd_text,
-            "resume_skills": _display_names(state.resume_skill_ids),
-            "matched_skills": _display_names(state.matched_ids or []),
             "missing_skills": _display_names(state.missing_ids),
             "required_missing": _display_names([s for s in groups.required if s in missing])
             if groups
@@ -78,9 +86,9 @@ async def generate_projects(state: PipelineState) -> GenerateResult:
         },
         ensure_ascii=False,
     )
-    requests = [_generate("project_fast_apply.j2", context, state.run_id)]
+    requests = [_showcase(state, showcase_evidence, missing)]
     if missing:
-        requests.append(_generate("project_skillbridge.j2", context, state.run_id))
+        requests.append(_generate("project_skillbridge.j2", learning_context, state.run_id))
     outcomes = await asyncio.gather(*requests, return_exceptions=True)
     first = _project_text(outcomes[0])
     second = _project_text(outcomes[1]) if missing else NO_GAPS_MD
@@ -89,6 +97,28 @@ async def generate_projects(state: PipelineState) -> GenerateResult:
     return GenerateResult(
         project_one_md=first or UNAVAILABLE_MD, project_two_md=second or UNAVAILABLE_MD
     )
+
+
+async def _showcase(
+    state: PipelineState, evidence: dict[str, list[str] | str], missing: set[str]
+) -> str:
+    resume_ids = state.resume_skill_ids or []
+    resume = set(resume_ids)
+    template = "project_fast_apply.j2"
+    first = await _generate(template, json.dumps(evidence, ensure_ascii=False), state.run_id)
+    rejected = showcase.violations(first, missing, resume)
+    if not rejected:
+        return first
+    # A single content retry is independent of the learning project. Give precise
+    # feedback without replaying the contaminated draft or the course suggestions.
+    feedback = {**evidence, "remove_from_draft": _display_names(sorted(rejected))}
+    try:
+        retry = await _generate(template, json.dumps(feedback, ensure_ascii=False), state.run_id)
+    except Exception:
+        retry = ""
+    if retry.strip() and not showcase.violations(retry, missing, resume):
+        return retry
+    return showcase.fallback(resume_ids, state.matched_ids or [], missing)
 
 
 async def _generate(template: str, context: str, run_id: uuid.UUID) -> str:

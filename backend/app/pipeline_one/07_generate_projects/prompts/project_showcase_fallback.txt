@@ -1,0 +1,24 @@
+## {lead} case-review workbook
+
+Build a small working example and a record showing where its results agree with expectations.
+
+### Why this fits
+{fit} Give a reviewer a finished artifact they can check independently.
+
+### Tech stack
+{stack}
+
+### Phase 1 — Define the cases
+1. Choose one routine request relevant to the role. Describe the expected result for an ordinary input, an empty input and a repeated input.
+2. Save all three examples and one visible condition each result must satisfy.
+
+### Phase 2 — Build the working example
+1. Implement the ordinary case. Record the steps needed to reproduce the result from the input.
+2. Handle the empty and repeated cases. Record each expected and observed outcome side by side.
+
+### Phase 3 — Verify the evidence
+1. Repeat all three cases from a fresh starting point. Check that all three outcomes agree with their expectations.
+2. Change one input deliberately. Confirm that its outcome changes as predicted and the other two stay stable.
+
+### What to show
+Share the finished example, the inputs and the results. Demonstrate one successful run and one corrected failure, then explain one trade-off.

@@ -61,21 +61,28 @@ async def test_renders_prompts_with_evidence_for_both_projects(monkeypatch) -> N
         return result_with("skillbridge" if is_skillbridge_prompt(messages) else "fast-apply")
 
     monkeypatch.setattr(projects_logic, "chat", fake_chat)
-    result = await projects_logic.generate_projects(project_state())
+    state = project_state().model_copy(
+        update={"jd_text": JD + "\nRequired: Docker and Kubernetes."}
+    )
+    result = await projects_logic.generate_projects(state)
 
     for messages in seen:
         assert [m["role"] for m in messages] == ["system", "user"]
         context = json.loads(messages[1]["content"])
         assert context["resume_skills"] == ["Python", "FastAPI", "PostgreSQL"]
         assert context["matched_skills"] == ["Python", "FastAPI"]
-        assert context["missing_skills"] == ["RAG", "Vector Search", "Kubernetes", "Docker"]
-        assert context["required_missing"] == ["Docker"]
-        assert context["preferred_missing"] == ["Kubernetes"]
-        assert context["job_description"] == JD
-        assert context["courses"] == [
-            {"title": "Retrieval Fundamentals", "covers": ["RAG", "Vector Search"]},
-            {"title": "Container Deployment", "covers": ["Docker"]},
-        ]
+        if is_skillbridge_prompt(messages):
+            assert context["missing_skills"] == ["RAG", "Vector Search", "Kubernetes", "Docker"]
+            assert context["required_missing"] == ["Docker"]
+            assert context["preferred_missing"] == ["Kubernetes"]
+            assert context["job_description"] == state.jd_text
+            assert context["courses"] == [
+                {"title": "Retrieval Fundamentals", "covers": ["RAG", "Vector Search"]},
+                {"title": "Container Deployment", "covers": ["Docker"]},
+            ]
+        else:
+            assert set(context) == {"role_context", "resume_skills", "matched_skills"}
+            assert context["role_context"] == JD
         assert "### Phase 3" in messages[0]["content"]
         assert "### What to show" in messages[0]["content"]
 
@@ -177,3 +184,91 @@ async def test_run_threads_projects_onto_state(monkeypatch) -> None:  # type: ig
 
     assert new_state.project_one_md == "fast-apply"
     assert new_state.project_two_md == "skillbridge"
+
+
+@pytest.mark.parametrize(
+    "first_draft, rejected",
+    [
+        (
+            "## Release verification\n### Phase 3\nCreate a Dockerfile and run the service.",
+            "Docker",
+        ),
+        ("Use k8s for deployment. Run kubectl to verify rollout.", "Kubernetes"),
+        ("## Service\n### Tech stack\n- **Git**: version control\n### Phase 2\n1. Build.", "Git"),
+        ("## Service\n### Tech stack\n- Storage: Redis\n### Phase 2\n1. Build.", "Redis"),
+        ("Include retrieval-augmented generation in the first milestone.", "RAG"),
+    ],
+)
+async def test_showcase_repairs_known_gaps_and_unlisted_stack(
+    monkeypatch, first_draft: str, rejected: str
+) -> None:  # type: ignore[no-untyped-def]
+    showcase_inputs = []
+    learning_inputs = []
+
+    async def fake_chat(messages, **kwargs):  # type: ignore[no-untyped-def]
+        evidence = json.loads(messages[1]["content"])
+        if is_skillbridge_prompt(messages):
+            learning_inputs.append(evidence)
+            return result_with("Practise Docker and Kubernetes with the course.")
+        showcase_inputs.append(evidence)
+        if "remove_from_draft" in evidence:
+            return result_with(
+                "## Release verification\n### Tech stack\n- Python — reproduce results"
+            )
+        return result_with(first_draft)
+
+    monkeypatch.setattr(projects_logic, "chat", fake_chat)
+    state = project_state().model_copy(
+        update={
+            "jd_text": "Backend Software Engineer\nRequired skills: Python, Docker, Kubernetes.\n"
+            "Build reproducible service releases and verify each release.",
+        }
+    )
+    result = await projects_logic.generate_projects(state)
+    assert len(showcase_inputs) == 2 and len(learning_inputs) == 1
+    assert "Docker" not in showcase_inputs[0]["role_context"]
+    assert "verify each release" in showcase_inputs[0]["role_context"]
+    assert rejected in showcase_inputs[1]["remove_from_draft"]
+    assert result.project_one_md.startswith("## Release verification")
+    assert not projects_logic.showcase.violations(
+        result.project_one_md, set(state.missing_ids), set(state.resume_skill_ids)
+    )
+    assert "Kubernetes" in result.project_two_md
+
+
+@pytest.mark.parametrize("retry_raises", [True, False])
+async def test_showcase_fallback_remains_buildable_with_no_matching_skills(
+    monkeypatch, retry_raises
+) -> None:  # type: ignore[no-untyped-def]
+    calls = []
+
+    async def fake_chat(messages, **kwargs):  # type: ignore[no-untyped-def]
+        if is_skillbridge_prompt(messages):
+            return result_with("Build a Kubernetes deployment.")
+        evidence = json.loads(messages[1]["content"])
+        calls.append(evidence)
+        if "remove_from_draft" in evidence and retry_raises:
+            raise RuntimeError("retry unavailable")
+        return result_with("Run kubectl when the local work is complete.")
+
+    monkeypatch.setattr(projects_logic, "chat", fake_chat)
+    state = project_state().model_copy(
+        update={
+            "resume_skill_ids": ["python"],
+            "matched_ids": [],
+            "missing_ids": ["kubernetes"],
+            "jd_text": "Kubernetes platform development",
+        }
+    )
+    result = await projects_logic.generate_projects(state)
+    assert len(calls) == 2 and calls[0]["role_context"] == ""
+    assert "Python" in result.project_one_md and "transferable" in result.project_one_md
+    for heading in (
+        "### Tech stack",
+        "### Phase 1",
+        "### Phase 2",
+        "### Phase 3",
+        "### What to show",
+    ):
+        assert heading in result.project_one_md
+    assert not projects_logic.showcase.violations(result.project_one_md, {"kubernetes"}, {"python"})
