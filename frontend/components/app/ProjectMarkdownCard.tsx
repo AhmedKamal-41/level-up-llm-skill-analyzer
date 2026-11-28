@@ -144,7 +144,10 @@ function foldProjectPhases() {
           if (action) {
             summaryForPreview.children.push({
               type: "element", tagName: "span",
-              properties: { ariaHidden: "true", className: "mt-1 line-clamp-2 text-xs font-normal leading-relaxed text-text-muted group-open:hidden" },
+              properties: {
+                ariaHidden: "true",
+                className: ["mt-1", "line-clamp-2", "text-xs", "font-normal", "leading-relaxed", "text-text-muted", "group-open:hidden"],
+              },
               children: [{ type: "text", value: action }],
             });
             summaryForPreview = null;
