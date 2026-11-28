@@ -20,7 +20,7 @@ export type RunStatus = {
 export class AnalyzeError extends Error {
   constructor(
     readonly status: number,
-    /** e.g. "guest_trial_used", "guest_session_required", "rate_limited", "enqueue_failed" */
+    /** e.g. "session_expired", "guest_trial_used", "guest_session_required", "rate_limited" */
     readonly code: string | null,
     readonly detail: string | null,
     /** For guest_trial_used: the guest's report, if it still exists. */
@@ -30,11 +30,25 @@ export class AnalyzeError extends Error {
   }
 }
 
-/** POST the resume + JD as multipart and return the new run id. */
-export async function createAnalysis(file: File, jdText: string): Promise<string> {
+/** Which form submitted: the signed-in form ("user") or the guest form ("guest"). */
+export type AnalyzeMode = "user" | "guest";
+
+/**
+ * POST the resume + JD as multipart and return the new run id.
+ *
+ * `mode` tells the backend which experience the user is in, so a signed-in submission
+ * whose session has expired is refused (401 session_expired) instead of silently
+ * running as a guest and spending that browser's free analysis.
+ */
+export async function createAnalysis(
+  file: File,
+  jdText: string,
+  mode: AnalyzeMode,
+): Promise<string> {
   const form = new FormData();
   form.append("resume", file);
   form.append("jd_text", jdText);
+  form.append("mode", mode);
 
   // Don't set Content-Type — the browser adds the multipart boundary.
   const response = await apiFetch("/analyze", { method: "POST", body: form });

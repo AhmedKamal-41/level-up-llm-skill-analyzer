@@ -10,12 +10,18 @@ guest identity must already exist (POST /guest/session) — submitting never min
 so two tabs / a double-click share the same identity and race for the same claim.
 Order matters for "invalid input never spends the trial": the upload is validated
 first, the claim is taken second, and the claim is released if the run can't start.
+
+The form also says which mode the user submitted from (`mode` = "user" | "guest").
+A submission from the signed-in form whose session has expired is refused with 401
+before anything else — it must never silently fall through to the guest path and
+spend that browser's free analysis. Without `mode`, the session alone decides.
 """
 
 import hashlib
 import importlib
 import logging
 import uuid
+from typing import Literal
 
 import redis.asyncio as redis
 from arq.connections import ArqRedis
@@ -47,6 +53,7 @@ router = APIRouter(tags=["analyze"])
 _ingest = importlib.import_module("app.pipeline_one.01_ingest.logic")
 
 EMPTY_JD = "Please paste the job description."
+SESSION_EXPIRED = "Your session expired. Please sign in again."
 ENQUEUE_FAILED = "We couldn't start your analysis. Please try again."
 
 
@@ -55,11 +62,16 @@ async def analyze(
     request: Request,
     jd_text: str = Form(""),
     resume: UploadFile = File(...),
+    mode: Literal["user", "guest"] | None = Form(None),
     user: User | None = Depends(get_current_user_optional),
     db: AsyncSession = Depends(get_db),
     client: redis.Redis = Depends(get_redis),
     queue: ArqRedis = Depends(get_arq_pool),
 ) -> AnalyzeResponse | Response:
+    if mode == "user" and user is None:
+        # Signed-in form, but no valid session: never fall back to the guest path.
+        return _error(status.HTTP_401_UNAUTHORIZED, "session_expired", SESSION_EXPIRED)
+
     file_bytes = await resume.read()
     _validate_input(jd_text, file_bytes)  # 422 before anything is spent
 

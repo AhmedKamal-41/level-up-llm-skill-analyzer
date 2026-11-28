@@ -484,3 +484,55 @@ async def test_signing_out_does_not_reset_the_guest_trial(fake_redis) -> None:  
     assert logout.status_code == 204
     assert GUEST_COOKIE_NAME in client.cookies  # logout leaves the guest identity alone
     assert after.status_code == 403
+
+
+# --- Signed-in form with an expired session ----------------------------------
+
+
+async def test_signed_in_mode_with_expired_session_never_spends_the_guest_trial(fake_redis) -> None:  # type: ignore[no-untyped-def]
+    """Regression: the signed-in form must not fall through to the guest path.
+
+    The browser holds a valid, unused guest cookie AND a sid whose server session has
+    expired. Submitting from the signed-in form must 401 before any guest claim or run.
+    """
+    pool = FakeArqPool()
+    async with browser(guest_app(fake_redis, pool)) as client:
+        guest_key = await continue_as_guest(client)
+        sid = await create_session(fake_redis, uuid.uuid4(), 60)
+        client.cookies.set(get_settings().session_cookie_name, sid)
+        await fake_redis.delete(f"session:{sid}")  # the session expired server-side
+
+        response = await client.post(
+            "/analyze",
+            data={"jd_text": "Python and Docker role", "mode": "user"},
+            files={"resume": PDF},
+        )
+        status = await client.get("/guest/session")
+
+    assert response.status_code == 401
+    assert response.json() == {
+        "error": "session_expired",
+        "detail": "Your session expired. Please sign in again.",
+    }
+    assert pool.jobs == []  # no run enqueued
+    assert await fake_redis.keys("guest_run:*") == []  # no guest run record
+    assert await trial_run_id(fake_redis, guest_key) is None  # allowance untouched
+    assert status.json() == {"established": True, "trial_available": True, "run_id": None}
+    assert await fake_redis.keys("rl:guest:*") == []  # per-IP guest cap not counted either
+
+
+async def test_guest_mode_and_missing_mode_still_use_the_guest_path(fake_redis) -> None:  # type: ignore[no-untyped-def]
+    pool = FakeArqPool()
+    app = guest_app(fake_redis, pool)
+    async with browser(app) as explicit:
+        await continue_as_guest(explicit)
+        guest_mode = await explicit.post(
+            "/analyze", data={"jd_text": "role", "mode": "guest"}, files={"resume": PDF}
+        )
+    async with browser(app) as legacy:
+        await continue_as_guest(legacy)
+        no_mode = await submit(legacy)  # older clients send no mode
+
+    assert guest_mode.status_code == 202
+    assert no_mode.status_code == 202
+    assert len(pool.jobs) == 2

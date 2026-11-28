@@ -27,6 +27,7 @@ import { fadeUp } from "@/lib/motion";
 const TRIAL_USED_MESSAGE =
   "You’ve used your free analysis. Sign in with Google to run another and save your plans.";
 const GENERIC_ERROR = "We couldn't start your analysis. Please try again.";
+const SESSION_EXPIRED = "Your session expired. Please sign in again.";
 
 // Logged-out visitors: "unknown" until GET /guest/session answers.
 type GuestView =
@@ -37,6 +38,9 @@ type GuestView =
 export default function AnalyzePage() {
   const { session, retry } = useSession();
   const [guestView, setGuestView] = useState<GuestView>({ kind: "unknown" });
+  // Set when the signed-in form was refused because the session expired. Kept at page
+  // level so the message survives the session re-check (which flips us to logged-out).
+  const [sessionExpired, setSessionExpired] = useState(false);
 
   // For a logged-out visitor, ask the backend whether this browser already chose
   // guest mode. A first-time visitor gets the choice; a returning guest the form.
@@ -51,11 +55,22 @@ export default function AnalyzePage() {
     };
   }, [session.status]);
 
+  if (sessionExpired && session.status !== "authenticated") {
+    return <SessionExpiredNotice />;
+  }
   if (session.status === "loading") return null;
   if (session.status === "error") return <SessionErrorNotice />;
 
   if (session.status === "authenticated") {
-    return <AnalyzeForm mode="signed-in" onSessionExpired={retry} />;
+    return (
+      <AnalyzeForm
+        mode="signed-in"
+        onSessionExpired={() => {
+          setSessionExpired(true);
+          retry(); // re-check /me so the header drops the signed-in navigation
+        }}
+      />
+    );
   }
 
   if (guestView.kind === "unknown") return null;
@@ -76,6 +91,20 @@ export default function AnalyzePage() {
       reportRunId={guestView.runId}
       onTrialUsed={(runId) => setGuestView({ kind: "form", trialAvailable: false, runId })}
     />
+  );
+}
+
+function SessionExpiredNotice() {
+  return (
+    <div
+      role="alert"
+      className="mx-auto max-w-[480px] rounded-card border border-border bg-elevated p-6 text-center"
+    >
+      <p className="text-body">{SESSION_EXPIRED}</p>
+      <Button onClick={startGoogleSignIn} leftIcon={<GoogleIcon />} className="mt-5">
+        Sign in with Google
+      </Button>
+    </div>
   );
 }
 
@@ -104,6 +133,7 @@ function AnalyzeForm(props: AnalyzeFormProps) {
   const inFlight = useRef(false);
 
   const isGuest = props.mode === "guest";
+  const apiMode = isGuest ? "guest" : "user";
   const trialUsed = isGuest && !props.trialAvailable;
   const isReady = file !== null && jdText.trim().length > 0 && !trialUsed;
 
@@ -115,13 +145,13 @@ function AnalyzeForm(props: AnalyzeFormProps) {
     try {
       let runId: string;
       try {
-        runId = await createAnalysis(file.file, jdText);
+        runId = await createAnalysis(file.file, jdText, apiMode);
       } catch (err) {
         // A guest whose identity is missing (cleared cookies, or the guest-session call
         // failed earlier): establish it, then retry exactly once.
         if (isGuest && err instanceof AnalyzeError && err.code === "guest_session_required") {
           await establishGuestSession();
-          runId = await createAnalysis(file.file, jdText);
+          runId = await createAnalysis(file.file, jdText, apiMode);
         } else {
           throw err;
         }
@@ -144,10 +174,9 @@ function AnalyzeForm(props: AnalyzeFormProps) {
       props.onTrialUsed(err.runId);
       return;
     }
-    if (err.code === "guest_session_required" && props.mode === "signed-in") {
-      // The backend no longer sees a session — it expired. Re-check rather than
-      // silently submitting as a guest.
-      setError("Your session has expired. Please sign in again.");
+    if (err.code === "session_expired" && props.mode === "signed-in") {
+      // The backend refused before touching any guest allowance or starting a run.
+      setError(SESSION_EXPIRED);
       props.onSessionExpired();
       return;
     }
