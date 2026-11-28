@@ -11,7 +11,7 @@ import uuid
 
 import pytest
 
-from app.catalog_project_evaluation import evaluate_manufacturing_projects
+from app.catalog_project_evaluation import check_project_output, evaluate_manufacturing_projects
 from app.common.errors import PipelineStepError
 from app.llm.client import ChatResult
 from app.nlp.requirements import RequirementGroups
@@ -79,8 +79,12 @@ async def test_renders_prompts_with_evidence_for_both_projects(monkeypatch) -> N
             assert context["preferred_missing"] == []
             assert context["job_description"] == state.jd_text
             assert context["courses"] == [
-                {"title": "Retrieval Fundamentals", "covers": ["RAG", "Vector Search"]},
-                {"title": "Container Deployment", "covers": ["Docker"]},
+                {
+                    "ref": "[[course:1]]",
+                    "title": "Retrieval Fundamentals",
+                    "covers": ["RAG", "Vector Search"],
+                },
+                {"ref": "[[course:2]]", "title": "Container Deployment", "covers": ["Docker"]},
             ]
         else:
             assert set(context) == {"role_context", "resume_skills", "matched_skills"}
@@ -89,7 +93,8 @@ async def test_renders_prompts_with_evidence_for_both_projects(monkeypatch) -> N
         assert "### What to show" in messages[0]["content"]
 
     assert result.project_one_md == "fast-apply"
-    assert result.project_two_md == "skillbridge"
+    assert result.project_two_md.startswith("skillbridge\n")
+    assert "Retrieval Fundamentals" in result.project_two_md
 
 
 async def test_no_catalog_match_uses_self_directed_gaps(monkeypatch) -> None:  # type: ignore[no-untyped-def]
@@ -132,7 +137,7 @@ async def test_learning_targets_only_gaps_taught_by_the_final_choice(monkeypatch
     await projects_logic.generate_projects(state)
 
     assert prompts[True]["courses"] == [
-        {"title": "Linux Scripting for Manufacturing", "covers": ["Bash"]}
+        {"ref": "[[course:1]]", "title": "Linux Scripting for Manufacturing", "covers": ["Bash"]}
     ]
     assert prompts[True]["practice_skills"] == ["Bash"]
     assert prompts[True]["required_missing"] == []
@@ -141,17 +146,53 @@ async def test_learning_targets_only_gaps_taught_by_the_final_choice(monkeypatch
     assert prompts[False]["resume_skills"] == ["Python", "FastAPI", "PostgreSQL"]
 
 
+async def test_learning_resolves_valid_refs_and_checks_only_outstanding_gaps(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    state = project_state().model_copy(
+        update={
+            "missing_ids": ["bash", "linux", "tcp-ip", "udp", "etl"],
+            "course_a_title": "Linux Diagnostics in Practice",
+            "course_a_covered": ["bash", "linux"],
+            "course_b_title": "Packet Capture Lab",
+            "course_b_covered": ["bash", "tcp-ip", "udp"],
+        }
+    )
+
+    async def fake_chat(messages, **kwargs):  # type: ignore[no-untyped-def]
+        if not is_skillbridge_prompt(messages):
+            return result_with("Use Python for the board checker.")
+        return result_with(
+            "```markdown\n## Board validator\n"
+            "1. Run the Bash check from [[course:1]], [[course:1]].\n"
+            "2. Apply UDP from [[course:1]] to the packet fixture.\n"
+            "3. Compare the Linux result against [[course:8]].\n```"
+        )
+
+    monkeypatch.setattr(projects_logic, "chat", fake_chat)
+    result = await projects_step.run(state)
+    assert result.project_one_md == "Use Python for the board checker."
+    learning = result.project_two_md
+    assert learning.startswith("## Board validator") and "[[course:" not in learning
+    body, checks = learning.split("### Course practice checks")
+    assert "Bash check from Linux Diagnostics in Practice." in body
+    assert body.count("Linux Diagnostics in Practice") == 1
+    assert "Apply UDP from the project exercise" in body
+    assert "**Linux Diagnostics in Practice** — Apply Linux " in checks
+    assert "**Packet Capture Lab** — Apply TCP/IP, UDP " in checks
+    assert "expected result" in checks and "edge case" in checks
+    assert "Bash" not in checks and "ETL" not in learning
+
+
 @pytest.mark.parametrize(
     ("exercise", "passed"),
     [
         ("Use Bash to run a batch of board tests.", True),
         ("Use the provided tool to run board tests.", False),
-        ("Use Bash to run board tests after reading Unselected Course.", False),
+        ("Use Bash to run board tests after reading the short guide.", False),
     ],
 )
 async def test_read_only_project_check(monkeypatch, exercise, passed) -> None:  # type: ignore[no-untyped-def]
     course = "Bash & Hardware Diagnostics"
-    cited_title = "Another course" if "Unselected" in exercise else course
+    cited_title = "Hardware Diagnostics" if "short guide" in exercise else course
     state = project_state().model_copy(
         update={
             "missing_ids": ["bash"],
@@ -162,31 +203,38 @@ async def test_read_only_project_check(monkeypatch, exercise, passed) -> None:  
         }
     )
     run_ids = []
+    raw_projects = []
 
     async def fake_chat(messages, **kwargs):  # type: ignore[no-untyped-def]
         run_ids.append(kwargs["run_id"])
         if is_skillbridge_prompt(messages):
             assert json.loads(messages[1]["content"])["courses"] == [
-                {"title": course, "covers": ["Bash"]}
+                {"ref": "[[course:1]]", "title": course, "covers": ["Bash"]}
             ]
             project = f"## Station script\nStudy **{cited_title}**. {exercise}"
         else:
             project = "## Board checker\nUse Python to check the board readings."
-        return result_with(
+        text = (
             project + "\n### Phase 1\nRecord the fixture inputs for a known good board.\n"
             "### Phase 2\nAdd a failing record and compare its output to the baseline.\n"
             "### Phase 3\nRun the two records together and verify the expected pass and failure."
         )
+        raw_projects.append(text)
+        return result_with(text)
 
     monkeypatch.setattr(projects_logic, "chat", fake_chat)
     report = await evaluate_manufacturing_projects(state)
     assert run_ids == [None, None]
-    assert report == {
-        "showcase_title": "Board checker",
-        "learning_title": "Station script",
-        "cited_course": course if cited_title == course else None,
-        "passed": passed,
-    }
+    assert (
+        report["showcase_title"] == "Board checker" and report["learning_title"] == "Station script"
+    )
+    assert report["passed"] and all(report["checks"].values()) and report["cited_course"] == course
+    # A shortened title or a reference that only names Bash within the title must
+    # still fail if the saved document ever bypasses the grounding step.
+    raw = check_project_output(state, *raw_projects)
+    assert raw["passed"] == passed
+    assert raw["checks"]["cites_selected_course_for_bash"] == (cited_title == course)
+    assert raw["checks"]["practices_bash_outside_title"] == ("Use Bash" in exercise)
 
 
 async def test_complete_fit_generates_only_a_showcase_project(monkeypatch) -> None:  # type: ignore[no-untyped-def]
@@ -223,7 +271,7 @@ async def test_the_two_calls_run_in_parallel(monkeypatch) -> None:  # type: igno
 
     # If the calls were sequential this would hang; the timeout turns that into a fail.
     result = await asyncio.wait_for(projects_logic.generate_projects(project_state()), timeout=2)
-    assert result.project_one_md == "ok" and result.project_two_md == "ok"
+    assert result.project_one_md == "ok" and result.project_two_md.startswith("ok\n")
 
 
 async def test_one_call_failing_still_yields_a_plan(monkeypatch) -> None:  # type: ignore[no-untyped-def]
@@ -266,7 +314,7 @@ async def test_run_threads_projects_onto_state(monkeypatch) -> None:  # type: ig
     new_state = await projects_step.run(state)
 
     assert new_state.project_one_md == "fast-apply"
-    assert new_state.project_two_md == "skillbridge"
+    assert new_state.project_two_md.startswith("skillbridge\n")
 
 
 @pytest.mark.parametrize(

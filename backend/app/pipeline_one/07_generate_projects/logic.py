@@ -23,6 +23,7 @@ from app.nlp.taxonomy import get_skill_by_id
 from app.pipeline_one.state import PipelineState
 
 from . import showcase
+from .course_practice import LearningCourse, resolve_references
 from .schemas import GenerateResult
 
 MODEL = "gpt-4o"
@@ -56,7 +57,7 @@ async def generate_projects(state: PipelineState, *, record_ledger: bool = True)
     assert state.resume_skill_ids is not None and state.missing_ids is not None
     missing = set(state.missing_ids)
     groups = state.requirement_groups
-    courses = []
+    courses: list[LearningCourse] = []
     course_gaps: set[str] = set()
     for title, covered in (
         (state.course_a_title, state.course_a_covered),
@@ -64,7 +65,13 @@ async def generate_projects(state: PipelineState, *, record_ledger: bool = True)
     ):
         covered_gaps = [skill for skill in covered or [] if skill in missing]
         if title and covered_gaps:
-            courses.append({"title": title, "covers": _display_names(covered_gaps)})
+            courses.append(
+                {
+                    "ref": f"[[course:{len(courses) + 1}]]",
+                    "title": title,
+                    "covers": _display_names(covered_gaps),
+                }
+            )
             course_gaps.update(covered_gaps)
     # Without a suitable course, the learning project uses self-directed practice.
     practice = course_gaps or missing
@@ -100,6 +107,8 @@ async def generate_projects(state: PipelineState, *, record_ledger: bool = True)
     second = _project_text(outcomes[1]) if missing else NO_GAPS_MD
     if not first and (not missing or not second):
         raise PipelineStepError(BOTH_FAILED)
+    if missing and second:
+        second = resolve_references(second, courses)
     return GenerateResult(
         project_one_md=first or UNAVAILABLE_MD, project_two_md=second or UNAVAILABLE_MD
     )

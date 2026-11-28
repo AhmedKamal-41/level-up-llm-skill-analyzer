@@ -192,7 +192,7 @@ async def test_full_run_completes_and_writes_a_plan(
                 assert course.selection_reason
 
             assert plan.project_one_md == "fast-apply"
-            assert plan.project_two_md == "skillbridge"
+            _check_learning_references(plan.project_two_md)
 
             # F5: the resume's extracted skills were merged into the dashboard.
             extracted = (
@@ -254,12 +254,26 @@ def _mock_openai_and_r2(monkeypatch, moto_r2, course_ids) -> dict:  # type: igno
         context = json.loads(messages[1]["content"])
         key = "learning" if "courses" in context else "showcase"
         prompts[key] = context
-        return ChatResult("skillbridge" if key == "learning" else "fast-apply", model, 10, 20, 0.0)
+        answer = "fast-apply"
+        if key == "learning":
+            answer = (
+                "1. Use Docker to package the service after [[course:1]]. "
+                "Verify the expected service response.\n"
+                "2. Use RAG to retrieve answers after [[course:2]]. "
+                "Check the returned document against its expected ID."
+            )
+        return ChatResult(answer, model, 10, 20, 0.0)
 
     monkeypatch.setattr(retriever, "embed_text", fake_embed)
     monkeypatch.setattr(step06_logic, "chat", fake_selector)
     monkeypatch.setattr(step07_logic, "chat", fake_projects)
     return prompts
+
+
+def _check_learning_references(markdown: str) -> None:
+    assert COURSES[3][0] in markdown
+    assert COURSES[1][0] in markdown
+    assert "[[course:" not in markdown
 
 
 def _check_model_inputs(prompts: dict, course_ids: list[uuid.UUID]) -> None:
@@ -276,8 +290,8 @@ def _check_model_inputs(prompts: dict, course_ids: list[uuid.UUID]) -> None:
         assert course["covered_gaps"] == [skill_id]
 
     assert prompts["learning"]["courses"] == [
-        {"title": COURSES[3][0], "covers": ["Docker"]},
-        {"title": COURSES[1][0], "covers": ["RAG"]},
+        {"ref": "[[course:1]]", "title": COURSES[3][0], "covers": ["Docker"]},
+        {"ref": "[[course:2]]", "title": COURSES[1][0], "covers": ["RAG"]},
     ]
     assert set(prompts["learning"]["practice_skills"]) == {"Docker", "RAG"}
     assert set(prompts["showcase"]["resume_skills"]) == {"Python", "FastAPI"}
@@ -316,7 +330,7 @@ async def test_guest_run_completes_in_redis_with_zero_db_writes(
     assert [s["id"] for s in plan["missing_skills"]] == ["docker", "rag"]
     assert plan["fit_score"] == 50
     assert plan["project_one_md"] == "fast-apply"
-    assert plan["project_two_md"] == "skillbridge"
+    _check_learning_references(plan["project_two_md"])
     assert [c["course_id"] for c in plan["courses"]] == [str(course_a), str(course_b)]
     assert all(c["selection_reason"] for c in plan["courses"])
     _check_model_inputs(prompts, course_ids)

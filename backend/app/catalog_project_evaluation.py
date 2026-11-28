@@ -13,6 +13,7 @@ class ProjectCheck(TypedDict):
     showcase_title: str | None
     learning_title: str | None
     cited_course: str | None
+    checks: dict[str, bool]
     passed: bool
 
 
@@ -34,8 +35,10 @@ async def evaluate_manufacturing_projects(state: PipelineState) -> ProjectCheck:
     """Use the selected courses from the synthetic manufacturing case and return brief evidence."""
     step = importlib.import_module("app.pipeline_one.07_generate_projects.logic")
     result = await step.generate_projects(state, record_ledger=False)
-    showcase = result.project_one_md
-    learning = result.project_two_md
+    return check_project_output(state, result.project_one_md, result.project_two_md)
+
+
+def check_project_output(state: PipelineState, showcase: str, learning: str) -> ProjectCheck:
     showcase_title = _project_title(showcase)
     learning_title = _project_title(learning)
     learning_text = _course_text(learning)
@@ -48,15 +51,21 @@ async def evaluate_manufacturing_projects(state: PipelineState) -> ProjectCheck:
             cited = cited or title
             learning_text = learning_text.replace(_course_text(title), " ")
     showcase_skills = extract_skill_ids(showcase)
+    checks = {
+        "showcase_has_three_phases": bool(showcase_title),
+        "learning_has_three_phases": bool(learning_title),
+        "cites_selected_course_for_bash": bool(cited),
+        "bash_is_a_gap": "bash" in (state.missing_ids or []),
+        "practices_bash_outside_title": "bash" in extract_skill_ids(learning_text),
+        "showcase_avoids_bash": "bash" not in showcase_skills,
+        "showcase_uses_resume_skill": bool(
+            showcase_skills.intersection(state.resume_skill_ids or [])
+        ),
+    }
     return {
         "showcase_title": showcase_title,
         "learning_title": learning_title,
         "cited_course": cited,
-        "passed": bool(
-            showcase_title and learning_title and cited
-            and "bash" in (state.missing_ids or [])
-            and "bash" in extract_skill_ids(learning_text)
-            and "bash" not in showcase_skills
-            and showcase_skills.intersection(state.resume_skill_ids or [])
-        ),
+        "checks": checks,
+        "passed": all(checks.values()),
     }
