@@ -12,5 +12,12 @@ from .logic import analyze_gap
 async def run(state: PipelineState) -> PipelineState:
     assert state.resume_skill_ids is not None  # set by step 03
     assert state.jd_skill_ids is not None  # set by step 03
-    result = analyze_gap(state.resume_skill_ids, state.jd_skill_ids)
-    return state.model_copy(update=result.model_dump())
+    result = analyze_gap(state.resume_skill_ids, state.jd_skill_ids, state.jd_text)
+    return state.model_copy(
+        update={
+            "matched_ids": result.matched_ids,
+            "missing_ids": result.missing_ids,
+            "fit_score": result.fit_score,
+            "requirement_groups": result.requirement_groups,
+        }
+    )

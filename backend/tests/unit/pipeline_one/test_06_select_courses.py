@@ -1,6 +1,6 @@
-"""Step 06 (select courses) — covered-set, tie-break order, and the <2 fallback.
+"""Step 06 (select courses) — verified coverage and tie-break order.
 
-The ranking/covered/fallback logic is pure and tested against hand-built candidates
+The selection logic is pure and tested against hand-built candidates
 (runs everywhere). One DB-backed test drives run() over seeded courses to prove the
 load-by-ids wiring (skip-if-no-DB).
 """
@@ -68,7 +68,7 @@ def test_tie_break_falls_back_to_external_id() -> None:
     assert result.course_b_id == course_b.id
 
 
-def test_under_two_exact_picks_fills_from_category_fallback() -> None:
+def test_related_category_alone_cannot_fill_an_empty_slot() -> None:
     exact = candidate("E", {"python"})  # covers the gap exactly
     same_category = candidate("F", {"typescript"})  # language, like the gap
     other_category = candidate("G", {"docker"})  # devops — not in this gap's categories
@@ -77,20 +77,20 @@ def test_under_two_exact_picks_fills_from_category_fallback() -> None:
 
     assert result.course_a_id == exact.id
     assert result.course_a_covered == ["python"]
-    assert result.course_b_id == same_category.id  # filled by category overlap
-    assert result.course_b_covered == []  # a fallback pick need not cover an exact skill
+    assert result.course_b_id is None
+    assert result.course_b_covered == []
     # The unrelated-category course is never chosen.
     assert other_category.id not in (result.course_a_id, result.course_b_id)
 
 
-def test_no_exact_picks_fills_both_from_fallback() -> None:
+def test_no_exact_picks_leaves_both_slots_empty() -> None:
     lang_one = candidate("G1", {"typescript"})  # language
     lang_two = candidate("G2", {"java"})  # language
     unrelated = candidate("G3", {"docker"})  # devops
 
     result = select_logic.select_from_candidates([lang_one, lang_two, unrelated], ["python"])
 
-    assert {result.course_a_id, result.course_b_id} == {lang_one.id, lang_two.id}
+    assert result.course_a_id is None and result.course_b_id is None
     assert result.course_a_covered == [] and result.course_b_covered == []
 
 

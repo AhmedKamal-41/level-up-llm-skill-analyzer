@@ -34,6 +34,8 @@ class Plan(Base):
     missing_skill_ids: Mapped[list[str]] = mapped_column(JSONB, nullable=False)  # priority-sorted
     fit_score: Mapped[int] = mapped_column(SmallInteger, nullable=False)  # 0..100
 
+    requirement_groups: Mapped[dict[str, list[str]] | None] = mapped_column(JSONB, nullable=True)
+
     # The two recommended courses. Nullable per §6 DDL — a plan can be saved even if
     # the corpus yields fewer than two candidates for a niche gap.
     course_a_id: Mapped[uuid.UUID | None] = mapped_column(

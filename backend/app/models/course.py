@@ -45,6 +45,7 @@ class Course(Base):
     duration_hours: Mapped[Decimal | None] = mapped_column(Numeric, nullable=True)
     # beginner | intermediate | advanced
     level: Mapped[str | None] = mapped_column(String, nullable=True)
+    access_type: Mapped[str | None] = mapped_column(String, nullable=True)
     scraped_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )

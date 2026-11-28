@@ -18,7 +18,7 @@ import asyncio
 import sys
 from pathlib import Path
 
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -77,6 +77,11 @@ async def upsert_skills(session, rows: list[dict]) -> None:  # type: ignore[no-u
             "category": statement.excluded.category,
             "priority_rank": statement.excluded.priority_rank,
         },
+        where=or_(
+            Skill.display_name.is_distinct_from(statement.excluded.display_name),
+            Skill.category.is_distinct_from(statement.excluded.category),
+            Skill.priority_rank.is_distinct_from(statement.excluded.priority_rank),
+        ),
     )
     await session.execute(statement)
 
@@ -86,6 +91,7 @@ async def upsert_aliases(session, rows: list[dict]) -> None:  # type: ignore[no-
     statement = statement.on_conflict_do_update(
         index_elements=["alias"],
         set_={"skill_id": statement.excluded.skill_id},
+        where=SkillAlias.skill_id.is_distinct_from(statement.excluded.skill_id),
     )
     await session.execute(statement)
 

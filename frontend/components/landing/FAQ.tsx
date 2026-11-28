@@ -11,7 +11,7 @@ const VIEWPORT = { once: true, margin: "-80px" } as const;
 const QUESTIONS = [
   {
     q: "How is the score calculated?",
-    a: "We extract every concrete skill from the role description and split them into required and preferred. Required match counts for 80% of your composite; preferred counts for 20%. Each missing skill shows the exact percentage you'd gain by learning it. The breakdown is always visible, never a black box.",
+    a: "We compare the role’s skills with the skills in your résumé. When the description separates required and preferred skills, the required match rate carries twice the weight of the preferred match rate. With one group, we use that group’s rate. For an ungrouped description, we use the share of identified skills you match.",
   },
   {
     q: "Do I have to sign in?",

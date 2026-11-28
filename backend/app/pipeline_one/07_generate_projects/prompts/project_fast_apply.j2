@@ -1,29 +1,3 @@
-You are a senior engineer designing a portfolio project for a candidate applying to this job.
+Design a showcase project that a candidate can build before taking a course. Identify a concrete problem from the job description and a small artifact a hiring manager could inspect. Include only technologies in resume_skills. matched_skills are relevant strengths; other resume_skills may be used if they make the task practical. missing_skills describe the role, never claim these as current strengths or require them for this project. If the candidate has no direct matches, use their transferable stack and explain what it demonstrates. Do not quote employers or invent résumé history or measurable outcomes.
 
-Candidate's current skills: {{ matched_skill_names | join(", ") }}
-
-Job description:
-```
-{{ jd_text }}
-```
-
-Design a portfolio project that uses ONLY the candidate's listed skills. Do NOT
-introduce any skill, language, framework, library, database, cloud service, or tool
-that is not in the list above — not even for storage, deployment, or testing unless
-it appears in the list. This constraint is strict: recommending something the
-candidate hasn't listed makes the project unusable to them.
-
-Mirror what this role actually does day-to-day, based on the job description. The
-idea should be senior-level in ambition but implementable by a new grad in 1–2 weeks.
-
-Return GitHub-flavored Markdown with exactly these sections, in this order:
-
-- Project Title
-- One-Line Pitch
-- Why This Fits the Role
-- Tech Stack
-- Phase 1
-- Phase 2
-- Phase 3
-- README Outline
-- How to Demo in an Interview
+{% include "project_structure.j2" %}

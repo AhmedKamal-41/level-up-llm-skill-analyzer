@@ -40,14 +40,20 @@ export default function AppNav() {
         ? GUEST_TABS
         : [];
 
+  const showFullNav = session.status === "authenticated";
+
   return (
     <header
       className={cn(
         "sticky top-0 z-40 h-14 border-b border-border backdrop-blur-md",
+        showFullNav && "max-md:h-auto",
         "bg-[color-mix(in_srgb,var(--bg)_60%,transparent)]",
       )}
     >
-      <div className="mx-auto flex h-full max-w-[1180px] items-center justify-between px-6">
+      <div className={cn(
+        "mx-auto flex h-full max-w-[1180px] items-center justify-between px-4 sm:px-6",
+        showFullNav && "max-md:grid max-md:grid-cols-[1fr_auto] max-md:gap-y-1 max-md:pt-2",
+      )}>
         <Link
           href="/"
           className="rounded-btn outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
@@ -55,7 +61,10 @@ export default function AppNav() {
           <Wordmark />
         </Link>
 
-        <nav className="flex h-full items-stretch">
+        <nav aria-label="Application" className={cn(
+          "flex h-full items-stretch",
+          showFullNav && "max-md:col-span-2 max-md:row-start-2 max-md:h-10 max-md:w-full max-md:justify-between max-md:overflow-x-auto",
+        )}>
           {tabs.map((tab) => {
             const isActive = tab.matchPrefixes.some((prefix) =>
               pathname === prefix || pathname.startsWith(`${prefix}/`),
@@ -65,7 +74,8 @@ export default function AppNav() {
                 key={tab.href}
                 href={tab.href}
                 className={cn(
-                  "relative inline-flex items-center px-3 text-body",
+                  "relative inline-flex shrink-0 items-center whitespace-nowrap px-3 text-body",
+                  showFullNav && "max-md:px-1.5 max-md:text-sm",
                   "outline-none focus-visible:ring-2 focus-visible:ring-accent/40",
                   "transition-colors duration-[140ms] ease-out",
                   isActive ? "text-text" : "text-text-muted hover:text-text",

@@ -10,6 +10,7 @@ Skill ids come in; only display names go into the prompt text.
 """
 
 import asyncio
+import json
 import uuid
 from pathlib import Path
 
@@ -19,6 +20,7 @@ from openai.types.chat import ChatCompletionMessageParam
 from app.common.errors import PipelineStepError
 from app.llm.client import chat
 from app.nlp.taxonomy import get_skill_by_id
+from app.pipeline_one.state import PipelineState
 
 from .schemas import GenerateResult
 
@@ -41,51 +43,66 @@ UNAVAILABLE_MD = (
 )
 
 
-async def generate_projects(
-    matched_skill_ids: list[str],
-    jd_text: str,
-    course_a_covered_ids: list[str],
-    run_id: uuid.UUID | None = None,
-) -> GenerateResult:
-    matched_names = _display_names(matched_skill_ids)
-    course_names = _display_names(course_a_covered_ids)
+NO_GAPS_MD = (
+    "## No gap project needed\n\n"
+    "Your résumé covers every technical skill we identified in this job description. "
+    "Use the showcase project to demonstrate those skills in an interview."
+)
 
-    fast_apply_prompt = _env.get_template("project_fast_apply.j2").render(
-        matched_skill_names=matched_names, jd_text=jd_text
+
+async def generate_projects(state: PipelineState) -> GenerateResult:
+    assert state.resume_skill_ids is not None and state.missing_ids is not None
+    missing = set(state.missing_ids)
+    groups = state.requirement_groups
+    courses = [
+        {"title": title, "covers": _display_names(covered)}
+        for title, covered in (
+            (state.course_a_title, state.course_a_covered),
+            (state.course_b_title, state.course_b_covered),
+        )
+        if title and covered
+    ]
+    context = json.dumps(
+        {
+            "job_description": state.jd_text,
+            "resume_skills": _display_names(state.resume_skill_ids),
+            "matched_skills": _display_names(state.matched_ids or []),
+            "missing_skills": _display_names(state.missing_ids),
+            "required_missing": _display_names([s for s in groups.required if s in missing])
+            if groups
+            else [],
+            "preferred_missing": _display_names([s for s in groups.preferred if s in missing])
+            if groups
+            else [],
+            "courses": courses,
+        },
+        ensure_ascii=False,
     )
-    skillbridge_prompt = _env.get_template("project_skillbridge.j2").render(
-        matched_skill_names=matched_names, jd_text=jd_text, course_a_covered_names=course_names
-    )
-
-    project_one, project_two = await _run_both(fast_apply_prompt, skillbridge_prompt, run_id)
-    return GenerateResult(project_one_md=project_one, project_two_md=project_two)
-
-
-async def _run_both(
-    fast_apply_prompt: str, skillbridge_prompt: str, run_id: uuid.UUID | None
-) -> tuple[str, str]:
-    """Run both generations in parallel; fail only if both fail (§15)."""
-    outcomes = await asyncio.gather(
-        _generate(fast_apply_prompt, run_id),
-        _generate(skillbridge_prompt, run_id),
-        return_exceptions=True,
-    )
-    project_one = _project_text(outcomes[0])
-    project_two = _project_text(outcomes[1])
-    if project_one is None and project_two is None:
+    requests = [_generate("project_fast_apply.j2", context, state.run_id)]
+    if missing:
+        requests.append(_generate("project_skillbridge.j2", context, state.run_id))
+    outcomes = await asyncio.gather(*requests, return_exceptions=True)
+    first = _project_text(outcomes[0])
+    second = _project_text(outcomes[1]) if missing else NO_GAPS_MD
+    if not first and (not missing or not second):
         raise PipelineStepError(BOTH_FAILED)
-    return project_one or UNAVAILABLE_MD, project_two or UNAVAILABLE_MD
+    return GenerateResult(
+        project_one_md=first or UNAVAILABLE_MD, project_two_md=second or UNAVAILABLE_MD
+    )
 
 
-async def _generate(prompt: str, run_id: uuid.UUID | None) -> str:
-    messages: list[ChatCompletionMessageParam] = [{"role": "user", "content": prompt}]
+async def _generate(template: str, context: str, run_id: uuid.UUID) -> str:
+    messages: list[ChatCompletionMessageParam] = [
+        {"role": "system", "content": _env.get_template(template).render()},
+        {"role": "user", "content": context},
+    ]
     result = await chat(messages, model=MODEL, max_tokens=MAX_OUTPUT_TOKENS, run_id=run_id)
     return result.text
 
 
 def _project_text(outcome: str | BaseException) -> str | None:
     """The generated Markdown, or None if that call failed (gather captured the error)."""
-    return outcome if isinstance(outcome, str) else None
+    return outcome.strip() if isinstance(outcome, str) and outcome.strip() else None
 
 
 def _display_names(skill_ids: list[str]) -> list[str]:

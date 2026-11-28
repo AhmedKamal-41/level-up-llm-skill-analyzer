@@ -1,17 +1,16 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { FileText, TrendingUp, Zap } from "lucide-react";
+import { ChevronDown, FileText, TrendingUp, Zap } from "lucide-react";
+import type { Element, ElementContent, Root } from "hast";
 import ReactMarkdown, { type Components } from "react-markdown";
 
 import CourseCard from "@/components/app/CourseCard";
 import SkillMatchPanel from "@/components/app/SkillMatchPanel";
 import { Card } from "@/components/ui";
-import type { PlanCourseRef, PlanDetail, SkillRef } from "@/lib/api/plans";
+import type { PlanDetail } from "@/lib/api/plans";
 import { formatDate } from "@/lib/format";
 import { ease } from "@/lib/motion";
-import type { Course } from "@/lib/mock-data/courses";
-import type { Skill } from "@/lib/mock-data/skills";
 
 const sectionStaggerVariants = {
   hidden: {},
@@ -31,8 +30,6 @@ export default function PlanView({ plan }: { plan: PlanDetail }) {
     },
   };
 
-  const matchedSkills = plan.matched_skills.map(toSkill);
-  const missingSkills = plan.missing_skills.map(toSkill);
   const projects = [plan.project_one_md, plan.project_two_md];
 
   return (
@@ -40,31 +37,32 @@ export default function PlanView({ plan }: { plan: PlanDetail }) {
       initial="hidden"
       animate="visible"
       variants={sectionStaggerVariants}
-      className="mt-4"
+      className="mt-5 [overflow-wrap:anywhere]"
     >
       <motion.section variants={sectionFadeUpVariants}>
-        <h1 className="text-h3">Your gap plan</h1>
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Your skill gap report</h1>
         <p className="mt-2 inline-flex items-center gap-1.5 text-[14px] text-text-muted">
           <FileText className="size-3.5" aria-hidden />
-          Generated {formatDate(plan.created_at)} · Fit score {plan.fit_score}
+          Generated {formatDate(plan.created_at)}
         </p>
       </motion.section>
 
       <motion.section variants={sectionFadeUpVariants} className="mt-8">
-        <SkillMatchPanel matched={matchedSkills} missing={missingSkills} />
+        <SkillMatchPanel plan={plan} />
       </motion.section>
 
       <motion.section variants={sectionFadeUpVariants} className="mt-12">
         <SectionHeading>Recommended courses</SectionHeading>
         <div className="mt-6 space-y-4">
-          {plan.courses.map((planCourse) => (
-            <CourseCard
-              key={planCourse.course_id}
-              rank={planCourse.rank === 1 ? 1 : 2}
-              course={toCourse(planCourse)}
-              skillsCovered={planCourse.skills_covered.map(toSkill)}
-            />
-          ))}
+          {plan.courses.length ? plan.courses.map((course) => (
+            <CourseCard key={course.course_id} course={course} breakdown={plan.score_breakdown} />
+          )) : (
+            <p className="text-sm text-text-muted">
+              {plan.missing_skills.length
+                ? "The course catalog has no recommendations for the gaps in this report."
+                : "No missing skills were identified for a course recommendation."}
+            </p>
+          )}
         </div>
       </motion.section>
 
@@ -83,7 +81,7 @@ export default function PlanView({ plan }: { plan: PlanDetail }) {
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="text-h4 text-score-soft">{children}</h2>
+      <h2 className="text-2xl font-semibold tracking-tight">{children}</h2>
       <div className="mt-3 h-px bg-border" />
     </div>
   );
@@ -101,16 +99,25 @@ function stripOuterFence(markdown: string): string {
 
 const markdownComponents: Components = {
   h1: ({ children }) => (
-    <h3 className="mb-2 mt-5 text-[17px] font-semibold text-text first:mt-0">{children}</h3>
+    <h4 className="mb-2 mt-5 text-xl font-semibold tracking-tight text-text first:mt-0">{children}</h4>
   ),
   h2: ({ children }) => (
-    <h4 className="mb-2 mt-5 text-[15px] font-semibold text-text first:mt-0">{children}</h4>
+    <h4 className="mb-2 mt-5 text-lg font-semibold leading-snug text-text first:mt-0">{children}</h4>
   ),
   h3: ({ children }) => (
     <h5 className="mb-1.5 mt-4 text-[14px] font-semibold text-text first:mt-0">{children}</h5>
   ),
   h4: ({ children }) => (
     <h6 className="mb-1 mt-3 text-[13px] font-medium text-text-muted first:mt-0">{children}</h6>
+  ),
+  details: ({ children, open }) => (
+    <details open={open} className="group my-3 rounded-btn border border-border bg-bg/50 px-4 open:pb-3">{children}</details>
+  ),
+  summary: ({ children }) => (
+    <summary className="flex cursor-pointer list-none items-center justify-between gap-2 py-3 text-sm font-semibold focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+      <span>{children}</span>
+      <ChevronDown aria-hidden className="size-4 shrink-0 text-text-muted transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+    </summary>
   ),
   p: ({ children }) => (
     <p className="mb-3 text-[14px] leading-[1.7] text-text last:mb-0">{children}</p>
@@ -160,43 +167,54 @@ const markdownComponents: Components = {
   ),
 };
 
-// The pipeline emits project briefs as Markdown; render them with ReactMarkdown,
-// styled to match the app's dark UI (see markdownComponents above).
+function headingText(node: ElementContent): string {
+  if (node.type === "text") return node.value;
+  return node.type === "element" ? node.children.map(headingText).join("") : "";
+}
+
+// Work on parsed Markdown so headings inside code blocks stay literal and inline
+// formatting, ordered lists, and reference definitions keep their normal behavior.
+function foldProjectPhases() {
+  return (tree: Root) => {
+    const children: Root["children"] = [];
+    let phase: Element | null = null;
+    let phaseDepth = 0;
+    let firstPhase = true;
+    for (const node of tree.children) {
+      if (node.type === "element" && /^h[1-6]$/.test(node.tagName)) {
+        const depth = Number(node.tagName[1]);
+        if (depth <= phaseDepth) phase = null;
+        if (/^phase\s+\d+\b/i.test(headingText(node).trim())) {
+          phaseDepth = depth;
+          phase = {
+            type: "element", tagName: "details", properties: { open: firstPhase },
+            children: [{ type: "element", tagName: "summary", properties: {}, children: node.children }],
+          };
+          children.push(phase);
+          firstPhase = false;
+          continue;
+        }
+      }
+      if (phase && node.type !== "doctype") phase.children.push(node);
+      else children.push(node);
+    }
+    tree.children = children;
+  };
+}
+
 function ProjectMarkdownCard({ markdown, isCurrent }: { markdown: string; isCurrent: boolean }) {
   const Icon = isCurrent ? Zap : TrendingUp;
-  const badgeText = isCurrent ? "Build with what you have" : "Build after Course 1";
   return (
-    <Card>
-      <span className="inline-flex items-center gap-1.5 rounded-pill bg-bg-secondary px-2.5 py-1 text-caption text-text">
-        <Icon className="size-3.5" aria-hidden />
-        {badgeText}
-      </span>
-      <div className="mt-3">
-        <ReactMarkdown components={markdownComponents}>{stripOuterFence(markdown)}</ReactMarkdown>
+    <Card className="min-w-0 p-5 sm:p-6">
+      <h3 className="inline-flex items-center gap-2 rounded-pill bg-[color:var(--report-tint)] px-3 py-1.5 text-sm font-semibold text-[color:var(--report-accent)]">
+        <Icon className="size-4" aria-hidden />
+        {isCurrent ? "Showcase project · Use your current skills" : "Learning project · Practice your skill gaps"}
+      </h3>
+      <div className="mt-4 max-w-[80ch]">
+        {markdown.trim() ? (
+          <ReactMarkdown components={markdownComponents} rehypePlugins={[foldProjectPhases]}>{stripOuterFence(markdown)}</ReactMarkdown>
+        ) : <p className="text-sm text-text-muted">This report has no project brief.</p>}
       </div>
     </Card>
   );
-}
-
-function toSkill(ref: SkillRef): Skill {
-  // The backend has 8 categories (incl. "technique"); the frontend Skill type lists 7.
-  // Components only display id + canonical_name, so the category is a display detail.
-  return {
-    id: ref.id,
-    canonical_name: ref.display_name,
-    category: ref.category as Skill["category"],
-    aliases: [],
-  };
-}
-
-function toCourse(ref: PlanCourseRef): Course {
-  return {
-    id: ref.course_id,
-    title: ref.title,
-    provider: ref.provider,
-    description: ref.description ?? "",
-    url: ref.url,
-    skills_covered: ref.skills_covered.map((s) => s.id),
-    popularity: 0,
-  };
 }

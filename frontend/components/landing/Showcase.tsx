@@ -7,11 +7,10 @@ import { ArrowRight, Check, GraduationCap, Sparkles, X } from "lucide-react";
 import GlowSection from "@/components/landing/GlowSection";
 import { ease } from "@/lib/motion";
 
-const COMPOSITE_PCT = 74;
 const PREV_COMPOSITE = 62;
 
-const REQ_WEIGHT = 0.8;
-const PREF_WEIGHT = 0.2;
+const REQ_WEIGHT = 1;
+const PREF_WEIGHT = 0.5;
 
 type Skill = { name: string; matched: boolean };
 
@@ -45,15 +44,23 @@ const PREFERRED: ReadonlyArray<Skill> = [
 const REQ_MATCHED = REQUIRED.filter((s) => s.matched).length;
 const PREF_MATCHED = PREFERRED.filter((s) => s.matched).length;
 
-const TOP_MISSING: ReadonlyArray<{ name: string; tier: "required" | "preferred"; impact: string }> = [
-  { name: "gRPC", tier: "required", impact: "+6%" },
-  { name: "Kubernetes", tier: "required", impact: "+6%" },
-  { name: "Kafka", tier: "required", impact: "+6%" },
-  { name: "Snowflake", tier: "preferred", impact: "+2.5%" },
-  { name: "Helm", tier: "preferred", impact: "+2.5%" },
-];
+const TOTAL_WEIGHT = REQ_WEIGHT + PREF_WEIGHT;
+const COMPOSITE_PCT = Math.round(100 * (
+  REQ_WEIGHT * REQ_MATCHED / REQUIRED.length + PREF_WEIGHT * PREF_MATCHED / PREFERRED.length
+) / TOTAL_WEIGHT);
+const REQUIRED_GAIN = 100 * REQ_WEIGHT / TOTAL_WEIGHT / REQUIRED.length;
+const PREFERRED_GAIN = 100 * PREF_WEIGHT / TOTAL_WEIGHT / PREFERRED.length;
 
-const TREND_SERIES = [54, 58, 62, 65, 68, 70, 74] as const;
+const TOP_MISSING = [
+  ...REQUIRED.filter((skill) => !skill.matched).map((skill) => ({
+    ...skill, tier: "required", impact: REQUIRED_GAIN,
+  })),
+  ...PREFERRED.filter((skill) => !skill.matched).map((skill) => ({
+    ...skill, tier: "preferred", impact: PREFERRED_GAIN,
+  })),
+].sort((a, b) => b.impact - a.impact).slice(0, 5);
+
+const TREND_SERIES = [54, 58, 62, 65, 68, 70, COMPOSITE_PCT] as const;
 
 const VIEWPORT = { once: true, margin: "-80px" } as const;
 
@@ -194,7 +201,7 @@ function CompositeCard({
           </p>
         </div>
         <span className="rounded-pill border border-matched-border bg-matched-bg px-2.5 py-1 font-mono text-[11px] tabular-nums text-matched-text">
-          +12 since Mar 4
+          +{COMPOSITE_PCT - PREV_COMPOSITE} since Mar 4
         </span>
       </div>
 
@@ -336,7 +343,7 @@ function MissingCard({ reduced }: { reduced: boolean }) {
               <span className="truncate text-[13px] text-text">{s.name}</span>
             </span>
             <span className="font-mono text-[11px] tabular-nums text-text-muted">
-              {s.impact}
+              +{s.impact.toFixed(1)} pts
             </span>
           </motion.li>
         ))}
@@ -388,7 +395,7 @@ function TrendCard({
           {COMPOSITE_PCT}
         </span>
         <span className="rounded-pill border border-matched-border bg-matched-bg px-2 py-0.5 font-mono text-[10px] tabular-nums text-matched-text">
-          +12
+          +{COMPOSITE_PCT - PREV_COMPOSITE}
         </span>
       </div>
       <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-subtle">
@@ -567,7 +574,7 @@ function NextStepCard({ reduced }: { reduced: boolean }) {
           Closes a required skill, biggest move on your composite.
         </p>
         <p className="mt-2 font-mono text-[11px] text-subtle">
-          ~14 hrs &middot; +6% projected
+          ~14 hrs &middot; +{REQUIRED_GAIN.toFixed(1)} points projected
         </p>
       </div>
 

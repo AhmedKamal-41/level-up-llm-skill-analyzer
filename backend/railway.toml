@@ -15,6 +15,6 @@ dockerfilePath = "Dockerfile"
 startCommand = "uvicorn app.main:app --host 0.0.0.0 --port 8080"
 healthcheckPath = "/healthz"
 healthcheckTimeout = 30
-# The web release owns schema and catalog updates. Unchanged course text reuses its vector.
-preDeployCommand = "sh -c 'alembic upgrade head && python -m app.catalog_import --search docker kubernetes'"
+# Saved reports reference the skill taxonomy. Unchanged course text reuses its vector.
+preDeployCommand = "sh -c 'alembic upgrade head && python scripts/sync_taxonomy_to_db.py && python -m app.catalog_import'"
 restartPolicyType = "ON_FAILURE"

@@ -70,7 +70,7 @@ export default function Dimensions() {
               <div className="mt-4 rounded-card border border-border bg-bg-secondary p-5">
                 <WeightRow
                   label="Required"
-                  weight={0.8}
+                  weight={1}
                   width="100%"
                   tone="accent"
                   caption="Must-haves named in the role description"
@@ -78,17 +78,13 @@ export default function Dimensions() {
                 <div className="my-4 h-px bg-border" />
                 <WeightRow
                   label="Preferred"
-                  weight={0.2}
-                  width="40%"
+                  weight={0.5}
+                  width="50%"
                   tone="muted"
                   caption="Nice-to-haves and listed bonuses"
                 />
-                <div className="mt-5 flex items-center gap-2 border-t border-border pt-4 font-mono text-[12px] text-text-muted">
-                  <span className="text-text">composite</span>
-                  <span>&nbsp;=&nbsp;</span>
-                  <span>required &times; 0.8</span>
-                  <span>+</span>
-                  <span>preferred &times; 0.2</span>
+                <div className="mt-5 border-t border-border pt-4 text-sm leading-relaxed text-text-muted">
+                  When both groups are present, overall match equals the average of two parts required match and one part preferred match. If the requirements are ungrouped, the score uses overall skill coverage.
                 </div>
               </div>
             </motion.div>

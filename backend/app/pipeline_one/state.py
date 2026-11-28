@@ -14,6 +14,8 @@ import uuid
 
 from pydantic import BaseModel, ConfigDict
 
+from app.nlp.requirements import RequirementGroups
+
 
 class PipelineState(BaseModel):
     model_config = ConfigDict(frozen=True)
@@ -46,12 +48,15 @@ class PipelineState(BaseModel):
     matched_ids: list[str] | None = None
     missing_ids: list[str] | None = None
     fit_score: int | None = None
+    requirement_groups: RequirementGroups | None = None
 
     # Step 5 (retrieve) → top course candidates; step 6 (select) → the chosen two and
     # which gap skills each covers.
     retrieved_course_ids: list[uuid.UUID] | None = None
     course_a_id: uuid.UUID | None = None
     course_b_id: uuid.UUID | None = None
+    course_a_title: str | None = None
+    course_b_title: str | None = None
     course_a_covered: list[str] | None = None
     course_b_covered: list[str] | None = None
 

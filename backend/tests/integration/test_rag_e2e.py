@@ -3,9 +3,8 @@
 Needs Postgres (the seeded course_embeddings) AND OpenAI (to embed the gap), so it
 skips cleanly when either is unavailable — CI has neither yet.
 
-The corpus is GenAI/LLM-weighted, so an in-corpus gap returns sensible picks and an
-out-of-corpus gap (rust/kubernetes/terraform) returns nothing — that's the narrow
-corpus degrading gracefully, not a bug.
+The seeded corpus supports GenAI plus general engineering skills. A sentinel skill
+with no catalog mappings exercises the no-candidates path.
 """
 
 from collections.abc import AsyncIterator
@@ -20,7 +19,7 @@ from app.rag.ranker import select_courses
 from app.rag.retriever import retrieve_candidates
 
 IN_CORPUS_GAP = ["large-language-models", "rag", "vector-search"]
-OUT_OF_CORPUS_GAP = ["rust", "kubernetes", "terraform"]
+OUT_OF_CORPUS_GAP = ["unknown-skill-not-in-the-catalog"]
 
 
 @pytest.fixture
@@ -63,8 +62,7 @@ async def test_in_corpus_selection_is_deterministic(session: AsyncSession) -> No
 
 
 async def test_out_of_corpus_gap_degrades_gracefully(session: AsyncSession) -> None:
-    # Retrieval still returns the nearest courses, but none cover rust/k8s/terraform,
-    # so the ranker yields no picks instead of recommending something irrelevant.
+    # A query without matching skill tags must never recommend an unrelated course.
     candidates = await retrieve_candidates(session, OUT_OF_CORPUS_GAP)
     course_a, course_b = select_courses(candidates, OUT_OF_CORPUS_GAP)
     assert course_a is None and course_b is None

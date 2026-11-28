@@ -21,6 +21,8 @@ def row(slug="catalog-test"):
         "title": "Import Test Course",
         "description": "Practice Docker and Kubernetes.",
         "skill_tags": ["Docker", "docker", "Kubernetes"],
+        "access_type": "free_audit",
+        "access_source_url": "https://blog.coursera.org/course-access",
     }
 
 
@@ -31,6 +33,18 @@ def test_manifest_rejects_duplicate_provider_urls(tmp_path):
     path.write_text(json.dumps([first, second]))
     with pytest.raises(ValueError, match="Duplicate catalog identity"):
         read_catalog([path])
+
+
+def test_access_claim_requires_provider_evidence(tmp_path):
+    path = tmp_path / "courses.json"
+    for source in [
+        None,
+        "https://coursera.org.example.com/blog",
+        "https://other.org@blog.coursera.org",
+    ]:
+        path.write_text(json.dumps([{**row(), "access_source_url": source}]))
+        with pytest.raises(ValueError, match="access_source_url"):
+            read_catalog([path])
 
 
 async def test_import_preserves_ids_updates_skills_and_reuses_embeddings(db_engine):  # noqa: F811
@@ -50,13 +64,23 @@ async def test_import_preserves_ids_updates_skills_and_reuses_embeddings(db_engi
         assert await import_catalog(session, entries, fake_embed) == 0
         course = (await session.scalars(select(Course).where(Course.url == entry.url))).one()
         course_id = course.id
+        assert course.access_type == "free_audit"
         assert len(calls) == 1
         assert await verify_catalog(session, entries) == {
-            "coursera": {"expected": 1, "courses": 1, "embedded": 1, "mapped": 1}
+            "coursera": {
+                "expected": 1,
+                "courses": 1,
+                "embedded": 1,
+                "mapped": 1,
+                "access_matches": 1,
+            }
         }
         # A feed switches from slug to native ID, drops one skill and has no text changes.
-        new_id = entry.model_copy(update={"external_id": "replacement", "skill_tags": ["Docker"]})
+        new_id = entry.model_copy(
+            update={"external_id": "replacement", "skill_tags": ["Docker"], "access_type": None}
+        )
         assert await import_catalog(session, [new_id], fake_embed) == 0
+        assert course.access_type is None
         assert (
             await session.scalar(
                 select(func.count()).select_from(Course).where(Course.url == entry.url)

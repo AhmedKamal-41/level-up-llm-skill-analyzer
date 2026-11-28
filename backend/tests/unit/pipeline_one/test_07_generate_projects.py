@@ -6,12 +6,14 @@ it receives to decide which of the two projects it is and returns tagged Markdow
 
 import asyncio
 import importlib
+import json
 import uuid
 
 import pytest
 
 from app.common.errors import PipelineStepError
 from app.llm.client import ChatResult
+from app.nlp.requirements import RequirementGroups
 from app.pipeline_one.state import PipelineState
 
 projects_step = importlib.import_module("app.pipeline_one.07_generate_projects")
@@ -29,40 +31,86 @@ def result_with(text: str) -> ChatResult:
 
 
 def is_skillbridge_prompt(messages: list[dict]) -> bool:
-    return "BOTH sets together" in messages[0]["content"]
+    return "Design a learning project" in messages[0]["content"]
 
 
-async def test_renders_prompts_with_the_right_variables(monkeypatch) -> None:  # type: ignore[no-untyped-def]
-    seen: list[str] = []
+def project_state() -> PipelineState:
+    return PipelineState(
+        run_id=uuid.uuid4(),
+        jd_text=JD,
+        resume_skill_ids=[*MATCHED, "postgresql"],
+        matched_ids=MATCHED,
+        missing_ids=[*COURSE_COVERED, "kubernetes", "docker"],
+        requirement_groups=RequirementGroups(required=["docker"], preferred=["kubernetes"]),
+        course_a_title="Retrieval Fundamentals",
+        course_a_covered=COURSE_COVERED,
+        course_b_title="Container Deployment",
+        course_b_covered=["docker"],
+    )
+
+
+async def test_renders_prompts_with_evidence_for_both_projects(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    seen: list[list[dict]] = []
 
     async def fake_chat(
         messages, *, model, temperature=0.7, max_tokens=None, run_id=None
     ) -> ChatResult:  # type: ignore[no-untyped-def]
-        seen.append(messages[0]["content"])
-        assert model == "gpt-4o"  # the bottleneck model
-        assert max_tokens == projects_logic.MAX_OUTPUT_TOKENS  # cost bound
+        seen.append(messages)
+        assert model == "gpt-4o"
+        assert max_tokens == projects_logic.MAX_OUTPUT_TOKENS
         return result_with("skillbridge" if is_skillbridge_prompt(messages) else "fast-apply")
 
     monkeypatch.setattr(projects_logic, "chat", fake_chat)
+    result = await projects_logic.generate_projects(project_state())
 
-    result = await projects_logic.generate_projects(MATCHED, JD, COURSE_COVERED)
+    for messages in seen:
+        assert [m["role"] for m in messages] == ["system", "user"]
+        context = json.loads(messages[1]["content"])
+        assert context["resume_skills"] == ["Python", "FastAPI", "PostgreSQL"]
+        assert context["matched_skills"] == ["Python", "FastAPI"]
+        assert context["missing_skills"] == ["RAG", "Vector Search", "Kubernetes", "Docker"]
+        assert context["required_missing"] == ["Docker"]
+        assert context["preferred_missing"] == ["Kubernetes"]
+        assert context["job_description"] == JD
+        assert context["courses"] == [
+            {"title": "Retrieval Fundamentals", "covers": ["RAG", "Vector Search"]},
+            {"title": "Container Deployment", "covers": ["Docker"]},
+        ]
+        assert "### Phase 3" in messages[0]["content"]
+        assert "### What to show" in messages[0]["content"]
 
-    fast_apply = next(p for p in seen if "BOTH sets together" not in p)
-    skillbridge = next(p for p in seen if "BOTH sets together" in p)
-
-    # Display names (not ids), the JD, and the load-bearing "only listed skills" rule.
-    assert "Python, FastAPI" in fast_apply
-    assert JD in fast_apply
-    assert "ONLY the candidate's listed skills" in fast_apply
-    assert "not in the list above" in fast_apply
-    # Skillbridge also carries the course skills and requires both sets.
-    assert "RAG, Vector Search" in skillbridge
-    assert "requires BOTH sets together" in skillbridge
-    assert "outside these two lists" in skillbridge
-
-    # project_one is fast-apply, project_two is skillbridge.
     assert result.project_one_md == "fast-apply"
     assert result.project_two_md == "skillbridge"
+
+
+async def test_no_catalog_match_uses_self_directed_gaps(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    seen = []
+
+    async def fake_chat(messages, **kwargs):  # type: ignore[no-untyped-def]
+        seen.append(messages)
+        return result_with("a project")
+
+    monkeypatch.setattr(projects_logic, "chat", fake_chat)
+    state = project_state().model_copy(update={"course_a_title": None, "course_b_title": None})
+    await projects_logic.generate_projects(state)
+    messages = next(m for m in seen if is_skillbridge_prompt(m))
+    assert "self-directed" in messages[0]["content"]
+    evidence = json.loads(messages[1]["content"])
+    assert evidence["courses"] == [] and "Kubernetes" in evidence["missing_skills"]
+
+
+async def test_complete_fit_generates_only_a_showcase_project(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    calls = []
+
+    async def fake_chat(messages, **kwargs):  # type: ignore[no-untyped-def]
+        calls.append(messages)
+        return result_with("a showcase project")
+
+    monkeypatch.setattr(projects_logic, "chat", fake_chat)
+    state = project_state().model_copy(update={"missing_ids": []})
+    result = await projects_logic.generate_projects(state)
+    assert len(calls) == 1 and not is_skillbridge_prompt(calls[0])
+    assert result.project_two_md == projects_logic.NO_GAPS_MD
 
 
 async def test_the_two_calls_run_in_parallel(monkeypatch) -> None:  # type: ignore[no-untyped-def]
@@ -84,9 +132,7 @@ async def test_the_two_calls_run_in_parallel(monkeypatch) -> None:  # type: igno
     monkeypatch.setattr(projects_logic, "chat", fake_chat)
 
     # If the calls were sequential this would hang; the timeout turns that into a fail.
-    result = await asyncio.wait_for(
-        projects_logic.generate_projects(MATCHED, JD, COURSE_COVERED), timeout=2
-    )
+    result = await asyncio.wait_for(projects_logic.generate_projects(project_state()), timeout=2)
     assert result.project_one_md == "ok" and result.project_two_md == "ok"
 
 
@@ -100,7 +146,7 @@ async def test_one_call_failing_still_yields_a_plan(monkeypatch) -> None:  # typ
 
     monkeypatch.setattr(projects_logic, "chat", fake_chat)
 
-    result = await projects_logic.generate_projects(MATCHED, JD, COURSE_COVERED)
+    result = await projects_logic.generate_projects(project_state())
 
     assert result.project_one_md == "fast-apply project"  # the survivor
     assert result.project_two_md == projects_logic.UNAVAILABLE_MD  # placeholder
@@ -115,7 +161,7 @@ async def test_both_calls_failing_fails_the_run(monkeypatch) -> None:  # type: i
     monkeypatch.setattr(projects_logic, "chat", fake_chat)
 
     with pytest.raises(PipelineStepError, match="couldn't generate"):
-        await projects_logic.generate_projects(MATCHED, JD, COURSE_COVERED)
+        await projects_logic.generate_projects(project_state())
 
 
 async def test_run_threads_projects_onto_state(monkeypatch) -> None:  # type: ignore[no-untyped-def]
@@ -125,12 +171,7 @@ async def test_run_threads_projects_onto_state(monkeypatch) -> None:  # type: ig
         return result_with("skillbridge" if is_skillbridge_prompt(messages) else "fast-apply")
 
     monkeypatch.setattr(projects_logic, "chat", fake_chat)
-    state = PipelineState(
-        run_id=uuid.uuid4(),
-        jd_text=JD,
-        matched_ids=MATCHED,
-        course_a_covered=COURSE_COVERED,
-    )
+    state = project_state()
 
     new_state = await projects_step.run(state)
 
