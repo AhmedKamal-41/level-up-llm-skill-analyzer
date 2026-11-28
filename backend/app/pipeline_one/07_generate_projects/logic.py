@@ -19,6 +19,7 @@ from openai.types.chat import ChatCompletionMessageParam
 
 from app.common.errors import PipelineStepError
 from app.llm.client import chat
+from app.nlp.skill_identity import evidence_name
 from app.nlp.taxonomy import get_skill_by_id
 from app.pipeline_one.state import PipelineState
 from app.rag.role_context import RoleContext, extract_role_context
@@ -76,11 +77,10 @@ async def generate_projects(state: PipelineState, *, record_ledger: bool = True)
             course_gaps.update(covered_gaps)
     # Without a suitable course, the learning project uses self-directed practice.
     practice = course_gaps or missing
+    resume_names = _display_names(state.resume_skill_ids)
+    extra_tools = showcase.additional_resume_tools(state.resume_text or "")
     strengths = {
-        "resume_skills": [
-            *_display_names(state.resume_skill_ids),
-            *showcase.additional_resume_tools(state.resume_text or ""),
-        ],
+        "resume_skills": list(dict.fromkeys([*resume_names, *extra_tools])),
         "matched_skills": _display_names(state.matched_ids or []),
     }
     role = extract_role_context(state.jd_text)
@@ -165,5 +165,5 @@ def _display_names(skill_ids: list[str]) -> list[str]:
     names = []
     for skill_id in skill_ids:
         skill = get_skill_by_id(skill_id)
-        names.append(skill.canonical_name if skill else skill_id)
+        names.append(skill.canonical_name if skill else evidence_name(skill_id))
     return names

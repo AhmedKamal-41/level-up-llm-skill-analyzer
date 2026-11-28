@@ -21,6 +21,7 @@ from pydantic import BaseModel, Field
 
 from app.models import Course, Plan
 from app.nlp.requirements import RequirementGroups
+from app.nlp.skill_identity import evidence_name
 from app.nlp.taxonomy import get_skill_by_id
 
 
@@ -207,6 +208,6 @@ def _skill_refs(skill_ids: list[str]) -> list[SkillRef]:
 
 def _skill_ref(skill_id: str) -> SkillRef:
     skill = get_skill_by_id(skill_id)
-    if skill is None:  # id not in the taxonomy (shouldn't happen for a saved plan)
-        return SkillRef(id=skill_id, display_name=skill_id, category="")
+    if skill is None:  # Report-only evidence or a retired taxonomy ID in an older plan.
+        return SkillRef(id=skill_id, display_name=evidence_name(skill_id), category="")
     return SkillRef(id=skill.id, display_name=skill.canonical_name, category=skill.category)

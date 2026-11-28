@@ -1,0 +1,502 @@
+[
+  {
+    "id": "sw01",
+    "resume": "I wrote Python scripts on Linux to collect temperatures from a factory test station. I read board sensors over I²C and used Git to track changes to the scripts.",
+    "jd": "Write Python and Bash scripts on Linux to check whether newly assembled boards pass their temperature tests. Read sensors over I2C, fetch board health over Redfish, and report failed readings to the station operator."
+  },
+  {
+    "id": "sw02",
+    "resume": "I reproduced checkout failures and added Playwright tests written in TypeScript. I used GitHub Actions to run those tests before releases. Another team maintained Selenium; I have never used it.",
+    "jd": "Write checkout tests in TypeScript with Playwright and maintain a small set of older Selenium tests. Run the tests in GitHub Actions and use Git to keep the test fixtures under version control."
+  },
+  {
+    "id": "sw03",
+    "resume": "I built an iOS shopping list in Swift and laid out its screens with SwiftUI. I used Xcode to run it on a phone and SQLite to keep items available offline.",
+    "jd": "Build an iOS order screen in Swift using SwiftUI and Xcode. Write XCTest cases for reconnecting after a lost connection and check that previously saved items remain visible."
+  },
+  {
+    "id": "sw04",
+    "resume": "I maintained a C# order service built with ASP.NET Core. I used Microsoft SQL Server for the order history and Redis for short-lived lookup results.",
+    "jd": "Maintain a C# service in ASP.NET Core and investigate slow order lookups in SQL Server. Write regression tests with xUnit and use Docker to run the service locally."
+  },
+  {
+    "id": "sw05",
+    "resume": "I built a React booking form in JavaScript and styled it with CSS. I wrote Jest tests for the date picker and used Git to submit changes for review.",
+    "jd": "Build booking forms in React with TypeScript and CSS. Use Jest to test the date picker and Playwright to check that a customer can finish a booking."
+  },
+  {
+    "id": "sw06",
+    "resume": "I developed an Android inventory screen with Kotlin and Jetpack Compose. I wrote JUnit tests to check that scanning the same item twice did not add an extra row.",
+    "jd": "Develop Android inventory screens using Kotlin and Jetpack Compose. Use Room to keep scan history on the device and JUnit to test how duplicate scans are handled. Java experience is not required for this position."
+  },
+  {
+    "id": "sw07",
+    "resume": "I wrote C++ code to read a temperature probe over SPI. I used CMake to build the code and GDB to step through a failed reading on the development board.",
+    "jd": "Write C++ code that reads sensors over SPI and sends readings over UART. Use CMake for builds and GDB to investigate incorrect values from the board."
+  },
+  {
+    "id": "sw08",
+    "resume": "I used Python and pytest to write regression tests for a reservation service. I used Postgres to prepare test records and Git to share the fixtures with the rest of the team.",
+    "jd": "Write repeatable tests for the reservation service using Python and pytest. Create test records in PostgreSQL and maintain the fixtures in Git."
+  },
+  {
+    "id": "D01",
+    "resume": "I wrote Python jobs to load supplier invoices into PostgreSQL. When a vendor changed its invoice layout, I corrected the SQL joins and checked that the monthly totals still agreed.",
+    "jd": "Write Python to bring supplier invoices into Snowflake. Build SQL models with dbt and schedule the daily updates in Apache Airflow. On a failed run, work out which invoices need to be loaded again."
+  },
+  {
+    "id": "D02",
+    "resume": "I cleaned weekly sales files in Microsoft Excel using Power Query. I then wrote DAX measures in Power BI so store managers could compare like-for-like weeks.",
+    "jd": "Use SQL to pull the weekly figures and Power Query to reconcile store codes. Build a Power BI report with DAX measures for returns. We are retiring Looker, so experience with Looker is not required for this role."
+  },
+  {
+    "id": "D03",
+    "resume": "I trained an image classifier in Python with PyTorch. I used NumPy to compare the model's predictions against our reference arrays, and logged the results in MLflow.",
+    "jd": "Build a small Python service to run a PyTorch model with ONNX Runtime. Record the exported model and its test results in MLflow so a second engineer can reproduce the release."
+  },
+  {
+    "id": "D04",
+    "resume": "On Amazon Web Services (AWS), I maintained the Amazon S3 buckets that hold nightly exports. I used Terraform to keep bucket settings consistent and Bash to check which exports had arrived.",
+    "jd": "Operate our Amazon Web Services (AWS) environment and update Amazon S3 settings through Terraform. Use Amazon CloudWatch to alert the on-call team if a nightly export is late."
+  },
+  {
+    "id": "D05",
+    "resume": "I maintained Linux hosts in three warehouses. I wrote Bash scripts that copied shift reports with rsync and checked the next morning that the files had arrived.",
+    "jd": "Use Ansible to apply the same settings to our Linux hosts. Maintain the systemd services that run the nightly file transfers and use Bash to investigate failed runs."
+  },
+  {
+    "id": "D06",
+    "resume": "I used SharePoint lists to track receiving issues and Power Automate to send the shift lead a reminder. I checked overdue items against a weekly Excel workbook. A separate team handled Salesforce; I have never used it.",
+    "jd": "Build a receiving form in Power Apps and save its records to SharePoint. Use Power Automate to remind the supervisor when an issue is still open at shift change."
+  },
+  {
+    "id": "D07",
+    "resume": "I ran A/B tests in R to compare two checkout messages. I used ggplot2 to show the difference in purchase rates to the product lead.",
+    "jd": "Design A/B tests for changes to the checkout flow and use power analysis to choose sample sizes. Use R and ggplot2 to explain the results to store managers."
+  },
+  {
+    "id": "D08",
+    "resume": "I wrote Scala jobs to read parcel scans from Apache Kafka. I used Apache Avro to describe the records and helped downstream teams handle a change to the parcel identifier.",
+    "jd": "Use Apache Flink to group parcel scans arriving through Kafka by depot. Implement the job in Scala and use Protocol Buffers (protobuf) for the outgoing records."
+  },
+  {
+    "id": "h01",
+    "resume": "I built a library search page in React and TypeScript. I used NVDA to check how it announced the search results and CSS to make the keyboard focus easy to see.",
+    "jd": "Maintain the search page in React and TypeScript. Verify that NVDA announces a change in the results and use axe-core to check each release for accessibility issues."
+  },
+  {
+    "id": "h02",
+    "resume": "I maintained a parcel lookup service in Go with PostgreSQL. I used curl to confirm that a tracking number returned the expected delivery date.",
+    "jd": "Build a parcel lookup service in Go and keep tracking records in PostgreSQL. Describe the service in OpenAPI and verify the documented examples with curl."
+  },
+  {
+    "id": "h03",
+    "resume": "I wrote SQL queries in BigQuery to compare weekly orders for returning customers. I shared the figures with store managers in Tableau.",
+    "jd": "Write SQL in BigQuery to track repeat purchases. Build a Tableau report and use cohort analysis to compare customers who first ordered in different months."
+  },
+  {
+    "id": "h04",
+    "resume": "I built a bus timetable in Flutter and Dart. I kept recent departures in SQLite so riders could read them in stations with poor reception.",
+    "jd": "Build a bus timetable in Flutter and Dart. Use SQLite to keep recent departures and Firebase Cloud Messaging to tell riders when their bus is cancelled."
+  },
+  {
+    "id": "h05",
+    "resume": "I maintained Kubernetes deployments with Helm and monitored queue length in Grafana. Another team operated Prometheus, and I have never worked with it.",
+    "jd": "Maintain Kubernetes deployments using Helm. Update the Prometheus rules that trigger an alert when a queue stops draining and show the queue length in Grafana."
+  },
+  {
+    "id": "h06",
+    "resume": "I built a shift handoff workbook in Microsoft Excel. I tracked late deliveries in Jira and showed shift leads how to find recurring delays.",
+    "jd": "Use Microsoft Excel to compare expected and actual arrival times. Track delivery exceptions in Jira and publish weekly delay totals in Tableau."
+  },
+  {
+    "id": "h07",
+    "resume": "I wrote SystemVerilog tests to check the reset sequence on a sensor board. I ran them in Verilator and used GTKWave to inspect the signals around each failure.",
+    "jd": "Write SystemVerilog tests for a sensor board and run them in Verilator. Use GTKWave to inspect reset timing and Python to summarize failed test runs."
+  },
+  {
+    "id": "h08",
+    "resume": "I wrote checkout tests in Java using JUnit and Selenium. I attached failed order numbers to Jira issues so developers could reproduce the problem.",
+    "jd": "Write Java tests with JUnit and Selenium to exercise checkout. Publish the results from Jenkins and record any reproducible failure in Jira."
+  },
+  {
+    "id": "n01",
+    "resume": "I wrote Python checks for a weighing station on Linux and used Git to track the changes. I read the equipment manual to reproduce a missed reading.",
+    "jd": "Write Python and Bash on Linux to flag inconsistent readings. Use Modbus TCP to query the line controller and Git to review changes."
+  },
+  {
+    "id": "n02",
+    "resume": "I used Microsoft Excel to reconcile shift reports and SQL to look up late vehicles. I shared a Tableau workbook every Friday.",
+    "jd": "Maintain Tableau workbooks with SQL. Use Microsoft Excel to check totals and Power Query to combine updates from different depots."
+  },
+  {
+    "id": "n03",
+    "resume": "I built parcel screens in Kotlin with Android Studio. I used Git and JUnit to investigate duplicate scan results.",
+    "jd": "Build parcel screens in Kotlin with Android Studio and persist unfinished deliveries in SQLite. Use JUnit and Git to verify changes."
+  },
+  {
+    "id": "n04",
+    "resume": "I maintained Playwright tests in JavaScript. The product team ran Cypress in a different department; I used Git to review the Playwright changes.",
+    "jd": "Write Playwright and Cypress checks in JavaScript for the receiving page. Maintain test fixtures in Git."
+  },
+  {
+    "id": "n05",
+    "resume": "I prepared delivery coverage maps in QGIS and used Python to clean coordinates. I stored the original route table in PostgreSQL.",
+    "jd": "Update coverage maps in QGIS using Python. Add PostGIS to our PostgreSQL workflow so depots can look up nearby delivery routes."
+  },
+  {
+    "id": "n06",
+    "resume": "I updated ticket forms in Zendesk and checked response-time totals in Google Sheets. I used Looker Studio for the monthly report.",
+    "jd": "Maintain ticket categories in Zendesk and publish dashboards in Looker Studio. Combine the Google Sheets extracts in BigQuery."
+  },
+  {
+    "id": "n07",
+    "resume": "I wrote C code on an STM32 microcontroller and used GDB to inspect a stuck input. I did not program the adjacent PLC.",
+    "jd": "Write C for the STM32 microcontroller and use GDB to trace missed input events. Capture board traffic with a logic analyzer."
+  },
+  {
+    "id": "n08",
+    "resume": "I built Microsoft Power Apps forms for returns and stored the responses in SharePoint. I used Power Automate to send supervisor reminders.",
+    "jd": "Use Power Apps and Power Automate to capture a return. Store its approval in SharePoint and summarize the weekly volume in Power BI."
+  },
+  {
+    "id": "n09",
+    "resume": "I wrote CMake rules for a C++ application and tested each release on Linux. I used Ninja to run local builds.",
+    "jd": "Maintain CMake and Ninja builds for the C++ application on Linux. Experience with Bazel is not required."
+  },
+  {
+    "id": "n10",
+    "resume": "I wrote SQL checks for order totals in Snowflake. I added dbt models to record discrepant rows and scheduled the checks in Apache Airflow.",
+    "jd": "Create SQL checks in Snowflake and run dbt models in Apache Airflow. Use Great Expectations to validate file columns before loading them."
+  },
+  {
+    "id": "n11",
+    "resume": "I checked pages with VoiceOver and wrote keyboard-navigation checks in Playwright. I used CSS to make the current selection visible.",
+    "jd": "Test keyboard navigation in Playwright and investigate CSS focus defects. Confirm VoiceOver output and use axe-core to review each changed page."
+  },
+  {
+    "id": "n12",
+    "resume": "I maintained Python jobs that loaded shipping records into PostgreSQL. I used Git to review changes to the import mapping.",
+    "jd": "Use Python and PostgreSQL to load records from supplier systems. Add Apache NiFi flows for new suppliers and track changes in Git."
+  },
+  {
+    "id": "n13",
+    "resume": "I built a C# service with ASP.NET Core. I used Redis to store temporary order identifiers and xUnit to test repeated requests.",
+    "jd": "Build a C# integration service in ASP.NET Core. Test retry behavior using xUnit and use RabbitMQ to queue incoming updates."
+  },
+  {
+    "id": "n14",
+    "resume": "I used Kubernetes, Grafana and Prometheus to track inventory service health. I wrote Bash scripts for scheduled disk checks on Linux.",
+    "jd": "Monitor Kubernetes with Grafana and Prometheus. Use Bash on Linux to trigger a recovery check. Terraform is optional and will be taught after hiring."
+  },
+  {
+    "id": "n15",
+    "resume": "I trained image models in Python with PyTorch and recorded each run in Weights & Biases. I compared class counts with NumPy.",
+    "jd": "Train image models in Python and PyTorch. Track runs in Weights & Biases and export a trained model to ONNX."
+  },
+  {
+    "id": "n16",
+    "resume": "I wrote Swift screens in Xcode and checked the layouts with SwiftUI previews. I have never used Realm.",
+    "jd": "Write Swift screens with SwiftUI in Xcode. Store offline orders in Realm and use XCTest to verify that changes survive a restart."
+  },
+  {
+    "id": "n17",
+    "resume": "I built dashboards in Microsoft Power BI and used DAX to count late shipments. I checked the figures in SQL Server.",
+    "jd": "Create Power BI dashboards using DAX and SQL Server. Combine weekly extracts using Power Query."
+  },
+  {
+    "id": "n18",
+    "resume": "I created product pages with Vue.js and TypeScript. I used Vitest to check discounts and CSS to style sale prices.",
+    "jd": "Build product pages with Vue.js, TypeScript and CSS. Write Vitest tests for sale prices and use Storybook to preview the price component."
+  },
+  {
+    "id": "n19",
+    "resume": "I wrote Go handlers for shipment lookups and kept them in Git. I used curl to check responses from a staging service.",
+    "jd": "Use Go and Git to maintain shipment lookups. Document endpoint schemas in OpenAPI and verify examples with curl."
+  },
+  {
+    "id": "n20",
+    "resume": "I used Scala to summarize stock changes and Apache Kafka to deliver warehouse events. I published counts in Grafana.",
+    "jd": "Process warehouse events with Scala and Apache Kafka. Use Apache Avro to describe incoming fields and Grafana to show lag."
+  },
+  {
+    "id": "n21",
+    "resume": "I inspected traces with Wireshark and checked connectivity on Linux. I wrote Bash scripts to capture timing information.",
+    "jd": "Use Wireshark and Linux to inspect delivery-device connections. Automate repeat measurements with Bash and iperf3."
+  },
+  {
+    "id": "n22",
+    "resume": "I used C++ to sample a board over I2C on Linux. I used GDB to find the line that discarded a reading.",
+    "jd": "Sample the board over I²C on Linux and write diagnostic code in C++. Use GDB for tracing and CAN bus to exchange status messages."
+  },
+  {
+    "id": "n23",
+    "resume": "I tracked Amazon Web Services charges in Microsoft Excel. I used SQL in Amazon Athena to compare monthly totals.",
+    "jd": "Use AWS and Amazon Athena to review costs in SQL. Publish the results in Amazon QuickSight. Microsoft Excel is helpful but not required."
+  },
+  {
+    "id": "n24",
+    "resume": "I used pytest with Python on Linux to check batch jobs. I kept the fixtures in Git and wrote a setup guide for reviewers.",
+    "jd": "Write pytest checks in Python on Linux and store fixtures in Git. Use Docker Compose to start the services before running the suite."
+  },
+  {
+    "id": "n25",
+    "resume": "I wrote Terraform modules for Amazon Web Services and stored the code in Git. I used Bash to check environment variables before releases.",
+    "jd": "Move services to Amazon Web Services with Terraform and Git. Deploy them with Helm and Kubernetes, and observe failures with Prometheus."
+  },
+  {
+    "id": "n26",
+    "resume": "I tested Java services with JUnit. I used Jenkins to run builds and Git to submit a failing example.",
+    "jd": "Test Java and Kotlin services with JUnit. Run browser checks with Playwright and service checks with REST Assured, then publish each result through Jenkins."
+  },
+  {
+    "id": "n27",
+    "resume": "I wrote SQL queries in PostgreSQL and used Python to clean missing values. I rendered weekly totals in Tableau.",
+    "jd": "Build warehouse tables in Snowflake with SQL. Run dbt tests in GitHub Actions, then display final totals in Tableau."
+  },
+  {
+    "id": "n28",
+    "resume": "I wrote C++ code on Linux to check a cooling unit. I used CMake for builds and shared changes with Git.",
+    "jd": "Use C++ on Linux with CMake and Git to build the temperature monitor. An adjacent group uses Rust; this role only maintains the C++ component."
+  },
+  {
+    "id": "n29",
+    "resume": "I used Salesforce and Microsoft Excel to reconcile customer returns. I recorded incorrect product categories in Jira.",
+    "jd": "Compare returns in Salesforce and Microsoft Excel. Write SQL checks against SQL Server and use Postman to inspect the lookup service."
+  },
+  {
+    "id": "n30",
+    "resume": "I wrote Python and R scripts for monthly statistics and checked the results in Excel. I have never used Tableau.",
+    "jd": "Use Python and R to publish weekly totals in Tableau. Use SQL to pull the current data and Excel to sign off on figures."
+  },
+  {
+    "id": "n31",
+    "resume": "I tested Android builds with Espresso and JUnit. I reproduced a failed checkout in Android Studio and filed a ticket in Jira.",
+    "jd": "Verify Android checkouts in Android Studio using Espresso and JUnit. File reproducible examples in Jira."
+  },
+  {
+    "id": "n32",
+    "resume": "I wrote React components in TypeScript and used Chrome DevTools to measure a slow product page. I tracked measurements in Git.",
+    "jd": "Profile React and TypeScript pages with Chrome DevTools. Use Lighthouse to report a performance budget, then run WebPageTest to compare mobile and desktop results."
+  },
+  {
+    "id": "wr41",
+    "resume": "I maintained a billing service in C# with ASP.NET Core. I used SQL Server to keep each customer’s balances and rate changes together. I investigated a rounding issue by replaying the same account before and after the fix.",
+    "jd": "Maintain billing services in C# and ASP.NET Core. Use Microsoft SQL Server to store account balances and investigate incorrect invoice totals. Write NUnit tests that cover how a midmonth rate change affects the next bill."
+  },
+  {
+    "id": "wr42",
+    "resume": "I created Python checks for a workstation that signs off finished control panels. Each run attached its measured voltages to the panel number in SQLite. I used pytest to verify that the panel only passed when all three readings were within limits.",
+    "jd": "Write Python checks for a test station that records readings from control panels. Maintain the acceptance limits in SQLite and use pytest to check the pass and fail cases. Keep the current tolerance history so a shift lead can explain yesterday’s result."
+  },
+  {
+    "id": "wr43",
+    "resume": "I built a document question-answering service with Python and FastAPI. I used Qdrant to retrieve passages for a question about a store policy. I compared the answers with a short list of questions from support staff.",
+    "jd": "Build a document question-answering service in Python with FastAPI. Use Qdrant to look up the passages that support an answer and use Langfuse to track what happened on each request. Measure the time to return an answer with Prometheus."
+  },
+  {
+    "id": "wr44",
+    "resume": "I reproduced delivery-window errors in a checkout flow and logged the steps in Jira. I used Postman to replay the requests that changed a customer’s pickup time. I also led exploratory testing before holiday releases.",
+    "jd": "Run exploratory testing on the order-management screens before each release. Record the steps and expected results in Jira, then reproduce the problem using Postman. Attach an example that a colleague on a different shift can follow."
+  },
+  {
+    "id": "wr45",
+    "resume": "I kept a Microsoft Excel workbook of items received on the night shift. I used PivotTables to compare quantities counted at the dock with quantities on delivery slips. When several boxes shared a product number, I checked the original receipt before tagging a discrepancy.",
+    "jd": "Use Excel and PivotTables to reconcile delivered quantities with shift records. Build a Power BI report that highlights discrepancies by receiving dock. Pull the receipt history with SQL so supervisors can look up the original count."
+  },
+  {
+    "id": "wr46",
+    "resume": "I built a scheduling page in Vue.js and TypeScript. I added CSS rules to keep the week readable on a small screen. A dispatcher could pick a day and open the corresponding route details.",
+    "jd": "Build a weekly scheduling page in Vue and TypeScript. Use CSS to keep the day labels readable at small widths and use Vitest to check how the page handles a day without bookings. Keep cancelled appointments visible until the dispatcher dismisses them."
+  },
+  {
+    "id": "wr47",
+    "resume": "I wrote a Python integration that downloaded shipment updates from a vendor and stored them in PostgreSQL. I used OAuth 2.0 to request access on behalf of a customer. I checked the returned shipment number against an earlier delivery record before saving it.",
+    "jd": "Develop a delivery-status integration in Python and store the results in Postgres. Authenticate vendor requests with OAuth 2.0 and document the interface with OpenAPI. Make repeated delivery notifications safe for an operator to replay."
+  },
+  {
+    "id": "wr48",
+    "resume": "I used SQL in Snowflake to compare purchasing records from two suppliers. I maintained dbt models that marked records with a missing supplier code. I sent a daily exception list to the buying team.",
+    "jd": "Use SQL and Snowflake to compare an overnight delivery with the previous day’s totals. Maintain dbt models for the incoming records and use Great Expectations to check the quality rules. Schedule the checks in Apache Airflow."
+  },
+  {
+    "id": "wr49",
+    "resume": "I used Active Directory to look up locked accounts for staff at three sites. I recorded routine account requests in ServiceNow. I verified the employee number with the site lead before making a requested change.",
+    "jd": "Handle account requests in ServiceNow and update the employee record in Active Directory. Use PowerShell to prepare a list of inactive accounts ahead of the monthly review. Escalate exceptions with enough detail for the on-call technician."
+  },
+  {
+    "id": "wr50",
+    "resume": "I built a WPF inventory screen in C# for a small workshop. I used SQLite to save stock movements when the front desk was offline. I added a preview so the clerk could catch a negative quantity before saving.",
+    "jd": "Develop a WPF stock-adjustment screen in C# and use SQLite for local records. Let a clerk inspect a pending adjustment and recover the last saved count after restarting the application. Export the approved adjustment to a printable document with QuestPDF."
+  },
+  {
+    "id": "wr51",
+    "resume": "I maintained build jobs in Jenkins for a line of office devices. I wrote Bash scripts to collect release files and used Git to record the revision each build came from. Another team used TeamCity; I never worked on their jobs.",
+    "jd": "Maintain Jenkins build jobs and Bash scripts that assemble release files. Use Git to connect each build to its source revision and TeamCity to run the parallel validation job. Document which files a technician should compare after a failed release."
+  },
+  {
+    "id": "wr52",
+    "resume": "I wrote T-SQL queries against SQL Server for a client’s membership records. I used stored procedures to update the current status of an account. I checked the before and after values on a small sample before handing off a change.",
+    "jd": "Maintain the membership database in Microsoft SQL Server. Write T-SQL and stored procedures for membership status updates. Compare a sample of old and new balances before submitting a release."
+  },
+  {
+    "id": "wr53",
+    "resume": "I used pandas in Python to prepare weekly reorder records. I trained a scikit-learn model to flag items likely to run out. I compared the flagged list with actual shortages the following week.",
+    "jd": "Use Python and pandas to prepare sales and returns data. Train a scikit-learn model and compare its output with XGBoost on the same set of products. Use SHAP to explain why a particular product is flagged."
+  },
+  {
+    "id": "wr54",
+    "resume": "I maintained a Java booking service using Spring Boot. I used JUnit to test how the service handled the last available seat on a trip. I used Maven to build a release for the internal support team.",
+    "jd": "Maintain the booking service in Java and Spring Boot. Use Maven for builds and JUnit for the cases where two customers request the last seat. Knowledge of Scala is not required for this role."
+  },
+  {
+    "id": "wr55",
+    "resume": "I used LabVIEW to collect voltage readings from a test fixture. I used an oscilloscope to inspect the signal on boards that failed at startup. I filed the observed signal and the serial number together so a second technician could reproduce the reading.",
+    "jd": "Use LabVIEW to read a test fixture and an oscilloscope to investigate a failure. Capture control signals with a logic analyzer when the board does not power on. Attach the measurements to the serial number before the unit leaves the bench."
+  },
+  {
+    "id": "wr56",
+    "resume": "I maintained a small Flask application in Python for support staff. I used Redis to hold the status of long-running imports. The support representative could reopen the screen and see whether a customer's upload had finished.",
+    "jd": "Maintain a Flask service in Python that records the progress of customer imports. Use Redis for the current job status and Celery to carry out each import in the background. Show staff which record caused a failed import."
+  },
+  {
+    "id": "wr57",
+    "resume": "I tested checkout on Android and iOS phones. I used Appium to repeat the same checkout steps and Jira to record when a screen stopped responding. I kept copies of the input values so a colleague could reproduce the issue.",
+    "jd": "Run checkout tests on Android and iOS with Appium. Use Jira to track failures and Charles Proxy to inspect the traffic from the test phone. Record the order identifier so the support team can trace the same case."
+  },
+  {
+    "id": "wr58",
+    "resume": "I used Wireshark to inspect DNS queries when a store workstation could not find its printer. I compared TCP retransmissions on the affected workstation with a healthy one. I noted the timestamps so the network lead could check the switch at the same time.",
+    "jd": "Use Wireshark to inspect DNS failures reported from store workstations. Compare TCP retransmissions with a working device and use SNMP to read status information from network equipment. Keep the location and test time with each set of observations."
+  },
+  {
+    "id": "wr59",
+    "resume": "I wrote firmware in C for a temperature controller. I used FreeRTOS to run the controller’s periodic checks. I investigated failed sensor reads with a JTAG debugger and recorded the input that caused the problem.",
+    "jd": "Write controller firmware in C using FreeRTOS. Inspect a failed controller with JTAG and use Modbus to read the temperature from the attached unit. Keep the last good reading when a sensor is temporarily disconnected."
+  },
+  {
+    "id": "wr60",
+    "resume": "I built a TypeScript service that resized customer-uploaded images on AWS Lambda. I used Amazon S3 to hold the originals and the finished images. I kept each customer’s files under their own prefix so that separate uploads could have the same name.",
+    "jd": "Implement image-processing jobs in TypeScript on AWS Lambda. Store uploaded images in Amazon S3 and send a completion notification through Amazon SNS. Record each job’s status in Amazon DynamoDB."
+  },
+  {
+    "id": "wr61",
+    "resume": "I maintained a dispatch request list in Microsoft SharePoint. I used Power Automate to send the supervisor an approval request and Microsoft Teams to notify the dispatcher of the result. I compared the original shift request with its approval before closing the item.",
+    "jd": "Maintain dispatch requests in SharePoint and send approval messages through Power Automate. Use Microsoft Teams to tell dispatchers which requests were approved. Make the request number visible so the supervisor can answer a follow-up."
+  },
+  {
+    "id": "wr62",
+    "resume": "I checked a public transit timetable with the NVDA screen reader. I used axe-core to flag controls that needed a closer review. I documented keyboard navigation problems by writing down which key left focus stranded on the page.",
+    "jd": "Check the timetable and fare forms using NVDA and axe-core. Verify keyboard navigation for the controls a rider needs to buy a ticket. Publish the confirmed issues in Azure DevOps so the team can assign the fixes."
+  },
+  {
+    "id": "br01",
+    "resume": "I wrote C# to import inventory counts. I stored yesterday's totals in SQLite. A supervisor could rerun a count when a pallet arrived late.",
+    "jd": "Build a C# tool to import counts and maintain the history in SQLite. Use NUnit to check a repeated scan. Keep a small example that a supervisor can replay."
+  },
+  {
+    "id": "br02",
+    "resume": "I used SQL to compare on-time deliveries across depots. I made the weekly report in Tableau. Dispatchers used it to find the route with the most delays.",
+    "jd": "Use SQL to combine route records. Maintain the Tableau dashboards that show weekly delays. Work with dispatch to check one unusual trip each week."
+  },
+  {
+    "id": "br03",
+    "resume": "I wrote Kotlin screens for an Android kiosk. I used SQLite to store return numbers until the kiosk reconnected. I demonstrated the process by disconnecting a sample kiosk.",
+    "jd": "Maintain the returns kiosk in Kotlin for Android. Use SQLite to keep unfinished returns. Test the reconnect flow with Espresso."
+  },
+  {
+    "id": "br04",
+    "resume": "I combined weekly supplier files using Python. I built SQL tables for business analysts. I also scheduled the nightly build with cron.",
+    "jd": "Write SQL models for supplier deliveries. Check the Python loader when a partner changes their files. Use dbt and Snowflake for the new warehouse."
+  },
+  {
+    "id": "br05",
+    "resume": "I ran Android tests with Appium. I recorded problems in Jira. My examples included tapping the same button twice and rotating the phone.",
+    "jd": "Use Appium to test Android releases. Log reproducible issues in Jira. Write test setup steps in Java for the next release."
+  },
+  {
+    "id": "br06",
+    "resume": "I processed measurement files in R. I drew charts in ggplot2 to show the difference between repeat tests. Researchers used the charts when reviewing a run.",
+    "jd": "Use R and ggplot2 to summarize weekly lab checks. Use Quarto to publish documents for the research team. Include the measurement conditions with every chart."
+  },
+  {
+    "id": "br07",
+    "resume": "I built reorder estimates in Microsoft Excel. I wrote a SQL query to compare them against actual receipts. I collected feedback from the warehouse lead every Friday.",
+    "jd": "Use Microsoft Excel to prepare weekly demand estimates. Write SQL to reconcile receipts. Power BI is optional and candidates with experience using it are preferred."
+  },
+  {
+    "id": "br08",
+    "resume": "I wrote Java to import daily payment records. I used PostgreSQL for the reconciliation history. I tested the changes with JUnit.",
+    "jd": "Build Java import jobs and keep a history in Postgres. Extend the JUnit cases for refunds. Help an analyst explain mismatched amounts at month end."
+  },
+  {
+    "id": "br09",
+    "resume": "I used Grafana to display queue lengths. I configured alerts in Prometheus. I kept the alert rules in Git for review.",
+    "jd": "Use Grafana and Prometheus to monitor delayed work. Keep alert definitions in Git. Add OpenTelemetry to trace a job between services."
+  },
+  {
+    "id": "br10",
+    "resume": "I used Python to send commands over UART to a demo board. I checked temperature readings on Linux. I saved each failed result for a senior technician.",
+    "jd": "Use Python and Linux to test a board before assembly. Read diagnostic values over UART and SPI. Record enough detail to repeat a failure."
+  },
+  {
+    "id": "br11",
+    "resume": "I used PowerShell to check Windows desktops before staff arrived. I stored the results in Microsoft Excel. I tracked follow-ups in Jira.",
+    "jd": "Use PowerShell on Windows to check staff laptops. Track follow-ups in Jira. Use Intune to apply the approved device configuration."
+  },
+  {
+    "id": "br12",
+    "resume": "I used TypeScript to build React search controls. I tested the filter panel with Playwright. The support team used my example to reproduce an empty result.",
+    "jd": "Build search filters in TypeScript and React. Write Playwright cases for empty results. Maintain Elasticsearch queries that return the matching records."
+  },
+  {
+    "id": "br13",
+    "resume": "I used Scala to group sensor readings with Apache Flink. I consumed updates from Apache Kafka. I wrote a short guide for replaying a day's data.",
+    "jd": "Use Scala and Apache Flink to group incoming events. Read them from Kafka and publish results to Redis. Give support staff an example they can replay."
+  },
+  {
+    "id": "br14",
+    "resume": "I built Vue components for a shared form. I wrote CSS to handle long labels. I used Storybook to show the component states.",
+    "jd": "Maintain Vue components and their CSS. Show each state in Storybook. Review long labels with the design team before a release."
+  },
+  {
+    "id": "br15",
+    "resume": "I wrote a Python service in Flask to receive order forms. I used PostgreSQL to store the document numbers. My sample inputs included empty and repeated forms.",
+    "jd": "Use Python and Flask to receive forms. Put their status in PostgreSQL and use Tesseract to read image attachments. Check a scanned example from each supplier."
+  },
+  {
+    "id": "br16",
+    "resume": "I maintained release jobs in GitHub Actions. I tracked release tasks in Jira. I used Git when reviewing changes to the jobs.",
+    "jd": "Maintain release jobs in GitHub Actions and track release tasks in Jira. Use Git when reviewing a rollback. Experience with Jenkins is not required."
+  },
+  {
+    "id": "br17",
+    "resume": "I used pandas and Python to check hourly meter readings. I trained a scikit-learn model to estimate next week's usage. I recorded the error for the busiest days.",
+    "jd": "Use pandas and Python for hourly readings. Train forecasts with scikit-learn and compare them with Prophet. Keep monthly records in MLflow."
+  },
+  {
+    "id": "br18",
+    "resume": "I wrote Swift for an iOS receipt screen. I used Core Data to save receipts when the device was offline. The store manager could then search by receipt number.",
+    "jd": "Maintain the receipt screen in Swift for iOS. Use Core Data to preserve offline receipts. Add coverage with XCTest for a duplicated receipt number."
+  },
+  {
+    "id": "br19",
+    "resume": "I maintained Linux servers and used Ansible to keep settings consistent. Another team managed Puppet. I handled the weekly checks on the Linux fleet.",
+    "jd": "Maintain Linux servers with Ansible. Help migrate remaining Puppet configuration. Prepare instructions for reversing a bad change."
+  },
+  {
+    "id": "br20",
+    "resume": "I used Go to build a shipment lookup service. I stored current shipments in Redis. I wrote SQL queries to find delayed orders.",
+    "jd": "Build shipment services in Go and use Redis for recent requests. Write SQL to check late orders. Use k6 to measure the service under load."
+  },
+  {
+    "id": "br21",
+    "resume": "I built receiving forms in Microsoft Power Apps. I used SharePoint lists for submissions. I used Power Automate to remind the shift lead about open items.",
+    "jd": "Maintain the receiving forms in Power Apps and publish them to the store team. Save each submission to SharePoint. Maintain the Power Automate reminders."
+  },
+  {
+    "id": "br22",
+    "resume": "I wrote C++ to assign orders to workstations. I used CMake for the build and Git for reviewing changes. I used examples from the shift lead to check the schedule.",
+    "jd": "Build the workstation scheduler in C++ with CMake. Use Catch2 for tests and Git for reviews. Compare the proposed schedule against the shift lead's example."
+  }
+]

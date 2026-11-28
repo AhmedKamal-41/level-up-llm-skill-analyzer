@@ -532,3 +532,18 @@ async def test_showcase_phase_tools_must_be_in_resume(monkeypatch) -> None:  # t
     assert result.project_one_md == draft
     assert len(prompts) == 1
     assert "Entity Framework Core" in prompts[0]["resume_skills"]
+
+
+def test_missing_report_skill_is_excluded_from_showcase_and_named_in_learning_context() -> None:
+    missing = {"evidence:TraceLens"}
+    known = ["evidence:FluxProbe"]
+    assert projects_logic._display_names([*known, *missing]) == ["FluxProbe", "TraceLens"]
+    assert (
+        projects_logic.showcase.role_context("Monitor trace logs using TraceLens.", missing)
+        == "Monitor trace logs"
+    )
+    rejected = projects_logic.showcase.violations(
+        "Use TraceLens to inspect the result.", missing, set(known)
+    )
+    assert rejected == missing
+    assert projects_logic.showcase.violations("Try TraceLensTools.", missing, set(known)) == set()

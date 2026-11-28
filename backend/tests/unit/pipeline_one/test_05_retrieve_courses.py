@@ -106,3 +106,18 @@ async def test_no_gaps_skips_embedding_and_missing_vectors_are_excluded(
     await course_seeder("legacy-zero", {"bash"}, embedding=[0.0] * 1536)
     async with db_sessionmaker() as session:
         assert await retriever.retrieve_course_ids(session, ["bash"], top_k=5) == []
+
+
+async def test_report_only_gaps_do_not_query_course_embeddings(
+    course_seeder, db_sessionmaker, monkeypatch
+) -> None:  # type: ignore[no-untyped-def]
+    embed = AsyncMock(return_value=QUERY_VECTOR)
+    monkeypatch.setattr(retriever, "embed_text", embed)
+    course_id = await course_seeder("report-only-filter", {"python"}, embedding=QUERY_VECTOR)
+    async with db_sessionmaker() as session:
+        assert await retriever.retrieve_course_ids(session, ["evidence:TraceLens"], 5) == []
+        embed.assert_not_awaited()
+        assert course_id in await retriever.retrieve_course_ids(
+            session, ["evidence:TraceLens", "python"], 5
+        )
+        embed.assert_awaited_once_with("Python")

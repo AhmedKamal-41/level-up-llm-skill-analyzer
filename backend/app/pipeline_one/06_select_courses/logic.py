@@ -12,6 +12,7 @@ from openai.types.chat import ChatCompletionMessageParam
 from openai.types.chat.completion_create_params import ResponseFormat
 
 from app.llm.client import chat
+from app.nlp.skill_identity import is_evidence_skill
 from app.nlp.taxonomy import get_skill_by_id
 from app.rag.ranker import select_courses
 from app.rag.retriever import CandidateCourse
@@ -91,6 +92,7 @@ async def rerank_candidates(
     role: RoleContext,
     run_id: uuid.UUID | None,
 ) -> SelectResult:
+    missing_skill_ids = [key for key in missing_skill_ids if not is_evidence_skill(key)]
     missing = set(missing_skill_ids)
     shortlist = {
         str(course.id): course

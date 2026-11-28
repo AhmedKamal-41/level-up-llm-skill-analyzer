@@ -8,6 +8,12 @@
 `app/nlp/text_clean.py`) and `r2_text_key` (the `.txt` written to a permanent,
 content-addressed R2 key). The staging binary is deleted — no raw resume is kept (§11).
 
-**Failure modes (§15).** The file won't parse, or parses to empty text (e.g. a
-scanned PDF with no text layer) → `PipelineStepError` ("we couldn't read this
-file — try re-saving as PDF").
+Word documents are read in body order, including paragraphs in tables. PDF
+pages with selectable text use pypdf. A page with only a scan or page number
+is rendered by Poppler and read by English Tesseract. Both binaries and the
+English language data are installed in the service image. PDF contents stay
+in memory during OCR.
+
+Unreadable files fail this step. A scan that exceeds ten OCR pages or its
+processing budget returns a message asking for a shorter résumé or a document
+with selectable text.

@@ -6,16 +6,17 @@ permanent content-addressed key, and delete the staging binary so no raw resume 
 retained (§11).
 """
 
+import asyncio
 import io
 
 from docx import Document
-from pypdf import PdfReader
 
 from app.common.errors import PipelineStepError
 from app.common.files import detect_document_kind
 from app.nlp.text_clean import normalize
 from app.storage.r2 import R2Storage
 
+from .pdf import PdfOcrError, extract_pdf
 from .schemas import ExtractTextResult
 
 UNREADABLE = "we couldn't read this file — try re-saving as PDF"
@@ -23,9 +24,9 @@ UNREADABLE = "we couldn't read this file — try re-saving as PDF"
 
 async def extract_text(staging_key: str, file_hash: str, storage: R2Storage) -> ExtractTextResult:
     data = await storage.get(staging_key)
-    text = normalize(_parse(data))
+    text = normalize(await asyncio.to_thread(_parse, data))
     if not text:
-        # Parsed fine but yielded nothing — e.g. a scanned PDF with no text layer.
+        # Neither the document reader nor the PDF OCR fallback found usable text.
         raise PipelineStepError(UNREADABLE)
 
     text_key = f"resumes/{file_hash}.txt"
@@ -38,19 +39,19 @@ def _parse(data: bytes) -> str:
     kind = detect_document_kind(data)
     try:
         if kind == "pdf":
-            return _parse_pdf(data)
+            return extract_pdf(data)
         if kind == "docx":
             return _parse_docx(data)
+    except PdfOcrError as exc:
+        raise PipelineStepError(str(exc)) from exc
     except Exception as exc:  # a corrupt/unsupported file that slipped past step 01
         raise PipelineStepError(UNREADABLE) from exc
     raise PipelineStepError(UNREADABLE)
 
 
-def _parse_pdf(data: bytes) -> str:
-    reader = PdfReader(io.BytesIO(data))
-    return "\n".join(page.extract_text() or "" for page in reader.pages)
-
-
 def _parse_docx(data: bytes) -> str:
     document = Document(io.BytesIO(data))
-    return "\n".join(paragraph.text for paragraph in document.paragraphs)
+    # XPath returns physical paragraphs in document order. A merged cell spans
+    # several grid positions, but its text occurs only once in the XML.
+    paragraphs = document.element.body.xpath("w:p | w:tbl//w:tc/w:p")
+    return "\n".join(paragraph.text for paragraph in paragraphs)

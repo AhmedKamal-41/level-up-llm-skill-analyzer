@@ -81,3 +81,28 @@ async def test_posting_with_only_general_concepts_has_no_measurable_gap() -> Non
     assert extracted.jd_skill_ids == []
     with pytest.raises(PipelineStepError, match="skills"):
         await gap_step.run(extracted)
+
+
+async def test_optional_model_adds_only_evidence_ids_and_skips_guest_ledger(monkeypatch):
+    from app.nlp.skill_evidence import EvidenceResult
+
+    state = PipelineState(
+        run_id=uuid.uuid4(),
+        is_guest=True,
+        resume_text="I used Python.",
+        jd_text="Use Python and AcmeKit.",
+    )
+    calls = []
+
+    async def fake_discovery(resume_text, jd_text, resume_ids, jd_ids, *, run_id):
+        calls.append(run_id)
+        return EvidenceResult(["python"], ["evidence:AcmeKit"], "ok")
+
+    monkeypatch.setattr(skills_step, "discover_skills", fake_discovery)
+    plain = await skills_step.run(state, use_evidence=False)
+    assert plain.skill_evidence_status == "off" and not calls
+    enhanced = await skills_step.run(state, use_evidence=True)
+    assert enhanced.skill_evidence_status == "ok" and calls == [None]
+    assert enhanced.resume_skill_ids == ["python"]
+    assert enhanced.jd_skill_ids == ["evidence:AcmeKit", "python"]
+    assert (await gap_step.run(enhanced)).missing_ids == ["evidence:AcmeKit"]

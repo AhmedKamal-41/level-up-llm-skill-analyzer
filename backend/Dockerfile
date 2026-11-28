@@ -4,10 +4,13 @@
 
 FROM python:3.12-slim
 
-# The one system dependency the runtime needs: libmagic for python-magic's magic-byte
-# file-type check (step 01). pypdf / python-docx / boto3 are pure Python.
+# libmagic identifies uploads. Scanned PDF pages use Poppler and English
+# Tesseract, with util-linux's prlimit bounding each child process.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libmagic1 \
+    && apt-get install -y --no-install-recommends \
+        libmagic1 poppler-utils tesseract-ocr tesseract-ocr-eng util-linux \
+    && command -v pdftoppm && command -v prlimit \
+    && tesseract --list-langs | grep -Fx eng \
     && rm -rf /var/lib/apt/lists/*
 
 # uv for fast, reproducible installs (pinned via uv.lock).

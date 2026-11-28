@@ -3,7 +3,9 @@
 import re
 from pathlib import Path
 
+from app.nlp.evidence_context import evidence_is_affirmative
 from app.nlp.matcher import extract_skill_ids
+from app.nlp.skill_identity import evidence_name, is_evidence_skill, literal_skill_match
 from app.nlp.taxonomy import get_skill_by_id
 from app.rag.role_context import RoleContext
 
@@ -31,8 +33,13 @@ _EF_CORE = re.compile(r"\b(?:Entity\s*Framework\s*Core|EF\s*Core)\b", re.I)
 _EF_NAME = "Entity Framework Core"
 
 
-def mentioned_skills(text: str) -> set[str]:
+def mentioned_skills(text: str, local_ids: set[str] | None = None) -> set[str]:
     skills = extract_skill_ids(text)
+    skills.update(
+        key
+        for key in local_ids or ()
+        if is_evidence_skill(key) and literal_skill_match(text, evidence_name(key))
+    )
     if _DOCKER.search(text) or "dockerfile" in skills:
         skills.add("docker")
     if _KUBERNETES.search(text) or "helm" in skills:
@@ -43,7 +50,14 @@ def mentioned_skills(text: str) -> set[str]:
 def additional_resume_tools(resume_text: str) -> list[str]:
     # EF Core has no taxonomy entry. Handle it only in project generation, where
     # an explicit résumé mention is required to recommend it as a dependency.
-    return [_EF_NAME] if _EF_CORE.search(resume_text) else []
+    return (
+        [_EF_NAME]
+        if any(
+            evidence_is_affirmative(resume_text, m[0], "resume")
+            for m in _EF_CORE.finditer(resume_text)
+        )
+        else []
+    )
 
 
 def _phase_dependencies(draft: str) -> set[str]:
@@ -82,13 +96,13 @@ def role_context(jd: str, missing: set[str]) -> str:
     # to build even when Swift is a gap. Retain its verb and object verbatim.
     retained = []
     for clause in re.split(r"(?:\n+|;\s*|(?<=[.!?])\s+)", jd.strip()):
-        if not mentioned_skills(clause) & missing:
+        if not mentioned_skills(clause, missing) & missing:
             retained.append(clause.strip())
             continue
         parts = _TOOL_CLAUSE.split(clause)
         duty = ""
         for separator, part in zip(["", *parts[1::2]], parts[::2], strict=True):
-            if mentioned_skills(part) & missing:
+            if mentioned_skills(part, missing) & missing:
                 if _ACTION.search(duty) and len(duty.split()) >= 3:
                     retained.append(duty.strip())
                 duty = ""
@@ -100,7 +114,7 @@ def role_context(jd: str, missing: set[str]) -> str:
 
 
 def violations(draft: str, missing: set[str], resume: set[str]) -> set[str]:
-    rejected = mentioned_skills(draft) & missing
+    rejected = mentioned_skills(draft, missing) & missing
     phase_tools = _phase_dependencies(draft)
     # The dotnet SDK runs an ASP.NET Core app. Optional packages such as EF Core
     # still need separate evidence.
@@ -136,17 +150,25 @@ def fallback(
     resume = set(resume_ids)
     for skill_id in dict.fromkeys([*matched_ids, *resume_ids]):
         skill = get_skill_by_id(skill_id)
-        if skill_id in resume and skill and not mentioned_skills(skill.canonical_name) & missing:
-            available.append(skill)
+        if skill_id not in resume:
+            continue
+        if skill:
+            name, use = skill.canonical_name, uses[skill.category]
+        elif is_evidence_skill(skill_id):
+            name, use = evidence_name(skill_id), "produce and inspect the finished work sample"
+        else:
+            continue
+        if not mentioned_skills(name, missing) & missing:
+            available.append((skill_id, name, use))
         if len(available) == 3:
             break
-    lead = available[0].canonical_name if available else "Work sample"
+    lead = available[0][1] if available else "Work sample"
     fit = (
         f"{lead} occurs in both your résumé and the posting."
-        if available and available[0].id in matched_ids
+        if available and available[0][0] in matched_ids
         else "This example demonstrates transferable strengths already on your résumé."
     )
-    stack_lines = [f"- **{s.canonical_name}** — {uses[s.category]}." for s in available]
+    stack_lines = [f"- **{name}** — {use}." for _, name, use in available]
     stack = "\n".join(stack_lines) or "Use a familiar skill to construct the example."
     duty = next(
         (

@@ -41,7 +41,8 @@ class PipelineState(BaseModel):
     # Step 2 (extract text) → plain resume text.
     resume_text: str | None = None
 
-    # Step 3 (extract skills) → canonical skill ids from each side.
+    # Step 3 → taxonomy IDs and verified report-specific labels from each side.
+    skill_evidence_status: Literal["off", "ok", "failed", "skipped"] | None = None
     resume_skill_ids: list[str] | None = None
     jd_skill_ids: list[str] | None = None
 

@@ -13,6 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.llm.embeddings import embed_text
 from app.models import Course, CourseEmbedding, CourseSkill
+from app.nlp.skill_identity import is_evidence_skill
 from app.nlp.taxonomy import get_skill_by_id
 from app.rag.role_context import RoleContext
 
@@ -57,6 +58,8 @@ async def retrieve_course_ids(
     query_vector: list[float] | None = None,
 ) -> list[uuid.UUID]:
     """Return the exact nearest distinct courses that teach a missing skill."""
+    # Course coverage is verified against taxonomy mappings, never inferred for a local label.
+    missing_skill_ids = [key for key in missing_skill_ids if not is_evidence_skill(key)]
     if not missing_skill_ids or top_k < 1:
         return []
 

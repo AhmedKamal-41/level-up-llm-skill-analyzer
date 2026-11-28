@@ -21,6 +21,7 @@ class Settings(BaseSettings):
 
     # OpenAI
     openai_api_key: str
+    skill_evidence_enabled: bool = False
 
     # Cloudflare R2 (S3-compatible object storage)
     r2_account_id: str
