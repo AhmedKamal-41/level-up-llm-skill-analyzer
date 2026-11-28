@@ -167,6 +167,26 @@ async def test_pagination(sessionmaker_, fake_redis) -> None:  # type: ignore[no
     assert {j["id"] for j in page1}.isdisjoint({j["id"] for j in page2})
 
 
+async def test_context_only_skills_do_not_rank_or_label_existing_jobs(
+    sessionmaker_, fake_redis
+) -> None:  # type: ignore[no-untyped-def]
+    broad = "object-oriented-programming"
+    async with sessionmaker_() as session:
+        for skill_id in (broad, "full-stack-development", "python"):
+            await seed_skill(session, skill_id)
+        user = await make_user(session, "legacy", [broad, "python"])
+        await make_job(session, "general", [broad, "full-stack-development"], days_ago=1)
+        await make_job(session, "specific", ["python", broad], days_ago=2)
+
+    async with await signed_in_client(sessionmaker_, fake_redis, user) as client:
+        jobs = (await client.get("/jobs")).json()
+    specific, general = jobs
+    assert specific["title"] == "specific role" and specific["overlap"] == 1
+    assert [s["id"] for s in specific["matched_skills"]] == ["python"]
+    assert specific["missing_skills"] == []
+    assert general["overlap"] == 0 and general["matched_skills"] == general["missing_skills"] == []
+
+
 async def test_only_recent_jobs_are_returned(sessionmaker_, fake_redis) -> None:  # type: ignore[no-untyped-def]
     async with sessionmaker_() as session:
         await seed_skill(session, "python")

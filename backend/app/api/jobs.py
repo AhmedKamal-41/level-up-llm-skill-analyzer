@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.deps import get_current_user, get_db
 from app.models import JobPosting, JobSkill, User, UserSkill
+from app.nlp.taxonomy import CONTEXT_ONLY_SKILL_IDS
 from app.schemas.jobs import JobMatch, skill_refs
 
 router = APIRouter(tags=["jobs"])
@@ -31,7 +32,7 @@ async def list_jobs(
 ) -> list[JobMatch]:
     user_skill_ids = set(
         (await db.scalars(select(UserSkill.skill_id).where(UserSkill.user_id == user.id))).all()
-    )
+    ) - CONTEXT_ONLY_SKILL_IDS
 
     # §9 ranking: overlap = job_skills whose skill_id the user has, most overlap first,
     # ties broken by freshest posting. LEFT JOIN so a skill-less posting still ranks (0).
@@ -63,7 +64,9 @@ async def _load_job_skills(db: AsyncSession, job_ids: list[uuid.UUID]) -> dict[u
     if not job_ids:
         return {}
     rows = await db.execute(
-        select(JobSkill.job_id, JobSkill.skill_id).where(JobSkill.job_id.in_(job_ids))
+        select(JobSkill.job_id, JobSkill.skill_id).where(
+            JobSkill.job_id.in_(job_ids), JobSkill.skill_id.not_in(CONTEXT_ONLY_SKILL_IDS)
+        )
     )
     skills_by_job: dict[uuid.UUID, set[str]] = {}
     for job_id, skill_id in rows:

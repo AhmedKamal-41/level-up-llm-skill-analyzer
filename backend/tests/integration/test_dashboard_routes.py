@@ -32,6 +32,7 @@ SEED_SKILLS = [
     ("react", "React", "framework", 2),
     ("postgresql", "PostgreSQL", "database", 3),
     ("docker", "Docker", "devops", 3),
+    ("object-oriented-programming", "Object-Oriented Programming", "technique", 4),
 ]
 
 
@@ -173,6 +174,28 @@ async def test_patch_unknown_skill_id_is_rejected(sessionmaker_, fake_redis) -> 
         response = await client.patch("/dashboard", json={"add": ["not-a-real-skill"]})
 
     assert response.status_code == 422
+
+
+async def test_context_only_profile_skill_is_hidden_and_can_be_removed(
+    sessionmaker_, fake_redis
+) -> None:  # type: ignore[no-untyped-def]
+    broad = "object-oriented-programming"
+    async with sessionmaker_() as session:
+        user = await make_user(session, "legacy", [(broad, "manual"), ("python", "extracted")])
+
+    async with await signed_in_client(sessionmaker_, fake_redis, user) as client:
+        response = await client.get("/dashboard")
+        assert response.json()["skills_by_category"] == {"language": ["python"]}
+        rejected = await client.patch("/dashboard", json={"add": ["docker", broad]})
+        assert rejected.status_code == 422
+        assert broad in rejected.json()["detail"]
+        removed = await client.patch("/dashboard", json={"remove": [broad]})
+        assert removed.status_code == 200
+        assert removed.json()["skills_by_category"] == {"language": ["python"]}
+
+    async with sessionmaker_() as session:
+        ids = await session.scalars(select(UserSkill.skill_id).where(UserSkill.user_id == user.id))
+        assert set(ids) == {"python"}
 
 
 async def test_patch_remove_leaves_extracted_skills(sessionmaker_, fake_redis) -> None:  # type: ignore[no-untyped-def]

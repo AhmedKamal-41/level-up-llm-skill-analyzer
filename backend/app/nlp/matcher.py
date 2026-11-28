@@ -21,7 +21,7 @@ import time
 
 from flashtext import KeywordProcessor
 
-from app.nlp.taxonomy import get_surface_to_id_map
+from app.nlp.taxonomy import CONTEXT_ONLY_SKILL_IDS, get_surface_to_id_map
 from app.nlp.text_clean import normalize
 
 logger = logging.getLogger(__name__)
@@ -163,3 +163,8 @@ def extract_skill_ids(text: str) -> set[str]:
     if _AWS_LAMBDA_LIST.search(cleaned):
         ids.add("aws-lambda")
     return ids
+
+
+def extract_assessable_skill_ids(text: str) -> set[str]:
+    """Select résumé and job skills that can count toward a match or a gap."""
+    return extract_skill_ids(text) - CONTEXT_ONLY_SKILL_IDS

@@ -96,7 +96,7 @@ in Python, reproduced defects on Linux, and analyzed test failures.""",
         """Software Developer
 Implement small application features with a team, review changes, and improve maintainability.
 Use Python, Git, and Bash to run routine development commands.
-Required skills: Python, Git, Bash.""",
+Required skills: Python, Git, Bash, OOP, and system design.""",
         """Fictional software developer. Implemented application features, improved maintainability,
 reviewed changes and used Python and Git to develop, test and release software.""",
         "bash",

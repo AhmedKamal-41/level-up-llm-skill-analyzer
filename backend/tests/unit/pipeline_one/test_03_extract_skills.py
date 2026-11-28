@@ -3,9 +3,15 @@
 import importlib
 import uuid
 
+import pytest
+
+from app.common.errors import PipelineStepError
+from app.nlp.matcher import extract_skill_ids
 from app.pipeline_one.state import PipelineState
+from app.rag.role_context import extract_role_context
 
 skills_step = importlib.import_module("app.pipeline_one.03_extract_skills")
+gap_step = importlib.import_module("app.pipeline_one.04_gap_analysis")
 
 
 async def test_extracts_ids_from_both_texts() -> None:
@@ -36,3 +42,42 @@ async def test_no_skills_yields_empty_lists_not_an_error() -> None:
     # Step 03 never fails on emptiness — that's step 04's job.
     assert result.resume_skill_ids == []
     assert result.jd_skill_ids == []
+
+
+@pytest.mark.parametrize("resume_suffix", ["", "Experienced in object-oriented programming (OOP)."])
+async def test_job_context_does_not_change_weighted_fit(resume_suffix: str) -> None:
+    jd = (
+        "Full Stack Developer\n"
+        "Required skills: C#, API design, AWS, OOP, functional programming, system design, "
+        "cloud computing.\n"
+        "Preferred skills: Bash, unit testing, frontend development, backend development, "
+        "web development, mobile development."
+    )
+    state = PipelineState(
+        run_id=uuid.uuid4(),
+        jd_text=jd,
+        resume_text=f"My work covers C#, API design, AWS, and unit testing. {resume_suffix}",
+    )
+    assessed = await gap_step.run(await skills_step.run(state))
+
+    assert assessed.resume_skill_ids == ["api-design", "aws", "csharp", "unit-testing"]
+    assert assessed.jd_skill_ids == ["api-design", "aws", "bash", "csharp", "unit-testing"]
+    assert assessed.matched_ids == assessed.resume_skill_ids
+    assert assessed.missing_ids == ["bash"]
+    assert assessed.requirement_groups.required == ["api-design", "aws", "csharp"]
+    assert assessed.requirement_groups.preferred == ["bash", "unit-testing"]
+    assert assessed.fit_score == 83  # All required skills and one of two preferred skills.
+    assert extract_role_context(assessed.jd_text).title == "Full Stack Developer"
+    assert "object-oriented-programming" in extract_skill_ids("Course: OOP in C#.")
+
+
+async def test_posting_with_only_general_concepts_has_no_measurable_gap() -> None:
+    state = PipelineState(
+        run_id=uuid.uuid4(),
+        jd_text="Frontend developer. Required: OOP and system design.",
+        resume_text="Python and C#",
+    )
+    extracted = await skills_step.run(state)
+    assert extracted.jd_skill_ids == []
+    with pytest.raises(PipelineStepError, match="skills"):
+        await gap_step.run(extracted)
