@@ -21,14 +21,19 @@ WRONG_TYPE = "That file isn't a PDF or Word document — please upload a PDF or 
 
 
 async def ingest(file_bytes: bytes, run_id: uuid.UUID, storage: R2Storage) -> IngestResult:
-    _validate(file_bytes)
+    validate_upload(file_bytes)
     file_hash = hashlib.sha256(file_bytes).hexdigest()
     staging_key = f"staging/{run_id}.bin"
     await storage.put(staging_key, file_bytes, content_type="application/octet-stream")
     return IngestResult(file_hash=file_hash, r2_staging_key=staging_key)
 
 
-def _validate(file_bytes: bytes) -> None:
+def validate_upload(file_bytes: bytes) -> None:
+    """Raise PipelineStepError if the upload is oversize or not a real PDF/DOCX.
+
+    Also called synchronously by POST /analyze, so bad input is rejected before a run
+    (or a guest's free analysis) is spent on it.
+    """
     if len(file_bytes) > MAX_UPLOAD_BYTES:
         raise PipelineStepError(TOO_LARGE)
     if detect_document_kind(file_bytes) is None:

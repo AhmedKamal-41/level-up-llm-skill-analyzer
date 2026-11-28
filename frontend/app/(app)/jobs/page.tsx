@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
+import RequireSignIn from "@/components/session/RequireSignIn";
 import JobCard from "@/components/app/JobCard";
 import { fetchJobs, type JobMatch } from "@/lib/api/jobs";
 import type { SkillRef } from "@/lib/api/plans";
@@ -16,6 +17,14 @@ const cardStaggerVariants = {
 };
 
 export default function JobsPage() {
+  return (
+    <RequireSignIn what="your job matches">
+      <JobsContent />
+    </RequireSignIn>
+  );
+}
+
+function JobsContent() {
   const reduced = useReducedMotion() ?? false;
   const cardFadeUpVariants = {
     hidden: reduced ? { opacity: 0 } : { opacity: 0, y: 8 },

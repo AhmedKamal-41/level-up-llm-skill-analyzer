@@ -6,11 +6,20 @@ import { Clock } from "lucide-react";
 import SkillCategorySection, {
   type DashboardSkill,
 } from "@/components/app/SkillCategorySection";
+import RequireSignIn from "@/components/session/RequireSignIn";
 import { fetchDashboard, type DashboardResponse } from "@/lib/api/dashboard";
 import { formatDate } from "@/lib/format";
 import { SKILL_CATEGORIES, getSkillById } from "@/lib/mock-data/skills";
 
 export default function DashboardPage() {
+  return (
+    <RequireSignIn what="your dashboard">
+      <DashboardContent />
+    </RequireSignIn>
+  );
+}
+
+function DashboardContent() {
   const [dashboard, setDashboard] = useState<DashboardResponse | null>(null);
 
   useEffect(() => {

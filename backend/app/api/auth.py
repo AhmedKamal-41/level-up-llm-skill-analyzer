@@ -5,9 +5,13 @@ them back with a code, which we exchange for verified claims, upsert into a user
 and turn into a Redis-backed session carried by an HttpOnly cookie.
 """
 
+import logging
+
 import redis.asyncio as redis
+from authlib.integrations.base_client.errors import OAuthError
 from fastapi import APIRouter, Depends, Request, Response, status
 from fastapi.responses import RedirectResponse
+from joserfc.errors import JoseError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import google
@@ -19,10 +23,14 @@ from app.deps import get_current_user, get_db, get_redis
 from app.models import User
 from app.schemas.auth import MeResponse
 
+logger = logging.getLogger(__name__)
+
 router = APIRouter(tags=["auth"])
 
 # Where the user lands after a successful sign-in.
 POST_LOGIN_REDIRECT = "/analyze"
+# Where a failed/cancelled sign-in lands (the page shows a "try again" message).
+FAILED_LOGIN_REDIRECT = "/signin?error=google"
 
 
 @router.get("/auth/google/login", dependencies=[Depends(limit_auth_endpoints)])
@@ -36,7 +44,13 @@ async def google_callback(
     db: AsyncSession = Depends(get_db),
     client: redis.Redis = Depends(get_redis),
 ) -> RedirectResponse:
-    claims = await google.fetch_verified_claims(request)
+    try:
+        claims = await google.fetch_verified_claims(request)
+    except (OAuthError, JoseError, KeyError):
+        # Cancelled consent, a forged/stale state, or an ID token that failed
+        # validation. No session is created.
+        logger.warning("google sign-in callback rejected", exc_info=True)
+        return RedirectResponse(FAILED_LOGIN_REDIRECT, status_code=status.HTTP_303_SEE_OTHER)
     user = await google.upsert_user(db, claims)
 
     settings = get_settings()
@@ -57,6 +71,8 @@ async def google_logout(
     if session_id:
         await revoke_session(client, session_id)
 
+    # The guest `gid` cookie is deliberately left alone — signing out must not hand
+    # back a free analysis.
     response = Response(status_code=status.HTTP_204_NO_CONTENT)
     _clear_session_cookie(response)
     clear_csrf_cookie(response)
@@ -64,7 +80,9 @@ async def google_logout(
 
 
 @router.get("/me", response_model=MeResponse)
-async def me(user: User = Depends(get_current_user)) -> User:
+async def me(response: Response, user: User = Depends(get_current_user)) -> User:
+    # Identity must never be served from a cache (e.g. after sign-out, or via Back).
+    response.headers["Cache-Control"] = "no-store"
     return user
 
 

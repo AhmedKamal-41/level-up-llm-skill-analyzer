@@ -68,7 +68,7 @@ export default function MarketingNav() {
             <kbd className="font-sans">&#8984;</kbd>
             <kbd className="font-sans">K</kbd>
           </span>
-          <ButtonLink href="/analyze" size="sm">
+          <ButtonLink href="/start" size="sm">
             Try the analysis
           </ButtonLink>
         </div>

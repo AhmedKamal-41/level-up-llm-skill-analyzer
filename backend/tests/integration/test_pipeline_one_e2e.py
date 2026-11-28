@@ -247,7 +247,7 @@ async def test_guest_run_completes_in_redis_with_zero_db_writes(
     monkeypatch.setattr(step08_logic, "get_redis_client", lambda: fake_redis)
 
     run_id = uuid.uuid4()
-    await create_guest_run(fake_redis, run_id, JD_TEXT)
+    await create_guest_run(fake_redis, run_id, JD_TEXT, owner="test-owner")
 
     try:
         await tasks.run_pipeline_one(

@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.middleware.sessions import SessionMiddleware
 
-from app.api import analyze, auth, dashboard, health, jobs, plans
+from app.api import analyze, auth, dashboard, guest, health, jobs, plans
 from app.common.rate_limit import RateLimitExceeded
 from app.config import get_settings
 from app.observability import configure_observability, instrument_app
@@ -52,6 +52,7 @@ def create_app() -> FastAPI:
 
     app.include_router(auth.router)
     app.include_router(dashboard.router)
+    app.include_router(guest.router)
     app.include_router(analyze.router)
     app.include_router(plans.router)
     app.include_router(jobs.router)
