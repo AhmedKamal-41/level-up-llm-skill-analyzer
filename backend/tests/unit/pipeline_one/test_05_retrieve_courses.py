@@ -7,6 +7,7 @@ and land in the retrieval pool.
 
 import importlib
 import uuid
+from unittest.mock import AsyncMock
 
 from app.pipeline_one.state import PipelineState
 from app.rag import retriever
@@ -29,9 +30,7 @@ async def test_retrieve_stores_candidate_ids(course_seeder, db_sessionmaker, mon
     state = PipelineState(run_id=uuid.uuid4(), jd_text="jd", missing_ids=["python", "fastapi"])
     result = await retrieve_step.run(state)
 
-    ids = set(result.retrieved_course_ids)
-    assert course_a in ids and course_b in ids
-    assert len(result.retrieved_course_ids) <= 128
+    assert result.retrieved_course_ids == sorted([course_a, course_b])
 
 
 async def test_sparse_gap_is_found_outside_the_nearest_untagged_courses(
@@ -51,35 +50,52 @@ async def test_sparse_gap_is_found_outside_the_nearest_untagged_courses(
     assert [candidate.id for candidate in candidates] == [rare]
 
 
-async def test_role_reranker_can_promote_a_course_beyond_the_first_fifty(
+async def test_report_retrieves_exactly_five_by_cosine_before_selecting_courses(
     course_seeder, db_sessionmaker, monkeypatch
 ) -> None:  # type: ignore[no-untyped-def]
-    # Sixty semantically closer, tagged Bash courses specialize in ETL. The
-    # relevant hardware-testing course would have been lost by a 50-row cutoff.
-    for number in range(60):
-        await course_seeder(
-            f"ETL data pipelines with Bash {number}", {"bash"}, embedding=QUERY_VECTOR
-        )
-    hardware = await course_seeder(
-        "Linux hardware testing with Bash", {"bash"}, embedding=[-1.0] * 1536
-    )
-
-    async def fake_embed(_text: str) -> list[float]:
-        return QUERY_VECTOR
-
-    select_step = importlib.import_module("app.pipeline_one.06_select_courses")
-    monkeypatch.setattr(retriever, "embed_text", fake_embed)
+    query = [1.0, 0.0] + [0.0] * 1534
+    embed = AsyncMock(return_value=query)
+    monkeypatch.setattr(retriever, "embed_text", embed)
     monkeypatch.setattr(retrieve_step, "get_sessionmaker", lambda: db_sessionmaker)
-    monkeypatch.setattr(select_step, "get_sessionmaker", lambda: db_sessionmaker)
+
+    # A tagged course can teach multiple gaps. Ties straddle the five-course cutoff.
+    course_distances = [4, 2, 0, 3, 1, 4, 5]
+    ranked = []
+    for index, offset in enumerate(course_distances):
+        course_id = await course_seeder(
+            f"five-course-{index}",
+            {"bash", "linux"},
+            embedding=[1.0, float(offset)] + [0.0] * 1534,
+        )
+        ranked.append((offset, course_id))
+    await course_seeder("unrelated", {"python"}, embedding=query)
+    await course_seeder("awaiting-embedding", {"bash"})
     state = PipelineState(
         run_id=uuid.uuid4(),
-        missing_ids=["bash"],
-        jd_text=(
-            "Test Software Developer\n"
-            "Develop manufacturing test software for hardware on Linux with Bash."
-        ),
+        missing_ids=["bash", "linux"],
+        jd_text="Test Software Developer\nDevelop manufacturing test software for hardware.",
     )
     result = await retrieve_step.run(state)
-    assert result.retrieved_course_ids.index(hardware) == 60
-    result = await select_step.run(result)
-    assert result.course_a_id == hardware and result.course_b_id is None
+
+    assert result.retrieved_course_ids == [course_id for _, course_id in sorted(ranked)[:5]]
+    embed.assert_awaited_once()
+    text = embed.await_args.args[0]
+    assert all(term in text for term in ("Bash", "Linux", "Test Software Developer", "hardware"))
+
+
+async def test_no_gaps_skips_embedding_and_missing_vectors_are_excluded(
+    course_seeder, db_sessionmaker, monkeypatch
+) -> None:  # type: ignore[no-untyped-def]
+    embed = AsyncMock(return_value=QUERY_VECTOR)
+    monkeypatch.setattr(retriever, "embed_text", embed)
+    monkeypatch.setattr(retrieve_step, "get_sessionmaker", lambda: db_sessionmaker)
+    state = PipelineState(run_id=uuid.uuid4(), jd_text="", missing_ids=[])
+    result = await retrieve_step.run(state)
+    assert result.retrieved_course_ids == []
+    embed.assert_not_awaited()
+
+    await course_seeder("untagged", {"python"}, embedding=QUERY_VECTOR)
+    await course_seeder("no-vector", {"bash"})
+    await course_seeder("legacy-zero", {"bash"}, embedding=[0.0] * 1536)
+    async with db_sessionmaker() as session:
+        assert await retriever.retrieve_course_ids(session, ["bash"], top_k=5) == []

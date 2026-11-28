@@ -70,6 +70,7 @@ class PlanCourseRef(BaseModel):
     level: str | None = None
     access_type: str | None = None
     role_topics: list[str] = Field(default_factory=list)
+    selection_reason: str | None = None
 
 
 class PlanSummary(BaseModel):
@@ -122,6 +123,7 @@ class PlanDetail(BaseModel):
             course_b_id=plan.course_b_id,
             course_a_covered=plan.course_a_covered,
             course_role_topics=plan.course_role_topics,
+            course_reasons=plan.course_reasons,
             course_b_covered=plan.course_b_covered,
             project_one_md=plan.project_one_md,
             project_two_md=plan.project_two_md,
@@ -147,6 +149,7 @@ class PlanDetail(BaseModel):
         courses_by_id: dict[uuid.UUID, Course],
         requirement_groups: dict[str, list[str]] | None = None,
         course_role_topics: dict[str, list[str]] | None = None,
+        course_reasons: dict[str, str] | None = None,
     ) -> "PlanDetail":
         """Build from raw fields — used by from_plan (a Plan row) and by the guest
         path (which has no Plan row, just the pipeline state)."""
@@ -174,6 +177,7 @@ class PlanDetail(BaseModel):
                     level=course.level,
                     access_type=course.access_type,
                     role_topics=(course_role_topics or {}).get(str(course.id), []),
+                    selection_reason=(course_reasons or {}).get(str(course.id)),
                 )
             )
 

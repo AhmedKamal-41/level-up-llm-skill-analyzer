@@ -18,7 +18,12 @@ recommendations across jobs with the same missing skill, run
 `python -m app.catalog_evaluation`. It uses the production extraction, vector
 retrieval and selection stages with fictional inputs. A merge commit with
 `[check-course-fit]` in its message runs this evaluation during the Railway web
-deployment. The remaining sections describe the initial DeepLearning.AI-only corpus
+deployment. The selector reads up to five courses in exact cosine order, their verified gaps, and the target
+job title and duties. It returns up to two selections with supporting evidence.
+
+## Original Phase 2 implementation
+
+The remaining sections describe the initial DeepLearning.AI-only corpus
 and its offline tooling.
 
 What Phase 2 added: a queryable course corpus and the retrieval/ranking that turns a
@@ -82,7 +87,7 @@ a vector (`--refresh` to redo all).
    then shorter duration, then `external_id` (so the same gap always yields the same
    two courses).
 
-## Ranking limitations on the current corpus
+## Ranking limitations in the original corpus
 
 Honest assessment of how ranking behaves on *this* corpus (the framework is correct;
 the corpus is what limits it):

@@ -1,6 +1,6 @@
 """Async OpenAI chat client — retries, and per-call cost tracking.
 
-The single place the app makes chat completions (Pipeline 1 step 7). It wraps the
+The shared chat client for course selection and project generation. It wraps the
 OpenAI SDK with:
   - tenacity retries: 3 attempts, exponential backoff 1s/2s/4s, only on transient
     errors (rate limit, timeout, connection, 5xx) — a bad request is not retried
@@ -21,8 +21,10 @@ from openai import (
     AsyncOpenAI,
     InternalServerError,
     RateLimitError,
+    omit,
 )
 from openai.types.chat import ChatCompletion, ChatCompletionMessageParam
+from openai.types.chat.completion_create_params import ResponseFormat
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
 
 from app.config import get_settings
@@ -60,6 +62,7 @@ async def chat(
     temperature: float = 0.7,
     max_tokens: int | None = None,
     run_id: uuid.UUID | None = None,
+    response_format: ResponseFormat | None = None,
 ) -> ChatResult:
     """Run one chat completion and return its text plus token/cost accounting.
 
@@ -67,7 +70,11 @@ async def chat(
     """
     started = time.perf_counter()
     completion = await _create_with_retries(
-        messages, model=model, temperature=temperature, max_tokens=max_tokens
+        messages,
+        model=model,
+        temperature=temperature,
+        max_tokens=max_tokens,
+        response_format=response_format,
     )
     latency_ms = round((time.perf_counter() - started) * 1000)
 
@@ -109,12 +116,14 @@ async def _create_with_retries(
     model: str,
     temperature: float,
     max_tokens: int | None,
+    response_format: ResponseFormat | None = None,
 ) -> ChatCompletion:
     return await _client().chat.completions.create(
         model=model,
         messages=messages,
         temperature=temperature,
         max_tokens=max_tokens,
+        response_format=response_format if response_format is not None else omit,
     )
 
 

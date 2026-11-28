@@ -72,9 +72,9 @@ async def test_renders_prompts_with_evidence_for_both_projects(monkeypatch) -> N
         assert context["resume_skills"] == ["Python", "FastAPI", "PostgreSQL"]
         assert context["matched_skills"] == ["Python", "FastAPI"]
         if is_skillbridge_prompt(messages):
-            assert context["missing_skills"] == ["RAG", "Vector Search", "Kubernetes", "Docker"]
+            assert context["practice_skills"] == ["RAG", "Vector Search", "Docker"]
             assert context["required_missing"] == ["Docker"]
-            assert context["preferred_missing"] == ["Kubernetes"]
+            assert context["preferred_missing"] == []
             assert context["job_description"] == state.jd_text
             assert context["courses"] == [
                 {"title": "Retrieval Fundamentals", "covers": ["RAG", "Vector Search"]},
@@ -103,7 +103,40 @@ async def test_no_catalog_match_uses_self_directed_gaps(monkeypatch) -> None:  #
     messages = next(m for m in seen if is_skillbridge_prompt(m))
     assert "self-directed" in messages[0]["content"]
     evidence = json.loads(messages[1]["content"])
-    assert evidence["courses"] == [] and "Kubernetes" in evidence["missing_skills"]
+    assert evidence["courses"] == []
+    assert evidence["practice_skills"] == ["RAG", "Vector Search", "Kubernetes", "Docker"]
+
+
+async def test_learning_targets_only_gaps_taught_by_the_final_choice(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    prompts = {}
+
+    async def fake_chat(messages, **kwargs):  # type: ignore[no-untyped-def]
+        prompts[is_skillbridge_prompt(messages)] = json.loads(messages[1]["content"])
+        return result_with("Draft")
+
+    monkeypatch.setattr(projects_logic, "chat", fake_chat)
+    state = project_state().model_copy(
+        update={
+            "jd_text": "Test Software Developer\nValidate manufacturing test stations.",
+            "missing_ids": ["docker", "bash"],
+            "requirement_groups": RequirementGroups(required=["docker"], preferred=["bash"]),
+            "retrieved_course_ids": [uuid.uuid4() for _ in range(5)],
+            "course_a_title": "Linux Scripting for Manufacturing",
+            "course_a_covered": ["bash", "python"],
+            "course_b_title": None,
+            "course_b_covered": None,
+        }
+    )
+    await projects_logic.generate_projects(state)
+
+    assert prompts[True]["courses"] == [
+        {"title": "Linux Scripting for Manufacturing", "covers": ["Bash"]}
+    ]
+    assert prompts[True]["practice_skills"] == ["Bash"]
+    assert prompts[True]["required_missing"] == []
+    assert prompts[True]["preferred_missing"] == ["Bash"]
+    assert set(prompts[False]) == {"role_context", "resume_skills", "matched_skills"}
+    assert prompts[False]["resume_skills"] == ["Python", "FastAPI", "PostgreSQL"]
 
 
 async def test_complete_fit_generates_only_a_showcase_project(monkeypatch) -> None:  # type: ignore[no-untyped-def]

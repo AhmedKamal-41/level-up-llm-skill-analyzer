@@ -47,10 +47,25 @@ def test_zt_query_uses_job_title_and_work_instead_of_corporate_boilerplate() -> 
     assert {"software testing", "hardware systems", "network protocols"} <= role.topics
     assert role.topics.isdisjoint({"data engineering", "cloud infrastructure", "machine learning"})
     query = build_query_text(["bash"], role)
+    assert role.title == "Test Software Developer"
+    assert "Test Software Developer" not in role.duties
+    assert "manufacturing test" in role.duties
     assert role.text.startswith("Test Software Developer\n")
     assert "Bachelor" not in role.text and "ZT Systems" not in role.text
     assert "Test Software Developer" in query and "manufacturing test" in query
     assert "Bash" in query and "parent" not in query and "85,000" not in query
+
+
+def test_course_selector_gets_a_title_when_present_and_duties_without_one() -> None:
+    duties = "Build Linux diagnostics for manufacturing test stations."
+    role = extract_role_context(
+        "Job description\nJob title: Test Software Developer | ZT Systems\n" + duties
+    )
+    assert role.title == "Test Software Developer"
+    assert role.duties == duties
+    unlabeled = extract_role_context("Responsibilities\n" + duties)
+    assert unlabeled.title == ""
+    assert unlabeled.duties == duties
 
 
 def test_same_bash_gap_different_jobs_and_empty_result() -> None:
