@@ -20,6 +20,15 @@ _ACTION = re.compile(
     re.I,
 )
 _TOOL_CLAUSE = re.compile(r"(,\s*|\s+(?:using|with|via|in order to|to|in)\s+)", re.I)
+_PHASE = re.compile(r"^#{1,6}\s+(?:phase|step)\s+\d+\b", re.I)
+_DEPENDENCY_CUE = re.compile(
+    r"\b(?:use|using|with|install|configure|import|open|run|"
+    r"(?:tool|framework|library|client)\s+(?:like|such as))\s+(?:the\s+)?",
+    re.I,
+)
+_PRODUCT_CATEGORIES = {"framework", "library", "tool", "database", "cloud", "devops"}
+_EF_CORE = re.compile(r"\b(?:Entity\s*Framework\s*Core|EF\s*Core)\b", re.I)
+_EF_NAME = "Entity Framework Core"
 
 
 def mentioned_skills(text: str) -> set[str]:
@@ -29,6 +38,43 @@ def mentioned_skills(text: str) -> set[str]:
     if _KUBERNETES.search(text) or "helm" in skills:
         skills.add("kubernetes")
     return skills
+
+
+def additional_resume_tools(resume_text: str) -> list[str]:
+    # EF Core has no taxonomy entry. Handle it only in project generation, where
+    # an explicit résumé mention is required to recommend it as a dependency.
+    return [_EF_NAME] if _EF_CORE.search(resume_text) else []
+
+
+def _phase_dependencies(draft: str) -> set[str]:
+    """Recognize named products the instructions ask someone to use."""
+    dependencies: set[str] = set()
+    in_phase = False
+    for line in draft.splitlines():
+        if _HEADING.match(line):
+            in_phase = bool(_PHASE.match(line))
+        if not in_phase:
+            continue
+        if _EF_CORE.search(line):
+            dependencies.add(_EF_NAME)
+        for cue in _DEPENDENCY_CUE.finditer(line):
+            raw = line[cue.end() :]
+            reference = raw.lstrip("*`")
+            for skill_id in extract_skill_ids(reference):
+                skill = get_skill_by_id(skill_id)
+                if not skill or skill.category not in _PRODUCT_CATEGORIES:
+                    continue
+                names = (skill.canonical_name, *skill.aliases)
+                if raw.startswith("`"):
+                    names = (*names, skill.id)
+                for name in names:
+                    # In prose, "react" can be a verb. Use the product's spelling
+                    # for single words; retain aliases such as "pgAdmin 4".
+                    flags = re.I if " " in name else 0
+                    if re.match(re.escape(name) + r"(?![\w+#])", reference, flags):
+                        dependencies.add(skill_id)
+                        break
+    return dependencies
 
 
 def role_context(jd: str, missing: set[str]) -> str:
@@ -55,12 +101,20 @@ def role_context(jd: str, missing: set[str]) -> str:
 
 def violations(draft: str, missing: set[str], resume: set[str]) -> set[str]:
     rejected = mentioned_skills(draft) & missing
+    phase_tools = _phase_dependencies(draft)
+    # The dotnet SDK runs an ASP.NET Core app. Optional packages such as EF Core
+    # still need separate evidence.
+    if "asp-net-core" in resume:
+        phase_tools.discard("dotnet")
+    rejected.update(phase_tools - resume)
     stack_heading = _STACK.search(draft)
     if stack_heading:
         section = _HEADING.split(draft[stack_heading.end() :], maxsplit=1)[0]
         # A named dependency can appear after a category label ("Storage: Redis")
         # or in the description of the main technology.
         rejected.update(extract_skill_ids(section) - resume)
+        if _EF_CORE.search(section) and _EF_NAME not in resume:
+            rejected.add(_EF_NAME)
     return rejected
 
 

@@ -487,3 +487,48 @@ async def test_showcase_fallback_remains_buildable_with_no_matching_skills(
     ):
         assert heading in result.project_one_md
     assert not projects_logic.showcase.violations(result.project_one_md, {"kubernetes"}, {"python"})
+
+
+async def test_showcase_phase_tools_must_be_in_resume(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    draft = (
+        "## Order lookup\n### Tech stack\n- ASP.NET Core\n"
+        "### Phase 1 — Set up the app\n1. Run `dotnet new webapi`.\n"
+        "### Phase 2 — Look up an order\n1. Store the order using Entity Framework Core.\n"
+        "**Check:** Open the endpoint in a browser or tool like Postman to see a JSON response."
+    )
+    revised = (
+        "## Order lookup\n### Tech stack\n- ASP.NET Core\n"
+        "### Phase 1 — Set up the app\n1. Run `dotnet new webapi`.\n"
+        "### Phase 2 — Look up an order\n1. Use the screen to check the JSON response.\n"
+        "**Check:** Use the response to react to a missing order and make a note of the result."
+    )
+    prompts = []
+
+    async def fake_chat(messages, **kwargs):  # type: ignore[no-untyped-def]
+        evidence = json.loads(messages[1]["content"])
+        prompts.append(evidence)
+        return result_with(revised if "remove_from_draft" in evidence else draft)
+
+    monkeypatch.setattr(projects_logic, "chat", fake_chat)
+    state = project_state().model_copy(
+        update={
+            "resume_skill_ids": ["asp-net-core"],
+            "matched_ids": ["asp-net-core"],
+            "missing_ids": [],
+        }
+    )
+    result = await projects_logic.generate_projects(state)
+    assert result.project_one_md == revised
+    assert set(prompts[1]["remove_from_draft"]) == {"Entity Framework Core", "Postman"}
+
+    prompts.clear()
+    state = state.model_copy(
+        update={
+            "resume_skill_ids": ["asp-net-core", "postman"],
+            "resume_text": "Tested order APIs with Postman and stored orders with EF Core.",
+        }
+    )
+    result = await projects_logic.generate_projects(state)
+    assert result.project_one_md == draft
+    assert len(prompts) == 1
+    assert "Entity Framework Core" in prompts[0]["resume_skills"]
