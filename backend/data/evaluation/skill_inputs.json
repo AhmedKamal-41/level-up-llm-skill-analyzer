@@ -498,5 +498,125 @@
     "id": "br22",
     "resume": "I wrote C++ to assign orders to workstations. I used CMake for the build and Git for reviewing changes. I used examples from the shift lead to check the schedule.",
     "jd": "Build the workstation scheduler in C++ with CMake. Use Catch2 for tests and Git for reviews. Compare the proposed schedule against the shift lead's example."
+  },
+  {
+    "id": "confirm01",
+    "resume": "I maintained the Go utility that records which packages are in a release. I used goreleaser to produce archives and git to trace changes in the manifest. The release manager handled cosign; I have never used it.",
+    "jd": "Maintain a Go utility for assembling a release manifest. Create the archives with goreleaser, sign each one with cosign, and record the build inputs in git."
+  },
+  {
+    "id": "confirm02",
+    "resume": "I wrote wire-format tests for a Java billing service using Pact. The team asked me to update its Gradle build so the support team could run the tests on a sample invoice.",
+    "jd": "Write Pact checks for changes to a Java billing endpoint and include the check in Gradle. A developer should be able to reproduce the error using the invoice from a support ticket. Experience with Maven is not required."
+  },
+  {
+    "id": "confirm03",
+    "resume": "I built a ticket exchange in Elixir and Phoenix. I used PostgreSQL to store seat assignments and wrote a daily report of unsold seats.",
+    "jd": "Add a waiting list to our Elixir service in Phoenix. Use PostgreSQL for ticket ownership, Oban for retrying wait-list notifications and ExUnit for checking duplicate claims."
+  },
+  {
+    "id": "confirm04",
+    "resume": "I used Bazel to build C++ firmware examples. Another team used Meson for the same examples. I have not used Meson myself.",
+    "jd": "Maintain C++ build examples in Bazel and Meson. Write a short build log when the two configurations produce different files."
+  },
+  {
+    "id": "confirm05",
+    "resume": "I used C# to maintain a small tracking service. I wrote NUnit checks for a set of delayed orders and used dotnet-trace to capture the slow request.",
+    "jd": "Use C# and NUnit to reproduce a delayed order in the tracking service. Use dotnet-trace to capture a slow run and include the timing in the support note."
+  },
+  {
+    "id": "confirm06",
+    "resume": "I maintained Python test scripts for the dispatch service. I used Locust to replay a busy hour from a list of sample orders. I used an ordinary status sheet to summarize the run.",
+    "jd": "Build a repeatable rush-hour scenario with Python and Locust. Add the result to Grafana and use k6 to compare our second dispatch service under the same traffic."
+  },
+  {
+    "id": "confirm07",
+    "resume": "I built our daily product-return model with SQL and dbt. I compared the result with the warehouse supervisor's count before publishing a summary.",
+    "jd": "Maintain the daily return totals with SQL and dbt. Use Elementary to alert the warehouse supervisor when the numbers differ unexpectedly. The Tableau dashboard belongs to another team; Tableau experience is not required."
+  },
+  {
+    "id": "confirm08",
+    "resume": "I mapped bus delays in QGIS. I used PostGIS to look up the affected stops and sent dispatchers a list by district.",
+    "jd": "Use QGIS and PostGIS to find the stops affected by a road closure. Provide the dispatcher with a map and an ordered list of detours."
+  },
+  {
+    "id": "confirm09",
+    "resume": "I prepared weekly counts with pandas and Python. The research team used Prophet to predict demand; my role ended when I handed over the counts.",
+    "jd": "Prepare weekly counts in pandas using Python, then fit a demand forecast with Prophet. Score the forecasts with mean absolute error before the buyer places the next order."
+  },
+  {
+    "id": "confirm10",
+    "resume": "I used SQL to turn parcel scans into daily totals. I exported the summaries with DuckDB so the accounting lead could check a carrier's invoice.",
+    "jd": "Maintain parcel totals in DuckDB and SQL. Store the daily files in Parquet, and use Dagster to schedule the carrier's extracts. We do not require Spark."
+  },
+  {
+    "id": "confirm11",
+    "resume": "I used R and Shiny to display appointment availability for three clinics. A scheduler could select a clinic and see the next opening.",
+    "jd": "Use R and Shiny to show openings at each clinic. Build one chart using plotly so the scheduler can hover over a day to see its appointment count."
+  },
+  {
+    "id": "confirm12",
+    "resume": "I used Stata to compare monthly survey results. I prepared a weighting table with raking and gave the field team a note about underrepresented age groups.",
+    "jd": "Analyze monthly survey results in Stata and apply raking to balance the age groups. Include the weighting table with the monthly field note. Knowledge of SAS is optional but preferred."
+  },
+  {
+    "id": "confirm13",
+    "resume": "I replaced a paper intake slip with a phone form in React Native and TypeScript. I used Jest to verify that an empty patient number was rejected.",
+    "jd": "Maintain an intake form in React Native and TypeScript. Verify field rules in Jest and use Detox to exercise the complete check-in on a phone."
+  },
+  {
+    "id": "confirm14",
+    "resume": "I tested a benefits form with VoiceOver and fixed the field names in HTML. I used CSS to keep the focus ring visible across the form.",
+    "jd": "Fix the eligibility form in HTML and CSS and verify its labels in VoiceOver. Include a short recording of what a visitor hears. NVDA is not needed for this assignment."
+  },
+  {
+    "id": "confirm15",
+    "resume": "I wrote an Android tablet app in Kotlin for recording shelf counts. I used Retrofit to send each count to the store service.",
+    "jd": "Maintain the Android inventory tablet in Kotlin and Retrofit. Use WorkManager to retry unsent counts and DataStore to retain the selected store between visits."
+  },
+  {
+    "id": "confirm16",
+    "resume": "I wrote the customer portal in Vue and TypeScript. A separate team maintained Pinia, and I have never used it.",
+    "jd": "Maintain the portal in Vue and TypeScript. Use Pinia to keep the active account consistent across three screens and write a note for the support team."
+  },
+  {
+    "id": "confirm17",
+    "resume": "I maintained a Swift app using UIKit. I used Instruments to check a slow schedule screen on an iOS phone before release.",
+    "jd": "Use Swift, UIKit and Instruments to improve the schedule screen on iOS. Update the snapshot tests with Swift Snapshot Testing and attach a before-and-after image."
+  },
+  {
+    "id": "confirm18",
+    "resume": "I built reusable button and menu examples in Svelte and Storybook. I wrote CSS for the small-screen versions.",
+    "jd": "Maintain menu components in Svelte, CSS and Storybook. Use Chromatic to compare the open and closed menu appearance during review."
+  },
+  {
+    "id": "confirm19",
+    "resume": "I checked failed transfers on Linux and used journalctl to find the time of each failure. I used rsync to resend the affected files.",
+    "jd": "Investigate file transfers on Linux with journalctl and rsync. Maintain a logrotate rule so yesterday's service output remains available after a busy shift."
+  },
+  {
+    "id": "confirm20",
+    "resume": "I wrote Ansible playbooks for lab machines running Debian. Another group maintained Packer templates for the machines; I did not use Packer.",
+    "jd": "Maintain the Debian lab machine definitions with Ansible. Use Packer to build the base image and explain how an operator can tell which revision is running."
+  },
+  {
+    "id": "confirm21",
+    "resume": "I used Microsoft Excel and Power Query to compare purchase orders with receiving slips. When a shipment was short, I sent the buyer a list of the affected items.",
+    "jd": "Compare receiving slips with purchase orders in Power Query and Microsoft Excel. Use the actual quantities to prepare a list for the buyer. This position does not require Access."
+  },
+  {
+    "id": "confirm22",
+    "resume": "I used a logic analyzer to inspect sensor samples on an SPI bus. I saved the readings next to each failed board's serial number.",
+    "jd": "Investigate failed boards with an oscilloscope and a logic analyzer. Inspect the SPI sensor readings and check the board's UART diagnostic output before writing a return note."
+  },
+  {
+    "id": "confirm23",
+    "resume": "I used ZFS to maintain snapshots of a lab file share. I used zpool to look up which disk had dropped out and wrote a replacement note.",
+    "jd": "Maintain the ZFS file share and use zpool to diagnose disk faults. Run smartctl on a suspect disk and include the observed figures in the replacement note."
+  },
+  {
+    "id": "confirm24",
+    "resume": "I used Wireshark to compare two packet captures from the same call. I used tcpdump to collect the captures during a repeat incident.",
+    "jd": "Use tcpdump and Wireshark to collect and inspect calls from the branch office. Maintain an alert in Zabbix and explain the capture timestamps in the handover note."
   }
 ]
