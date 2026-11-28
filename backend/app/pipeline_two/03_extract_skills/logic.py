@@ -9,7 +9,7 @@ real posting and is stored (step 04) with no job_skills rows.
 
 from app.common.html import strip_html
 from app.greenhouse.client import GreenhousePosting
-from app.nlp.matcher import extract_assessable_skill_ids
+from app.nlp.evidence_context import assessed_skills
 
 from .schemas import ExtractResult
 
@@ -21,7 +21,7 @@ def job_key(posting: GreenhousePosting) -> str:
 
 def extract(postings: list[GreenhousePosting]) -> ExtractResult:
     skills_by_job = {
-        job_key(posting): sorted(extract_assessable_skill_ids(strip_html(posting.content)))
+        job_key(posting): sorted(assessed_skills(strip_html(posting.content), "jd"))
         for posting in postings
     }
     return ExtractResult(skills_by_job=skills_by_job)

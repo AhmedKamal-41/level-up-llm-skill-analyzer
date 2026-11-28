@@ -115,3 +115,17 @@ async def test_unclassified_skill_keeps_flat_fit(text: str) -> None:
     state = make_state(["python"], ["python", "docker"]).model_copy(update={"jd_text": text})
     result = await gap_step.run(state)
     assert result.fit_score == 50 and result.requirement_groups is None
+
+
+async def test_report_only_skills_count_in_fit_and_keep_explicit_priorities() -> None:
+    state = make_state(
+        ["evidence:FluxProbe"], ["evidence:FluxProbe", "evidence:TraceLens", "python"]
+    )
+    state = state.model_copy(
+        update={"jd_text": "Required: FluxProbe. Preferred: Python and TraceLens."}
+    )
+    result = await gap_step.run(state)
+    assert result.matched_ids == ["evidence:FluxProbe"]
+    assert result.missing_ids == ["python", "evidence:TraceLens"]
+    assert result.fit_score == 67
+    assert result.requirement_groups.preferred == ["evidence:TraceLens", "python"]

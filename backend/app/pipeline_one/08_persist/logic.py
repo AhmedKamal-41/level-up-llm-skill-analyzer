@@ -16,6 +16,7 @@ from app.db.engine import get_sessionmaker
 from app.db.redis import get_redis_client
 from app.guest_runs import save_guest_plan
 from app.models import Course, Plan, Run, UserSkill
+from app.nlp.skill_identity import is_evidence_skill
 from app.pipeline_one.state import PipelineState
 from app.schemas.plans import PlanDetail
 
@@ -70,6 +71,8 @@ async def _merge_extracted_skills(
         delete(UserSkill).where(UserSkill.user_id == user_id, UserSkill.source == "extracted")
     )
     for skill_id in extracted_ids:
+        if is_evidence_skill(skill_id):
+            continue  # Verified for this report; the global skills table has no such ID.
         # on_conflict_do_nothing: if the user already added this skill manually, keep
         # their manual row (the PK is (user_id, skill_id), so one row per skill).
         await session.execute(

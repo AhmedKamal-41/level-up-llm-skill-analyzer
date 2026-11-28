@@ -6,6 +6,10 @@ workflow.
 
 ---
 
+## 2026-11-28 — Expanded assessment vocabulary
+
+Added 20 concrete products, protocols, and techniques across mobile development, testing, embedded systems, operations and analytics. Added singular and plural A/B test aliases. The bare word “room” is not a global alias for the Android persistence library.
+
 ## 2026-06-09 — Phase 1 alias cleanup (overly-generic drops)
 
 Building a synthetic F1 corpus surfaced six aliases that are ordinary English

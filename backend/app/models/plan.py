@@ -4,7 +4,7 @@ A plan is a denormalized, frozen record of one completed analysis: the JD and re
 text, the matched/missing skill ids, the fit score, the two recommended courses (and
 which gap skills each covers), and the two generated project write-ups. Everything is
 copied in, so later edits to the user's skills or the taxonomy can never mutate a
-saved plan. The skill-id lists are JSONB arrays of taxonomy slugs.
+saved plan. The JSONB skill lists retain taxonomy IDs and report-local evidence labels.
 """
 
 import uuid

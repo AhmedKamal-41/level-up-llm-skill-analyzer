@@ -1,15 +1,7 @@
 # Step 03 — Extract skills
 
-**Purpose.** Convert resume text and JD text into canonical skill ids. This is the
-single skill-extraction surface, shared with Pipeline 2.
+Both pipelines recognize specific technologies and practices from affirmative text. A candidate’s past work and a job’s requirements are assessed separately. Generic role and paradigm terms such as OOP remain context for recommendations.
 
-**Inputs (from state).** `resume_text` (step 02) and `jd_text` (an input).
+For interactive analyses, SKILL_EVIDENCE_ENABLED enables a supplemental extraction call. It sends selected technical excerpts from each side to the model. A candidate addition must appear literally in its cited excerpt and pass the context checks. Unrecognized names stay local to this report and can affect the gap list. Only taxonomy mappings can establish which skills a catalog course covers. If the model is unavailable, the analysis continues with the deterministic result.
 
-**Outputs (onto state).** `resume_skill_ids` and `jd_skill_ids` — sorted lists of
-canonical ids. Normalization is implicit: the FlashText matcher returns canonical
-ids directly. Both pipelines exclude `CONTEXT_ONLY_SKILL_IDS` when assessing skills.
-For example, “full stack developer” can supply a job title and OOP can describe a
-course, while Bash and C# can count toward the fit score.
-
-**Failure modes.** None here. An empty result is not an error at this step — the
-"no technical skills found" guard lives in step 04, which compares both sets.
+The sorted resume_skill_ids and jd_skill_ids feed gap scoring in step 04. skill_evidence_status distinguishes disabled, skipped, successful, and failed supplemental calls. The read-only evaluation can compare both paths with python -m app.skill_evaluation against the packaged fictional inputs.

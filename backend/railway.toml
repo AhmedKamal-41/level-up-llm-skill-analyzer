@@ -22,5 +22,6 @@ python scripts/sync_taxonomy_to_db.py
 python -m app.catalog_import
 case "$RAILWAY_GIT_COMMIT_MESSAGE" in
   *"[check-course-fit]"*) python -m app.catalog_evaluation ;;
+  *"[check-skill-accuracy]"*) python -m app.skill_evaluation ;;
 esac'"""
 restartPolicyType = "ON_FAILURE"

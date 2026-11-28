@@ -61,7 +61,9 @@
     "priority_rank": 4,
     "aliases": [
       "ab testing",
-      "split testing"
+      "split testing",
+      "a/b test",
+      "a/b tests"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -384,6 +386,19 @@
     "bundle_expands_to": null
   },
   {
+    "id": "android-room",
+    "canonical_name": "Android Room",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [
+      "room database",
+      "room persistence library",
+      "androidx.room"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "android-studio",
     "canonical_name": "Android Studio",
     "category": "tool",
@@ -503,6 +518,17 @@
     "priority_rank": 3,
     "aliases": [
       "ant"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "apache-avro",
+    "canonical_name": "Apache Avro",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "avro"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -2672,6 +2698,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "dax",
+    "canonical_name": "DAX",
+    "category": "language",
+    "priority_rank": 1,
+    "aliases": [
+      "data analysis expressions"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "dbt",
     "canonical_name": "dbt",
     "category": "tool",
@@ -3826,6 +3863,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "ggplot2",
+    "canonical_name": "ggplot2",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "gherkin",
     "canonical_name": "Gherkin",
     "category": "language",
@@ -4754,6 +4800,18 @@
     "bundle_expands_to": null
   },
   {
+    "id": "image-classification",
+    "canonical_name": "Image Classification",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "image classifier",
+      "image classifiers"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "imagej-macro",
     "canonical_name": "ImageJ Macro",
     "category": "language",
@@ -5134,6 +5192,17 @@
       "rider ide",
       "rider tool",
       "rider environment"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "jetpack-compose",
+    "canonical_name": "Jetpack Compose",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "android jetpack compose"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -6343,6 +6412,29 @@
     "bundle_expands_to": null
   },
   {
+    "id": "microsoft-power-apps",
+    "canonical_name": "Microsoft Power Apps",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "power apps",
+      "powerapps"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "microsoft-power-automate",
+    "canonical_name": "Microsoft Power Automate",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "power automate"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "microsoft-power-bi",
     "canonical_name": "Microsoft Power BI",
     "category": "tool",
@@ -7519,6 +7611,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "onnx-runtime",
+    "canonical_name": "ONNX Runtime",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [
+      "onnxruntime"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "ooc",
     "canonical_name": "ooc",
     "category": "language",
@@ -8279,6 +8382,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "power-query",
+    "canonical_name": "Power Query",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "microsoft power query"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "powerbuilder",
     "canonical_name": "PowerBuilder",
     "category": "language",
@@ -8390,6 +8504,18 @@
     "category": "language",
     "priority_rank": 1,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "protocol-buffers",
+    "canonical_name": "Protocol Buffers",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [
+      "protobuf",
+      "protocol buffer"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -8941,6 +9067,18 @@
     "bundle_expands_to": null
   },
   {
+    "id": "regression-testing",
+    "canonical_name": "Regression Testing",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "regression test",
+      "regression tests"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "reinforcement-learning",
     "canonical_name": "Reinforcement Learning",
     "category": "technique",
@@ -9157,6 +9295,15 @@
       "r studio",
       "r-studio"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "rsync",
+    "canonical_name": "rsync",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -9802,6 +9949,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "spi",
+    "canonical_name": "SPI",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "serial peripheral interface"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "splunk",
     "canonical_name": "Splunk",
     "category": "tool",
@@ -9962,6 +10120,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "statistical-power-analysis",
+    "canonical_name": "Statistical Power Analysis",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "power analysis"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "statsmodels",
     "canonical_name": "Statsmodels",
     "category": "library",
@@ -10099,6 +10268,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "swiftui",
+    "canonical_name": "SwiftUI",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "swift ui"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "swig",
     "canonical_name": "SWIG",
     "category": "language",
@@ -10121,6 +10301,15 @@
     "canonical_name": "System Design",
     "category": "technique",
     "priority_rank": 4,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "systemd",
+    "canonical_name": "systemd",
+    "category": "tool",
+    "priority_rank": 3,
     "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -10622,6 +10811,17 @@
     "priority_rank": 1,
     "aliases": [
       "typ"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "uart",
+    "canonical_name": "UART",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "universal asynchronous receiver-transmitter"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -11441,6 +11641,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "xctest",
+    "canonical_name": "XCTest",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "xgboost",
     "canonical_name": "XGBoost",
     "category": "library",
@@ -11539,6 +11748,17 @@
     "category": "language",
     "priority_rank": 1,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "xunit",
+    "canonical_name": "xUnit",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "xunit.net"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },

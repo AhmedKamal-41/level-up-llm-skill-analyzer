@@ -13,6 +13,7 @@ from app.models import Course, Plan, Run, Skill, User, UserSkill
 from app.nlp.requirements import RequirementGroups
 from app.nlp.taxonomy import get_skill_by_id
 from app.pipeline_one.state import PipelineState
+from app.schemas.plans import PlanDetail
 
 persist_step = importlib.import_module("app.pipeline_one.08_persist")
 persist_logic = importlib.import_module("app.pipeline_one.08_persist.logic")
@@ -87,8 +88,9 @@ async def test_persist_writes_plan_and_completes_run(db_sessionmaker, monkeypatc
         user_id=user_id,
         jd_text="a job description",
         resume_text="resume text",
-        matched_ids=["python"],
-        missing_ids=["docker"],
+        resume_skill_ids=["evidence:FluxProbe"],
+        matched_ids=["python", "evidence:FluxProbe"],
+        missing_ids=["docker", "evidence:TraceLens"],
         fit_score=67,
         requirement_groups=RequirementGroups(required=["python"], preferred=["docker"]),
         course_a_id=course_id,
@@ -110,8 +112,12 @@ async def test_persist_writes_plan_and_completes_run(db_sessionmaker, monkeypatc
 
         plan = (await session.scalars(select(Plan).where(Plan.run_id == run_id))).first()
         assert plan is not None
-        assert plan.matched_skill_ids == ["python"]
-        assert plan.missing_skill_ids == ["docker"]
+        assert plan.matched_skill_ids == ["python", "evidence:FluxProbe"]
+        assert plan.missing_skill_ids == ["docker", "evidence:TraceLens"]
+        report = PlanDetail.from_plan(plan, {course_id: course})
+        assert report.matched_skills[1].display_name == "FluxProbe"
+        assert report.missing_skills[1].display_name == "TraceLens"
+        assert await _extracted_and_manual(session, user_id) == (set(), set())
         assert plan.fit_score == 67
         assert plan.requirement_groups == {"required": ["python"], "preferred": ["docker"]}
         assert plan.project_one_md == "project one"
@@ -197,9 +203,9 @@ async def test_guest_persist_writes_the_plan_to_redis_no_db_rows(monkeypatch) ->
         jd_text="jd",
         resume_text="resume",
         matched_ids=["python"],
-        missing_ids=["docker"],
+        missing_ids=["evidence:TraceLens"],
         fit_score=67,
-        requirement_groups=RequirementGroups(required=["python"], preferred=["docker"]),
+        requirement_groups=RequirementGroups(required=["python"], preferred=["evidence:TraceLens"]),
         course_a_covered=[],
         course_b_covered=[],
         project_one_md="p1",
@@ -217,6 +223,8 @@ async def test_guest_persist_writes_the_plan_to_redis_no_db_rows(monkeypatch) ->
     assert plan["score_breakdown"]["overall_percent"] == 66.7
     assert plan["score_breakdown"]["required"]["matched_skills"][0]["id"] == "python"
     assert [s["id"] for s in plan["matched_skills"]] == ["python"]
+    assert plan["missing_skills"][0]["display_name"] == "TraceLens"
+    assert plan["score_breakdown"]["preferred"]["missing_skills"] == plan["missing_skills"]
     assert plan["project_one_md"] == "p1"
 
 

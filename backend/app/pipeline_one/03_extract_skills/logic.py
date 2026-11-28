@@ -6,13 +6,13 @@ job posts are all reduced to the exact same id space. The ids are sorted so the
 state is deterministic; the sets are turned into lists to live on the state.
 """
 
-from app.nlp.matcher import extract_assessable_skill_ids
+from app.nlp.evidence_context import assessed_skills
 
 from .schemas import ExtractSkillsResult
 
 
 def extract_skills(resume_text: str, jd_text: str) -> ExtractSkillsResult:
     return ExtractSkillsResult(
-        resume_skill_ids=sorted(extract_assessable_skill_ids(resume_text)),
-        jd_skill_ids=sorted(extract_assessable_skill_ids(jd_text)),
+        resume_skill_ids=sorted(assessed_skills(resume_text, "resume")),
+        jd_skill_ids=sorted(assessed_skills(jd_text, "jd")),
     )

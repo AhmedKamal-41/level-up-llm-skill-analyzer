@@ -8,6 +8,7 @@ fit. Other postings use overall JD skill coverage.
 
 from app.common.errors import PipelineStepError
 from app.nlp.requirements import classify_requirements
+from app.nlp.skill_identity import is_evidence_skill
 from app.nlp.taxonomy import get_priority_rank
 
 from .schemas import GapResult
@@ -28,7 +29,11 @@ def analyze_gap(resume_skill_ids: list[str], jd_skill_ids: list[str], jd_text: s
 
     matched = resume & jd
     missing = jd - resume
-    missing_sorted = sorted(missing, key=lambda skill_id: (get_priority_rank(skill_id), skill_id))
+    # Report-only skills have no catalog priority. Keep them after ranked skills.
+    missing_sorted = sorted(
+        missing,
+        key=lambda key: (float("inf") if is_evidence_skill(key) else get_priority_rank(key), key),
+    )
     groups = classify_requirements(jd_text, jd)
     score = groups.overall(matched) if groups else 100 * len(matched) / len(jd)
     return GapResult(
