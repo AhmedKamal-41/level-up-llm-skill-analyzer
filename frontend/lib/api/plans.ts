@@ -35,6 +35,7 @@ export type PlanCourseRef = {
   description: string | null;
   url: string;
   skills_covered: SkillRef[];
+  role_topics?: string[];
   duration_hours?: number | null;
   level?: string | null;
   access_type?: "free" | "free_audit" | "paid" | null;

@@ -6,6 +6,7 @@ from pydantic import BaseModel
 
 
 class SelectResult(BaseModel):
+    course_role_topics: dict[str, list[str]]
     course_a_id: uuid.UUID | None
     course_b_id: uuid.UUID | None
     course_a_title: str | None

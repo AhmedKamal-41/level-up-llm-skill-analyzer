@@ -1,14 +1,5 @@
 # Step 05 — Retrieve courses
 
-**Purpose.** Find the courses most relevant to the candidate's skill gap (RAG).
+The search embeds the missing skills along with the role title and work described in the posting. It drops compensation, employer background and other administrative sections. If the posting supplies no useful role context, the query uses the skill names.
 
-**Inputs (from state).** `missing_ids` — the priority-sorted missing skills from
-step 04.
-
-**Outputs (onto state).** `retrieved_course_ids` — up to 50 candidate course ids.
-A query string is built from the missing skills' display names, embedded with
-`text-embedding-3-small`, and matched by `pgvector` cosine over the HNSW index. All
-of that lives in `app/rag/retriever.py`; this step just calls it and keeps the ids.
-
-**Failure modes.** OpenAI embedding error → retried with backoff, then the run
-fails. Fewer than 2 usable candidates is handled downstream in step 06.
+The top candidates must have a vector and at least one verified mapping to a missing skill. The query first takes approximate nearest neighbors using the pgvector cosine index. If too few of those teach a gap, it also searches the exact eligible embeddings so a rare skill can still produce a course. Up to 128 eligible results pass to step 06 for role-aware reranking. A focused troubleshooting course can therefore outrank dozens of general courses teaching the same language. The pipeline makes one query embedding.

@@ -16,5 +16,11 @@ startCommand = "uvicorn app.main:app --host 0.0.0.0 --port 8080"
 healthcheckPath = "/healthz"
 healthcheckTimeout = 30
 # Saved reports reference the skill taxonomy. Unchanged course text reuses its vector.
-preDeployCommand = "sh -c 'alembic upgrade head && python scripts/sync_taxonomy_to_db.py && python -m app.catalog_import'"
+preDeployCommand = """sh -c 'set -e
+alembic upgrade head
+python scripts/sync_taxonomy_to_db.py
+python -m app.catalog_import
+case "$RAILWAY_GIT_COMMIT_MESSAGE" in
+  *"[check-course-fit]"*) python -m app.catalog_evaluation ;;
+esac'"""
 restartPolicyType = "ON_FAILURE"

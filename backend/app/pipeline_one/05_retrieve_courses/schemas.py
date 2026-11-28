@@ -6,4 +6,4 @@ from pydantic import BaseModel
 
 
 class RetrieveResult(BaseModel):
-    retrieved_course_ids: list[uuid.UUID]  # cosine-nearest candidates, up to 50
+    retrieved_course_ids: list[uuid.UUID]  # bounded semantic candidates for role-aware reranking

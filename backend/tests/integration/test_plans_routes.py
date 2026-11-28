@@ -163,10 +163,24 @@ async def test_get_plan_returns_full_detail_with_skill_objects_and_course(
     assert course["provider"] == "plans-test"
     assert course["duration_hours"] == 3.0 and course["level"] == "intermediate"
     assert course["access_type"] == "free_audit"
+    assert course["role_topics"] == []  # legacy saved report did not record role evidence
     assert body["score_breakdown"] is None and body["fit_score"] == 50
     assert {s["id"] for s in course["skills_covered"]} == {"docker", "rag"}
     # Projects are Markdown.
     assert body["project_one_md"].startswith("# Project One")
+
+
+async def test_saved_role_evidence_is_an_immutable_snapshot(sessionmaker_, fake_redis) -> None:  # type: ignore[no-untyped-def]
+    async with sessionmaker_() as session:
+        user = await make_user(session, "role-evidence")
+        plan = await make_plan(session, user, with_course=True)
+        plan.course_role_topics = {str(plan.course_a_id): ["machine learning"]}
+        await session.commit()
+
+    async with await signed_in_client(sessionmaker_, fake_redis, user) as client:
+        response = await client.get(f"/plans/{plan.id}")
+    assert response.status_code == 200
+    assert response.json()["courses"][0]["role_topics"] == ["machine learning"]
 
 
 async def test_get_plan_is_scoped_to_owner(sessionmaker_, fake_redis) -> None:  # type: ignore[no-untyped-def]
