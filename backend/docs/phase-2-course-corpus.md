@@ -5,14 +5,21 @@
 The Railway web release migrates Postgres, syncs the taxonomy used by signed-in
 reports, and imports the verified provider manifests from `data/catalog/`. Each
 record includes its source, verification date and the taxonomy skills it teaches.
-Update a provider manifest to add or refresh courses. The importer preserves
-course IDs referenced by saved plans and regenerates embeddings only when needed.
+Update a provider manifest to add or refresh courses. Each batch commits the course
+row, skill mappings and vector together. An interrupted import resumes from its
+committed batches. Course IDs referenced by saved plans are preserved, and
+unchanged embedding inputs reuse the existing vector.
 
 From `backend/`, run `python -m app.catalog_import --validate-only` to validate
 the manifests offline. With the configured database and OpenAI key, run
 `python -m app.catalog_import --verify-only --search docker kubernetes` for a
-read-only database check and a live nearest-neighbor query. The remaining sections
-describe the initial DeepLearning.AI-only corpus and its offline tooling.
+read-only database check and a live nearest-neighbor query. To compare actual
+recommendations across jobs with the same missing skill, run
+`python -m app.catalog_evaluation`. It uses the production extraction, vector
+retrieval and selection stages with fictional inputs. A merge commit with
+`[check-course-fit]` in its message runs this evaluation during the Railway web
+deployment. The remaining sections describe the initial DeepLearning.AI-only corpus
+and its offline tooling.
 
 What Phase 2 added: a queryable course corpus and the retrieval/ranking that turns a
 skill gap into two recommended courses.

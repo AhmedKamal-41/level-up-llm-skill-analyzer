@@ -55,6 +55,7 @@ class PipelineState(BaseModel):
     retrieved_course_ids: list[uuid.UUID] | None = None
     course_a_id: uuid.UUID | None = None
     course_b_id: uuid.UUID | None = None
+    course_role_topics: dict[str, list[str]] | None = None
     course_a_title: str | None = None
     course_b_title: str | None = None
     course_a_covered: list[str] | None = None

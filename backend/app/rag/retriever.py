@@ -11,12 +11,13 @@ import uuid
 from dataclasses import dataclass
 from decimal import Decimal
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.llm.embeddings import embed_text
 from app.models import Course, CourseEmbedding, CourseSkill
 from app.nlp.taxonomy import get_skill_by_id
+from app.rag.role_context import RoleContext
 
 TOP_K = 50
 
@@ -30,9 +31,11 @@ class CandidateCourse:
     duration_hours: Decimal | None
     skill_ids: frozenset[str]
     access_type: str | None = None
+    description: str | None = None
+    retrieval_rank: int = 0
 
 
-def build_query_text(missing_skill_ids: list[str]) -> str:
+def build_query_text(missing_skill_ids: list[str], role: RoleContext | None = None) -> str:
     """The retrieval query: the missing skills' display names, comma-joined.
 
     Display names (canonical_name) read more like course text than slugs do; an id
@@ -42,30 +45,54 @@ def build_query_text(missing_skill_ids: list[str]) -> str:
     for skill_id in missing_skill_ids:
         skill = get_skill_by_id(skill_id)
         names.append(skill.canonical_name if skill else skill_id)
-    return ", ".join(names)
+    skills = ", ".join(names)
+    if not role or not role.text:
+        return skills
+    return f"Skills to learn: {skills}\nTarget work:\n{role.text}"
 
 
 async def retrieve_candidates(
-    session: AsyncSession, missing_skill_ids: list[str], top_k: int = TOP_K
+    session: AsyncSession,
+    missing_skill_ids: list[str],
+    top_k: int = TOP_K,
+    *,
+    role: RoleContext | None = None,
 ) -> list[CandidateCourse]:
     """The cosine-nearest courses to the gap, each carrying its mapped skill set."""
-    if not missing_skill_ids:
+    if not missing_skill_ids or top_k < 1:
         return []
 
-    query_vector = await embed_text(build_query_text(missing_skill_ids))
-    # Exclude unrelated courses before the top-K cutoff. Otherwise a common skill can
-    # hide the only tagged course for a rarer gap behind fifty unrelated vectors.
+    query_vector = await embed_text(build_query_text(missing_skill_ids, role))
+    # pgvector defaults to 40 HNSW candidates even for a larger LIMIT. Request
+    # the actual shortlist locally for this transaction; pooled connections reset it.
+    shortlist = min(1000, max(40, top_k * 4))
+    await session.execute(select(func.set_config("hnsw.ef_search", str(shortlist), True)))
     eligible_ids = select(CourseSkill.course_id).where(CourseSkill.skill_id.in_(missing_skill_ids))
-    eligible = (
-        select(CourseEmbedding.course_id, CourseEmbedding.embedding)
-        .where(CourseEmbedding.course_id.in_(eligible_ids))
-        .cte("eligible_embeddings")
+    distance = CourseEmbedding.embedding.cosine_distance(query_vector)
+    # The ANN branch orders directly by the indexed operator. The exact branch
+    # preserves recall on niche skills; its tag lookup uses idx_course_skills_skill.
+    nearest = (
+        select(CourseEmbedding.course_id)
+        # Few mappings: score the small filtered set directly through the fallback
+        # branch, without doing a nearest-neighbor search across the whole catalog.
+        .where(eligible_ids.offset(shortlist - 1).exists())
+        .order_by(distance)
+        .limit(shortlist)
+        .cte("semantic_neighbors")
         .prefix_with("MATERIALIZED")
     )
-    distance = eligible.c.embedding.cosine_distance(query_vector)
+    nearest_tagged = select(nearest.c.course_id).where(nearest.c.course_id.in_(eligible_ids))
+    # If the index fills our candidate window, the correlated fallback is skipped.
+    # Otherwise rank the exact filtered set to fill the shortfall.
+    enough_neighbors = select(nearest_tagged.subquery().c.course_id).offset(top_k - 1).exists()
+    extra = select(CourseEmbedding.course_id).where(
+        ~enough_neighbors, CourseEmbedding.course_id.in_(eligible_ids)
+    )
+    pool = nearest_tagged.union(extra).subquery()
     statement = (
         select(Course)
-        .join(eligible, eligible.c.course_id == Course.id)
+        .join(CourseEmbedding, CourseEmbedding.course_id == Course.id)
+        .where(Course.id.in_(select(pool.c.course_id)))
         .order_by(distance, Course.id)
         .limit(top_k)
     )
@@ -103,9 +130,11 @@ def _build_candidates(
             url=course.url,
             duration_hours=course.duration_hours,
             access_type=course.access_type,
+            description=course.description,
+            retrieval_rank=position,
             skill_ids=skills_by_course.get(course.id, frozenset()),
         )
-        for course in courses
+        for position, course in enumerate(courses)
     ]
 
 

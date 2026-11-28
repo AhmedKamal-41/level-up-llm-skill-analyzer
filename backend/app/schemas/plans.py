@@ -17,7 +17,7 @@ change (extract company/title, persist the filename), tracked as a follow-up.
 
 import uuid
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.models import Course, Plan
 from app.nlp.requirements import RequirementGroups
@@ -69,6 +69,7 @@ class PlanCourseRef(BaseModel):
     duration_hours: float | None = None
     level: str | None = None
     access_type: str | None = None
+    role_topics: list[str] = Field(default_factory=list)
 
 
 class PlanSummary(BaseModel):
@@ -120,6 +121,7 @@ class PlanDetail(BaseModel):
             course_a_id=plan.course_a_id,
             course_b_id=plan.course_b_id,
             course_a_covered=plan.course_a_covered,
+            course_role_topics=plan.course_role_topics,
             course_b_covered=plan.course_b_covered,
             project_one_md=plan.project_one_md,
             project_two_md=plan.project_two_md,
@@ -144,6 +146,7 @@ class PlanDetail(BaseModel):
         project_two_md: str,
         courses_by_id: dict[uuid.UUID, Course],
         requirement_groups: dict[str, list[str]] | None = None,
+        course_role_topics: dict[str, list[str]] | None = None,
     ) -> "PlanDetail":
         """Build from raw fields — used by from_plan (a Plan row) and by the guest
         path (which has no Plan row, just the pipeline state)."""
@@ -170,6 +173,7 @@ class PlanDetail(BaseModel):
                     ),
                     level=course.level,
                     access_type=course.access_type,
+                    role_topics=(course_role_topics or {}).get(str(course.id), []),
                 )
             )
 

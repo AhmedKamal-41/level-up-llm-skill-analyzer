@@ -71,6 +71,12 @@ export default function CourseCard({ course, breakdown }: CourseCardProps) {
         <div className="mt-5 border-t border-border pt-4">
           <h4 className="text-sm font-semibold">Why this course</h4>
           <p className="mt-1 text-sm leading-relaxed text-text-muted">{reason}</p>
+          {!!course.role_topics?.length && (
+            <dl className="mt-2 flex flex-wrap items-baseline gap-x-2 text-sm">
+              <dt className="font-medium">Relevant job topics</dt>
+              <dd className="text-text-muted">{course.role_topics.join(" · ")}</dd>
+            </dl>
+          )}
           <ul className="mt-3 flex flex-wrap gap-2" aria-label="Missing skills taught">
             {course.skills_covered.map((skill) => (
               <li key={skill.id}>
