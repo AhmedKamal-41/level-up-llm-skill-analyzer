@@ -12,6 +12,10 @@ image is `Dockerfile`. The steps below (provisioning, secrets, DNS) are **human 
 
 ---
 
+## Automatic releases
+
+Configure the frontend, web, and worker to deploy from the `production` branch. The [GitHub Actions workflow](../../.github/workflows/ci.yml) fast-forwards this branch after both the backend and frontend checks pass on `main`. Each Railway service builds the same tested commit. Apply fixes through a pull request to `main`.
+
 ## 1. Environment-variable contract
 
 Set these on **both** services (Railway → service → Variables). Reference them from the

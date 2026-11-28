@@ -1,0 +1,132 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend checks and tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: skillbridge
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: skillbridge_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U skillbridge -d skillbridge_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+asyncpg://skillbridge:ci-only@127.0.0.1:5432/skillbridge_test
+      REDIS_URL: redis://127.0.0.1:6379/0
+      OPENAI_API_KEY: ci-placeholder
+      OPENAI_BASE_URL: http://127.0.0.1:1/v1
+      R2_ACCOUNT_ID: ci-placeholder
+      R2_ACCESS_KEY_ID: ci-placeholder
+      R2_SECRET_ACCESS_KEY: ci-placeholder
+      R2_BUCKET: skillbridge-test
+      GOOGLE_CLIENT_ID: ci-placeholder
+      GOOGLE_CLIENT_SECRET: ci-placeholder
+      SESSION_SECRET: ci-only-session-signing-key-for-local-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libmagic1t64 poppler-utils tesseract-ocr tesseract-ocr-eng
+          uv sync --locked
+      - name: Lint, format, and type-check
+        run: |
+          uv run --locked ruff check .
+          uv run --locked ruff format --check .
+          uv run --locked mypy app/
+      - name: Migrate PostgreSQL and seed the test taxonomy
+        run: |
+          uv run --locked alembic upgrade head
+          uv run --locked python scripts/sync_taxonomy_to_db.py
+      - name: Run backend tests with PostgreSQL, pgvector, and Redis
+        run: |
+          uv run --locked pytest -ra --junitxml="$RUNNER_TEMP/backend-tests.xml"
+          python - "$RUNNER_TEMP/backend-tests.xml" <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+
+          for case in ET.parse(sys.argv[1]).iter('testcase'):
+              if (skipped := case.find('skipped')) is not None:
+                  sys.exit(f"Unexpected skip: {case.get('classname')}::{case.get('name')}: {skipped.get('message')}")
+          PY
+
+  frontend:
+    name: Frontend build and guest browser test
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      API_PROXY_TARGET: http://127.0.0.1:8000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:e2e
+      - name: Upload browser trace on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-browser-trace
+          path: frontend/test-results/
+          if-no-files-found: ignore
+
+  release:
+    name: Promote tested commit to production
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [backend, frontend]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: skillbridge-production-promotion
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fast-forward the branch watched by Railway
+        run: |
+          main_head=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [ "$GITHUB_SHA" != "$main_head" ]; then
+            echo 'A newer commit is on main. Its successful checks will promote it.'
+            exit 0
+          fi
+          git push origin "$GITHUB_SHA:refs/heads/production"

@@ -30,9 +30,12 @@ async def list_jobs(
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> list[JobMatch]:
-    user_skill_ids = set(
-        (await db.scalars(select(UserSkill.skill_id).where(UserSkill.user_id == user.id))).all()
-    ) - CONTEXT_ONLY_SKILL_IDS
+    user_skill_ids = (
+        set(
+            (await db.scalars(select(UserSkill.skill_id).where(UserSkill.user_id == user.id))).all()
+        )
+        - CONTEXT_ONLY_SKILL_IDS
+    )
 
     # §9 ranking: overlap = job_skills whose skill_id the user has, most overlap first,
     # ties broken by freshest posting. LEFT JOIN so a skill-less posting still ranks (0).

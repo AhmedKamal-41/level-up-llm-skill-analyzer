@@ -13,6 +13,7 @@ per user by skill overlap.
 Next.js 14 frontend · FastAPI backend · Arq worker on Redis · PostgreSQL with pgvector · OpenAI
 embeddings, `gpt-4o-mini`, and `gpt-4o` · S3-compatible object storage.
 
+[![CI](https://github.com/AhmedKamal-41/level-up-llm-skill-analyzer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AhmedKamal-41/level-up-llm-skill-analyzer/actions/workflows/ci.yml)
 ![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
@@ -498,34 +499,22 @@ fixture pair and asserts micro-averaged F1 above 0.90. Only the human-labeled to
 count toward the gate; the synthetic set is excluded, and the test skips cleanly if no labeled
 fixtures are present.
 
-**Frontend checks.** The frontend has no automated test suite. It is validated by ESLint
-(`next lint`, using `eslint-config-next`) and by TypeScript, which `next build` type-checks as part
-of the production build.
+**Frontend checks.** The frontend runs ESLint, TypeScript, and a production Next.js build. A Chromium test opens the built app, enters as a guest, reloads the page, and checks that adding and removing a résumé updates the submit button. It uses local session responses for repeatable results.
 
-Reproduce the checks:
+**Continuous integration.** On pull requests and pushes to `main`, GitHub Actions runs the backend and frontend jobs in parallel. The backend uses PostgreSQL 16 with pgvector and Redis 7, applies the database migrations, and seeds the skills taxonomy. Ruff checks formatting and linting, mypy checks types, and pytest exercises the application. An unexpected test skip fails the job. [CI workflow](.github/workflows/ci.yml)
+
+The course retrieval tests use a small catalog with known vectors and a fixed query embedding to exercise pgvector and course selection. From `backend/`, run `uv run --locked pytest` for the full suite with a migrated local database and Redis. To test the configured OpenAI service against a seeded course catalog, run `uv run --locked pytest tests/integration/test_rag_e2e.py --live-rag`.
+
+To reproduce the frontend checks from `frontend/`, use Node.js 24 and run the following commands.
 
 ```sh
-cd backend
-uv run ruff check .              # lint
-uv run ruff format --check .     # formatting
-uv run mypy app/                 # strict type-check of the app package
-uv run pytest                    # unit + integration tests (Postgres needed for integration)
-
-cd ../frontend
-npm run lint                     # ESLint
-npm run build                    # production build, including type-checking
+npm ci
+npm run lint
+npm run typecheck
+API_PROXY_TARGET=http://127.0.0.1:8000 npm run build
+npx playwright install --with-deps --only-shell chromium
+npm run test:e2e
 ```
-
-**Continuous integration.** The workflow at
-[`backend/.github/workflows/ci.yml`](backend/.github/workflows/ci.yml) runs exactly those backend
-steps — install with uv, Ruff lint, Ruff format check, mypy, pytest — on pushes to `main` and on
-pull requests. As the file's own header notes, GitHub Actions only executes workflows found in the
-*repository root* `.github/workflows/`, so this file does not run automatically from its current
-location. Moving it is tracked in [Future improvements](#future-improvements); no CI badge is shown
-here because none would be truthful yet.
-
-Test counts and coverage percentages are deliberately not published in this README, because they
-have not been produced from a verified run against this checkout.
 
 ## API reference
 
@@ -698,7 +687,7 @@ defaults for everything except the credentials you must supply yourself. Never c
 
 ## Deployment
 
-The live application is served at **[skillbridge.cv](https://skillbridge.cv/)**.
+The live application is served at **[skillbridge.cv](https://skillbridge.cv/)**. After both CI jobs pass on the current `main` commit, the release job fast-forwards `production` to that exact commit. The Railway frontend, API, and worker follow `production`. A failed check leaves the currently deployed revision in place.
 
 The repository's deployment configuration targets Railway for the backend, with the frontend
 deployed separately as a Next.js application on a different origin. The authoritative runbook —
@@ -792,10 +781,6 @@ level-up-llm-skill-analyzer/
 - **Fit scoring treats every job-description skill equally.** `fit_score` is the plain share of the
   posting's skills the résumé covers; there is no required-versus-preferred weighting in the backend.
   Priority weighting applies only to course ranking and to the display order of missing skills.
-- **CI does not run automatically.** The workflow file lives under `backend/.github/workflows/`, and
-  GitHub Actions only executes workflows in the repository root.
-- **The frontend has no automated tests.** Coverage there is limited to ESLint and the type-check
-  performed by `next build`.
 - **The dashboard resolves skill names from a static frontend list.** `lib/mock-data/skills.ts`
   contains a small subset of the taxonomy, so a dashboard chip for a skill outside that subset
   displays the raw slug. The plans and jobs endpoints are unaffected — they return display names
@@ -812,9 +797,6 @@ level-up-llm-skill-analyzer/
 
 ## Future improvements
 
-- Move the CI workflow to the repository root so lint, type-check, and tests run on every push and
-  pull request, and publish a status badge once it does.
-- Add a frontend test suite (component and end-to-end) alongside the existing lint and type-check.
 - Serve the taxonomy from the API so the frontend stops relying on a static skill list for display
   names.
 - Extend coverage of rare skills in the course catalog.
