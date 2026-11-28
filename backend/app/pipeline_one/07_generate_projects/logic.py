@@ -51,7 +51,8 @@ NO_GAPS_MD = (
 )
 
 
-async def generate_projects(state: PipelineState) -> GenerateResult:
+async def generate_projects(state: PipelineState, *, record_ledger: bool = True) -> GenerateResult:
+    """Generate the projects. Read-only synthetic evaluations omit the run ledger."""
     assert state.resume_skill_ids is not None and state.missing_ids is not None
     missing = set(state.missing_ids)
     groups = state.requirement_groups
@@ -90,9 +91,10 @@ async def generate_projects(state: PipelineState) -> GenerateResult:
         },
         ensure_ascii=False,
     )
-    requests = [_showcase(state, showcase_evidence, missing)]
+    ledger_run_id = state.run_id if record_ledger else None
+    requests = [_showcase(state, showcase_evidence, missing, ledger_run_id)]
     if missing:
-        requests.append(_generate("project_skillbridge.j2", learning_context, state.run_id))
+        requests.append(_generate("project_skillbridge.j2", learning_context, ledger_run_id))
     outcomes = await asyncio.gather(*requests, return_exceptions=True)
     first = _project_text(outcomes[0])
     second = _project_text(outcomes[1]) if missing else NO_GAPS_MD
@@ -104,12 +106,15 @@ async def generate_projects(state: PipelineState) -> GenerateResult:
 
 
 async def _showcase(
-    state: PipelineState, evidence: dict[str, list[str] | str], missing: set[str]
+    state: PipelineState,
+    evidence: dict[str, list[str] | str],
+    missing: set[str],
+    ledger_run_id: uuid.UUID | None,
 ) -> str:
     resume_ids = state.resume_skill_ids or []
     resume = set(resume_ids)
     template = "project_fast_apply.j2"
-    first = await _generate(template, json.dumps(evidence, ensure_ascii=False), state.run_id)
+    first = await _generate(template, json.dumps(evidence, ensure_ascii=False), ledger_run_id)
     rejected = showcase.violations(first, missing, resume)
     if not rejected:
         return first
@@ -117,7 +122,7 @@ async def _showcase(
     # feedback without replaying the contaminated draft or the course suggestions.
     feedback = {**evidence, "remove_from_draft": _display_names(sorted(rejected))}
     try:
-        retry = await _generate(template, json.dumps(feedback, ensure_ascii=False), state.run_id)
+        retry = await _generate(template, json.dumps(feedback, ensure_ascii=False), ledger_run_id)
     except Exception:
         retry = ""
     if retry.strip() and not showcase.violations(retry, missing, resume):
@@ -125,7 +130,7 @@ async def _showcase(
     return showcase.fallback(resume_ids, state.matched_ids or [], missing)
 
 
-async def _generate(template: str, context: str, run_id: uuid.UUID) -> str:
+async def _generate(template: str, context: str, run_id: uuid.UUID | None) -> str:
     messages: list[ChatCompletionMessageParam] = [
         {"role": "system", "content": _env.get_template(template).render()},
         {"role": "user", "content": context},

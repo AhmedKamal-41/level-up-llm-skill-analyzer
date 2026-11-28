@@ -284,7 +284,7 @@ flowchart TD
 ```
 
 The embedding model is `text-embedding-3-small` for both courses and live queries. Candidates
-need a mapping to a missing skill. Fewer than five eligible courses produces a shorter list.
+need a mapping to a missing skill. If fewer than five courses qualify, GPT sees the shorter list.
 The showcase project gets the candidate’s existing skills and role context separately.
 
 ## Job matching pipeline
@@ -800,7 +800,7 @@ level-up-llm-skill-analyzer/
 - **Job coverage is narrow by construction.** Only 25 allowlisted Greenhouse boards are polled, only
   US and Canada postings are stored, and only the last 21 days are retained.
 - **Course recommendations are limited to the retrieved five.** A specialist course outside
-  that shortlist cannot be selected, even if it would be a useful match for a particular duty.
+  that shortlist can still be relevant. The report lists missing skills that the selected courses leave uncovered.
 - **Analysis latency is dominated by generation.** The two `gpt-4o` calls in step 07 are the slowest
   part of a run, which is why the UI polls a staged progress view rather than blocking on a response.
 - **Embeddings are built once.** There is no refresh job; the release importer generates vectors for new or changed course text.

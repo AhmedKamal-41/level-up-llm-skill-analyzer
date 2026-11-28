@@ -11,6 +11,7 @@ import uuid
 
 import pytest
 
+from app.catalog_project_evaluation import evaluate_manufacturing_projects
 from app.common.errors import PipelineStepError
 from app.llm.client import ChatResult
 from app.nlp.requirements import RequirementGroups
@@ -58,6 +59,7 @@ async def test_renders_prompts_with_evidence_for_both_projects(monkeypatch) -> N
         seen.append(messages)
         assert model == "gpt-4o"
         assert max_tokens == projects_logic.MAX_OUTPUT_TOKENS
+        assert run_id == state.run_id
         return result_with("skillbridge" if is_skillbridge_prompt(messages) else "fast-apply")
 
     monkeypatch.setattr(projects_logic, "chat", fake_chat)
@@ -137,6 +139,54 @@ async def test_learning_targets_only_gaps_taught_by_the_final_choice(monkeypatch
     assert prompts[True]["preferred_missing"] == ["Bash"]
     assert set(prompts[False]) == {"role_context", "resume_skills", "matched_skills"}
     assert prompts[False]["resume_skills"] == ["Python", "FastAPI", "PostgreSQL"]
+
+
+@pytest.mark.parametrize(
+    ("exercise", "passed"),
+    [
+        ("Use Bash to run a batch of board tests.", True),
+        ("Use the provided tool to run board tests.", False),
+        ("Use Bash to run board tests after reading Unselected Course.", False),
+    ],
+)
+async def test_read_only_project_check(monkeypatch, exercise, passed) -> None:  # type: ignore[no-untyped-def]
+    course = "Bash & Hardware Diagnostics"
+    cited_title = "Another course" if "Unselected" in exercise else course
+    state = project_state().model_copy(
+        update={
+            "missing_ids": ["bash"],
+            "course_a_title": course,
+            "course_a_covered": ["bash"],
+            "course_b_title": None,
+            "course_b_covered": None,
+        }
+    )
+    run_ids = []
+
+    async def fake_chat(messages, **kwargs):  # type: ignore[no-untyped-def]
+        run_ids.append(kwargs["run_id"])
+        if is_skillbridge_prompt(messages):
+            assert json.loads(messages[1]["content"])["courses"] == [
+                {"title": course, "covers": ["Bash"]}
+            ]
+            project = f"## Station script\nStudy **{cited_title}**. {exercise}"
+        else:
+            project = "## Board checker\nUse Python to check the board readings."
+        return result_with(
+            project + "\n### Phase 1\nRecord the fixture inputs for a known good board.\n"
+            "### Phase 2\nAdd a failing record and compare its output to the baseline.\n"
+            "### Phase 3\nRun the two records together and verify the expected pass and failure."
+        )
+
+    monkeypatch.setattr(projects_logic, "chat", fake_chat)
+    report = await evaluate_manufacturing_projects(state)
+    assert run_ids == [None, None]
+    assert report == {
+        "showcase_title": "Board checker",
+        "learning_title": "Station script",
+        "cited_course": course if cited_title == course else None,
+        "passed": passed,
+    }
 
 
 async def test_complete_fit_generates_only_a_showcase_project(monkeypatch) -> None:  # type: ignore[no-untyped-def]

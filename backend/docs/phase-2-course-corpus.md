@@ -16,7 +16,9 @@ the manifests offline. With the configured database and OpenAI key, run
 read-only database check and a live nearest-neighbor query. To compare actual
 recommendations across jobs with the same missing skill, run
 `python -m app.catalog_evaluation`. It uses the production extraction, vector
-retrieval and selection stages with fictional inputs. A merge commit with
+retrieval and selection stages with fictional inputs. Each case uses the same query vector for
+the production search and a separate exact SQL sort. One manufacturing case also checks that the
+showcase uses existing skills and the learning project cites a selected course for its gap. A merge commit with
 `[check-course-fit]` in its message runs this evaluation during the Railway web
 deployment. The selector reads up to five courses in exact cosine order, their verified gaps, and the target
 job title and duties. It returns up to two selections with supporting evidence.

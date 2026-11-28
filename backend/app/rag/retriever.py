@@ -54,12 +54,14 @@ async def retrieve_course_ids(
     top_k: int,
     *,
     role: RoleContext | None = None,
+    query_vector: list[float] | None = None,
 ) -> list[uuid.UUID]:
     """Return the exact nearest distinct courses that teach a missing skill."""
     if not missing_skill_ids or top_k < 1:
         return []
 
-    query_vector = await embed_text(build_query_text(missing_skill_ids, role))
+    if query_vector is None:
+        query_vector = await embed_text(build_query_text(missing_skill_ids, role))
     eligible_ids = select(CourseSkill.course_id).where(CourseSkill.skill_id.in_(missing_skill_ids))
     distance = CourseEmbedding.embedding.cosine_distance(query_vector)
     # Materialize only IDs and distances before sorting. This keeps PostgreSQL
