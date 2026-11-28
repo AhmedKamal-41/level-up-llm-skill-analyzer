@@ -122,6 +122,8 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Fast-forward the branch watched by Railway
         run: |
           main_head=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
