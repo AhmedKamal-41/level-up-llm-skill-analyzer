@@ -531,7 +531,24 @@ async def test_showcase_phase_tools_must_be_in_resume(monkeypatch) -> None:  # t
     result = await projects_logic.generate_projects(state)
     assert result.project_one_md == draft
     assert len(prompts) == 1
-    assert "Entity Framework Core" in prompts[0]["resume_skills"]
+    assert prompts[0]["resume_skills"].count("Entity Framework Core") == 1
+
+    prompts.clear()
+    state = state.model_copy(update={"resume_text": "I have never used EF Core."})
+    assert (await projects_logic.generate_projects(state)).project_one_md == revised
+    assert "Entity Framework Core" not in prompts[0]["resume_skills"]
+    assert prompts[1]["remove_from_draft"] == ["Entity Framework Core"]
+
+    prompts.clear()
+    state = state.model_copy(
+        update={
+            "resume_skill_ids": ["asp-net-core", "postman", "entity-framework-core"],
+            "resume_text": None,
+        }
+    )
+    assert (await projects_logic.generate_projects(state)).project_one_md == draft
+    assert len(prompts) == 1
+    assert prompts[0]["resume_skills"].count("Entity Framework Core") == 1
 
 
 def test_missing_report_skill_is_excluded_from_showcase_and_named_in_learning_context() -> None:

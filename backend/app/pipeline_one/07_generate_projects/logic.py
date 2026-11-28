@@ -77,10 +77,9 @@ async def generate_projects(state: PipelineState, *, record_ledger: bool = True)
             course_gaps.update(covered_gaps)
     # Without a suitable course, the learning project uses self-directed practice.
     practice = course_gaps or missing
-    resume_names = _display_names(state.resume_skill_ids)
-    extra_tools = showcase.additional_resume_tools(state.resume_text or "")
+    resume_ids = showcase.resume_tools(state.resume_skill_ids, state.resume_text or "")
     strengths = {
-        "resume_skills": list(dict.fromkeys([*resume_names, *extra_tools])),
+        "resume_skills": list(dict.fromkeys(_display_names(resume_ids))),
         "matched_skills": _display_names(state.matched_ids or []),
     }
     role = extract_role_context(state.jd_text)
@@ -102,7 +101,7 @@ async def generate_projects(state: PipelineState, *, record_ledger: bool = True)
         ensure_ascii=False,
     )
     ledger_run_id = state.run_id if record_ledger else None
-    requests = [_showcase(state, strengths, role, missing, ledger_run_id)]
+    requests = [_showcase(state, resume_ids, strengths, role, missing, ledger_run_id)]
     if missing:
         requests.append(_generate("project_skillbridge.j2", learning_context, ledger_run_id))
     outcomes = await asyncio.gather(*requests, return_exceptions=True)
@@ -119,13 +118,13 @@ async def generate_projects(state: PipelineState, *, record_ledger: bool = True)
 
 async def _showcase(
     state: PipelineState,
+    resume_ids: list[str],
     strengths: dict[str, list[str]],
     role: RoleContext,
     missing: set[str],
     ledger_run_id: uuid.UUID | None,
 ) -> str:
-    resume_ids = state.resume_skill_ids or []
-    resume = set(resume_ids) | set(showcase.additional_resume_tools(state.resume_text or ""))
+    resume = set(resume_ids)
     evidence = {
         **strengths,
         "role_context": showcase.role_context(role.text or state.jd_text, missing),

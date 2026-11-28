@@ -30,7 +30,7 @@ _DEPENDENCY_CUE = re.compile(
 )
 _PRODUCT_CATEGORIES = {"framework", "library", "tool", "database", "cloud", "devops"}
 _EF_CORE = re.compile(r"\b(?:Entity\s*Framework\s*Core|EF\s*Core)\b", re.I)
-_EF_NAME = "Entity Framework Core"
+_EF_ID = "entity-framework-core"
 
 
 def mentioned_skills(text: str, local_ids: set[str] | None = None) -> set[str]:
@@ -47,17 +47,13 @@ def mentioned_skills(text: str, local_ids: set[str] | None = None) -> set[str]:
     return skills
 
 
-def additional_resume_tools(resume_text: str) -> list[str]:
-    # EF Core has no taxonomy entry. Handle it only in project generation, where
-    # an explicit résumé mention is required to recommend it as a dependency.
-    return (
-        [_EF_NAME]
-        if any(
-            evidence_is_affirmative(resume_text, m[0], "resume")
-            for m in _EF_CORE.finditer(resume_text)
-        )
-        else []
-    )
+def resume_tools(resume_ids: list[str], resume_text: str) -> list[str]:
+    # Older analyses predate the EF Core taxonomy entry and only retain its text.
+    if _EF_ID not in resume_ids and any(
+        evidence_is_affirmative(resume_text, m[0], "resume") for m in _EF_CORE.finditer(resume_text)
+    ):
+        return [*resume_ids, _EF_ID]
+    return resume_ids
 
 
 def _phase_dependencies(draft: str) -> set[str]:
@@ -70,7 +66,7 @@ def _phase_dependencies(draft: str) -> set[str]:
         if not in_phase:
             continue
         if _EF_CORE.search(line):
-            dependencies.add(_EF_NAME)
+            dependencies.add(_EF_ID)
         for cue in _DEPENDENCY_CUE.finditer(line):
             raw = line[cue.end() :]
             reference = raw.lstrip("*`")
@@ -127,8 +123,8 @@ def violations(draft: str, missing: set[str], resume: set[str]) -> set[str]:
         # A named dependency can appear after a category label ("Storage: Redis")
         # or in the description of the main technology.
         rejected.update(extract_skill_ids(section) - resume)
-        if _EF_CORE.search(section) and _EF_NAME not in resume:
-            rejected.add(_EF_NAME)
+        if _EF_CORE.search(section) and _EF_ID not in resume:
+            rejected.add(_EF_ID)
     return rejected
 
 

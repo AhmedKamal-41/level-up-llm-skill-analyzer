@@ -1,0 +1,2847 @@
+[
+  {
+    "canonical_name": "802.1X",
+    "category": "technique",
+    "aliases": [
+      "ieee 802.1x"
+    ]
+  },
+  {
+    "canonical_name": "Accessibility Insights",
+    "category": "tool",
+    "aliases": [
+      "microsoft accessibility insights"
+    ]
+  },
+  {
+    "canonical_name": "Accessibility Testing",
+    "category": "technique",
+    "aliases": [
+      "a11y testing",
+      "accessibility tests"
+    ]
+  },
+  {
+    "canonical_name": "AddressSanitizer",
+    "category": "tool",
+    "aliases": [
+      "asan"
+    ]
+  },
+  {
+    "canonical_name": "Airbyte",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Alamofire",
+    "category": "library",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Alpine Linux",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Altium Designer",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Amazon CloudFront",
+    "category": "cloud",
+    "aliases": [
+      "aws cloudfront",
+      "cloudfront"
+    ]
+  },
+  {
+    "canonical_name": "Amazon Cognito",
+    "category": "cloud",
+    "aliases": [
+      "aws cognito"
+    ]
+  },
+  {
+    "canonical_name": "Amazon Data Firehose",
+    "category": "cloud",
+    "aliases": [
+      "amazon kinesis data firehose",
+      "aws data firehose"
+    ]
+  },
+  {
+    "canonical_name": "Amazon EBS",
+    "category": "cloud",
+    "aliases": [
+      "amazon elastic block store",
+      "aws ebs"
+    ]
+  },
+  {
+    "canonical_name": "Amazon EC2",
+    "category": "cloud",
+    "aliases": [
+      "amazon elastic compute cloud",
+      "aws ec2",
+      "ec2"
+    ]
+  },
+  {
+    "canonical_name": "Amazon ECR",
+    "category": "cloud",
+    "aliases": [
+      "amazon elastic container registry",
+      "aws ecr"
+    ]
+  },
+  {
+    "canonical_name": "Amazon EFS",
+    "category": "cloud",
+    "aliases": [
+      "amazon elastic file system",
+      "aws efs"
+    ]
+  },
+  {
+    "canonical_name": "Amazon EMR",
+    "category": "cloud",
+    "aliases": [
+      "amazon elastic mapreduce",
+      "aws emr"
+    ]
+  },
+  {
+    "canonical_name": "Amazon GuardDuty",
+    "category": "cloud",
+    "aliases": [
+      "aws guardduty",
+      "guardduty"
+    ]
+  },
+  {
+    "canonical_name": "Amazon Inspector",
+    "category": "cloud",
+    "aliases": [
+      "aws inspector"
+    ]
+  },
+  {
+    "canonical_name": "Amazon Managed Workflows for Apache Airflow",
+    "category": "cloud",
+    "aliases": [
+      "amazon mwaa",
+      "aws mwaa"
+    ]
+  },
+  {
+    "canonical_name": "Amazon QuickSight",
+    "category": "cloud",
+    "aliases": [
+      "aws quick sight",
+      "aws quicksight",
+      "quicksight"
+    ]
+  },
+  {
+    "canonical_name": "Amazon Route 53",
+    "category": "cloud",
+    "aliases": [
+      "aws route 53",
+      "route 53",
+      "route53"
+    ]
+  },
+  {
+    "canonical_name": "Amazon SageMaker",
+    "category": "cloud",
+    "aliases": [
+      "aws sagemaker",
+      "sagemaker",
+      "sagemaker ai"
+    ]
+  },
+  {
+    "canonical_name": "Amazon VPC",
+    "category": "cloud",
+    "aliases": [
+      "amazon virtual private cloud",
+      "aws vpc"
+    ]
+  },
+  {
+    "canonical_name": "Android DataStore",
+    "category": "framework",
+    "aliases": [
+      "androidx.datastore",
+      "jetpack datastore"
+    ]
+  },
+  {
+    "canonical_name": "Android Debug Bridge",
+    "category": "tool",
+    "aliases": [
+      "adb"
+    ]
+  },
+  {
+    "canonical_name": "Android Espresso",
+    "category": "framework",
+    "aliases": [
+      "androidx.test.espresso",
+      "espresso",
+      "espresso ui testing",
+      "espresso-core"
+    ]
+  },
+  {
+    "canonical_name": "Android NDK",
+    "category": "tool",
+    "aliases": [
+      "android native development kit"
+    ]
+  },
+  {
+    "canonical_name": "Android TalkBack",
+    "category": "tool",
+    "aliases": [
+      "google talkback",
+      "talkback screen reader"
+    ]
+  },
+  {
+    "canonical_name": "Android UI Automator",
+    "category": "framework",
+    "aliases": [
+      "ui automator",
+      "uiautomator"
+    ]
+  },
+  {
+    "canonical_name": "Android WorkManager",
+    "category": "framework",
+    "aliases": [
+      "androidx.work",
+      "workmanager"
+    ]
+  },
+  {
+    "canonical_name": "Apache Arrow",
+    "category": "library",
+    "aliases": [
+      "arrow flight",
+      "arrow ipc"
+    ]
+  },
+  {
+    "canonical_name": "Apache Doris",
+    "category": "database",
+    "aliases": [
+      "doris database"
+    ]
+  },
+  {
+    "canonical_name": "Apache Druid",
+    "category": "database",
+    "aliases": [
+      "druid sql"
+    ]
+  },
+  {
+    "canonical_name": "Apache Hudi",
+    "category": "database",
+    "aliases": [
+      "hudi"
+    ]
+  },
+  {
+    "canonical_name": "Apache Impala",
+    "category": "database",
+    "aliases": [
+      "impala sql"
+    ]
+  },
+  {
+    "canonical_name": "Apache JMeter",
+    "category": "tool",
+    "aliases": [
+      "jmeter"
+    ]
+  },
+  {
+    "canonical_name": "Apache Kudu",
+    "category": "database",
+    "aliases": [
+      "kudu tables"
+    ]
+  },
+  {
+    "canonical_name": "Apache NiFi",
+    "category": "tool",
+    "aliases": [
+      "nifi"
+    ]
+  },
+  {
+    "canonical_name": "Apache ORC",
+    "category": "tool",
+    "aliases": [
+      "optimized row columnar file format",
+      "orc file format",
+      "orc files"
+    ]
+  },
+  {
+    "canonical_name": "Apache Parquet",
+    "category": "tool",
+    "aliases": [
+      "parquet"
+    ]
+  },
+  {
+    "canonical_name": "Apache Pinot",
+    "category": "database",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Apache Spark MLlib",
+    "category": "library",
+    "aliases": [
+      "mllib",
+      "spark mllib"
+    ]
+  },
+  {
+    "canonical_name": "Apache Spark Structured Streaming",
+    "category": "framework",
+    "aliases": [
+      "spark structured streaming"
+    ]
+  },
+  {
+    "canonical_name": "Apache Superset",
+    "category": "tool",
+    "aliases": [
+      "superset dashboards"
+    ]
+  },
+  {
+    "canonical_name": "Apex",
+    "category": "language",
+    "aliases": [
+      "salesforce apex"
+    ]
+  },
+  {
+    "canonical_name": "AppArmor",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Appium",
+    "category": "framework",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Apple Accessibility Inspector",
+    "category": "tool",
+    "aliases": [
+      "xcode accessibility inspector"
+    ]
+  },
+  {
+    "canonical_name": "Apple Instruments",
+    "category": "tool",
+    "aliases": [
+      "instruments trace",
+      "xcode instruments"
+    ]
+  },
+  {
+    "canonical_name": "Apple VoiceOver",
+    "category": "tool",
+    "aliases": [
+      "voiceover",
+      "voiceover on ios",
+      "voiceover on macos",
+      "voiceover screen reader"
+    ]
+  },
+  {
+    "canonical_name": "Argo Rollouts",
+    "category": "devops",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Argo Workflows",
+    "category": "devops",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Arize Phoenix",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "ASP.NET Web API",
+    "category": "framework",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Atlan",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Automation Anywhere",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "AWS Certificate Manager",
+    "category": "cloud",
+    "aliases": [
+      "aws acm"
+    ]
+  },
+  {
+    "canonical_name": "AWS Cloud Development Kit",
+    "category": "cloud",
+    "aliases": [
+      "aws cdk"
+    ]
+  },
+  {
+    "canonical_name": "AWS CloudFormation",
+    "category": "cloud",
+    "aliases": [
+      "amazon cloudformation",
+      "cloudformation"
+    ]
+  },
+  {
+    "canonical_name": "AWS CloudTrail",
+    "category": "cloud",
+    "aliases": [
+      "amazon cloudtrail",
+      "cloudtrail"
+    ]
+  },
+  {
+    "canonical_name": "AWS CloudWatch",
+    "category": "cloud",
+    "aliases": [
+      "amazon cloudwatch"
+    ]
+  },
+  {
+    "canonical_name": "AWS CodeBuild",
+    "category": "cloud",
+    "aliases": [
+      "amazon codebuild",
+      "codebuild"
+    ]
+  },
+  {
+    "canonical_name": "AWS CodePipeline",
+    "category": "cloud",
+    "aliases": [
+      "amazon codepipeline",
+      "codepipeline"
+    ]
+  },
+  {
+    "canonical_name": "AWS Config",
+    "category": "cloud",
+    "aliases": []
+  },
+  {
+    "canonical_name": "AWS ECS",
+    "category": "cloud",
+    "aliases": [
+      "amazon ecs",
+      "amazon elastic container service"
+    ]
+  },
+  {
+    "canonical_name": "AWS EKS",
+    "category": "cloud",
+    "aliases": [
+      "amazon eks",
+      "amazon elastic kubernetes service"
+    ]
+  },
+  {
+    "canonical_name": "AWS Key Management Service",
+    "category": "cloud",
+    "aliases": [
+      "aws kms"
+    ]
+  },
+  {
+    "canonical_name": "AWS Lake Formation",
+    "category": "cloud",
+    "aliases": []
+  },
+  {
+    "canonical_name": "AWS S3",
+    "category": "cloud",
+    "aliases": [
+      "amazon s3",
+      "amazon simple storage service"
+    ]
+  },
+  {
+    "canonical_name": "AWS Secrets Manager",
+    "category": "cloud",
+    "aliases": [
+      "amazon secrets manager"
+    ]
+  },
+  {
+    "canonical_name": "AWS SNS",
+    "category": "cloud",
+    "aliases": [
+      "amazon simple notification service",
+      "amazon sns",
+      "aws simple notification service"
+    ]
+  },
+  {
+    "canonical_name": "AWS SQS",
+    "category": "cloud",
+    "aliases": [
+      "amazon simple queue service",
+      "amazon sqs"
+    ]
+  },
+  {
+    "canonical_name": "AWS Systems Manager",
+    "category": "cloud",
+    "aliases": [
+      "amazon systems manager",
+      "aws ssm"
+    ]
+  },
+  {
+    "canonical_name": "axe-core",
+    "category": "library",
+    "aliases": [
+      "axe core"
+    ]
+  },
+  {
+    "canonical_name": "Azure Application Insights",
+    "category": "cloud",
+    "aliases": [
+      "azure monitor application insights"
+    ]
+  },
+  {
+    "canonical_name": "Azure Blob Storage",
+    "category": "cloud",
+    "aliases": [
+      "azure blob"
+    ]
+  },
+  {
+    "canonical_name": "Azure Container Registry",
+    "category": "cloud",
+    "aliases": [
+      "azure acr"
+    ]
+  },
+  {
+    "canonical_name": "Azure Data Explorer",
+    "category": "cloud",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Azure Data Factory",
+    "category": "cloud",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Azure Data Lake Storage",
+    "category": "cloud",
+    "aliases": [
+      "adls gen2",
+      "azure data lake storage gen2",
+      "azure data lake store"
+    ]
+  },
+  {
+    "canonical_name": "Azure Key Vault",
+    "category": "cloud",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Azure Kubernetes Service",
+    "category": "cloud",
+    "aliases": [
+      "aks",
+      "azure aks"
+    ]
+  },
+  {
+    "canonical_name": "Azure Monitor",
+    "category": "cloud",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Azure Synapse Analytics",
+    "category": "cloud",
+    "aliases": [
+      "azure synapse"
+    ]
+  },
+  {
+    "canonical_name": "BenchmarkDotNet",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "BentoML",
+    "category": "framework",
+    "aliases": []
+  },
+  {
+    "canonical_name": "BGP",
+    "category": "technique",
+    "aliases": [
+      "bgp-4",
+      "border gateway protocol"
+    ]
+  },
+  {
+    "canonical_name": "Boundary scan",
+    "category": "technique",
+    "aliases": []
+  },
+  {
+    "canonical_name": "BrowserStack",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Btrfs",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Buildah",
+    "category": "devops",
+    "aliases": []
+  },
+  {
+    "canonical_name": "BuildKit",
+    "category": "devops",
+    "aliases": [
+      "docker buildkit",
+      "moby buildkit"
+    ]
+  },
+  {
+    "canonical_name": "Buildroot",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "CAN bus",
+    "category": "technique",
+    "aliases": [
+      "canbus",
+      "controller area network"
+    ]
+  },
+  {
+    "canonical_name": "CAN FD",
+    "category": "technique",
+    "aliases": []
+  },
+  {
+    "canonical_name": "CANalyzer",
+    "category": "tool",
+    "aliases": [
+      "vector canalyzer"
+    ]
+  },
+  {
+    "canonical_name": "Catch2",
+    "category": "framework",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Celery",
+    "category": "library",
+    "aliases": []
+  },
+  {
+    "canonical_name": "cert-manager",
+    "category": "devops",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Change data capture",
+    "category": "technique",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Charles Proxy",
+    "category": "tool",
+    "aliases": [
+      "charles web debugging proxy"
+    ]
+  },
+  {
+    "canonical_name": "Chromatic Visual Testing",
+    "category": "tool",
+    "aliases": [
+      "chromatic cli",
+      "chromatic storybook"
+    ]
+  },
+  {
+    "canonical_name": "Chrome DevTools",
+    "category": "tool",
+    "aliases": [
+      "chromium devtools",
+      "google chrome devtools"
+    ]
+  },
+  {
+    "canonical_name": "chrony",
+    "category": "tool",
+    "aliases": [
+      "chronyd"
+    ]
+  },
+  {
+    "canonical_name": "CMSIS",
+    "category": "library",
+    "aliases": [
+      "cortex microcontroller software interface standard"
+    ]
+  },
+  {
+    "canonical_name": "CocoaPods",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "cocotb",
+    "category": "library",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Cohort analysis",
+    "category": "technique",
+    "aliases": [
+      "cohort analyses"
+    ]
+  },
+  {
+    "canonical_name": "Collibra",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Common table expressions",
+    "category": "technique",
+    "aliases": [
+      "common table expression",
+      "recursive cte",
+      "recursive ctes",
+      "sql cte",
+      "sql ctes"
+    ]
+  },
+  {
+    "canonical_name": "Confluent Schema Registry",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "containerd",
+    "category": "devops",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Contract Testing",
+    "category": "technique",
+    "aliases": [
+      "consumer-driven contract testing",
+      "contract tests"
+    ]
+  },
+  {
+    "canonical_name": "Core Data",
+    "category": "framework",
+    "aliases": [
+      "coredata"
+    ]
+  },
+  {
+    "canonical_name": "CoreDNS",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "CRI-O",
+    "category": "devops",
+    "aliases": []
+  },
+  {
+    "canonical_name": "cron",
+    "category": "tool",
+    "aliases": [
+      "crontab"
+    ]
+  },
+  {
+    "canonical_name": "Cucumber BDD",
+    "category": "framework",
+    "aliases": [
+      "cucumber",
+      "cucumber jvm",
+      "cucumber-js",
+      "cucumber-jvm",
+      "cucumber-ruby"
+    ]
+  },
+  {
+    "canonical_name": "curl",
+    "category": "tool",
+    "aliases": [
+      "curl command"
+    ]
+  },
+  {
+    "canonical_name": "Dapper ORM",
+    "category": "library",
+    "aliases": [
+      "dapper.net"
+    ]
+  },
+  {
+    "canonical_name": "Dask",
+    "category": "library",
+    "aliases": [
+      "dask dataframe"
+    ]
+  },
+  {
+    "canonical_name": "Databricks Unity Catalog",
+    "category": "tool",
+    "aliases": [
+      "unity catalog"
+    ]
+  },
+  {
+    "canonical_name": "DataHub metadata platform",
+    "category": "tool",
+    "aliases": [
+      "acryl datahub",
+      "datahub metadata"
+    ]
+  },
+  {
+    "canonical_name": "Debezium",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Debian",
+    "category": "tool",
+    "aliases": [
+      "debian gnu/linux"
+    ]
+  },
+  {
+    "canonical_name": "Detox Testing Framework",
+    "category": "framework",
+    "aliases": [
+      "detox e2e",
+      "wix detox"
+    ]
+  },
+  {
+    "canonical_name": "Device Tree",
+    "category": "technique",
+    "aliases": [
+      "devicetree"
+    ]
+  },
+  {
+    "canonical_name": "DHCP",
+    "category": "technique",
+    "aliases": [
+      "dynamic host configuration protocol"
+    ]
+  },
+  {
+    "canonical_name": "Difference-in-differences",
+    "category": "technique",
+    "aliases": [
+      "difference in differences"
+    ]
+  },
+  {
+    "canonical_name": "Dimensional modeling",
+    "category": "technique",
+    "aliases": [
+      "dimensional modelling"
+    ]
+  },
+  {
+    "canonical_name": "Django REST framework",
+    "category": "framework",
+    "aliases": [
+      "djangorestframework"
+    ]
+  },
+  {
+    "canonical_name": "DNS",
+    "category": "technique",
+    "aliases": [
+      "domain name system"
+    ]
+  },
+  {
+    "canonical_name": "Docker Buildx",
+    "category": "devops",
+    "aliases": [
+      "buildx"
+    ]
+  },
+  {
+    "canonical_name": "Docker Compose",
+    "category": "devops",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Docker Hub",
+    "category": "devops",
+    "aliases": [
+      "dockerhub"
+    ]
+  },
+  {
+    "canonical_name": "dotnet-trace",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "dplyr",
+    "category": "library",
+    "aliases": []
+  },
+  {
+    "canonical_name": "DVC",
+    "category": "devops",
+    "aliases": [
+      "data version control",
+      "dvc pipelines",
+      "dvc remotes"
+    ]
+  },
+  {
+    "canonical_name": "DynamoDB",
+    "category": "database",
+    "aliases": [
+      "amazon dynamodb",
+      "aws dynamodb"
+    ]
+  },
+  {
+    "canonical_name": "Elementary Data",
+    "category": "tool",
+    "aliases": [
+      "dbt elementary",
+      "elementary data observability",
+      "elementary dbt package"
+    ]
+  },
+  {
+    "canonical_name": "Entity Framework Core",
+    "category": "framework",
+    "aliases": [
+      "ef core",
+      "efcore"
+    ]
+  },
+  {
+    "canonical_name": "ESP-IDF",
+    "category": "tool",
+    "aliases": [
+      "espressif iot development framework"
+    ]
+  },
+  {
+    "canonical_name": "Esri ArcGIS Online",
+    "category": "cloud",
+    "aliases": [
+      "arcgis online"
+    ]
+  },
+  {
+    "canonical_name": "Esri ArcGIS Pro",
+    "category": "tool",
+    "aliases": [
+      "arcgis pro"
+    ]
+  },
+  {
+    "canonical_name": "ethtool",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Exploratory Testing",
+    "category": "technique",
+    "aliases": [
+      "exploratory tests"
+    ]
+  },
+  {
+    "canonical_name": "External Secrets Operator",
+    "category": "devops",
+    "aliases": [
+      "external-secrets operator"
+    ]
+  },
+  {
+    "canonical_name": "ExUnit",
+    "category": "framework",
+    "aliases": []
+  },
+  {
+    "canonical_name": "fastlane mobile",
+    "category": "tool",
+    "aliases": [
+      "fastlane for android",
+      "fastlane for ios"
+    ]
+  },
+  {
+    "canonical_name": "Firebase Cloud Messaging",
+    "category": "tool",
+    "aliases": [
+      "fcm"
+    ]
+  },
+  {
+    "canonical_name": "Firebase Crashlytics",
+    "category": "tool",
+    "aliases": [
+      "crashlytics"
+    ]
+  },
+  {
+    "canonical_name": "firewalld",
+    "category": "tool",
+    "aliases": [
+      "firewall-cmd"
+    ]
+  },
+  {
+    "canonical_name": "Fluent Assertions",
+    "category": "library",
+    "aliases": [
+      "fluentassertions"
+    ]
+  },
+  {
+    "canonical_name": "Fluent Bit",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Fluentd",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "FluxCD",
+    "category": "devops",
+    "aliases": [
+      "flux cd"
+    ]
+  },
+  {
+    "canonical_name": "FreeBSD",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "FreeRTOS",
+    "category": "tool",
+    "aliases": [
+      "free rtos"
+    ]
+  },
+  {
+    "canonical_name": "Freshdesk",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Gatling Load Testing",
+    "category": "tool",
+    "aliases": [
+      "gatling enterprise"
+    ]
+  },
+  {
+    "canonical_name": "GDAL",
+    "category": "library",
+    "aliases": [
+      "geospatial data abstraction library"
+    ]
+  },
+  {
+    "canonical_name": "Gensim",
+    "category": "library",
+    "aliases": []
+  },
+  {
+    "canonical_name": "GeoPandas",
+    "category": "library",
+    "aliases": []
+  },
+  {
+    "canonical_name": "GeoTIFF",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "GitHub Dependabot",
+    "category": "devops",
+    "aliases": [
+      "dependabot"
+    ]
+  },
+  {
+    "canonical_name": "Gitleaks",
+    "category": "devops",
+    "aliases": []
+  },
+  {
+    "canonical_name": "GNU Arm Embedded Toolchain",
+    "category": "tool",
+    "aliases": [
+      "arm-none-eabi",
+      "arm-none-eabi-gcc"
+    ]
+  },
+  {
+    "canonical_name": "GNU Compiler Collection",
+    "category": "tool",
+    "aliases": [
+      "gcc"
+    ]
+  },
+  {
+    "canonical_name": "Google Artifact Registry",
+    "category": "cloud",
+    "aliases": [
+      "gcp artifact registry",
+      "google cloud artifact registry"
+    ]
+  },
+  {
+    "canonical_name": "Google Cloud Build",
+    "category": "cloud",
+    "aliases": [
+      "gcp cloud build"
+    ]
+  },
+  {
+    "canonical_name": "Google Cloud Composer",
+    "category": "cloud",
+    "aliases": [
+      "cloud composer"
+    ]
+  },
+  {
+    "canonical_name": "Google Cloud Dataflow",
+    "category": "cloud",
+    "aliases": [
+      "cloud dataflow",
+      "google dataflow"
+    ]
+  },
+  {
+    "canonical_name": "Google Cloud Dataform",
+    "category": "cloud",
+    "aliases": [
+      "cloud dataform",
+      "google dataform"
+    ]
+  },
+  {
+    "canonical_name": "Google Cloud Dataproc",
+    "category": "cloud",
+    "aliases": [
+      "dataproc",
+      "google dataproc"
+    ]
+  },
+  {
+    "canonical_name": "Google Cloud Datastream",
+    "category": "cloud",
+    "aliases": [
+      "cloud datastream",
+      "google datastream"
+    ]
+  },
+  {
+    "canonical_name": "Google Cloud Logging",
+    "category": "cloud",
+    "aliases": [
+      "gcp cloud logging"
+    ]
+  },
+  {
+    "canonical_name": "Google Compute Engine",
+    "category": "cloud",
+    "aliases": [
+      "google cloud compute engine"
+    ]
+  },
+  {
+    "canonical_name": "Google Lighthouse",
+    "category": "tool",
+    "aliases": [
+      "chrome lighthouse",
+      "lighthouse",
+      "lighthouse ci",
+      "lighthouse cli"
+    ]
+  },
+  {
+    "canonical_name": "Google Looker",
+    "category": "tool",
+    "aliases": [
+      "looker"
+    ]
+  },
+  {
+    "canonical_name": "Google Secret Manager",
+    "category": "cloud",
+    "aliases": [
+      "gcp secret manager",
+      "google cloud secret manager"
+    ]
+  },
+  {
+    "canonical_name": "GoogleTest",
+    "category": "framework",
+    "aliases": [
+      "google test",
+      "gtest"
+    ]
+  },
+  {
+    "canonical_name": "GoReleaser",
+    "category": "devops",
+    "aliases": [
+      "go releaser"
+    ]
+  },
+  {
+    "canonical_name": "Grafana Alloy",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Grafana Mimir",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Grafana Tempo",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Great Expectations",
+    "category": "library",
+    "aliases": [
+      "great_expectations",
+      "gx core"
+    ]
+  },
+  {
+    "canonical_name": "Greenplum Database",
+    "category": "database",
+    "aliases": [
+      "greenplum"
+    ]
+  },
+  {
+    "canonical_name": "Grype",
+    "category": "devops",
+    "aliases": [
+      "anchore grype"
+    ]
+  },
+  {
+    "canonical_name": "GTKWave",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Hadoop Distributed File System",
+    "category": "database",
+    "aliases": [
+      "hdfs"
+    ]
+  },
+  {
+    "canonical_name": "HAProxy",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Hardware-in-the-loop testing",
+    "category": "technique",
+    "aliases": [
+      "hardware in the loop testing",
+      "hardware-in-the-loop",
+      "hil testing"
+    ]
+  },
+  {
+    "canonical_name": "HashiCorp Consul",
+    "category": "devops",
+    "aliases": [
+      "consul by hashicorp"
+    ]
+  },
+  {
+    "canonical_name": "HashiCorp Nomad",
+    "category": "devops",
+    "aliases": [
+      "nomad by hashicorp"
+    ]
+  },
+  {
+    "canonical_name": "HashiCorp Packer",
+    "category": "devops",
+    "aliases": [
+      "packer"
+    ]
+  },
+  {
+    "canonical_name": "HashiCorp Vault",
+    "category": "devops",
+    "aliases": [
+      "vault by hashicorp"
+    ]
+  },
+  {
+    "canonical_name": "Helmfile",
+    "category": "devops",
+    "aliases": []
+  },
+  {
+    "canonical_name": "HubSpot",
+    "category": "tool",
+    "aliases": [
+      "hubspot crm"
+    ]
+  },
+  {
+    "canonical_name": "Hugging Face Accelerate",
+    "category": "library",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Hugging Face Datasets",
+    "category": "library",
+    "aliases": []
+  },
+  {
+    "canonical_name": "IBM Cognos Analytics",
+    "category": "tool",
+    "aliases": [
+      "cognos analytics",
+      "ibm cognos"
+    ]
+  },
+  {
+    "canonical_name": "Intel Quartus Prime",
+    "category": "tool",
+    "aliases": [
+      "altera quartus",
+      "quartus prime"
+    ]
+  },
+  {
+    "canonical_name": "iperf3",
+    "category": "tool",
+    "aliases": [
+      "iperf 3"
+    ]
+  },
+  {
+    "canonical_name": "iproute2",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "IPsec",
+    "category": "technique",
+    "aliases": [
+      "internet protocol security"
+    ]
+  },
+  {
+    "canonical_name": "iptables",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "JaCoCo",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "JAWS screen reader",
+    "category": "tool",
+    "aliases": [
+      "job access with speech"
+    ]
+  },
+  {
+    "canonical_name": "JFrog Artifactory",
+    "category": "devops",
+    "aliases": [
+      "artifactory"
+    ]
+  },
+  {
+    "canonical_name": "journalctl",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "JTAG",
+    "category": "technique",
+    "aliases": [
+      "joint test action group"
+    ]
+  },
+  {
+    "canonical_name": "k6",
+    "category": "devops",
+    "aliases": [
+      "grafana k6"
+    ]
+  },
+  {
+    "canonical_name": "Kafka Connect",
+    "category": "framework",
+    "aliases": [
+      "apache kafka connect"
+    ]
+  },
+  {
+    "canonical_name": "Kafka Streams",
+    "category": "library",
+    "aliases": [
+      "apache kafka streams"
+    ]
+  },
+  {
+    "canonical_name": "Karpenter",
+    "category": "devops",
+    "aliases": []
+  },
+  {
+    "canonical_name": "KEDA",
+    "category": "devops",
+    "aliases": [
+      "kubernetes event driven autoscaling",
+      "kubernetes event-driven autoscaling"
+    ]
+  },
+  {
+    "canonical_name": "Keyboard Navigation Testing",
+    "category": "technique",
+    "aliases": [
+      "keyboard navigation",
+      "keyboard-only navigation"
+    ]
+  },
+  {
+    "canonical_name": "Keycloak",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "KiCad",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Knative",
+    "category": "devops",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Kotlin Multiplatform",
+    "category": "framework",
+    "aliases": [
+      "kotlin multiplatform mobile"
+    ]
+  },
+  {
+    "canonical_name": "KServe",
+    "category": "framework",
+    "aliases": []
+  },
+  {
+    "canonical_name": "kubeadm",
+    "category": "devops",
+    "aliases": []
+  },
+  {
+    "canonical_name": "kubectl",
+    "category": "devops",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Kubeflow",
+    "category": "framework",
+    "aliases": [
+      "kubeflow pipelines"
+    ]
+  },
+  {
+    "canonical_name": "kubelet",
+    "category": "devops",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Kusto Query Language",
+    "category": "language",
+    "aliases": [
+      "kusto queries"
+    ]
+  },
+  {
+    "canonical_name": "Kyverno",
+    "category": "devops",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Label Studio",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Labelbox",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Langfuse",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "LDAP",
+    "category": "technique",
+    "aliases": [
+      "lightweight directory access protocol"
+    ]
+  },
+  {
+    "canonical_name": "LLDB",
+    "category": "tool",
+    "aliases": [
+      "llvm debugger"
+    ]
+  },
+  {
+    "canonical_name": "LLVM Clang",
+    "category": "tool",
+    "aliases": [
+      "clang compiler",
+      "clang++"
+    ]
+  },
+  {
+    "canonical_name": "Locust Load Testing",
+    "category": "tool",
+    "aliases": [
+      "locust.io",
+      "locustfile"
+    ]
+  },
+  {
+    "canonical_name": "Logic Analyzer",
+    "category": "tool",
+    "aliases": [
+      "logic analyser",
+      "logic analysers",
+      "logic analyzers"
+    ]
+  },
+  {
+    "canonical_name": "logrotate",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Looker Studio",
+    "category": "tool",
+    "aliases": [
+      "google data studio",
+      "google looker studio"
+    ]
+  },
+  {
+    "canonical_name": "lsof",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "LTspice",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "LVM2",
+    "category": "tool",
+    "aliases": [
+      "linux logical volume manager"
+    ]
+  },
+  {
+    "canonical_name": "Matillion",
+    "category": "tool",
+    "aliases": [
+      "matillion etl"
+    ]
+  },
+  {
+    "canonical_name": "mdadm",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Mean absolute error",
+    "category": "technique",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Meltano",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Metabase",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "MetalLB",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Microsoft Active Directory",
+    "category": "tool",
+    "aliases": [
+      "active directory",
+      "active directory domain services"
+    ]
+  },
+  {
+    "canonical_name": "Microsoft Dataverse",
+    "category": "database",
+    "aliases": [
+      "dataverse"
+    ]
+  },
+  {
+    "canonical_name": "Microsoft Defender for Cloud",
+    "category": "cloud",
+    "aliases": [
+      "azure security center"
+    ]
+  },
+  {
+    "canonical_name": "Microsoft Dynamics 365",
+    "category": "tool",
+    "aliases": [
+      "dynamics 365"
+    ]
+  },
+  {
+    "canonical_name": "Microsoft Entra ID",
+    "category": "cloud",
+    "aliases": [
+      "azure active directory",
+      "azure ad"
+    ]
+  },
+  {
+    "canonical_name": "Microsoft Fabric",
+    "category": "cloud",
+    "aliases": [
+      "fabric data factory",
+      "fabric lakehouse"
+    ]
+  },
+  {
+    "canonical_name": "Microsoft Intune",
+    "category": "cloud",
+    "aliases": [
+      "intune"
+    ]
+  },
+  {
+    "canonical_name": "Microsoft Purview",
+    "category": "tool",
+    "aliases": [
+      "azure purview"
+    ]
+  },
+  {
+    "canonical_name": "Microsoft Sentinel",
+    "category": "cloud",
+    "aliases": [
+      "azure sentinel"
+    ]
+  },
+  {
+    "canonical_name": "Microsoft SQL Server Analysis Services",
+    "category": "tool",
+    "aliases": [
+      "sql server analysis services",
+      "ssas"
+    ]
+  },
+  {
+    "canonical_name": "Microsoft Sysmon",
+    "category": "tool",
+    "aliases": [
+      "sysinternals sysmon",
+      "sysmon"
+    ]
+  },
+  {
+    "canonical_name": "Mock Service Worker",
+    "category": "library",
+    "aliases": [
+      "mswjs"
+    ]
+  },
+  {
+    "canonical_name": "Mockito",
+    "category": "library",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Modbus",
+    "category": "technique",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Modbus RTU",
+    "category": "technique",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Modbus TCP",
+    "category": "technique",
+    "aliases": [
+      "modbus tcp/ip"
+    ]
+  },
+  {
+    "canonical_name": "Mode Analytics",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "ModelSim",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Moq",
+    "category": "library",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Mutation Testing",
+    "category": "technique",
+    "aliases": [
+      "mutation tests"
+    ]
+  },
+  {
+    "canonical_name": "NetworkManager",
+    "category": "tool",
+    "aliases": [
+      "networkmanager daemon"
+    ]
+  },
+  {
+    "canonical_name": "nftables",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "NGINX",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Ninja Build",
+    "category": "tool",
+    "aliases": [
+      "build.ninja"
+    ]
+  },
+  {
+    "canonical_name": "nmcli",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "NTP",
+    "category": "technique",
+    "aliases": [
+      "network time protocol"
+    ]
+  },
+  {
+    "canonical_name": "Numba",
+    "category": "library",
+    "aliases": []
+  },
+  {
+    "canonical_name": "NUnit",
+    "category": "framework",
+    "aliases": []
+  },
+  {
+    "canonical_name": "NVDA",
+    "category": "tool",
+    "aliases": [
+      "nonvisual desktop access"
+    ]
+  },
+  {
+    "canonical_name": "NVIDIA Nsight Systems",
+    "category": "tool",
+    "aliases": [
+      "nsight systems"
+    ]
+  },
+  {
+    "canonical_name": "NVIDIA TensorRT",
+    "category": "library",
+    "aliases": [
+      "tensorrt"
+    ]
+  },
+  {
+    "canonical_name": "NVIDIA Triton Inference Server",
+    "category": "tool",
+    "aliases": [
+      "triton inference server"
+    ]
+  },
+  {
+    "canonical_name": "Oban",
+    "category": "library",
+    "aliases": []
+  },
+  {
+    "canonical_name": "OkHttp",
+    "category": "library",
+    "aliases": [
+      "okhttp3"
+    ]
+  },
+  {
+    "canonical_name": "ONNX",
+    "category": "tool",
+    "aliases": [
+      "open neural network exchange"
+    ]
+  },
+  {
+    "canonical_name": "OPA Gatekeeper",
+    "category": "devops",
+    "aliases": []
+  },
+  {
+    "canonical_name": "OpenAPI",
+    "category": "tool",
+    "aliases": [
+      "openapi spec",
+      "openapi specification"
+    ]
+  },
+  {
+    "canonical_name": "OpenLineage",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "OpenMetadata",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "OpenOCD",
+    "category": "tool",
+    "aliases": [
+      "open on-chip debugger"
+    ]
+  },
+  {
+    "canonical_name": "OpenSCAP",
+    "category": "tool",
+    "aliases": [
+      "oscap"
+    ]
+  },
+  {
+    "canonical_name": "OpenSSF Scorecard",
+    "category": "devops",
+    "aliases": []
+  },
+  {
+    "canonical_name": "OpenSSH",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "OpenSSL",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "OpenVPN",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Optuna",
+    "category": "library",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Oracle E-Business Suite",
+    "category": "tool",
+    "aliases": [
+      "oracle ebs"
+    ]
+  },
+  {
+    "canonical_name": "Oracle Fusion Cloud ERP",
+    "category": "tool",
+    "aliases": [
+      "oracle fusion erp"
+    ]
+  },
+  {
+    "canonical_name": "Oracle NetSuite",
+    "category": "tool",
+    "aliases": [
+      "netsuite"
+    ]
+  },
+  {
+    "canonical_name": "Oscilloscope",
+    "category": "tool",
+    "aliases": [
+      "oscilloscopes"
+    ]
+  },
+  {
+    "canonical_name": "OSPF",
+    "category": "technique",
+    "aliases": [
+      "open shortest path first",
+      "ospfv3"
+    ]
+  },
+  {
+    "canonical_name": "osquery",
+    "category": "tool",
+    "aliases": [
+      "osqueryd",
+      "osqueryi"
+    ]
+  },
+  {
+    "canonical_name": "OWASP Dependency-Check",
+    "category": "tool",
+    "aliases": [
+      "dependency-check"
+    ]
+  },
+  {
+    "canonical_name": "OWASP Dependency-Track",
+    "category": "tool",
+    "aliases": [
+      "dependency-track"
+    ]
+  },
+  {
+    "canonical_name": "Pentaho Data Integration",
+    "category": "tool",
+    "aliases": [
+      "pentaho kettle"
+    ]
+  },
+  {
+    "canonical_name": "PHPUnit",
+    "category": "framework",
+    "aliases": []
+  },
+  {
+    "canonical_name": "PivotTables",
+    "category": "technique",
+    "aliases": [
+      "pivot table",
+      "pivot tables",
+      "pivottable"
+    ]
+  },
+  {
+    "canonical_name": "PlatformIO",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Podman",
+    "category": "devops",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Posit Shiny",
+    "category": "framework",
+    "aliases": [
+      "r shiny",
+      "shiny",
+      "shiny app",
+      "shiny apps",
+      "shiny dashboard",
+      "shiny for python",
+      "shiny for r"
+    ]
+  },
+  {
+    "canonical_name": "PostGIS",
+    "category": "database",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Power Pivot",
+    "category": "tool",
+    "aliases": [
+      "excel power pivot",
+      "powerpivot"
+    ]
+  },
+  {
+    "canonical_name": "Power Query",
+    "category": "tool",
+    "aliases": [
+      "excel power query"
+    ]
+  },
+  {
+    "canonical_name": "PrestoDB",
+    "category": "database",
+    "aliases": [
+      "presto sql engine"
+    ]
+  },
+  {
+    "canonical_name": "Prometheus Alertmanager",
+    "category": "tool",
+    "aliases": [
+      "alertmanager"
+    ]
+  },
+  {
+    "canonical_name": "Prometheus Node Exporter",
+    "category": "tool",
+    "aliases": [
+      "node_exporter"
+    ]
+  },
+  {
+    "canonical_name": "Propensity score matching",
+    "category": "technique",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Property-Based Testing",
+    "category": "technique",
+    "aliases": [
+      "property based testing",
+      "property-based tests"
+    ]
+  },
+  {
+    "canonical_name": "Prophet forecasting",
+    "category": "library",
+    "aliases": [
+      "facebook prophet",
+      "fbprophet",
+      "meta prophet",
+      "prophet forecasting model"
+    ]
+  },
+  {
+    "canonical_name": "PyArrow",
+    "category": "library",
+    "aliases": []
+  },
+  {
+    "canonical_name": "PyMC",
+    "category": "library",
+    "aliases": [
+      "pymc3"
+    ]
+  },
+  {
+    "canonical_name": "pyserial",
+    "category": "library",
+    "aliases": []
+  },
+  {
+    "canonical_name": "PySpark",
+    "category": "library",
+    "aliases": []
+  },
+  {
+    "canonical_name": "PyTorch Lightning",
+    "category": "framework",
+    "aliases": [
+      "lightningmodule"
+    ]
+  },
+  {
+    "canonical_name": "QEMU",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "QGIS",
+    "category": "tool",
+    "aliases": [
+      "quantum gis"
+    ]
+  },
+  {
+    "canonical_name": "Qlik Sense",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Quarto",
+    "category": "tool",
+    "aliases": [
+      "quarto cli"
+    ]
+  },
+  {
+    "canonical_name": "QuestPDF",
+    "category": "library",
+    "aliases": []
+  },
+  {
+    "canonical_name": "R Markdown",
+    "category": "tool",
+    "aliases": [
+      "rmarkdown"
+    ]
+  },
+  {
+    "canonical_name": "RabbitMQ",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Realm Database",
+    "category": "tool",
+    "aliases": [
+      "realm java",
+      "realm mobile database",
+      "realm swift"
+    ]
+  },
+  {
+    "canonical_name": "REST Assured",
+    "category": "framework",
+    "aliases": [
+      "restassured"
+    ]
+  },
+  {
+    "canonical_name": "Retrofit for Android",
+    "category": "library",
+    "aliases": [
+      "retrofit",
+      "retrofit2",
+      "square retrofit"
+    ]
+  },
+  {
+    "canonical_name": "Robolectric",
+    "category": "framework",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Rocky Linux",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Root mean squared error",
+    "category": "technique",
+    "aliases": [
+      "rmse",
+      "root mean square error"
+    ]
+  },
+  {
+    "canonical_name": "RSpec",
+    "category": "framework",
+    "aliases": []
+  },
+  {
+    "canonical_name": "rsyslog",
+    "category": "tool",
+    "aliases": [
+      "rsyslogd"
+    ]
+  },
+  {
+    "canonical_name": "Salesforce Lightning Web Components",
+    "category": "framework",
+    "aliases": [
+      "lightning web components"
+    ]
+  },
+  {
+    "canonical_name": "Salesforce Marketing Cloud",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Salesforce Sales Cloud",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Salesforce Service Cloud",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Salesforce SOQL",
+    "category": "language",
+    "aliases": [
+      "salesforce object query language",
+      "soql"
+    ]
+  },
+  {
+    "canonical_name": "SAP Analytics Cloud",
+    "category": "cloud",
+    "aliases": []
+  },
+  {
+    "canonical_name": "SAP BusinessObjects",
+    "category": "tool",
+    "aliases": [
+      "businessobjects",
+      "sap business objects"
+    ]
+  },
+  {
+    "canonical_name": "SAP Crystal Reports",
+    "category": "tool",
+    "aliases": [
+      "crystal reports"
+    ]
+  },
+  {
+    "canonical_name": "SAP HANA",
+    "category": "database",
+    "aliases": []
+  },
+  {
+    "canonical_name": "SAP S/4HANA",
+    "category": "tool",
+    "aliases": [
+      "s/4hana",
+      "sap s4hana"
+    ]
+  },
+  {
+    "canonical_name": "Sauce Labs",
+    "category": "tool",
+    "aliases": [
+      "saucelabs"
+    ]
+  },
+  {
+    "canonical_name": "SEGGER J-Link",
+    "category": "tool",
+    "aliases": [
+      "j-link",
+      "jlink"
+    ]
+  },
+  {
+    "canonical_name": "SELinux",
+    "category": "tool",
+    "aliases": [
+      "security enhanced linux",
+      "security-enhanced linux"
+    ]
+  },
+  {
+    "canonical_name": "Sentence Transformers",
+    "category": "library",
+    "aliases": [
+      "sentencetransformers"
+    ]
+  },
+  {
+    "canonical_name": "SFTP",
+    "category": "technique",
+    "aliases": [
+      "ssh file transfer protocol"
+    ]
+  },
+  {
+    "canonical_name": "SHAP",
+    "category": "library",
+    "aliases": [
+      "shap values",
+      "shapley additive explanations"
+    ]
+  },
+  {
+    "canonical_name": "Sigstore Cosign",
+    "category": "devops",
+    "aliases": [
+      "cosign"
+    ]
+  },
+  {
+    "canonical_name": "Skopeo",
+    "category": "devops",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Slowly changing dimensions",
+    "category": "technique",
+    "aliases": [
+      "scd type 2",
+      "slowly changing dimension"
+    ]
+  },
+  {
+    "canonical_name": "smartctl",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "SMBus",
+    "category": "technique",
+    "aliases": [
+      "system management bus"
+    ]
+  },
+  {
+    "canonical_name": "Snapshot Testing",
+    "category": "technique",
+    "aliases": [
+      "snapshot tests"
+    ]
+  },
+  {
+    "canonical_name": "SNMP",
+    "category": "technique",
+    "aliases": [
+      "simple network management protocol",
+      "snmpv3"
+    ]
+  },
+  {
+    "canonical_name": "Snowflake Snowpipe",
+    "category": "cloud",
+    "aliases": [
+      "snowpipe"
+    ]
+  },
+  {
+    "canonical_name": "Snowpark",
+    "category": "library",
+    "aliases": [
+      "snowpark for python",
+      "snowpark python"
+    ]
+  },
+  {
+    "canonical_name": "SocketCAN",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Soda Core",
+    "category": "tool",
+    "aliases": [
+      "sodacl"
+    ]
+  },
+  {
+    "canonical_name": "Software-in-the-loop testing",
+    "category": "technique",
+    "aliases": [
+      "sil testing",
+      "software in the loop testing"
+    ]
+  },
+  {
+    "canonical_name": "SonarQube",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Sonatype Nexus Repository",
+    "category": "devops",
+    "aliases": [
+      "nexus repository",
+      "nexus repository manager"
+    ]
+  },
+  {
+    "canonical_name": "SQL joins",
+    "category": "technique",
+    "aliases": [
+      "cross join",
+      "full outer join",
+      "inner join",
+      "inner joins",
+      "left join",
+      "left joins",
+      "right join",
+      "right joins",
+      "sql join",
+      "sql join operations"
+    ]
+  },
+  {
+    "canonical_name": "SQL window functions",
+    "category": "technique",
+    "aliases": [
+      "window function",
+      "window functions"
+    ]
+  },
+  {
+    "canonical_name": "SQLMesh",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "SSH",
+    "category": "technique",
+    "aliases": [
+      "secure shell"
+    ]
+  },
+  {
+    "canonical_name": "Star schema",
+    "category": "technique",
+    "aliases": [
+      "star schemas"
+    ]
+  },
+  {
+    "canonical_name": "StarRocks",
+    "category": "database",
+    "aliases": []
+  },
+  {
+    "canonical_name": "STM32",
+    "category": "tool",
+    "aliases": [
+      "stm32 mcu"
+    ]
+  },
+  {
+    "canonical_name": "STM32CubeIDE",
+    "category": "tool",
+    "aliases": [
+      "stm32 cube ide"
+    ]
+  },
+  {
+    "canonical_name": "STM32CubeMX",
+    "category": "tool",
+    "aliases": [
+      "stm32 cubemx"
+    ]
+  },
+  {
+    "canonical_name": "Stored procedures",
+    "category": "technique",
+    "aliases": [
+      "stored procedure"
+    ]
+  },
+  {
+    "canonical_name": "strace",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Survey raking",
+    "category": "technique",
+    "aliases": [
+      "iterative proportional fitting",
+      "raking adjustment",
+      "raking weights",
+      "survey raking weights"
+    ]
+  },
+  {
+    "canonical_name": "Swagger UI",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Swift Package Manager",
+    "category": "tool",
+    "aliases": [
+      "swiftpm"
+    ]
+  },
+  {
+    "canonical_name": "Swift Snapshot Testing",
+    "category": "library",
+    "aliases": []
+  },
+  {
+    "canonical_name": "SwiftData",
+    "category": "framework",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Syft",
+    "category": "devops",
+    "aliases": [
+      "anchore syft"
+    ]
+  },
+  {
+    "canonical_name": "systemctl",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "SystemVerilog Assertions",
+    "category": "technique",
+    "aliases": [
+      "sva assertions"
+    ]
+  },
+  {
+    "canonical_name": "Tableau Prep",
+    "category": "tool",
+    "aliases": [
+      "tableau prep builder"
+    ]
+  },
+  {
+    "canonical_name": "Tableau Server",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Talend",
+    "category": "tool",
+    "aliases": [
+      "talend open studio"
+    ]
+  },
+  {
+    "canonical_name": "tcpdump",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "TensorFlow Lite",
+    "category": "framework",
+    "aliases": [
+      "tflite"
+    ]
+  },
+  {
+    "canonical_name": "Terragrunt",
+    "category": "devops",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Terratest",
+    "category": "devops",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Tesseract OCR",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Testcontainers",
+    "category": "framework",
+    "aliases": [
+      "testcontainers for .net",
+      "testcontainers for java"
+    ]
+  },
+  {
+    "canonical_name": "TestFlight",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "TestNG",
+    "category": "framework",
+    "aliases": []
+  },
+  {
+    "canonical_name": "TestRail",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "tidyr",
+    "category": "library",
+    "aliases": []
+  },
+  {
+    "canonical_name": "tidyverse",
+    "category": "library",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Time series cross-validation",
+    "category": "technique",
+    "aliases": [
+      "rolling-origin cross-validation",
+      "time-series cross-validation"
+    ]
+  },
+  {
+    "canonical_name": "TLS",
+    "category": "technique",
+    "aliases": [
+      "transport layer security"
+    ]
+  },
+  {
+    "canonical_name": "TorchVision",
+    "category": "library",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Transact-SQL",
+    "category": "tool",
+    "aliases": [
+      "t-sql"
+    ]
+  },
+  {
+    "canonical_name": "Trino",
+    "category": "database",
+    "aliases": [
+      "prestosql"
+    ]
+  },
+  {
+    "canonical_name": "Trivy",
+    "category": "devops",
+    "aliases": [
+      "aquasec trivy"
+    ]
+  },
+  {
+    "canonical_name": "TShark",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "UIKit",
+    "category": "framework",
+    "aliases": []
+  },
+  {
+    "canonical_name": "UiPath",
+    "category": "tool",
+    "aliases": [
+      "uipath studio"
+    ]
+  },
+  {
+    "canonical_name": "Universal Verification Methodology",
+    "category": "technique",
+    "aliases": [
+      "uvm"
+    ]
+  },
+  {
+    "canonical_name": "Valgrind",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Verilator",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "VictoriaMetrics",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Vivado",
+    "category": "tool",
+    "aliases": [
+      "amd vivado",
+      "xilinx vivado"
+    ]
+  },
+  {
+    "canonical_name": "VXLAN",
+    "category": "technique",
+    "aliases": [
+      "virtual extensible lan",
+      "virtual extensible local area network"
+    ]
+  },
+  {
+    "canonical_name": "WAI-ARIA",
+    "category": "technique",
+    "aliases": [
+      "accessible rich internet applications",
+      "aria attributes"
+    ]
+  },
+  {
+    "canonical_name": "Wazuh",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "WCAG",
+    "category": "technique",
+    "aliases": [
+      "wcag 2.1",
+      "wcag 2.2",
+      "web content accessibility guidelines"
+    ]
+  },
+  {
+    "canonical_name": "WebdriverIO",
+    "category": "framework",
+    "aliases": [
+      "wdio"
+    ]
+  },
+  {
+    "canonical_name": "WebPageTest",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Windows Presentation Foundation",
+    "category": "framework",
+    "aliases": [
+      "wpf"
+    ]
+  },
+  {
+    "canonical_name": "WireGuard",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "WireMock",
+    "category": "framework",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Xarray",
+    "category": "library",
+    "aliases": []
+  },
+  {
+    "canonical_name": "XCUITest",
+    "category": "framework",
+    "aliases": [
+      "xcuiautomation",
+      "xcuitests"
+    ]
+  },
+  {
+    "canonical_name": "Yocto Project",
+    "category": "tool",
+    "aliases": [
+      "yocto"
+    ]
+  },
+  {
+    "canonical_name": "Zabbix",
+    "category": "tool",
+    "aliases": []
+  },
+  {
+    "canonical_name": "Zendesk",
+    "category": "tool",
+    "aliases": [
+      "zendesk support"
+    ]
+  },
+  {
+    "canonical_name": "Zephyr RTOS",
+    "category": "tool",
+    "aliases": [
+      "zephyr project rtos"
+    ]
+  },
+  {
+    "canonical_name": "ZFS",
+    "category": "tool",
+    "aliases": [
+      "openzfs"
+    ]
+  },
+  {
+    "canonical_name": "zpool",
+    "category": "tool",
+    "aliases": []
+  }
+]

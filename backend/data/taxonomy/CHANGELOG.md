@@ -6,6 +6,10 @@ workflow.
 
 ---
 
+## 2026-11-28 — Expanded tools and aliases for job matching
+
+Added 418 skills and 422 alternative names across software testing, mobile and embedded development, data and analytics, business software, cloud services and operations. For example, Parquet now matches Apache Parquet and WPF matches Windows Presentation Foundation. Existing skill IDs are preserved. The alias “Cucumber” now identifies the testing tool. “Gherkin” still identifies the language used to write its scenarios.
+
 ## 2026-11-28 — Expanded assessment vocabulary
 
 Added 20 concrete products, protocols, and techniques across mobile development, testing, embedded systems, operations and analytics. Added singular and plural A/B test aliases. The bare word “room” is not a global alias for the Android persistence library.
@@ -211,10 +215,9 @@ build artifact.
 
 To change the taxonomy:
 
-1. **Edit `scripts/build_taxonomy.py`**, not `skills.json`. New skills, alias
-   fixes, merges, slug overrides, and collision drops all live in the named
-   constants at the top of that script (`SLUG_OVERRIDES`, `TECHNIQUE_ENTRIES`,
-   `MISSING_CANONICALS`, `MERGES`, `CROSS_ENTRY_ALIAS_DROPS`). The raw seed
+1. Add new skills and aliases to `data/taxonomy/skill_additions.json`.
+   To add an alias to an existing skill, use its exact canonical name and category.
+   Merge rules, slug overrides and collision handling live in `scripts/build_taxonomy.py`. The raw seed
    `skills_raw.json` must never be hand-edited. The one sanctioned writer to raw
    is `scripts/generate_aliases.py`, which appends machine-generated, validated
    aliases with a full audit trail (`aliases_generated.json`) — see the
