@@ -1,0 +1,380 @@
+[
+  {
+    "platform": "udemy",
+    "external_id": "docker-and-kubernetes-the-complete-guide",
+    "title": "Docker and Kubernetes: The Complete Guide",
+    "url": "https://www.udemy.com/course/docker-and-kubernetes-the-complete-guide/",
+    "description": "Build Docker images, test a multi-container application, and move it into Kubernetes using a CI/CD workflow.",
+    "skill_tags": [
+      "docker",
+      "kubernetes",
+      "ci-cd"
+    ],
+    "source_url": "https://www.udemy.com/course/docker-and-kubernetes-the-complete-guide/",
+    "verified_at": "2026-11-28",
+    "duration_hours": 21.58,
+    "access_type": "paid",
+    "access_source_url": "https://openweb.udemy.com/course/docker-and-kubernetes-the-complete-guide/",
+    "level": "beginner",
+    "level_note": "Entry level for the subject, based on the instructor’s stated audience or prerequisites."
+  },
+  {
+    "platform": "udemy",
+    "external_id": "docker-kubernetes-the-practical-guide",
+    "title": "Docker & Kubernetes: The Practical Guide",
+    "url": "https://www.udemy.com/course/docker-kubernetes-the-practical-guide/",
+    "description": "Build and network Docker containers, use persistent volumes, and deploy multi-container workloads with Kubernetes.",
+    "skill_tags": [
+      "docker",
+      "kubernetes"
+    ],
+    "source_url": "https://www.udemy.com/course/docker-kubernetes-the-practical-guide/",
+    "verified_at": "2026-11-28",
+    "duration_hours": 23.65,
+    "access_type": "paid",
+    "access_source_url": "https://persistent.udemy.com/course/docker-kubernetes-the-practical-guide/",
+    "level": "beginner",
+    "level_note": "Entry level for the subject, based on the instructor’s stated audience or prerequisites."
+  },
+  {
+    "platform": "udemy",
+    "external_id": "kubernetes-full-course-for-beginners-zero-to-pro",
+    "title": "Kubernetes Full Course for Beginners: Zero to Pro (Hands-On)",
+    "url": "https://www.udemy.com/course/kubernetes-full-course-for-beginners-zero-to-pro/",
+    "description": "Create a practice cluster, write YAML for pods and deployments, and practice scaling or rolling back Kubernetes workloads.",
+    "skill_tags": [
+      "kubernetes",
+      "yaml"
+    ],
+    "source_url": "https://www.udemy.com/course/kubernetes-full-course-for-beginners-zero-to-pro/",
+    "verified_at": "2026-11-28",
+    "provider_freshness_note": "Listed as New, last updated November 2026. Original publication date not provided.",
+    "duration_hours": 29.95,
+    "level": "beginner",
+    "level_note": "Entry level for the subject, based on the instructor’s stated audience or prerequisites."
+  },
+  {
+    "platform": "udemy",
+    "external_id": "apache-kafka",
+    "title": "Apache Kafka Series - Learn Apache Kafka for Beginners v3",
+    "url": "https://www.udemy.com/course/apache-kafka/",
+    "description": "Create Kafka topics, work with partitions, and write Java clients that publish or consume messages.",
+    "skill_tags": [
+      "apache-kafka",
+      "java"
+    ],
+    "source_url": "https://www.udemy.com/course/apache-kafka/",
+    "verified_at": "2026-11-28",
+    "duration_hours": 8.33,
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/apache-kafka/",
+    "level": "beginner",
+    "level_note": "Entry level for the subject, based on the instructor’s stated audience or prerequisites."
+  },
+  {
+    "platform": "udemy",
+    "external_id": "fastapi-the-complete-course",
+    "title": "FastAPI - The Complete Course 2027 (Beginner + Advanced)",
+    "url": "https://www.udemy.com/course/fastapi-the-complete-course/",
+    "description": "Build FastAPI endpoints backed by relational tables and secure requests with token-based authentication.",
+    "skill_tags": [
+      "python",
+      "fastapi",
+      "restful-api",
+      "jwt"
+    ],
+    "source_url": "https://www.udemy.com/course/fastapi-the-complete-course/",
+    "verified_at": "2026-11-28",
+    "duration_hours": 21.48,
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/fastapi-the-complete-course/",
+    "level": "beginner",
+    "level_note": "Entry level for the subject, based on the instructor’s stated audience or prerequisites."
+  },
+  {
+    "platform": "udemy",
+    "external_id": "the-complete-sql-bootcamp",
+    "title": "The Complete SQL Bootcamp: Go from Zero to Hero",
+    "url": "https://www.udemy.com/course/the-complete-sql-bootcamp/",
+    "description": "Practice SQL queries on PostgreSQL, including grouping results, joining tables and creating reports.",
+    "skill_tags": [
+      "postgresql",
+      "sql"
+    ],
+    "source_url": "https://www.udemy.com/course/the-complete-sql-bootcamp/",
+    "verified_at": "2026-11-28",
+    "duration_hours": 8.85,
+    "access_type": "paid",
+    "access_source_url": "https://bandwidth.udemy.com/course/the-complete-sql-bootcamp/",
+    "level": "beginner",
+    "level_note": "Entry level for the subject, based on the instructor’s stated audience or prerequisites."
+  },
+  {
+    "platform": "udemy",
+    "external_id": "python-django-the-practical-guide",
+    "title": "Python Django - The Practical Guide",
+    "url": "https://www.udemy.com/course/python-django-the-practical-guide/",
+    "description": "Implement a Python web application with Django and apply the framework while building a blog.",
+    "skill_tags": [
+      "python",
+      "django"
+    ],
+    "source_url": "https://www.udemy.com/course/python-django-the-practical-guide/",
+    "verified_at": "2026-11-28",
+    "duration_hours": 23.1,
+    "access_type": "paid",
+    "access_source_url": "https://tcsglobal.udemy.com/course/python-django-the-practical-guide/",
+    "level": "beginner",
+    "level_source_url": "https://www.udemy.com/topic/django/?p=22"
+  },
+  {
+    "platform": "udemy",
+    "external_id": "terraform-beginner-to-advanced",
+    "title": "HashiCorp Certified: Terraform Associate 2026",
+    "url": "https://www.udemy.com/course/terraform-beginner-to-advanced/",
+    "description": "Practice Terraform workflows for defining infrastructure and prepare for the Terraform Associate exam.",
+    "skill_tags": [
+      "terraform"
+    ],
+    "source_url": "https://www.udemy.com/course/terraform-beginner-to-advanced/",
+    "verified_at": "2026-11-28",
+    "duration_hours": 25.48,
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/terraform-beginner-to-advanced/",
+    "level": "beginner",
+    "level_source_url": "https://www.udemy.com/browse/certification/hashicorp-certifications/"
+  },
+  {
+    "platform": "udemy",
+    "external_id": "git-github-practical-guide",
+    "title": "Git & GitHub - The Practical Guide",
+    "url": "https://www.udemy.com/course/git-github-practical-guide/",
+    "description": "Practice branching, merging and rebasing with Git, then resolve conflicts and collaborate through GitHub.",
+    "skill_tags": [
+      "git",
+      "github"
+    ],
+    "source_url": "https://www.udemy.com/course/git-github-practical-guide/",
+    "verified_at": "2026-11-28",
+    "duration_hours": 10.4,
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/git-github-practical-guide/"
+  },
+  {
+    "platform": "udemy",
+    "external_id": "understanding-typescript",
+    "title": "Understanding TypeScript",
+    "url": "https://www.udemy.com/course/understanding-typescript/",
+    "description": "Practice TypeScript types, classes, interfaces and modules while adding static type checks to JavaScript projects.",
+    "skill_tags": [
+      "typescript",
+      "javascript"
+    ],
+    "source_url": "https://www.udemy.com/course/understanding-typescript/",
+    "verified_at": "2026-11-28",
+    "duration_hours": 22.53,
+    "access_type": "paid",
+    "access_source_url": "https://vector.udemy.com/course/understanding-typescript/"
+  },
+  {
+    "platform": "udemy",
+    "external_id": "taming-big-data-with-apache-spark-hands-on",
+    "title": "Taming Big Data with Apache Spark 4 and Python - Hands On!",
+    "url": "https://www.udemy.com/course/taming-big-data-with-apache-spark-hands-on/",
+    "description": "Use Python with Spark DataFrames for distributed transformations, and practice working with structured streams.",
+    "skill_tags": [
+      "apache-spark",
+      "python"
+    ],
+    "source_url": "https://www.udemy.com/course/taming-big-data-with-apache-spark-hands-on/",
+    "verified_at": "2026-11-28",
+    "duration_hours": 8.8,
+    "access_type": "paid",
+    "access_source_url": "https://riseup.udemy.com/course/taming-big-data-with-apache-spark-hands-on/"
+  },
+  {
+    "platform": "udemy",
+    "external_id": "rest-api-flask-and-python",
+    "title": "REST APIs with Flask and Python in 2025",
+    "url": "https://www.udemy.com/course/rest-api-flask-and-python/",
+    "description": "Build and deploy Flask REST endpoints in Python, connect a database and handle authentication with tokens.",
+    "skill_tags": [
+      "python",
+      "flask",
+      "restful-api"
+    ],
+    "source_url": "https://www.udemy.com/course/rest-api-flask-and-python/",
+    "verified_at": "2026-11-28",
+    "duration_hours": 12.53,
+    "access_type": "paid",
+    "access_source_url": "https://jeavio.udemy.com/course/rest-api-flask-and-python/"
+  },
+  {
+    "platform": "udemy",
+    "external_id": "agentic-coding-with-github-copilot-skills-agents-and-mcp",
+    "title": "Agentic Coding with GitHub Copilot: Skills, Agents and MCP",
+    "url": "https://www.udemy.com/course/agentic-coding-with-github-copilot-skills-agents-and-mcp/",
+    "description": "Coordinate coding agents with repository instructions and connect development tools through the Model Context Protocol.",
+    "skill_tags": [
+      "model-context-protocol",
+      "agentic-ai"
+    ],
+    "source_url": "https://www.udemy.com/course/agentic-coding-with-github-copilot-skills-agents-and-mcp/",
+    "verified_at": "2026-11-28",
+    "announcement_date": "2026-10-06",
+    "announcement_source_url": "https://blog.coursera.org/announcing-30-new-programs-across-coursera-and-udemy-to-help-learners-build-ai-and-human-skills/",
+    "duration_hours": 5,
+    "access_type": "paid",
+    "access_source_url": "https://fidelitycanada.udemy.com/course/agentic-coding-with-github-copilot-skills-agents-and-mcp/"
+  },
+  {
+    "platform": "udemy",
+    "external_id": "playwright-from-zero-to-hero",
+    "title": "Playwright: Web Automation Testing From Zero to Hero",
+    "description": "Automate interactions with Playwright in JavaScript, organize page objects and mock API requests to test browser workflows.",
+    "url": "https://www.udemy.com/course/playwright-from-zero-to-hero/",
+    "skill_tags": [
+      "playwright",
+      "javascript"
+    ],
+    "source_url": "https://www.udemy.com/course/playwright-from-zero-to-hero/",
+    "verified_at": "2026-11-28",
+    "duration_hours": 12.03,
+    "access_type": "paid",
+    "access_source_url": "https://msg.udemy.com/course/playwright-from-zero-to-hero/",
+    "level": "beginner",
+    "level_note": "Entry level for the subject, based on the instructor’s stated audience or prerequisites."
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-kubernetes",
+    "title": "Kubernetes for the Absolute Beginners - Hands-on",
+    "description": "Deploy applications to a Kubernetes cluster and write YAML definitions for ReplicaSets, services and deployments.",
+    "url": "https://www.udemy.com/course/learn-kubernetes/",
+    "skill_tags": [
+      "kubernetes",
+      "yaml"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-kubernetes/",
+    "verified_at": "2026-11-28",
+    "duration_hours": 6.57,
+    "access_type": "paid",
+    "access_source_url": "https://bounteous.udemy.com/course/learn-kubernetes/",
+    "level": "beginner",
+    "level_note": "Entry level for the subject, based on the instructor’s stated audience or prerequisites."
+  },
+  {
+    "platform": "udemy",
+    "external_id": "redis-the-complete-developers-guide-p",
+    "title": "Redis: The Complete Developer's Guide",
+    "description": "Model application data in Redis, coordinate concurrent updates and use streams for communication between services.",
+    "url": "https://www.udemy.com/course/redis-the-complete-developers-guide-p/",
+    "skill_tags": [
+      "redis"
+    ],
+    "source_url": "https://www.udemy.com/course/redis-the-complete-developers-guide-p/",
+    "verified_at": "2026-11-28",
+    "duration_hours": 15.57,
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/topic/redis/"
+  },
+  {
+    "platform": "udemy",
+    "external_id": "grpc-golang",
+    "title": "gRPC [Golang] Master Class: Build Modern API & Microservices",
+    "description": "Define a service contract and generate Go clients and servers for unary and streaming gRPC calls.",
+    "url": "https://www.udemy.com/course/grpc-golang/",
+    "skill_tags": [
+      "grpc",
+      "go"
+    ],
+    "source_url": "https://www.udemy.com/course/grpc-golang/",
+    "verified_at": "2026-11-28",
+    "duration_hours": 3.8,
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/topic/software-engineering/?p=66",
+    "level": "intermediate",
+    "level_source_url": "https://www.udemy.com/topic/software-engineering/?p=66"
+  },
+  {
+    "platform": "udemy",
+    "external_id": "asp-net-core",
+    "title": "Clean Architecture in .NET Core MVC - Complete Guide",
+    "description": "Structure an ASP.NET Core MVC project, connect repositories to persistence and apply code-first migrations with Entity Framework.",
+    "url": "https://www.udemy.com/course/asp-net-core/",
+    "skill_tags": [
+      "dotnet",
+      "asp-net-core",
+      "microsoft-asp-net-core-mvc"
+    ],
+    "source_url": "https://www.udemy.com/course/asp-net-core/",
+    "verified_at": "2026-11-28",
+    "duration_hours": 14.72,
+    "access_type": "paid",
+    "access_source_url": "https://dpworldgroup.udemy.com/course/asp-net-core/"
+  },
+  {
+    "platform": "udemy",
+    "external_id": "spring-boot-tutorial-for-beginners",
+    "title": "Learn Spring Boot 3 in 100 Steps - No 1 Java Framework",
+    "description": "Create a Java web service in Spring Boot, store data through JPA and use unit and integration tests to check its behavior.",
+    "url": "https://www.udemy.com/course/spring-boot-tutorial-for-beginners/",
+    "skill_tags": [
+      "java",
+      "spring-boot",
+      "restful-api",
+      "unit-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/spring-boot-tutorial-for-beginners/",
+    "verified_at": "2026-11-28",
+    "duration_hours": 18.1,
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/spring-boot-tutorial-for-beginners/"
+  },
+  {
+    "platform": "udemy",
+    "external_id": "ultimate-csharp-masterclass",
+    "title": "Ultimate C# Masterclass for 2027",
+    "description": "Develop object-oriented C# programs and practice filtering, transforming and ordering collections with LINQ.",
+    "url": "https://www.udemy.com/course/ultimate-csharp-masterclass/",
+    "skill_tags": [
+      "csharp"
+    ],
+    "source_url": "https://www.udemy.com/course/ultimate-csharp-masterclass/",
+    "verified_at": "2026-11-28",
+    "duration_hours": 48.2,
+    "access_type": "paid",
+    "access_source_url": "https://everymatrix.udemy.com/course/ultimate-csharp-masterclass/"
+  },
+  {
+    "platform": "udemy",
+    "external_id": "prometheus-course",
+    "title": "Prometheus | The Complete Hands-On for Monitoring & Alerting",
+    "description": "Expose metrics from Python and Go applications, create Prometheus queries and configure rules for monitoring and alerts.",
+    "url": "https://www.udemy.com/course/prometheus-course/",
+    "skill_tags": [
+      "prometheus",
+      "python",
+      "go"
+    ],
+    "source_url": "https://www.udemy.com/course/prometheus-course/",
+    "verified_at": "2026-11-28",
+    "duration_hours": 9.48,
+    "access_type": "paid",
+    "access_source_url": "https://tmtraining.udemy.com/course/prometheus-course/"
+  },
+  {
+    "platform": "udemy",
+    "external_id": "helm-kubernetes",
+    "title": "HELM MasterClass: Kubernetes Packaging Manager",
+    "description": "Package Kubernetes resources into Helm charts, configure templates and dependencies, and manage upgrades and releases.",
+    "url": "https://www.udemy.com/course/helm-kubernetes/",
+    "skill_tags": [
+      "helm",
+      "kubernetes"
+    ],
+    "source_url": "https://www.udemy.com/course/helm-kubernetes/",
+    "verified_at": "2026-11-28",
+    "duration_hours": 4.55
+  }
+]
