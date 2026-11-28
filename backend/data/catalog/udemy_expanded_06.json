@@ -1,0 +1,2615 @@
+[
+  {
+    "platform": "udemy",
+    "external_id": "absolute-beginner-postman-course",
+    "title": "Absolute Beginner POSTMAN Training",
+    "url": "https://www.udemy.com/course/absolute-beginner-postman-course/",
+    "description": "The curriculum covers Postman and Software Testing. Topics include API testing, variables and data types and access control. Curriculum units include POSTMAN Collections and Manipulating Requests.",
+    "skill_tags": [
+      "postman",
+      "software-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/absolute-beginner-postman-course/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/absolute-beginner-postman-course/",
+    "level": "beginner",
+    "duration_hours": 1.38
+  },
+  {
+    "platform": "udemy",
+    "external_id": "advance-performance-testing-for-leader-concepts-practice",
+    "title": "Advance Performance Engineering - for Leaders",
+    "url": "https://www.udemy.com/course/advance-performance-testing-for-leader-concepts-practice/",
+    "description": "The curriculum covers Monitoring. Topics include service monitoring. Curriculum units include Performance Monitoring Metrics and Application Performance Monitoring.",
+    "skill_tags": [
+      "monitoring"
+    ],
+    "source_url": "https://www.udemy.com/course/advance-performance-testing-for-leader-concepts-practice/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/advance-performance-testing-for-leader-concepts-practice/",
+    "level": "advanced",
+    "duration_hours": 4.65
+  },
+  {
+    "platform": "udemy",
+    "external_id": "advanced-java-unit-testing",
+    "title": "Advanced Java Unit Testing",
+    "url": "https://www.udemy.com/course/advanced-java-unit-testing/",
+    "description": "The curriculum covers Java, JUnit, Unit Testing, Apache Kafka and Test-Driven Development. Topics include service monitoring, test doubles and fixtures, backups and recovery and release pipelines. Specific subjects include Mockito and disaster recovery.",
+    "skill_tags": [
+      "java",
+      "junit",
+      "unit-testing",
+      "apache-kafka",
+      "test-driven-development",
+      "ci-cd",
+      "load-testing",
+      "microservices",
+      "opentelemetry",
+      "postgresql"
+    ],
+    "source_url": "https://www.udemy.com/course/advanced-java-unit-testing/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/advanced-java-unit-testing/",
+    "level": "intermediate",
+    "duration_hours": 8.03
+  },
+  {
+    "platform": "udemy",
+    "external_id": "advanced-selenium-webdriver-u",
+    "title": "Advanced Selenium WebDriver",
+    "url": "https://www.udemy.com/course/advanced-selenium-webdriver-u/",
+    "description": "The curriculum covers Selenium, Software Testing and Test Automation. Topics include browser element locators and design patterns. Specific subjects include Selenium WebDriver.",
+    "skill_tags": [
+      "selenium",
+      "software-testing",
+      "test-automation"
+    ],
+    "source_url": "https://www.udemy.com/course/advanced-selenium-webdriver-u/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/advanced-selenium-webdriver-u/",
+    "duration_hours": 9.62
+  },
+  {
+    "platform": "udemy",
+    "external_id": "ai-browser-agents-with-python-playwright",
+    "title": "AI Browser Agents with Python & Playwright",
+    "url": "https://www.udemy.com/course/ai-browser-agents-with-python-playwright/",
+    "description": "The curriculum covers Playwright, Python, Agentic AI, AWS and Docker. Topics include browser testing, conditional logic and loops, running containers and web interfaces. Specific subjects include S3 and Lambda.",
+    "skill_tags": [
+      "playwright",
+      "python",
+      "agentic-ai",
+      "aws",
+      "docker",
+      "large-language-models",
+      "streamlit",
+      "dynamodb"
+    ],
+    "source_url": "https://www.udemy.com/course/ai-browser-agents-with-python-playwright/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/ai-browser-agents-with-python-playwright/",
+    "duration_hours": 4.03
+  },
+  {
+    "platform": "udemy",
+    "external_id": "ai-powered-linux-automation-masterclass-build-your-own-gen",
+    "title": "AI-Powered Linux Automation Masterclass : Build Your Own Gen",
+    "url": "https://www.udemy.com/course/ai-powered-linux-automation-masterclass-build-your-own-gen/",
+    "description": "The curriculum covers Linux, Agentic AI, LangChain, Large Language Models and Python. Topics include command-line workflows and language model applications.",
+    "skill_tags": [
+      "linux",
+      "agentic-ai",
+      "langchain",
+      "large-language-models",
+      "python",
+      "gemini"
+    ],
+    "source_url": "https://www.udemy.com/course/ai-powered-linux-automation-masterclass-build-your-own-gen/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/ai-powered-linux-automation-masterclass-build-your-own-gen/",
+    "duration_hours": 1.52
+  },
+  {
+    "platform": "udemy",
+    "external_id": "api-and-postman-for-absolute-beginners-with-chatgpt",
+    "title": "API and Postman For Absolute Beginners with ChatGPT",
+    "url": "https://www.udemy.com/course/api-and-postman-for-absolute-beginners-with-chatgpt/",
+    "description": "The curriculum covers Postman, Software Testing, JSON, Security Testing and XML. Topics include API testing and variables and data types.",
+    "skill_tags": [
+      "postman",
+      "software-testing",
+      "json",
+      "security-testing",
+      "xml"
+    ],
+    "source_url": "https://www.udemy.com/course/api-and-postman-for-absolute-beginners-with-chatgpt/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/api-and-postman-for-absolute-beginners-with-chatgpt/",
+    "level": "beginner",
+    "duration_hours": 1.98
+  },
+  {
+    "platform": "udemy",
+    "external_id": "api-test-automation-with-restassured",
+    "title": "API Automation with REST Assured TestNG Cucumber & CI",
+    "url": "https://www.udemy.com/course/api-test-automation-with-restassured/",
+    "description": "The curriculum covers Behavior-Driven Development, GitHub Actions, Jenkins, Maven and Java. Topics include API testing, release pipelines and web services. Specific subjects include REST Assured, Cucumber and OAuth.",
+    "skill_tags": [
+      "behavior-driven-development",
+      "github-actions",
+      "jenkins",
+      "maven",
+      "java",
+      "authentication",
+      "docker",
+      "logging",
+      "restful-api"
+    ],
+    "source_url": "https://www.udemy.com/course/api-test-automation-with-restassured/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/api-test-automation-with-restassured/",
+    "duration_hours": 7.52
+  },
+  {
+    "platform": "udemy",
+    "external_id": "api-testing-with-postman-for-beginners-learnit",
+    "title": "Webservices API Testing with Postman - Complete Guide",
+    "url": "https://www.udemy.com/course/api-testing-with-postman-for-beginners-learnit/",
+    "description": "The curriculum covers Postman, Software Testing, JSON and RESTful API. Topics include API testing, web services and test automation. Specific subjects include HTTP.",
+    "skill_tags": [
+      "postman",
+      "software-testing",
+      "json",
+      "restful-api"
+    ],
+    "source_url": "https://www.udemy.com/course/api-testing-with-postman-for-beginners-learnit/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/api-testing-with-postman-for-beginners-learnit/",
+    "duration_hours": 4.55
+  },
+  {
+    "platform": "udemy",
+    "external_id": "appium-selenium-using-python-from-scratch-with-projects",
+    "title": "Appium & Selenium Automation with Python",
+    "url": "https://www.udemy.com/course/appium-selenium-using-python-from-scratch-with-projects/",
+    "description": "The curriculum covers Python, Selenium, pytest, Google Android and Jenkins. Topics include browser element locators, mobile apps and release pipelines. Specific subjects include Selenium WebDriver.",
+    "skill_tags": [
+      "python",
+      "selenium",
+      "pytest",
+      "google-android",
+      "jenkins",
+      "ci-cd",
+      "html"
+    ],
+    "source_url": "https://www.udemy.com/course/appium-selenium-using-python-from-scratch-with-projects/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/appium-selenium-using-python-from-scratch-with-projects/",
+    "level": "beginner",
+    "duration_hours": 38.0
+  },
+  {
+    "platform": "udemy",
+    "external_id": "appium-with-java-and-sauce-labs",
+    "title": "Appium with Java and Sauce Labs",
+    "url": "https://www.udemy.com/course/appium-with-java-and-sauce-labs/",
+    "description": "The curriculum covers Java and Google Android. Topics include mobile apps.",
+    "skill_tags": [
+      "java",
+      "google-android"
+    ],
+    "source_url": "https://www.udemy.com/course/appium-with-java-and-sauce-labs/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/appium-with-java-and-sauce-labs/",
+    "level": "intermediate",
+    "duration_hours": 0.75
+  },
+  {
+    "platform": "udemy",
+    "external_id": "appium-with-python-tutorial",
+    "title": "Appium - Mobile App Automation in Python (Basics + Advance)",
+    "url": "https://www.udemy.com/course/appium-with-python-tutorial/",
+    "description": "The curriculum covers Google Android, Python and pytest. Topics include mobile apps, browser testing and web application development.",
+    "skill_tags": [
+      "google-android",
+      "python",
+      "pytest"
+    ],
+    "source_url": "https://www.udemy.com/course/appium-with-python-tutorial/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/appium-with-python-tutorial/",
+    "duration_hours": 22.23
+  },
+  {
+    "platform": "udemy",
+    "external_id": "architect-android-apps-with-mvp-pattern-rxjava-dagger-retrofit-junit",
+    "title": "Architect Android apps with MVP, Dagger, Retrofit & RxJava",
+    "url": "https://www.udemy.com/course/architect-android-apps-with-mvp-pattern-rxjava-dagger-retrofit-junit/",
+    "description": "The curriculum covers Google Android, Gradle, JUnit, RESTful API and Unit Testing. Topics include mobile apps, test doubles and fixtures, software build configuration and dependency injection. Specific subjects include Mockito.",
+    "skill_tags": [
+      "google-android",
+      "gradle",
+      "junit",
+      "restful-api",
+      "unit-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/architect-android-apps-with-mvp-pattern-rxjava-dagger-retrofit-junit/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/architect-android-apps-with-mvp-pattern-rxjava-dagger-retrofit-junit/",
+    "duration_hours": 5.5
+  },
+  {
+    "platform": "udemy",
+    "external_id": "asp-net-core-api-from-scratch-to-master-with-azure-deployment",
+    "title": "ASP.NET Core API. From scratch to Master + Azure deployment",
+    "url": "https://www.udemy.com/course/asp-net-core-api-from-scratch-to-master-with-azure-deployment/",
+    "description": "The curriculum covers Microsoft Azure, ASP.NET Core, C#, Authorization and .NET. Topics include access control and database queries. Specific subjects include Entity Framework and HTTP.",
+    "skill_tags": [
+      "microsoft-azure",
+      "asp-net-core",
+      "csharp",
+      "authorization",
+      "dotnet",
+      "linux",
+      "jwt",
+      "sql"
+    ],
+    "source_url": "https://www.udemy.com/course/asp-net-core-api-from-scratch-to-master-with-azure-deployment/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/asp-net-core-api-from-scratch-to-master-with-azure-deployment/",
+    "duration_hours": 6.22
+  },
+  {
+    "platform": "udemy",
+    "external_id": "automation-testing-masterclass",
+    "title": "Automation Testing Masterclass - Selenium, Cucumber and More",
+    "url": "https://www.udemy.com/course/automation-testing-masterclass/",
+    "description": "The curriculum covers Selenium, Test Automation, JUnit, Java and Docker. Topics include browser element locators, design patterns and release pipelines. Specific subjects include Cucumber and Selenium WebDriver.",
+    "skill_tags": [
+      "selenium",
+      "test-automation",
+      "junit",
+      "java",
+      "docker",
+      "behavior-driven-development",
+      "ci-cd",
+      "gitlab",
+      "unit-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/automation-testing-masterclass/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/automation-testing-masterclass/",
+    "duration_hours": 17.0
+  },
+  {
+    "platform": "udemy",
+    "external_id": "bdd-with-cucumber",
+    "title": "Looking to Learn BDD - Cucumber....? Get expertise in 2 hrs",
+    "url": "https://www.udemy.com/course/bdd-with-cucumber/",
+    "description": "The curriculum covers Behavior-Driven Development, Java, Selenium, Gherkin and Maven. Specific subjects include Cucumber.",
+    "skill_tags": [
+      "behavior-driven-development",
+      "java",
+      "selenium",
+      "gherkin",
+      "maven"
+    ],
+    "source_url": "https://www.udemy.com/course/bdd-with-cucumber/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/bdd-with-cucumber/",
+    "duration_hours": 2.8
+  },
+  {
+    "platform": "udemy",
+    "external_id": "build-a-real-world-graphql-api-with-hotchocolate",
+    "title": "Build a Real-World GraphQL API with HotChocolate & .NET 10",
+    "url": "https://www.udemy.com/course/build-a-real-world-graphql-api-with-hotchocolate/",
+    "description": "The curriculum covers GraphQL, .NET, Authentication, Authorization and JWT. Topics include access control and error handling. Specific subjects include Entity Framework.",
+    "skill_tags": [
+      "graphql",
+      "dotnet",
+      "authentication",
+      "authorization",
+      "jwt",
+      "microsoft-sql-server",
+      "websockets"
+    ],
+    "source_url": "https://www.udemy.com/course/build-a-real-world-graphql-api-with-hotchocolate/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/build-a-real-world-graphql-api-with-hotchocolate/",
+    "duration_hours": 2.67
+  },
+  {
+    "platform": "udemy",
+    "external_id": "build-a-todolist-with-python-fastapi-and-electron-react",
+    "title": "Build A TodoList with Python, FastAPI and Electron React",
+    "url": "https://www.udemy.com/course/build-a-todolist-with-python-fastapi-and-electron-react/",
+    "description": "The curriculum covers Electron, FastAPI, React, Python and RESTful API. Topics include web services. Curriculum units include Create FastAPI Todo Rest API.",
+    "skill_tags": [
+      "electron",
+      "fastapi",
+      "react",
+      "python",
+      "restful-api",
+      "json"
+    ],
+    "source_url": "https://www.udemy.com/course/build-a-todolist-with-python-fastapi-and-electron-react/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/build-a-todolist-with-python-fastapi-and-electron-react/",
+    "level": "intermediate",
+    "duration_hours": 2.02
+  },
+  {
+    "platform": "udemy",
+    "external_id": "build-selenium-java-test-framework-with-gen-ai",
+    "title": "2026 - Selenium Java Test Framework with Gen AI in 2 hours",
+    "url": "https://www.udemy.com/course/build-selenium-java-test-framework-with-gen-ai/",
+    "description": "The curriculum covers Selenium, Java, Test Automation, GitHub Actions and Maven. Topics include API testing, test design and release pipelines. Specific subjects include REST Assured.",
+    "skill_tags": [
+      "selenium",
+      "java",
+      "test-automation",
+      "github-actions",
+      "maven",
+      "software-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/build-selenium-java-test-framework-with-gen-ai/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/build-selenium-java-test-framework-with-gen-ai/",
+    "duration_hours": 4.27
+  },
+  {
+    "platform": "udemy",
+    "external_id": "building-rest-apis-with-flask-and-python",
+    "title": "Building REST APIs with Flask and Python in 2026",
+    "url": "https://www.udemy.com/course/building-rest-apis-with-flask-and-python/",
+    "description": "The curriculum covers RESTful API, Flask, Python, Authentication and Docker. Topics include web services, web application development and mobile apps.",
+    "skill_tags": [
+      "restful-api",
+      "flask",
+      "python",
+      "authentication",
+      "docker",
+      "sqlalchemy",
+      "jwt"
+    ],
+    "source_url": "https://www.udemy.com/course/building-rest-apis-with-flask-and-python/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/building-rest-apis-with-flask-and-python/",
+    "level": "intermediate",
+    "duration_hours": 9.65
+  },
+  {
+    "platform": "udemy",
+    "external_id": "building-trading-algorithms-with-python",
+    "title": "Building Trading Algorithms with Python",
+    "url": "https://www.udemy.com/course/building-trading-algorithms-with-python/",
+    "description": "The curriculum covers Python and Pandas. Curriculum units include Building an Automated Stock Trader.",
+    "skill_tags": [
+      "python",
+      "pandas"
+    ],
+    "source_url": "https://www.udemy.com/course/building-trading-algorithms-with-python/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/building-trading-algorithms-with-python/",
+    "level": "intermediate",
+    "duration_hours": 1.27
+  },
+  {
+    "platform": "udemy",
+    "external_id": "c-programming-basics-for-engineers",
+    "title": "C Programming Basics for Engineers",
+    "url": "https://www.udemy.com/course/c-programming-basics-for-engineers/",
+    "description": "The curriculum covers C. Topics include variables and data types and conditional logic and loops. Specific subjects include arrays and pointers.",
+    "skill_tags": [
+      "c"
+    ],
+    "source_url": "https://www.udemy.com/course/c-programming-basics-for-engineers/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/c-programming-basics-for-engineers/",
+    "level": "beginner",
+    "duration_hours": 8.52
+  },
+  {
+    "platform": "udemy",
+    "external_id": "c-programming-bootcamp-from-scratch",
+    "title": "C Programming Bootcamp: From Scratch",
+    "url": "https://www.udemy.com/course/c-programming-bootcamp-from-scratch/",
+    "description": "The curriculum covers C. Topics include conditional logic and loops and variables and data types. Specific subjects include pointers.",
+    "skill_tags": [
+      "c"
+    ],
+    "source_url": "https://www.udemy.com/course/c-programming-bootcamp-from-scratch/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/c-programming-bootcamp-from-scratch/",
+    "duration_hours": 1.23
+  },
+  {
+    "platform": "udemy",
+    "external_id": "certified-prompt-engineer-for-data-science-analytics",
+    "title": "Certified Prompt Engineer for Data Science & Analytics",
+    "url": "https://www.udemy.com/course/certified-prompt-engineer-for-data-science-analytics/",
+    "description": "The curriculum covers Data Science, Prompt Engineering and Natural Language Processing. Topics include language model applications.",
+    "skill_tags": [
+      "data-science",
+      "prompt-engineering",
+      "natural-language-processing"
+    ],
+    "source_url": "https://www.udemy.com/course/certified-prompt-engineer-for-data-science-analytics/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/certified-prompt-engineer-for-data-science-analytics/",
+    "duration_hours": 6.87
+  },
+  {
+    "platform": "udemy",
+    "external_id": "cicd-devops-tools-for-automation-testers-selenium",
+    "title": "CICD (DevOPs Tools) for Automation Testers (Selenium)",
+    "url": "https://www.udemy.com/course/cicd-devops-tools-for-automation-testers-selenium/",
+    "description": "The curriculum covers Selenium, DevOps and Docker. Topics include browser element locators, test design, API testing and web services. Specific subjects include Selenium Grid.",
+    "skill_tags": [
+      "selenium",
+      "devops",
+      "docker"
+    ],
+    "source_url": "https://www.udemy.com/course/cicd-devops-tools-for-automation-testers-selenium/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/cicd-devops-tools-for-automation-testers-selenium/",
+    "duration_hours": 7.97
+  },
+  {
+    "platform": "udemy",
+    "external_id": "complete-ai-driven-unit-testing-for-developers",
+    "title": "Complete AI-Driven Unit Testing for Developers",
+    "url": "https://www.udemy.com/course/complete-ai-driven-unit-testing-for-developers/",
+    "description": "The curriculum covers Claude, Unit Testing, Test-Driven Development and Slash. Curriculum units include Pitfalls and Best Practices and AI-Driven TDD in Practice.",
+    "skill_tags": [
+      "claude",
+      "unit-testing",
+      "test-driven-development",
+      "slash"
+    ],
+    "source_url": "https://www.udemy.com/course/complete-ai-driven-unit-testing-for-developers/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/complete-ai-driven-unit-testing-for-developers/",
+    "duration_hours": 3.62
+  },
+  {
+    "platform": "udemy",
+    "external_id": "complete-java-for-test-automation",
+    "title": "Complete Step By Step Java For Testers [2024 Updated]",
+    "url": "https://www.udemy.com/course/complete-java-for-test-automation/",
+    "description": "The curriculum covers Java, Selenium and Test Automation. Topics include conditional logic and loops, browser element locators, object-oriented design and error handling. Specific subjects include Selenium WebDriver and inheritance.",
+    "skill_tags": [
+      "java",
+      "selenium",
+      "test-automation"
+    ],
+    "source_url": "https://www.udemy.com/course/complete-java-for-test-automation/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/complete-java-for-test-automation/",
+    "duration_hours": 8.32
+  },
+  {
+    "platform": "udemy",
+    "external_id": "complete-outlier-detection-algorithms-a-z-in-data-science",
+    "title": "Complete Outlier Detection Algorithms A-Z: In Data Science",
+    "url": "https://www.udemy.com/course/complete-outlier-detection-algorithms-a-z-in-data-science/",
+    "description": "The curriculum covers Data Science, Machine Learning, Python, Data Analysis and Deep Learning. Curriculum units include Multiple choice question.",
+    "skill_tags": [
+      "data-science",
+      "machine-learning",
+      "python",
+      "data-analysis",
+      "deep-learning",
+      "anomaly-detection"
+    ],
+    "source_url": "https://www.udemy.com/course/complete-outlier-detection-algorithms-a-z-in-data-science/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/complete-outlier-detection-algorithms-a-z-in-data-science/",
+    "duration_hours": 1.67
+  },
+  {
+    "platform": "udemy",
+    "external_id": "complete-playwright-course-for-test-engineers",
+    "title": "Playwright Testing with JavaScript: Zero to Hero",
+    "url": "https://www.udemy.com/course/complete-playwright-course-for-test-engineers/",
+    "description": "The curriculum covers Playwright, JavaScript, End-to-End Testing and Microsoft Windows. Topics include browser element locators, API testing and release pipelines.",
+    "skill_tags": [
+      "playwright",
+      "javascript",
+      "end-to-end-testing",
+      "microsoft-windows"
+    ],
+    "source_url": "https://www.udemy.com/course/complete-playwright-course-for-test-engineers/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/complete-playwright-course-for-test-engineers/",
+    "duration_hours": 10.28
+  },
+  {
+    "platform": "udemy",
+    "external_id": "create-a-store-inventory-gui-application-with-cpp-and-qt",
+    "title": "Create a Store Inventory GUI Application with C++ and Qt",
+    "url": "https://www.udemy.com/course/create-a-store-inventory-gui-application-with-cpp-and-qt/",
+    "description": "The curriculum covers C++. Topics include GUI development and web interfaces. Curriculum units include Qt Foundations.",
+    "skill_tags": [
+      "cpp"
+    ],
+    "source_url": "https://www.udemy.com/course/create-a-store-inventory-gui-application-with-cpp-and-qt/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/create-a-store-inventory-gui-application-with-cpp-and-qt/",
+    "level": "intermediate",
+    "duration_hours": 8.87
+  },
+  {
+    "platform": "udemy",
+    "external_id": "cucumber-bdd-selenium-java-complete-automation-course",
+    "title": "Selenium WebDriver 4, Cucumber BDD, Java & More!",
+    "url": "https://www.udemy.com/course/cucumber-bdd-selenium-java-complete-automation-course/",
+    "description": "The curriculum covers Behavior-Driven Development, Java, Selenium, Jenkins and Test Automation. Topics include browser element locators and design patterns. Specific subjects include Selenium WebDriver and Cucumber.",
+    "skill_tags": [
+      "behavior-driven-development",
+      "java",
+      "selenium",
+      "jenkins",
+      "test-automation"
+    ],
+    "source_url": "https://www.udemy.com/course/cucumber-bdd-selenium-java-complete-automation-course/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/cucumber-bdd-selenium-java-complete-automation-course/",
+    "duration_hours": 10.08
+  },
+  {
+    "platform": "udemy",
+    "external_id": "cucumber-with-java-from-scratch-to-complete-framework",
+    "title": "Automation Design Blueprint-Selenium webdriver,Java,Cucumber",
+    "url": "https://www.udemy.com/course/cucumber-with-java-from-scratch-to-complete-framework/",
+    "description": "The curriculum covers Java, Selenium, Behavior-Driven Development, Maven and Test Automation. Topics include browser element locators and browser testing. Specific subjects include Selenium WebDriver and Cucumber.",
+    "skill_tags": [
+      "java",
+      "selenium",
+      "behavior-driven-development",
+      "maven",
+      "test-automation"
+    ],
+    "source_url": "https://www.udemy.com/course/cucumber-with-java-from-scratch-to-complete-framework/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/cucumber-with-java-from-scratch-to-complete-framework/",
+    "level": "beginner",
+    "duration_hours": 15.47
+  },
+  {
+    "platform": "udemy",
+    "external_id": "cucumber-with-playwright-typescript",
+    "title": "Cucumber with Playwright Typescript",
+    "url": "https://www.udemy.com/course/cucumber-with-playwright-typescript/",
+    "description": "The curriculum covers Playwright, TypeScript and Test Automation. Specific subjects include Cucumber.",
+    "skill_tags": [
+      "playwright",
+      "typescript",
+      "test-automation"
+    ],
+    "source_url": "https://www.udemy.com/course/cucumber-with-playwright-typescript/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/cucumber-with-playwright-typescript/",
+    "duration_hours": 3.8
+  },
+  {
+    "platform": "udemy",
+    "external_id": "cypress-automated-testing-from-beginner-to-advanced",
+    "title": "Cypress Automation Simplified: Build Frameworks the Easy Way",
+    "url": "https://www.udemy.com/course/cypress-automated-testing-from-beginner-to-advanced/",
+    "description": "The curriculum covers Cypress, Software Testing and Test Automation. Topics include browser element locators. Curriculum units include Installing and configuring Cypress..",
+    "skill_tags": [
+      "cypress",
+      "software-testing",
+      "test-automation"
+    ],
+    "source_url": "https://www.udemy.com/course/cypress-automated-testing-from-beginner-to-advanced/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/cypress-automated-testing-from-beginner-to-advanced/",
+    "duration_hours": 4.17
+  },
+  {
+    "platform": "udemy",
+    "external_id": "cypress-test-automation-training-for-beginners",
+    "title": "Cypress : QA Automation for Beginners (V10+)",
+    "url": "https://www.udemy.com/course/cypress-test-automation-training-for-beginners/",
+    "description": "The curriculum covers Cypress. Topics include API testing and web application development. Curriculum units include Creating First Project and API Testing.",
+    "skill_tags": [
+      "cypress"
+    ],
+    "source_url": "https://www.udemy.com/course/cypress-test-automation-training-for-beginners/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/cypress-test-automation-training-for-beginners/",
+    "level": "beginner",
+    "duration_hours": 0.88
+  },
+  {
+    "platform": "udemy",
+    "external_id": "cypress-with-cucumber-bdd-beginner-to-expert-in-9-hours",
+    "title": "Cypress with Cucumber BDD - Automation Testing Bootcamp",
+    "url": "https://www.udemy.com/course/cypress-with-cucumber-bdd-beginner-to-expert-in-9-hours/",
+    "description": "The curriculum covers Behavior-Driven Development, Cypress, Test Automation and Gherkin. Topics include web application development and design patterns. Specific subjects include Cucumber.",
+    "skill_tags": [
+      "behavior-driven-development",
+      "cypress",
+      "test-automation",
+      "gherkin"
+    ],
+    "source_url": "https://www.udemy.com/course/cypress-with-cucumber-bdd-beginner-to-expert-in-9-hours/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/cypress-with-cucumber-bdd-beginner-to-expert-in-9-hours/",
+    "duration_hours": 9.08
+  },
+  {
+    "platform": "udemy",
+    "external_id": "data-structures-for-beginners-c-plusplus",
+    "title": "Data Structures in C++",
+    "url": "https://www.udemy.com/course/data-structures-for-beginners-c-plusplus/",
+    "description": "The curriculum covers C++. Topics include variables and data types and data structures. Curriculum units include Linked List (Singly Linked List) and Doubly Linked List.",
+    "skill_tags": [
+      "cpp"
+    ],
+    "source_url": "https://www.udemy.com/course/data-structures-for-beginners-c-plusplus/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/data-structures-for-beginners-c-plusplus/",
+    "level": "intermediate",
+    "duration_hours": 3.9
+  },
+  {
+    "platform": "udemy",
+    "external_id": "develop-your-own-custom-operating-system-with-suse",
+    "title": "Develop your Operating System from SCRATCH using SUSE linux",
+    "url": "https://www.udemy.com/course/develop-your-own-custom-operating-system-with-suse/",
+    "description": "The curriculum covers Linux. Curriculum units include Deployment using SUSE Studio.",
+    "skill_tags": [
+      "linux"
+    ],
+    "source_url": "https://www.udemy.com/course/develop-your-own-custom-operating-system-with-suse/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/develop-your-own-custom-operating-system-with-suse/",
+    "duration_hours": 0.73
+  },
+  {
+    "platform": "udemy",
+    "external_id": "docker-essentials-a-beginners-guide-to-containerization",
+    "title": "Docker Essentials: A Beginner's Guide to Containerization",
+    "url": "https://www.udemy.com/course/docker-essentials-a-beginners-guide-to-containerization/",
+    "description": "The curriculum covers Docker, Containerization and Dockerfile. Topics include container images and running containers.",
+    "skill_tags": [
+      "docker",
+      "containerization",
+      "dockerfile"
+    ],
+    "source_url": "https://www.udemy.com/course/docker-essentials-a-beginners-guide-to-containerization/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/docker-essentials-a-beginners-guide-to-containerization/",
+    "level": "beginner",
+    "duration_hours": 1.95
+  },
+  {
+    "platform": "udemy",
+    "external_id": "effective-appium-tutorial-with-real-project",
+    "title": "Effective Appium Tutorial with Real Project",
+    "url": "https://www.udemy.com/course/effective-appium-tutorial-with-real-project/",
+    "description": "The curriculum covers Google Android, Test Automation and Xcode. Topics include browser element locators. Curriculum units include Tools Preparation and Code Refactoring.",
+    "skill_tags": [
+      "google-android",
+      "test-automation",
+      "xcode"
+    ],
+    "source_url": "https://www.udemy.com/course/effective-appium-tutorial-with-real-project/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/effective-appium-tutorial-with-real-project/",
+    "duration_hours": 2.73
+  },
+  {
+    "platform": "udemy",
+    "external_id": "effective-software-testing-with-net-and-xunit",
+    "title": "Effective Software Testing with .NET and XUnit",
+    "url": "https://www.udemy.com/course/effective-software-testing-with-net-and-xunit/",
+    "description": "The curriculum covers Software Testing, Unit Testing, C# and .NET. Specific subjects include xUnit.",
+    "skill_tags": [
+      "software-testing",
+      "unit-testing",
+      "csharp",
+      "dotnet"
+    ],
+    "source_url": "https://www.udemy.com/course/effective-software-testing-with-net-and-xunit/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/effective-software-testing-with-net-and-xunit/",
+    "duration_hours": 2.08
+  },
+  {
+    "platform": "udemy",
+    "external_id": "elegant-api-test-automation-with-python",
+    "title": "Elegant API Test Automation with Python",
+    "url": "https://www.udemy.com/course/elegant-api-test-automation-with-python/",
+    "description": "The curriculum covers Python, Test Automation and pytest. Topics include API testing and working with services. Specific subjects include HTTP.",
+    "skill_tags": [
+      "python",
+      "test-automation",
+      "pytest"
+    ],
+    "source_url": "https://www.udemy.com/course/elegant-api-test-automation-with-python/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/elegant-api-test-automation-with-python/",
+    "level": "intermediate",
+    "duration_hours": 3.53
+  },
+  {
+    "platform": "udemy",
+    "external_id": "elegant-browser-automation-with-python-and-selenium",
+    "title": "Elegant Browser Automation with Python and Selenium",
+    "url": "https://www.udemy.com/course/elegant-browser-automation-with-python-and-selenium/",
+    "description": "The curriculum covers Python and Selenium. Topics include browser testing. Curriculum units include Intro Lecture and Browser Automation Basics.",
+    "skill_tags": [
+      "python",
+      "selenium"
+    ],
+    "source_url": "https://www.udemy.com/course/elegant-browser-automation-with-python-and-selenium/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/elegant-browser-automation-with-python-and-selenium/",
+    "level": "beginner",
+    "duration_hours": 6.72
+  },
+  {
+    "platform": "udemy",
+    "external_id": "framework-development-with-playwright-dotnet",
+    "title": "Automation Framework Development with Playwright in C# .NET",
+    "url": "https://www.udemy.com/course/framework-development-with-playwright-dotnet/",
+    "description": "The curriculum covers Playwright, .NET and C#. Topics include API testing, test automation, dependency injection and release pipelines. Specific subjects include xUnit and SpecFlow.",
+    "skill_tags": [
+      "playwright",
+      "dotnet",
+      "csharp"
+    ],
+    "source_url": "https://www.udemy.com/course/framework-development-with-playwright-dotnet/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/framework-development-with-playwright-dotnet/",
+    "duration_hours": 17.87
+  },
+  {
+    "platform": "udemy",
+    "external_id": "fundamentals-of-computer-systems-and-c-programming",
+    "title": "Fundamentals of Computer Systems and C Programming",
+    "url": "https://www.udemy.com/course/fundamentals-of-computer-systems-and-c-programming/",
+    "description": "The curriculum covers C and Computer Networking. Topics include conditional logic and loops. Specific subjects include pointers, recursion and arrays.",
+    "skill_tags": [
+      "c",
+      "computer-networking"
+    ],
+    "source_url": "https://www.udemy.com/course/fundamentals-of-computer-systems-and-c-programming/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/fundamentals-of-computer-systems-and-c-programming/",
+    "level": "intermediate",
+    "duration_hours": 12.23
+  },
+  {
+    "platform": "udemy",
+    "external_id": "fundamentals-of-quality-assurance-engineer",
+    "title": "Fundamentals of Quality Assurance Engineer",
+    "url": "https://www.udemy.com/course/fundamentals-of-quality-assurance-engineer/",
+    "description": "The curriculum covers Software Testing. Topics include quality assurance methods and test design. Curriculum units include QA Fundamentals and Writing Manual Test Cases.",
+    "skill_tags": [
+      "software-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/fundamentals-of-quality-assurance-engineer/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/fundamentals-of-quality-assurance-engineer/",
+    "duration_hours": 1.65
+  },
+  {
+    "platform": "udemy",
+    "external_id": "github-copilot-selenium-automation-quality-analyst-beginner-expert",
+    "title": "Gen AI Test Automation- Selenium Playwright Copilot Claude",
+    "url": "https://www.udemy.com/course/github-copilot-selenium-automation-quality-analyst-beginner-expert/",
+    "description": "The curriculum covers Claude, Playwright, Selenium, GitHub and Test Automation. Topics include API testing and record creation and updates.",
+    "skill_tags": [
+      "claude",
+      "playwright",
+      "selenium",
+      "github",
+      "test-automation",
+      "model-context-protocol",
+      "agentic-ai",
+      "software-testing",
+      "end-to-end-testing",
+      "json"
+    ],
+    "source_url": "https://www.udemy.com/course/github-copilot-selenium-automation-quality-analyst-beginner-expert/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/github-copilot-selenium-automation-quality-analyst-beginner-expert/",
+    "duration_hours": 12.98
+  },
+  {
+    "platform": "udemy",
+    "external_id": "graphql-beginners-course",
+    "title": "GraphQL - Beginner's course",
+    "url": "https://www.udemy.com/course/graphql-beginners-course/",
+    "description": "The curriculum covers GraphQL and MongoDB. Specific subjects include Mongoose.",
+    "skill_tags": [
+      "graphql",
+      "mongodb"
+    ],
+    "source_url": "https://www.udemy.com/course/graphql-beginners-course/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/graphql-beginners-course/",
+    "level": "beginner",
+    "duration_hours": 1.33
+  },
+  {
+    "platform": "udemy",
+    "external_id": "how-to-build-microservices-with-nodejsexpressjsaxios",
+    "title": "How to Build Microservices with Node.js,Express.js,Axios",
+    "url": "https://www.udemy.com/course/how-to-build-microservices-with-nodejsexpressjsaxios/",
+    "description": "The curriculum covers Express, Microservices and Node.js. Curriculum units include Setting Up Node Js.",
+    "skill_tags": [
+      "express",
+      "microservices",
+      "node-js"
+    ],
+    "source_url": "https://www.udemy.com/course/how-to-build-microservices-with-nodejsexpressjsaxios/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/how-to-build-microservices-with-nodejsexpressjsaxios/",
+    "level": "beginner",
+    "duration_hours": 1.25
+  },
+  {
+    "platform": "udemy",
+    "external_id": "ignite-your-journey-spring-boot-essentials-unleashed",
+    "title": "Spring Boot Essentials: Ignite Your Development Journey!",
+    "url": "https://www.udemy.com/course/ignite-your-journey-spring-boot-essentials-unleashed/",
+    "description": "The curriculum covers Spring Boot and Logging. Topics include error handling and REST endpoints. Curriculum units include Robust Error Handling and Logging.",
+    "skill_tags": [
+      "spring-boot",
+      "logging"
+    ],
+    "source_url": "https://www.udemy.com/course/ignite-your-journey-spring-boot-essentials-unleashed/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/ignite-your-journey-spring-boot-essentials-unleashed/",
+    "level": "beginner",
+    "duration_hours": 3.02
+  },
+  {
+    "platform": "udemy",
+    "external_id": "instant-test-driven-development-with-junit",
+    "title": "Instant Test Driven Development with Java, JUnit and Mockito",
+    "url": "https://www.udemy.com/course/instant-test-driven-development-with-junit/",
+    "description": "The curriculum covers Java, JUnit, Test-Driven Development and Unit Testing. Specific subjects include Mockito.",
+    "skill_tags": [
+      "java",
+      "junit",
+      "test-driven-development",
+      "unit-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/instant-test-driven-development-with-junit/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/instant-test-driven-development-with-junit/",
+    "duration_hours": 3.85
+  },
+  {
+    "platform": "udemy",
+    "external_id": "introduction-to-aspnet-core-x",
+    "title": "Blazor - The Complete Guide [.NET 9] [2025] [E-commerce]",
+    "url": "https://www.udemy.com/course/introduction-to-aspnet-core-x/",
+    "description": "The curriculum covers Blazor, .NET, Authentication, Stripe and Authorization. Topics include web application development, record creation and updates, routing and switching and dependency injection.",
+    "skill_tags": [
+      "blazor",
+      "dotnet",
+      "authentication",
+      "stripe",
+      "authorization"
+    ],
+    "source_url": "https://www.udemy.com/course/introduction-to-aspnet-core-x/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/introduction-to-aspnet-core-x/",
+    "level": "beginner",
+    "duration_hours": 11.07
+  },
+  {
+    "platform": "udemy",
+    "external_id": "introduction-to-data-structures-algorithms-in-java",
+    "title": "Introduction to Data Structures & Algorithms in Java",
+    "url": "https://www.udemy.com/course/introduction-to-data-structures-algorithms-in-java/",
+    "description": "The curriculum covers Java. Topics include data structures. Specific subjects include linked lists, recursion and sorting algorithms.",
+    "skill_tags": [
+      "java"
+    ],
+    "source_url": "https://www.udemy.com/course/introduction-to-data-structures-algorithms-in-java/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/introduction-to-data-structures-algorithms-in-java/",
+    "duration_hours": 5.07
+  },
+  {
+    "platform": "udemy",
+    "external_id": "introduction-to-programming-c-cpp",
+    "title": "Introduction to Programming: C/C++",
+    "url": "https://www.udemy.com/course/introduction-to-programming-c-cpp/",
+    "description": "The curriculum covers C++, C and Object-Oriented Programming. Topics include error handling, conditional logic and loops, memory management and object-oriented design. Specific subjects include arrays and pointers.",
+    "skill_tags": [
+      "cpp",
+      "c",
+      "object-oriented-programming"
+    ],
+    "source_url": "https://www.udemy.com/course/introduction-to-programming-c-cpp/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/introduction-to-programming-c-cpp/",
+    "duration_hours": 10.78
+  },
+  {
+    "platform": "udemy",
+    "external_id": "java-multithreading-and-parallel-programming-masterclass",
+    "title": "Java Multithreading and Parallel Programming Masterclass",
+    "url": "https://www.udemy.com/course/java-multithreading-and-parallel-programming-masterclass/",
+    "description": "The curriculum covers Java. Topics include parallel execution. Specific subjects include concurrency.",
+    "skill_tags": [
+      "java"
+    ],
+    "source_url": "https://www.udemy.com/course/java-multithreading-and-parallel-programming-masterclass/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/java-multithreading-and-parallel-programming-masterclass/",
+    "duration_hours": 9.73
+  },
+  {
+    "platform": "udemy",
+    "external_id": "junit-unit-testing-for-java-developers",
+    "title": "JUnit and Mockito Unit Testing for Java Developers",
+    "url": "https://www.udemy.com/course/junit-unit-testing-for-java-developers/",
+    "description": "The curriculum covers Unit Testing, JUnit and Java. Topics include test doubles and fixtures. Specific subjects include Mockito.",
+    "skill_tags": [
+      "unit-testing",
+      "junit",
+      "java"
+    ],
+    "source_url": "https://www.udemy.com/course/junit-unit-testing-for-java-developers/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/junit-unit-testing-for-java-developers/",
+    "duration_hours": 2.97
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-appium-browserstack-integration",
+    "title": "Learn Appium and Browserstack Integration From Scratch",
+    "url": "https://www.udemy.com/course/learn-appium-browserstack-integration/",
+    "description": "The curriculum covers Apple iOS and Google Android. Topics include mobile apps, browser element locators and web services. Specific subjects include XPath.",
+    "skill_tags": [
+      "apple-ios",
+      "google-android"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-appium-browserstack-integration/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learn-appium-browserstack-integration/",
+    "level": "beginner",
+    "duration_hours": 2.15
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-automation-framework-with-specflow-selenium-csharp-bdd",
+    "title": "Learn Automation Framework with Specflow, Selenium, C#, BDD",
+    "url": "https://www.udemy.com/course/learn-automation-framework-with-specflow-selenium-csharp-bdd/",
+    "description": "The curriculum covers C#, Selenium and Behavior-Driven Development. Topics include design patterns, dependency injection, variables and data types and browser element locators. Specific subjects include SpecFlow and arrays.",
+    "skill_tags": [
+      "csharp",
+      "selenium",
+      "behavior-driven-development"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-automation-framework-with-specflow-selenium-csharp-bdd/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learn-automation-framework-with-specflow-selenium-csharp-bdd/",
+    "duration_hours": 29.07
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-basics-of-quality-assurance",
+    "title": "Learn Basics of Quality Assurance",
+    "url": "https://www.udemy.com/course/learn-basics-of-quality-assurance/",
+    "description": "The curriculum covers Software Testing. Topics include quality assurance methods.",
+    "skill_tags": [
+      "software-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-basics-of-quality-assurance/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learn-basics-of-quality-assurance/",
+    "level": "beginner",
+    "duration_hours": 0.63
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-csharp-basics-by-building-your-own-bot",
+    "title": "Learn C# Basics by Building Your Own Bot (ChatGPT enabled)",
+    "url": "https://www.udemy.com/course/learn-csharp-basics-by-building-your-own-bot/",
+    "description": "The curriculum covers C#, OpenAI, Microsoft Windows, .NET and .NET Framework. Curriculum units include Preparing the tools and Architecture of C# and .Net.",
+    "skill_tags": [
+      "csharp",
+      "openai",
+      "microsoft-windows",
+      "dotnet",
+      "dotnet-framework"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-csharp-basics-by-building-your-own-bot/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learn-csharp-basics-by-building-your-own-bot/",
+    "level": "beginner",
+    "duration_hours": 15.48
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-cucumber-bdd-framework",
+    "title": "Learn Cucumber BDD Framework",
+    "url": "https://www.udemy.com/course/learn-cucumber-bdd-framework/",
+    "description": "The curriculum covers Behavior-Driven Development, Java, JUnit and Selenium. Specific subjects include Cucumber.",
+    "skill_tags": [
+      "behavior-driven-development",
+      "java",
+      "junit",
+      "selenium"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-cucumber-bdd-framework/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/learn-cucumber-bdd-framework/",
+    "duration_hours": 3.8
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-integration-testing-with-spring-boot",
+    "title": "Learn integration testing with Spring Boot",
+    "url": "https://www.udemy.com/course/learn-integration-testing-with-spring-boot/",
+    "description": "The curriculum covers Integration Testing, Spring Boot, JUnit and RESTful API. Topics include web services. Specific subjects include Spring Security.",
+    "skill_tags": [
+      "integration-testing",
+      "spring-boot",
+      "junit",
+      "restful-api"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-integration-testing-with-spring-boot/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learn-integration-testing-with-spring-boot/",
+    "duration_hours": 1.38
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-jmeter-for-performance-testing-complete-guide",
+    "title": "Learn JMeter for Performance Testing: Complete Guide",
+    "url": "https://www.udemy.com/course/learn-jmeter-for-performance-testing-complete-guide/",
+    "description": "The curriculum covers Load Testing. Topics include shell scripting and service monitoring. Specific subjects include JMeter, SOAP and HTTP.",
+    "skill_tags": [
+      "load-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-jmeter-for-performance-testing-complete-guide/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learn-jmeter-for-performance-testing-complete-guide/",
+    "duration_hours": 7.88
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-playwright-web-api-testing-with-typescript",
+    "title": "Learn Playwright with TypeScript (Web & API Testing)",
+    "url": "https://www.udemy.com/course/learn-playwright-web-api-testing-with-typescript/",
+    "description": "The curriculum covers Playwright, TypeScript, Software Testing, Model Context Protocol and Agentic AI. Topics include API testing and browser testing.",
+    "skill_tags": [
+      "playwright",
+      "typescript",
+      "software-testing",
+      "model-context-protocol",
+      "agentic-ai",
+      "docker",
+      "jenkins",
+      "test-automation"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-playwright-web-api-testing-with-typescript/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learn-playwright-web-api-testing-with-typescript/",
+    "duration_hours": 93.38
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-playwright-with-javascript-basics-to-advance-level",
+    "title": "Learn Playwright with Javascript basics to advance level",
+    "url": "https://www.udemy.com/course/learn-playwright-with-javascript-basics-to-advance-level/",
+    "description": "The curriculum covers Playwright, JavaScript, Test Automation and Selenium. Topics include browser element locators. Curriculum units include Playwright - Configuration and Locators in Playwright.",
+    "skill_tags": [
+      "playwright",
+      "javascript",
+      "test-automation",
+      "selenium"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-playwright-with-javascript-basics-to-advance-level/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learn-playwright-with-javascript-basics-to-advance-level/",
+    "level": "beginner",
+    "duration_hours": 4.48
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-rest-api-testing-using-robot-framework",
+    "title": "Learn Rest API Testing using Robot Framework",
+    "url": "https://www.udemy.com/course/learn-rest-api-testing-using-robot-framework/",
+    "description": "The curriculum covers RobotFramework, Software Testing, RESTful API and Test Automation. Topics include API testing and web services. Specific subjects include Robot Framework and HTTP.",
+    "skill_tags": [
+      "robotframework",
+      "software-testing",
+      "restful-api",
+      "test-automation"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-rest-api-testing-using-robot-framework/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learn-rest-api-testing-using-robot-framework/",
+    "duration_hours": 4.62
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-selenium-webdriverjavatestng-framework-from-scratch",
+    "title": "Selenium WebDriver, Java, TestNg Framework from scratch",
+    "url": "https://www.udemy.com/course/learn-selenium-webdriverjavatestng-framework-from-scratch/",
+    "description": "The curriculum covers Selenium, Java, XML, Microsoft Windows and Software Testing. Topics include browser element locators, regression testing and web application development. Specific subjects include Selenium WebDriver.",
+    "skill_tags": [
+      "selenium",
+      "java",
+      "xml",
+      "microsoft-windows",
+      "software-testing",
+      "test-automation"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-selenium-webdriverjavatestng-framework-from-scratch/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learn-selenium-webdriverjavatestng-framework-from-scratch/",
+    "duration_hours": 18.4
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-selenium-with-java-live-project",
+    "title": "Learn Selenium with Java, Cucumber & Frameworks",
+    "url": "https://www.udemy.com/course/learn-selenium-with-java-live-project/",
+    "description": "The curriculum covers Selenium, Java, Docker, Git and GitHub. Topics include browser element locators and release pipelines. Specific subjects include Cucumber, Selenium WebDriver and Selenium Grid.",
+    "skill_tags": [
+      "selenium",
+      "java",
+      "docker",
+      "git",
+      "github",
+      "jenkins",
+      "maven",
+      "ci-cd"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-selenium-with-java-live-project/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learn-selenium-with-java-live-project/",
+    "duration_hours": 102.48
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-selenium-with-python",
+    "title": "Learn Selenium With Enterprise Case Study From Experts",
+    "url": "https://www.udemy.com/course/learn-selenium-with-python/",
+    "description": "The curriculum covers Selenium, Software Testing and Test Automation. Topics include web application development and browser element locators. Specific subjects include Selenium WebDriver.",
+    "skill_tags": [
+      "selenium",
+      "software-testing",
+      "test-automation"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-selenium-with-python/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learn-selenium-with-python/",
+    "level": "intermediate",
+    "duration_hours": 4.12
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-to-build-an-e-commerce-store-with-dotnet-react-redux",
+    "title": "Learn to build an e-commerce store with .Net, React & Redux",
+    "url": "https://www.udemy.com/course/learn-to-build-an-e-commerce-store-with-dotnet-react-redux/",
+    "description": "The curriculum covers React, .NET, Redux, Authentication and C#. Topics include application state, error handling, routing and switching and record creation and updates. Specific subjects include Entity Framework.",
+    "skill_tags": [
+      "react",
+      "dotnet",
+      "redux",
+      "authentication",
+      "csharp",
+      "material-ui",
+      "typescript"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-to-build-an-e-commerce-store-with-dotnet-react-redux/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learn-to-build-an-e-commerce-store-with-dotnet-react-redux/",
+    "level": "beginner",
+    "duration_hours": 29.57
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-to-develop-applications-in-golang-july-2023",
+    "title": "Learn to Develop Applications in Golang (Jul 2023)",
+    "url": "https://www.udemy.com/course/learn-to-develop-applications-in-golang-july-2023/",
+    "description": "The curriculum covers Go, Machine Learning, MySQL, Cloud Computing and Data Science. Topics include record creation and updates, conditional logic and loops, querying databases and variables and data types.",
+    "skill_tags": [
+      "go",
+      "machine-learning",
+      "mysql",
+      "cloud-computing",
+      "data-science",
+      "google-cloud",
+      "visual-studio"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-to-develop-applications-in-golang-july-2023/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learn-to-develop-applications-in-golang-july-2023/",
+    "level": "intermediate",
+    "duration_hours": 3.78
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-unit-testing-with-spring-boot",
+    "title": "Master Java Unit Testing with Spring Boot & Mockito",
+    "url": "https://www.udemy.com/course/learn-unit-testing-with-spring-boot/",
+    "description": "The curriculum covers Unit Testing, Spring Boot, Java, JUnit and Integration Testing. Topics include test doubles and fixtures and web services. Specific subjects include Mockito.",
+    "skill_tags": [
+      "unit-testing",
+      "spring-boot",
+      "java",
+      "junit",
+      "integration-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-unit-testing-with-spring-boot/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learn-unit-testing-with-spring-boot/",
+    "duration_hours": 4.02
+  },
+  {
+    "platform": "udemy",
+    "external_id": "linux-administration-bootcamp-beginner-to-advanced",
+    "title": "Linux Commands and System Administration Bootcamp",
+    "url": "https://www.udemy.com/course/linux-administration-bootcamp-beginner-to-advanced/",
+    "description": "The curriculum covers Linux, Shell script and Bash. Topics include shell scripting and command-line workflows. Curriculum units include Linux Fundamentals and Intermediate Linux skills set.",
+    "skill_tags": [
+      "linux",
+      "shell-script",
+      "bash"
+    ],
+    "source_url": "https://www.udemy.com/course/linux-administration-bootcamp-beginner-to-advanced/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/linux-administration-bootcamp-beginner-to-advanced/",
+    "duration_hours": 12.63
+  },
+  {
+    "platform": "udemy",
+    "external_id": "master-c-12-fundamentals-oop-linq-aspnet-projects",
+    "title": "C# 12 Mastery: From Console Apps to Web Development",
+    "url": "https://www.udemy.com/course/master-c-12-fundamentals-oop-linq-aspnet-projects/",
+    "description": "The curriculum covers C#, Web Development, ASP.NET and Object-Oriented Programming. Topics include error handling, variables and data types, object-oriented design and web application development. Specific subjects include inheritance, polymorphism and streams.",
+    "skill_tags": [
+      "csharp",
+      "web-development",
+      "asp-net",
+      "object-oriented-programming"
+    ],
+    "source_url": "https://www.udemy.com/course/master-c-12-fundamentals-oop-linq-aspnet-projects/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/master-c-12-fundamentals-oop-linq-aspnet-projects/",
+    "duration_hours": 4.98
+  },
+  {
+    "platform": "udemy",
+    "external_id": "master-c-programming-with-visual-studio-for-all",
+    "title": "Learn and Master C Programming For Absolute Beginners!",
+    "url": "https://www.udemy.com/course/master-c-programming-with-visual-studio-for-all/",
+    "description": "The curriculum covers C, Visual Studio, C++ and Microsoft Windows. Topics include conditional logic and loops, memory management and file and directory handling. Specific subjects include arrays and pointers.",
+    "skill_tags": [
+      "c",
+      "visual-studio",
+      "cpp",
+      "microsoft-windows"
+    ],
+    "source_url": "https://www.udemy.com/course/master-c-programming-with-visual-studio-for-all/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/master-c-programming-with-visual-studio-for-all/",
+    "duration_hours": 13.9
+  },
+  {
+    "platform": "udemy",
+    "external_id": "master-codeless-test-automation-with-tricentis-tosca",
+    "title": "Tricentis Tosca 2024: Codeless Web, API & Mobile Automation",
+    "url": "https://www.udemy.com/course/master-codeless-test-automation-with-tricentis-tosca/",
+    "description": "The curriculum covers Test Automation, CI/CD, End-to-End Testing, Jenkins and Software Testing. Topics include test design, release pipelines, command-line workflows and API testing.",
+    "skill_tags": [
+      "test-automation",
+      "ci-cd",
+      "end-to-end-testing",
+      "jenkins",
+      "software-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/master-codeless-test-automation-with-tricentis-tosca/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/master-codeless-test-automation-with-tricentis-tosca/",
+    "duration_hours": 28.07
+  },
+  {
+    "platform": "udemy",
+    "external_id": "master-selenium-python-automation-with-behave-bdd-framework",
+    "title": "Master Selenium Python Automation with Behave BDD Framework",
+    "url": "https://www.udemy.com/course/master-selenium-python-automation-with-behave-bdd-framework/",
+    "description": "The curriculum covers Behavior-Driven Development, Python, Selenium, Gherkin and HTML. Topics include test design, API testing and browser element locators. Specific subjects include Selenium WebDriver.",
+    "skill_tags": [
+      "behavior-driven-development",
+      "python",
+      "selenium",
+      "gherkin",
+      "html",
+      "software-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/master-selenium-python-automation-with-behave-bdd-framework/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/master-selenium-python-automation-with-behave-bdd-framework/",
+    "duration_hours": 3.12
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-automation-testing-with-selenium-and-c",
+    "title": "Mastering Automation Testing with Selenium and C#",
+    "url": "https://www.udemy.com/course/mastering-automation-testing-with-selenium-and-c/",
+    "description": "The curriculum covers Selenium, Test Automation, C# and Microsoft Windows. Topics include browser element locators. Specific subjects include Selenium WebDriver.",
+    "skill_tags": [
+      "selenium",
+      "test-automation",
+      "csharp",
+      "microsoft-windows"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-automation-testing-with-selenium-and-c/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-automation-testing-with-selenium-and-c/",
+    "duration_hours": 1.97
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-c-programming-2025",
+    "title": "Mastering C Programming: From Beginner to Advanced Concepts",
+    "url": "https://www.udemy.com/course/mastering-c-programming-2025/",
+    "description": "The curriculum covers C. Topics include conditional logic and loops and variables and data types. Specific subjects include arrays and pointers.",
+    "skill_tags": [
+      "c"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-c-programming-2025/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-c-programming-2025/",
+    "duration_hours": 5.93
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-jmeter-50",
+    "title": "Mastering JMeter 5.0",
+    "url": "https://www.udemy.com/course/mastering-jmeter-50/",
+    "description": "The curriculum covers Selenium and Java. Topics include web application development. Specific subjects include JMeter.",
+    "skill_tags": [
+      "selenium",
+      "java"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-jmeter-50/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-jmeter-50/",
+    "level": "intermediate",
+    "duration_hours": 5.52
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-k6-performance-testing-with-k6-grafana-labs",
+    "title": "Mastering k6: Performance Testing with K6 Grafana Labs",
+    "url": "https://www.udemy.com/course/mastering-k6-performance-testing-with-k6-grafana-labs/",
+    "description": "The curriculum covers k6, Grafana, Authentication, HTML and Monitoring. Topics include service monitoring. Curriculum units include Understanding K6 Fundamentals and Comprehensive Guide to K6 Executors.",
+    "skill_tags": [
+      "k6",
+      "grafana",
+      "authentication",
+      "html",
+      "monitoring"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-k6-performance-testing-with-k6-grafana-labs/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-k6-performance-testing-with-k6-grafana-labs/",
+    "duration_hours": 7.6
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-microservices-architecture-and-design-patterns",
+    "title": "Mastering Microservices Architecture and Design Patterns",
+    "url": "https://www.udemy.com/course/mastering-microservices-architecture-and-design-patterns/",
+    "description": "The curriculum covers Microservices, Domain-Driven Design, CI/CD, Docker and gRPC. Topics include design patterns, running containers and release pipelines.",
+    "skill_tags": [
+      "microservices",
+      "domain-driven-design",
+      "ci-cd",
+      "docker",
+      "grpc",
+      "kubernetes"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-microservices-architecture-and-design-patterns/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-microservices-architecture-and-design-patterns/",
+    "level": "intermediate",
+    "duration_hours": 10.85
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-modern-test-automation-with-playwright-in-java",
+    "title": "Playwright Test Automation in Java with AI",
+    "url": "https://www.udemy.com/course/mastering-modern-test-automation-with-playwright-in-java/",
+    "description": "The curriculum covers Playwright, Java, Test Automation and Authentication. Topics include API testing, test design, test doubles and fixtures and browser element locators. Specific subjects include JUnit and Cucumber.",
+    "skill_tags": [
+      "playwright",
+      "java",
+      "test-automation",
+      "authentication"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-modern-test-automation-with-playwright-in-java/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-modern-test-automation-with-playwright-in-java/",
+    "level": "beginner",
+    "duration_hours": 14.88
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-react-testing-rtl-vitest-msw",
+    "title": "Mastering React Testing: RTL, Vitest & MSW",
+    "url": "https://www.udemy.com/course/mastering-react-testing-rtl-vitest-msw/",
+    "description": "The curriculum covers React, Vitest, Testing Library, Test-Driven Development and Software Testing. Topics include API testing and test doubles and fixtures. Specific subjects include HTTP.",
+    "skill_tags": [
+      "react",
+      "vitest",
+      "testing-library",
+      "test-driven-development",
+      "software-testing",
+      "vite"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-react-testing-rtl-vitest-msw/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-react-testing-rtl-vitest-msw/",
+    "level": "intermediate",
+    "duration_hours": 11.35
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-selenium-building-a-robust-framework-for-real-app",
+    "title": "Advanced Selenium Framework for CI/CD - Parallel & Reporting",
+    "url": "https://www.udemy.com/course/mastering-selenium-building-a-robust-framework-for-real-app/",
+    "description": "The curriculum covers CI/CD and Selenium. Topics include test design and release pipelines. Curriculum units include Factory and Base Test and API steps in E2E automation.",
+    "skill_tags": [
+      "ci-cd",
+      "selenium"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-selenium-building-a-robust-framework-for-real-app/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-selenium-building-a-robust-framework-for-real-app/",
+    "duration_hours": 4.02
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-selenium-java-and-testng-automation-testing",
+    "title": "Mastering Selenium, Java & TestNG Automation + ChatGPT Boost",
+    "url": "https://www.udemy.com/course/mastering-selenium-java-and-testng-automation-testing/",
+    "description": "The curriculum covers Java, Selenium, Test Automation, Maven and Linux. Topics include browser element locators, browser testing and release pipelines. Specific subjects include Selenium Grid.",
+    "skill_tags": [
+      "java",
+      "selenium",
+      "test-automation",
+      "maven",
+      "linux",
+      "microsoft-windows",
+      "sqlite"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-selenium-java-and-testng-automation-testing/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-selenium-java-and-testng-automation-testing/",
+    "duration_hours": 26.12
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-the-django-admin-dashboard",
+    "title": "Mastering the Django admin dashboard",
+    "url": "https://www.udemy.com/course/mastering-the-django-admin-dashboard/",
+    "description": "The curriculum covers Django. Curriculum units include Advanced modeladmin options and Model relations in the admin.",
+    "skill_tags": [
+      "django"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-the-django-admin-dashboard/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-the-django-admin-dashboard/",
+    "duration_hours": 2.32
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-unit-testing-in-c-a-beginners-guide",
+    "title": "Mastering Unit Testing in C#: A Beginner's Guide",
+    "url": "https://www.udemy.com/course/mastering-unit-testing-in-c-a-beginners-guide/",
+    "description": "The curriculum covers Unit Testing and C#. Topics include test design and test doubles and fixtures. Specific subjects include xUnit and NUnit.",
+    "skill_tags": [
+      "unit-testing",
+      "csharp"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-unit-testing-in-c-a-beginners-guide/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-unit-testing-in-c-a-beginners-guide/",
+    "level": "beginner",
+    "duration_hours": 0.95
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-unit-testing-with-moq-and-nsubstitute",
+    "title": "Mastering Unit Testing with Moq and NSubstitute!",
+    "url": "https://www.udemy.com/course/mastering-unit-testing-with-moq-and-nsubstitute/",
+    "description": "The curriculum covers Unit Testing, .NET and Test-Driven Development. Topics include test doubles and fixtures. Curriculum units include Advanced Unit Testing with Moq and Wrapping Up & Final Thoughts.",
+    "skill_tags": [
+      "unit-testing",
+      "dotnet",
+      "test-driven-development"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-unit-testing-with-moq-and-nsubstitute/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-unit-testing-with-moq-and-nsubstitute/",
+    "level": "intermediate",
+    "duration_hours": 0.82
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-web-automation-with-playwright-and-python",
+    "title": "Mastering Web Automation with Playwright and Python",
+    "url": "https://www.udemy.com/course/mastering-web-automation-with-playwright-and-python/",
+    "description": "The curriculum covers Playwright, Python, GitHub and Software Testing. Topics include browser testing and API testing. Specific subjects include Pytest.",
+    "skill_tags": [
+      "playwright",
+      "python",
+      "github",
+      "software-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-web-automation-with-playwright-and-python/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-web-automation-with-playwright-and-python/",
+    "duration_hours": 7.18
+  },
+  {
+    "platform": "udemy",
+    "external_id": "microservices-contract-testing-with-pact",
+    "title": "Microservices Contract Testing with Pact",
+    "url": "https://www.udemy.com/course/microservices-contract-testing-with-pact/",
+    "description": "The curriculum covers Microservices. Specific subjects include Pact.",
+    "skill_tags": [
+      "microservices"
+    ],
+    "source_url": "https://www.udemy.com/course/microservices-contract-testing-with-pact/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/microservices-contract-testing-with-pact/",
+    "duration_hours": 4.12
+  },
+  {
+    "platform": "udemy",
+    "external_id": "model-based-software-for-embedded-systems-with-simulink",
+    "title": "Model-Based Design with Simulink for Automotive Embedded SW",
+    "url": "https://www.udemy.com/course/model-based-software-for-embedded-systems-with-simulink/",
+    "description": "The curriculum covers Embedded Systems and Git. Topics include version control.",
+    "skill_tags": [
+      "embedded-systems",
+      "git"
+    ],
+    "source_url": "https://www.udemy.com/course/model-based-software-for-embedded-systems-with-simulink/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/model-based-software-for-embedded-systems-with-simulink/",
+    "duration_hours": 3.03
+  },
+  {
+    "platform": "udemy",
+    "external_id": "node-js-api-unit-testing-using-mocha-chai-complete-project",
+    "title": "Node JS API Unit Testing -Using Mocha Chai -Complete Project",
+    "url": "https://www.udemy.com/course/node-js-api-unit-testing-using-mocha-chai-complete-project/",
+    "description": "The curriculum covers Mocha, Unit Testing, RESTful API, MongoDB and Postman. Topics include test design, web services and database connections.",
+    "skill_tags": [
+      "mocha",
+      "unit-testing",
+      "restful-api",
+      "mongodb",
+      "postman"
+    ],
+    "source_url": "https://www.udemy.com/course/node-js-api-unit-testing-using-mocha-chai-complete-project/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/node-js-api-unit-testing-using-mocha-chai-complete-project/",
+    "duration_hours": 3.75
+  },
+  {
+    "platform": "udemy",
+    "external_id": "nodejs-microservices-for-beginners",
+    "title": "Node.js Microservices for beginners",
+    "url": "https://www.udemy.com/course/nodejs-microservices-for-beginners/",
+    "description": "The curriculum covers Node.js, Microservices, GraphQL and RESTful API. Topics include web services. Curriculum units include Real World Microservice Application.",
+    "skill_tags": [
+      "node-js",
+      "microservices",
+      "graphql",
+      "restful-api"
+    ],
+    "source_url": "https://www.udemy.com/course/nodejs-microservices-for-beginners/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/nodejs-microservices-for-beginners/",
+    "level": "beginner",
+    "duration_hours": 6.48
+  },
+  {
+    "platform": "udemy",
+    "external_id": "nodejs-unit-testing-and-integration-testing-with-express-and-jest",
+    "title": "Nodejs Express - unit testing/integration tests with Jest",
+    "url": "https://www.udemy.com/course/nodejs-unit-testing-and-integration-testing-with-express-and-jest/",
+    "description": "The curriculum covers Jest, Unit Testing, Node.js, RESTful API and Integration Testing. Topics include web services, error handling and record creation and updates. Specific subjects include Mongoose and HTTP.",
+    "skill_tags": [
+      "jest",
+      "unit-testing",
+      "node-js",
+      "restful-api",
+      "integration-testing",
+      "test-driven-development",
+      "javascript",
+      "mongodb"
+    ],
+    "source_url": "https://www.udemy.com/course/nodejs-unit-testing-and-integration-testing-with-express-and-jest/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/nodejs-unit-testing-and-integration-testing-with-express-and-jest/",
+    "level": "beginner",
+    "duration_hours": 2.78
+  },
+  {
+    "platform": "udemy",
+    "external_id": "partial-reconfiguration-with-fpga",
+    "title": "Partial Reconfiguration with FPGA",
+    "url": "https://www.udemy.com/course/partial-reconfiguration-with-fpga/",
+    "description": "The curriculum covers FPGA. Specific subjects include Vivado.",
+    "skill_tags": [
+      "fpga"
+    ],
+    "source_url": "https://www.udemy.com/course/partial-reconfiguration-with-fpga/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/partial-reconfiguration-with-fpga/",
+    "level": "advanced",
+    "duration_hours": 2.22
+  },
+  {
+    "platform": "udemy",
+    "external_id": "performance-testing-using-gatling-advanced-level",
+    "title": "Performance Testing Using Gatling",
+    "url": "https://www.udemy.com/course/performance-testing-using-gatling-advanced-level/",
+    "description": "The curriculum covers Jenkins and Scala. Specific subjects include Gatling, Maven and HTTP.",
+    "skill_tags": [
+      "jenkins",
+      "scala"
+    ],
+    "source_url": "https://www.udemy.com/course/performance-testing-using-gatling-advanced-level/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/performance-testing-using-gatling-advanced-level/",
+    "duration_hours": 6.88
+  },
+  {
+    "platform": "udemy",
+    "external_id": "performance-testing-using-jmeter-basics-intermediate-level",
+    "title": "Apache JMeter - Basics to Intermediate level",
+    "url": "https://www.udemy.com/course/performance-testing-using-jmeter-basics-intermediate-level/",
+    "description": "The curriculum covers Load Testing. Specific subjects include JMeter.",
+    "skill_tags": [
+      "load-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/performance-testing-using-jmeter-basics-intermediate-level/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/performance-testing-using-jmeter-basics-intermediate-level/",
+    "level": "intermediate",
+    "duration_hours": 34.05
+  },
+  {
+    "platform": "udemy",
+    "external_id": "performance-testing-with-jmeter-learn-load-stress-testing",
+    "title": "Performance Testing with JMeter: Learn Load & Stress Testing",
+    "url": "https://www.udemy.com/course/performance-testing-with-jmeter-learn-load-stress-testing/",
+    "description": "The curriculum covers Software Testing and RESTful API. Topics include load testing, API testing, web application development and variables and data types. Specific subjects include JMeter.",
+    "skill_tags": [
+      "software-testing",
+      "restful-api"
+    ],
+    "source_url": "https://www.udemy.com/course/performance-testing-with-jmeter-learn-load-stress-testing/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/performance-testing-with-jmeter-learn-load-stress-testing/",
+    "duration_hours": 5.22
+  },
+  {
+    "platform": "udemy",
+    "external_id": "performance-testing-with-k6",
+    "title": "Performance Testing with K6",
+    "url": "https://www.udemy.com/course/performance-testing-with-k6/",
+    "description": "The curriculum covers k6, Grafana, InfluxDB and Microservices. Topics include API testing, error handling, test design and variables and data types. Specific subjects include Swagger.",
+    "skill_tags": [
+      "k6",
+      "grafana",
+      "influxdb",
+      "microservices"
+    ],
+    "source_url": "https://www.udemy.com/course/performance-testing-with-k6/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/performance-testing-with-k6/",
+    "duration_hours": 8.63
+  },
+  {
+    "platform": "udemy",
+    "external_id": "playwright-cucumber-bdd-with-java-novice-to-pro",
+    "title": "Playwright & Cucumber BDD with Java: Novice to Pro",
+    "url": "https://www.udemy.com/course/playwright-cucumber-bdd-with-java-novice-to-pro/",
+    "description": "The curriculum covers Playwright, Behavior-Driven Development, Java, Gherkin and Maven. Topics include web application development. Specific subjects include Cucumber.",
+    "skill_tags": [
+      "playwright",
+      "behavior-driven-development",
+      "java",
+      "gherkin",
+      "maven"
+    ],
+    "source_url": "https://www.udemy.com/course/playwright-cucumber-bdd-with-java-novice-to-pro/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/playwright-cucumber-bdd-with-java-novice-to-pro/",
+    "duration_hours": 13.93
+  },
+  {
+    "platform": "udemy",
+    "external_id": "playwright-with-cucumber-bdd-typescript-beginner-to-pro",
+    "title": "Playwright with Cucumber BDD & TypeScript - Beginner to Pro",
+    "url": "https://www.udemy.com/course/playwright-with-cucumber-bdd-typescript-beginner-to-pro/",
+    "description": "The curriculum covers Playwright, Behavior-Driven Development, TypeScript and Gherkin. Topics include web application development and variables and data types. Specific subjects include Cucumber.",
+    "skill_tags": [
+      "playwright",
+      "behavior-driven-development",
+      "typescript",
+      "gherkin"
+    ],
+    "source_url": "https://www.udemy.com/course/playwright-with-cucumber-bdd-typescript-beginner-to-pro/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/playwright-with-cucumber-bdd-typescript-beginner-to-pro/",
+    "duration_hours": 15.33
+  },
+  {
+    "platform": "udemy",
+    "external_id": "playwright-with-python-for-web-automation-testing",
+    "title": "Playwright with Python for Web Automation Testing + Visual",
+    "url": "https://www.udemy.com/course/playwright-with-python-for-web-automation-testing/",
+    "description": "The curriculum covers Playwright, Python, pytest, CI/CD and Test Automation. Topics include release pipelines, browser element locators and browser testing.",
+    "skill_tags": [
+      "playwright",
+      "python",
+      "pytest",
+      "ci-cd",
+      "test-automation",
+      "authentication"
+    ],
+    "source_url": "https://www.udemy.com/course/playwright-with-python-for-web-automation-testing/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/playwright-with-python-for-web-automation-testing/",
+    "level": "beginner",
+    "duration_hours": 7.32
+  },
+  {
+    "platform": "udemy",
+    "external_id": "postman-api-automation-testing-with-javascript",
+    "title": "Postman - Learn API Testing from Scratch with Live Projects",
+    "url": "https://www.udemy.com/course/postman-api-automation-testing-with-javascript/",
+    "description": "The curriculum covers Postman, Software Testing, CI/CD, HTML and Jenkins. Topics include API testing, variables and data types, release pipelines and web services. Specific subjects include SOAP, OAuth and GraphQL.",
+    "skill_tags": [
+      "postman",
+      "software-testing",
+      "ci-cd",
+      "html",
+      "jenkins",
+      "json",
+      "xml",
+      "restful-api"
+    ],
+    "source_url": "https://www.udemy.com/course/postman-api-automation-testing-with-javascript/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/postman-api-automation-testing-with-javascript/",
+    "duration_hours": 13.5
+  },
+  {
+    "platform": "udemy",
+    "external_id": "practical-junit-mockito-test-with-java-springboot-jpa",
+    "title": "Practical Junit & Mockito Test with Java SpringBoot & JPA",
+    "url": "https://www.udemy.com/course/practical-junit-mockito-test-with-java-springboot-jpa/",
+    "description": "The curriculum covers JUnit, Java, Test-Driven Development, Unit Testing and Hibernate ORM. Topics include test design and web services. Specific subjects include Mockito and Hibernate.",
+    "skill_tags": [
+      "junit",
+      "java",
+      "test-driven-development",
+      "unit-testing",
+      "hibernate-orm",
+      "restful-api"
+    ],
+    "source_url": "https://www.udemy.com/course/practical-junit-mockito-test-with-java-springboot-jpa/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/practical-junit-mockito-test-with-java-springboot-jpa/",
+    "level": "beginner",
+    "duration_hours": 8.8
+  },
+  {
+    "platform": "udemy",
+    "external_id": "professional-diploma-in-software-testing-quality-assurance",
+    "title": "Professional Diploma in Software Testing & Quality Assurance",
+    "url": "https://www.udemy.com/course/professional-diploma-in-software-testing-quality-assurance/",
+    "description": "The curriculum covers Software Testing. Topics include quality assurance methods. Curriculum units include Software Testing & Quality Assurance.",
+    "skill_tags": [
+      "software-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/professional-diploma-in-software-testing-quality-assurance/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/professional-diploma-in-software-testing-quality-assurance/",
+    "duration_hours": 1.47
+  },
+  {
+    "platform": "udemy",
+    "external_id": "pytest-essentials-unit-testing",
+    "title": "Pytest Essentials: Unit Testing",
+    "url": "https://www.udemy.com/course/pytest-essentials-unit-testing/",
+    "description": "The curriculum covers pytest, Unit Testing and Python. Curriculum units include Unit Testing Framework and Pytest Concept.",
+    "skill_tags": [
+      "pytest",
+      "unit-testing",
+      "python"
+    ],
+    "source_url": "https://www.udemy.com/course/pytest-essentials-unit-testing/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/pytest-essentials-unit-testing/",
+    "level": "beginner",
+    "duration_hours": 1.72
+  },
+  {
+    "platform": "udemy",
+    "external_id": "python-automation-with-playwright-automate-your-work",
+    "title": "Python Automation with Playwright: Automate Your Work",
+    "url": "https://www.udemy.com/course/python-automation-with-playwright-automate-your-work/",
+    "description": "The curriculum covers Python and Playwright. Topics include browser testing and file and directory handling. Curriculum units include Perform Actions on the Web and Creating and Maintaining Login Session.",
+    "skill_tags": [
+      "python",
+      "playwright"
+    ],
+    "source_url": "https://www.udemy.com/course/python-automation-with-playwright-automate-your-work/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/python-automation-with-playwright-automate-your-work/",
+    "level": "beginner",
+    "duration_hours": 1.22
+  },
+  {
+    "platform": "udemy",
+    "external_id": "python-bootcamp-for-data-analysis-7-eda",
+    "title": "Python Bootcamp for Data Analysis #7: EDA",
+    "url": "https://www.udemy.com/course/python-bootcamp-for-data-analysis-7-eda/",
+    "description": "The curriculum covers Python and Data Analysis. Topics include variables and data types.",
+    "skill_tags": [
+      "python",
+      "data-analysis"
+    ],
+    "source_url": "https://www.udemy.com/course/python-bootcamp-for-data-analysis-7-eda/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/python-bootcamp-for-data-analysis-7-eda/",
+    "level": "beginner",
+    "duration_hours": 1.77
+  },
+  {
+    "platform": "udemy",
+    "external_id": "python-complete-course-and-flask-framework-html-2024-edition",
+    "title": "Python Complete Course And Flask Framework, HTML Essentials",
+    "url": "https://www.udemy.com/course/python-complete-course-and-flask-framework-html-2024-edition/",
+    "description": "The curriculum covers Python, Flask, HTML, Functional Programming and Object-Oriented Programming. Topics include web application development and error handling. Specific subjects include lambdas and Jinja.",
+    "skill_tags": [
+      "python",
+      "flask",
+      "html",
+      "functional-programming",
+      "object-oriented-programming",
+      "sqlalchemy",
+      "sqlite"
+    ],
+    "source_url": "https://www.udemy.com/course/python-complete-course-and-flask-framework-html-2024-edition/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/python-complete-course-and-flask-framework-html-2024-edition/",
+    "level": "beginner",
+    "duration_hours": 9.4
+  },
+  {
+    "platform": "udemy",
+    "external_id": "rest-api-automation-with-rest-assured-part-2",
+    "title": "REST API Automation With REST Assured - A Complete Guide",
+    "url": "https://www.udemy.com/course/rest-api-automation-with-rest-assured-part-2/",
+    "description": "The curriculum covers Authentication, Jenkins, RESTful API, Test Automation and GitHub. Topics include web services, API testing and release pipelines. Specific subjects include REST Assured, SOAP and Spring Security.",
+    "skill_tags": [
+      "authentication",
+      "jenkins",
+      "restful-api",
+      "test-automation",
+      "github",
+      "json",
+      "git",
+      "logging",
+      "ci-cd"
+    ],
+    "source_url": "https://www.udemy.com/course/rest-api-automation-with-rest-assured-part-2/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/rest-api-automation-with-rest-assured-part-2/",
+    "duration_hours": 19.4
+  },
+  {
+    "platform": "udemy",
+    "external_id": "rest-api-testing-with-karate-framework",
+    "title": "REST API Testing with Karate Framework",
+    "url": "https://www.udemy.com/course/rest-api-testing-with-karate-framework/",
+    "description": "The curriculum covers Software Testing, RESTful API, Authentication, CI/CD and GitHub. Topics include API testing, variables and data types, release pipelines and test doubles and fixtures. Specific subjects include Karate and Maven.",
+    "skill_tags": [
+      "software-testing",
+      "restful-api",
+      "authentication",
+      "ci-cd",
+      "github"
+    ],
+    "source_url": "https://www.udemy.com/course/rest-api-testing-with-karate-framework/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/rest-api-testing-with-karate-framework/",
+    "duration_hours": 9.15
+  },
+  {
+    "platform": "udemy",
+    "external_id": "rest-api-testing-with-postman-practical-hands-on-course",
+    "title": "REST API Testing with Postman: Practical Hands-On Course",
+    "url": "https://www.udemy.com/course/rest-api-testing-with-postman-practical-hands-on-course/",
+    "description": "The curriculum covers Postman, Software Testing and RESTful API. Topics include API testing, web services and test automation. Specific subjects include HTTP.",
+    "skill_tags": [
+      "postman",
+      "software-testing",
+      "restful-api"
+    ],
+    "source_url": "https://www.udemy.com/course/rest-api-testing-with-postman-practical-hands-on-course/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/rest-api-testing-with-postman-practical-hands-on-course/",
+    "level": "beginner",
+    "duration_hours": 3.08
+  },
+  {
+    "platform": "udemy",
+    "external_id": "rest-assured-api-automation-testing-bootcamp-for-success",
+    "title": "REST Assured API Automation Testing Bootcamp for Success",
+    "url": "https://www.udemy.com/course/rest-assured-api-automation-testing-bootcamp-for-success/",
+    "description": "The curriculum covers Software Testing, Test Automation, Authentication, JSON and RESTful API. Topics include API testing, web services and quality assurance methods. Specific subjects include REST Assured and HTTP.",
+    "skill_tags": [
+      "software-testing",
+      "test-automation",
+      "authentication",
+      "json",
+      "restful-api",
+      "xml"
+    ],
+    "source_url": "https://www.udemy.com/course/rest-assured-api-automation-testing-bootcamp-for-success/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/rest-assured-api-automation-testing-bootcamp-for-success/",
+    "duration_hours": 1.43
+  },
+  {
+    "platform": "udemy",
+    "external_id": "rest-assured-for-beginners",
+    "title": "REST Assured. API test automation for beginners",
+    "url": "https://www.udemy.com/course/rest-assured-for-beginners/",
+    "description": "The curriculum covers Test Automation, RESTful API, Java, Authentication and Maven. Topics include API testing and web services. Specific subjects include REST Assured.",
+    "skill_tags": [
+      "test-automation",
+      "restful-api",
+      "java",
+      "authentication",
+      "maven",
+      "software-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/rest-assured-for-beginners/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/rest-assured-for-beginners/",
+    "level": "beginner",
+    "duration_hours": 3.22
+  },
+  {
+    "platform": "udemy",
+    "external_id": "restful-api-testing-with-postman",
+    "title": "RESTful API Testing with Postman",
+    "url": "https://www.udemy.com/course/restful-api-testing-with-postman/",
+    "description": "The curriculum covers Postman, RESTful API, Software Testing and DevOps. Topics include API testing, web services and command-line workflows.",
+    "skill_tags": [
+      "postman",
+      "restful-api",
+      "software-testing",
+      "devops"
+    ],
+    "source_url": "https://www.udemy.com/course/restful-api-testing-with-postman/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/restful-api-testing-with-postman/",
+    "level": "beginner",
+    "duration_hours": 1.2
+  },
+  {
+    "platform": "udemy",
+    "external_id": "salesforce-web-test-automation-with-playwright-from-scratch",
+    "title": "Salesforce / Web Test Automation - Playwright from Scratch",
+    "url": "https://www.udemy.com/course/salesforce-web-test-automation-with-playwright-from-scratch/",
+    "description": "The curriculum covers Playwright, Salesforce, Test Automation, Behavior-Driven Development and JavaScript. Topics include web application development, API testing, running containers and browser element locators. Specific subjects include Cucumber.",
+    "skill_tags": [
+      "playwright",
+      "salesforce",
+      "test-automation",
+      "behavior-driven-development",
+      "javascript",
+      "software-testing",
+      "typescript",
+      "github",
+      "ci-cd",
+      "docker"
+    ],
+    "source_url": "https://www.udemy.com/course/salesforce-web-test-automation-with-playwright-from-scratch/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/salesforce-web-test-automation-with-playwright-from-scratch/",
+    "duration_hours": 25.67
+  },
+  {
+    "platform": "udemy",
+    "external_id": "selenium-dotnet-basics",
+    "title": "2026 - Selenium with C# .NET for Absolute Beginners",
+    "url": "https://www.udemy.com/course/selenium-dotnet-basics/",
+    "description": "The curriculum covers Selenium, C#, CI/CD, .NET and GitHub. Topics include browser element locators, release pipelines and browser testing. Specific subjects include Selenium Grid and NUnit.",
+    "skill_tags": [
+      "selenium",
+      "csharp",
+      "ci-cd",
+      "dotnet",
+      "github",
+      "github-actions"
+    ],
+    "source_url": "https://www.udemy.com/course/selenium-dotnet-basics/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/selenium-dotnet-basics/",
+    "level": "beginner",
+    "duration_hours": 7.23
+  },
+  {
+    "platform": "udemy",
+    "external_id": "selenium-for-beginners",
+    "title": "Selenium WebDriver with Java: AI-Powered Test Automation",
+    "url": "https://www.udemy.com/course/selenium-for-beginners/",
+    "description": "The curriculum covers Selenium, Java, Test Automation, HTML and Model Context Protocol. Topics include browser element locators, error handling, browser testing and web application development. Specific subjects include Selenium WebDriver, XPath and WebDriver.",
+    "skill_tags": [
+      "selenium",
+      "java",
+      "test-automation",
+      "html",
+      "model-context-protocol",
+      "css"
+    ],
+    "source_url": "https://www.udemy.com/course/selenium-for-beginners/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/selenium-for-beginners/",
+    "level": "beginner",
+    "duration_hours": 16.6
+  },
+  {
+    "platform": "udemy",
+    "external_id": "selenium-webdriver-java-complete-step-by-step-course",
+    "title": "Selenium WebDriver + Java. Complete step by step course.",
+    "url": "https://www.udemy.com/course/selenium-webdriver-java-complete-step-by-step-course/",
+    "description": "The curriculum covers Java, Selenium and Test Automation. Topics include browser element locators and web application development. Specific subjects include Selenium WebDriver.",
+    "skill_tags": [
+      "java",
+      "selenium",
+      "test-automation"
+    ],
+    "source_url": "https://www.udemy.com/course/selenium-webdriver-java-complete-step-by-step-course/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/selenium-webdriver-java-complete-step-by-step-course/",
+    "level": "beginner",
+    "duration_hours": 6.4
+  },
+  {
+    "platform": "udemy",
+    "external_id": "selenium-webdriver-with-cucumber-bdd-automation-framework",
+    "title": "Selenium Webdriver with Cucumber BDD Automation Framework",
+    "url": "https://www.udemy.com/course/selenium-webdriver-with-cucumber-bdd-automation-framework/",
+    "description": "The curriculum covers Selenium, Behavior-Driven Development, Jenkins, Maven and Java. Topics include browser element locators, error handling, test automation and browser testing. Specific subjects include Selenium WebDriver and Cucumber.",
+    "skill_tags": [
+      "selenium",
+      "behavior-driven-development",
+      "jenkins",
+      "maven",
+      "java"
+    ],
+    "source_url": "https://www.udemy.com/course/selenium-webdriver-with-cucumber-bdd-automation-framework/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/selenium-webdriver-with-cucumber-bdd-automation-framework/",
+    "level": "beginner",
+    "duration_hours": 8.92
+  },
+  {
+    "platform": "udemy",
+    "external_id": "selenium-webdriver-with-java-basics-to-advancedframeworks",
+    "title": "Selenium WebDriver with Java -Basics to Advanced+Frameworks",
+    "url": "https://www.udemy.com/course/selenium-webdriver-with-java-basics-to-advancedframeworks/",
+    "description": "The curriculum covers Selenium and Java. Topics include browser element locators and test design. Specific subjects include Selenium WebDriver.",
+    "skill_tags": [
+      "selenium",
+      "java"
+    ],
+    "source_url": "https://www.udemy.com/course/selenium-webdriver-with-java-basics-to-advancedframeworks/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/selenium-webdriver-with-java-basics-to-advancedframeworks/",
+    "duration_hours": 4.57
+  },
+  {
+    "platform": "udemy",
+    "external_id": "selenium-webdriver-with-java-for-beginners",
+    "title": "Selenium WebDriver with Java 2026 (Step-by-Step Guide)",
+    "url": "https://www.udemy.com/course/selenium-webdriver-with-java-for-beginners/",
+    "description": "The curriculum covers Java, Selenium and Test Automation. Topics include browser element locators and test design. Specific subjects include Selenium WebDriver.",
+    "skill_tags": [
+      "java",
+      "selenium",
+      "test-automation"
+    ],
+    "source_url": "https://www.udemy.com/course/selenium-webdriver-with-java-for-beginners/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/selenium-webdriver-with-java-for-beginners/",
+    "level": "beginner",
+    "duration_hours": 2.88
+  },
+  {
+    "platform": "udemy",
+    "external_id": "selenium-webdriver-with-java-learn-testing-with-selenium",
+    "title": "Automation Testing with Selenium & Python, Robot Framework",
+    "url": "https://www.udemy.com/course/selenium-webdriver-with-java-learn-testing-with-selenium/",
+    "description": "The curriculum covers Selenium, Python, Java, RobotFramework and Test Automation. Topics include browser element locators and version control. Specific subjects include Robot Framework, Selenium WebDriver and XPath.",
+    "skill_tags": [
+      "selenium",
+      "python",
+      "java",
+      "robotframework",
+      "test-automation",
+      "github",
+      "css",
+      "git",
+      "maven",
+      "microsoft-windows"
+    ],
+    "source_url": "https://www.udemy.com/course/selenium-webdriver-with-java-learn-testing-with-selenium/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/selenium-webdriver-with-java-learn-testing-with-selenium/",
+    "level": "intermediate",
+    "duration_hours": 12.95
+  },
+  {
+    "platform": "udemy",
+    "external_id": "selenium-with-python",
+    "title": "Mastering Selenium with Python for Test Automation",
+    "url": "https://www.udemy.com/course/selenium-with-python/",
+    "description": "The curriculum covers Python, Selenium, RobotFramework, Behavior-Driven Development and Test Automation. Topics include browser element locators, test design, API testing and error handling. Specific subjects include Robot Framework, XPath and Selenium WebDriver.",
+    "skill_tags": [
+      "python",
+      "selenium",
+      "robotframework",
+      "behavior-driven-development",
+      "test-automation",
+      "jenkins"
+    ],
+    "source_url": "https://www.udemy.com/course/selenium-with-python/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/selenium-with-python/",
+    "duration_hours": 34.3
+  },
+  {
+    "platform": "udemy",
+    "external_id": "software-development-master-class-intermediate-csharp",
+    "title": "Software Development Master Class - Intermediate C#",
+    "url": "https://www.udemy.com/course/software-development-master-class-intermediate-csharp/",
+    "description": "The curriculum covers C#, .NET and Object-Oriented Programming. Topics include data structures, object-oriented design, error handling and variables and data types. Specific subjects include arrays.",
+    "skill_tags": [
+      "csharp",
+      "dotnet",
+      "object-oriented-programming"
+    ],
+    "source_url": "https://www.udemy.com/course/software-development-master-class-intermediate-csharp/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/software-development-master-class-intermediate-csharp/",
+    "level": "intermediate",
+    "duration_hours": 7.48
+  },
+  {
+    "platform": "udemy",
+    "external_id": "specflow-selenium-page-object-model-framework-with-csharp",
+    "title": "Specflow, BDD, Selenium with C#, Professional POM Framework",
+    "url": "https://www.udemy.com/course/specflow-selenium-page-object-model-framework-with-csharp/",
+    "description": "The curriculum covers Selenium, C#, Behavior-Driven Development, Git and Jenkins. Topics include browser element locators, design patterns, dependency injection and test design. Specific subjects include SpecFlow, XPath and Selenium Grid.",
+    "skill_tags": [
+      "selenium",
+      "csharp",
+      "behavior-driven-development",
+      "git",
+      "jenkins"
+    ],
+    "source_url": "https://www.udemy.com/course/specflow-selenium-page-object-model-framework-with-csharp/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/specflow-selenium-page-object-model-framework-with-csharp/",
+    "duration_hours": 29.22
+  },
+  {
+    "platform": "udemy",
+    "external_id": "starting-with-javascript-unit-testing",
+    "title": "Starting with JavaScript Unit Testing",
+    "url": "https://www.udemy.com/course/starting-with-javascript-unit-testing/",
+    "description": "The curriculum covers JavaScript and Unit Testing. Curriculum units include Installing and Configuring Jasmine and Testing Source Code.",
+    "skill_tags": [
+      "javascript",
+      "unit-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/starting-with-javascript-unit-testing/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/starting-with-javascript-unit-testing/",
+    "level": "beginner",
+    "duration_hours": 2.52
+  },
+  {
+    "platform": "udemy",
+    "external_id": "svelte-with-test-driven-development",
+    "title": "Svelte with Test Driven Development",
+    "url": "https://www.udemy.com/course/svelte-with-test-driven-development/",
+    "description": "The curriculum covers Svelte, Test-Driven Development and Jest. Topics include routing and switching and application state. Curriculum units include Sign Up and i18n - Internationalization.",
+    "skill_tags": [
+      "svelte",
+      "test-driven-development",
+      "jest"
+    ],
+    "source_url": "https://www.udemy.com/course/svelte-with-test-driven-development/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/svelte-with-test-driven-development/",
+    "duration_hours": 15.07
+  },
+  {
+    "platform": "udemy",
+    "external_id": "system-design-patterns-for-absolute-beginners",
+    "title": "System Design Patterns For Absolute Beginners",
+    "url": "https://www.udemy.com/course/system-design-patterns-for-absolute-beginners/",
+    "description": "The curriculum covers System Design, Microservices and Pub/Sub. Topics include routing and switching and design patterns. Specific subjects include API Gateway.",
+    "skill_tags": [
+      "system-design",
+      "microservices",
+      "pub-sub"
+    ],
+    "source_url": "https://www.udemy.com/course/system-design-patterns-for-absolute-beginners/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/system-design-patterns-for-absolute-beginners/",
+    "level": "beginner",
+    "duration_hours": 0.52
+  },
+  {
+    "platform": "udemy",
+    "external_id": "test-automation-with-playwright-python-and-pytest",
+    "title": "Test Automation with Playwright, Python, and Pytest",
+    "url": "https://www.udemy.com/course/test-automation-with-playwright-python-and-pytest/",
+    "description": "The curriculum covers Playwright, pytest, Test Automation, Python and CI/CD. Topics include test doubles and fixtures, release pipelines, web application development and conditional logic and loops.",
+    "skill_tags": [
+      "playwright",
+      "pytest",
+      "test-automation",
+      "python",
+      "ci-cd",
+      "software-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/test-automation-with-playwright-python-and-pytest/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/test-automation-with-playwright-python-and-pytest/",
+    "duration_hours": 4.9
+  },
+  {
+    "platform": "udemy",
+    "external_id": "test-automation-with-webdriverio-cucumber-and-javascript",
+    "title": "Test Automation with WebDriverIO, Cucumber and Javascript",
+    "url": "https://www.udemy.com/course/test-automation-with-webdriverio-cucumber-and-javascript/",
+    "description": "The curriculum covers JavaScript, Test Automation, Git and Node.js. Topics include browser element locators, version control and browser testing. Specific subjects include Cucumber.",
+    "skill_tags": [
+      "javascript",
+      "test-automation",
+      "git",
+      "node-js"
+    ],
+    "source_url": "https://www.udemy.com/course/test-automation-with-webdriverio-cucumber-and-javascript/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/test-automation-with-webdriverio-cucumber-and-javascript/",
+    "level": "beginner",
+    "duration_hours": 15.65
+  },
+  {
+    "platform": "udemy",
+    "external_id": "test-driven-development-build-software-with-confidence",
+    "title": "Test Driven Development: Build software with confidence",
+    "url": "https://www.udemy.com/course/test-driven-development-build-software-with-confidence/",
+    "description": "The curriculum covers Test-Driven Development. Topics include variables and data types. Curriculum units include Red Green Refactor.",
+    "skill_tags": [
+      "test-driven-development"
+    ],
+    "source_url": "https://www.udemy.com/course/test-driven-development-build-software-with-confidence/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/test-driven-development-build-software-with-confidence/",
+    "duration_hours": 1.7
+  },
+  {
+    "platform": "udemy",
+    "external_id": "test-driven-development-with-angular",
+    "title": "Test-Driven Development with Angular [2025 updated]",
+    "url": "https://www.udemy.com/course/test-driven-development-with-angular/",
+    "description": "The curriculum covers Angular, Test-Driven Development and Unit Testing. Topics include test doubles and fixtures. Curriculum units include Application header and Home list.",
+    "skill_tags": [
+      "angular",
+      "test-driven-development",
+      "unit-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/test-driven-development-with-angular/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/test-driven-development-with-angular/",
+    "level": "intermediate",
+    "duration_hours": 1.35
+  },
+  {
+    "platform": "udemy",
+    "external_id": "the-complete-qa-automation-course-playwright-javascript",
+    "title": "The Complete QA Automation Course: Playwright + JavaScript",
+    "url": "https://www.udemy.com/course/the-complete-qa-automation-course-playwright-javascript/",
+    "description": "The curriculum covers JavaScript, Playwright, GitHub Actions, Test Automation and YAML. Topics include API testing and browser element locators.",
+    "skill_tags": [
+      "javascript",
+      "playwright",
+      "github-actions",
+      "test-automation",
+      "yaml"
+    ],
+    "source_url": "https://www.udemy.com/course/the-complete-qa-automation-course-playwright-javascript/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/the-complete-qa-automation-course-playwright-javascript/",
+    "duration_hours": 5.35
+  },
+  {
+    "platform": "udemy",
+    "external_id": "the-complete-selenium-webdriver-with-python-masterclass",
+    "title": "The Complete Selenium WebDriver with Python Masterclass",
+    "url": "https://www.udemy.com/course/the-complete-selenium-webdriver-with-python-masterclass/",
+    "description": "The curriculum covers Selenium, Python and Machine Learning. Topics include browser element locators. Specific subjects include Selenium WebDriver.",
+    "skill_tags": [
+      "selenium",
+      "python",
+      "machine-learning"
+    ],
+    "source_url": "https://www.udemy.com/course/the-complete-selenium-webdriver-with-python-masterclass/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/the-complete-selenium-webdriver-with-python-masterclass/",
+    "duration_hours": 10.0
+  },
+  {
+    "platform": "udemy",
+    "external_id": "try-fastapi-api-test-driven-development",
+    "title": "Try FastAPI Test Driven Development",
+    "url": "https://www.udemy.com/course/try-fastapi-api-test-driven-development/",
+    "description": "The curriculum covers FastAPI, Test-Driven Development, Python, Docker and Alembic. Topics include API testing. Curriculum units include Preparing For Python Development and Setting Up the Project Environment.",
+    "skill_tags": [
+      "fastapi",
+      "test-driven-development",
+      "python",
+      "docker",
+      "alembic",
+      "containerization",
+      "postgresql",
+      "sqlalchemy"
+    ],
+    "source_url": "https://www.udemy.com/course/try-fastapi-api-test-driven-development/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/try-fastapi-api-test-driven-development/",
+    "duration_hours": 15.65
+  },
+  {
+    "platform": "udemy",
+    "external_id": "ultimate-aspnet-5-web-api-development-guide",
+    "title": "Ultimate ASP.NET Core Web API Development Guide",
+    "url": "https://www.udemy.com/course/ultimate-aspnet-5-web-api-development-guide/",
+    "description": "The curriculum covers ASP.NET Core, RESTful API, Microsoft Azure, JWT and C#. Topics include web services, design patterns, error handling and working with services. Specific subjects include Entity Framework and HTTP.",
+    "skill_tags": [
+      "asp-net-core",
+      "restful-api",
+      "microsoft-azure",
+      "jwt",
+      "csharp",
+      "visual-studio"
+    ],
+    "source_url": "https://www.udemy.com/course/ultimate-aspnet-5-web-api-development-guide/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/ultimate-aspnet-5-web-api-development-guide/",
+    "duration_hours": 19.45
+  },
+  {
+    "platform": "udemy",
+    "external_id": "usb-behind-the-scenes-hands-on-hid-firmware-development",
+    "title": "USB Behind the Scenes: Hands-on HID Firmware Development",
+    "url": "https://www.udemy.com/course/usb-behind-the-scenes-hands-on-hid-firmware-development/",
+    "description": "The curriculum covers Linux and Wireshark. Topics include microcontroller programming, peripheral drivers, serial communication and conditional logic and loops. Specific subjects include UART and ARM Cortex.",
+    "skill_tags": [
+      "linux",
+      "wireshark"
+    ],
+    "source_url": "https://www.udemy.com/course/usb-behind-the-scenes-hands-on-hid-firmware-development/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/usb-behind-the-scenes-hands-on-hid-firmware-development/",
+    "duration_hours": 14.48
+  },
+  {
+    "platform": "udemy",
+    "external_id": "vhdl-programming-with-xilinx-vivado-and-zynq-fpga",
+    "title": "Xilinx VIVADO Beginner Course for FPGA Development in VHDL",
+    "url": "https://www.udemy.com/course/vhdl-programming-with-xilinx-vivado-and-zynq-fpga/",
+    "description": "The curriculum covers VHDL and FPGA. Topics include hardware description languages and conditional logic and loops. Specific subjects include Vivado and Zynq.",
+    "skill_tags": [
+      "vhdl",
+      "fpga"
+    ],
+    "source_url": "https://www.udemy.com/course/vhdl-programming-with-xilinx-vivado-and-zynq-fpga/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/vhdl-programming-with-xilinx-vivado-and-zynq-fpga/",
+    "duration_hours": 5.05
+  },
+  {
+    "platform": "udemy",
+    "external_id": "zero-to-hero-in-jest-unit-and-integration-testing-with-react",
+    "title": "Zero to Hero in Jest Unit and Integration Testing with React",
+    "url": "https://www.udemy.com/course/zero-to-hero-in-jest-unit-and-integration-testing-with-react/",
+    "description": "The curriculum covers React, Jest, Integration Testing, Testing Library and Behavior-Driven Development. Topics include test design.",
+    "skill_tags": [
+      "react",
+      "jest",
+      "integration-testing",
+      "testing-library",
+      "behavior-driven-development",
+      "test-driven-development"
+    ],
+    "source_url": "https://www.udemy.com/course/zero-to-hero-in-jest-unit-and-integration-testing-with-react/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/zero-to-hero-in-jest-unit-and-integration-testing-with-react/",
+    "duration_hours": 3.22
+  }
+]

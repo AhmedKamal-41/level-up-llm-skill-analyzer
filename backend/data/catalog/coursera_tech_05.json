@@ -1,0 +1,3636 @@
+[
+  {
+    "platform": "coursera",
+    "external_id": "pcbcad-design--signal-routing",
+    "title": "PCB/CAD Design – Signal Routing",
+    "url": "https://www.coursera.org/learn/pcbcad-design--signal-routing",
+    "description": "Coursera covers CI/CD, Electronics Engineering, Threat Modeling, Security Engineering, and USB. Modules include Fundamentals of Signal Routing and Controlled Impedance & High-Speed Routing.",
+    "skill_tags": [
+      "ci-cd",
+      "threat-modeling"
+    ],
+    "source_url": "https://www.coursera.org/learn/pcbcad-design--signal-routing",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 3.78,
+    "release_date": "2025-12-28",
+    "release_source_url": "https://www.coursera.org/learn/pcbcad-design--signal-routing"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-aws-developer-unit10",
+    "title": "AWS Developer: Execution Services",
+    "url": "https://www.coursera.org/learn/pearson-aws-developer-unit10",
+    "description": "Pearson covers API Gateway, Amazon Web Services, Application Programming Interface (API), Managed Services, and AWS Kinesis. Modules include Execution Services.",
+    "skill_tags": [
+      "aws",
+      "aws-api-gateway",
+      "amazon-kinesis",
+      "serverless-architecture",
+      "aws-lambda"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-aws-developer-unit10",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 3.94,
+    "release_date": "2025-07-31",
+    "release_source_url": "https://www.coursera.org/learn/pearson-aws-developer-unit10"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-building-linux-servers-dhcp-dns-and-directory-services-livelessons-qtdls",
+    "title": "Building Linux Servers: DHCP",
+    "url": "https://www.coursera.org/learn/pearson-building-linux-servers-dhcp-dns-and-directory-services-livelessons-qtdls",
+    "description": "Pearson covers Linux Servers, Dynamic Host Configuration Protocol (DHCP), Network Administration, Network Performance Management, and Network Support. Modules include Building Linux Servers: Unit 2.",
+    "skill_tags": [
+      "linux",
+      "computer-networking"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-building-linux-servers-dhcp-dns-and-directory-services-livelessons-qtdls",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 6.59,
+    "release_date": "2025-08-31",
+    "release_source_url": "https://www.coursera.org/learn/pearson-building-linux-servers-dhcp-dns-and-directory-services-livelessons-qtdls"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-building-linux-servers-dhcp-dns-and-directory-services-livelessons-uzcyu",
+    "title": "Building Linux Servers: Directory Services",
+    "url": "https://www.coursera.org/learn/pearson-building-linux-servers-dhcp-dns-and-directory-services-livelessons-uzcyu",
+    "description": "Pearson covers Linux, Systems Administration, Server Administration, Open Source Technology, and Linux Servers. Modules include Building Linux Servers: Unit 4.",
+    "skill_tags": [
+      "linux"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-building-linux-servers-dhcp-dns-and-directory-services-livelessons-uzcyu",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 5.44,
+    "release_date": "2025-08-31",
+    "release_source_url": "https://www.coursera.org/learn/pearson-building-linux-servers-dhcp-dns-and-directory-services-livelessons-uzcyu"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-certified-kubernetes-administrator-cka-4th-edition-video-course-3-adxyc",
+    "title": "Certified Kubernetes CKA: Services and Networking",
+    "url": "https://www.coursera.org/learn/pearson-certified-kubernetes-administrator-cka-4th-edition-video-course-3-adxyc",
+    "description": "Pearson covers Network Security, Kubernetes, Network Administration, Application Deployment, and General Networking. Modules include Certified Kubernetes Administrator (CKA): Unit 3.",
+    "skill_tags": [
+      "kubernetes",
+      "computer-networking"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-certified-kubernetes-administrator-cka-4th-edition-video-course-3-adxyc",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 2.69,
+    "release_date": "2025-09-01",
+    "release_source_url": "https://www.coursera.org/learn/pearson-certified-kubernetes-administrator-cka-4th-edition-video-course-3-adxyc"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-certified-kubernetes-application-developer-ckad-4th-edition-video-jkxwc",
+    "title": "Certified Kubernetes CKAD: Environment, Configuration and Security",
+    "url": "https://www.coursera.org/learn/pearson-certified-kubernetes-application-developer-ckad-4th-edition-video-jkxwc",
+    "description": "Pearson covers DevOps, Kubernetes, Role-Based Access Control (RBAC), Configuration Management, and Application Deployment. Modules include Application Environment, Configuration, and Security.",
+    "skill_tags": [
+      "kubernetes",
+      "devops",
+      "authorization",
+      "authentication"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-certified-kubernetes-application-developer-ckad-4th-edition-video-jkxwc",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 4.09,
+    "release_date": "2025-07-31",
+    "release_source_url": "https://www.coursera.org/learn/pearson-certified-kubernetes-application-developer-ckad-4th-edition-video-jkxwc"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-certified-kubernetes-security-specialist-cks-video-course-7-awakd",
+    "title": "Certified Kubernetes Security Specialist (CKS): Unit 7",
+    "url": "https://www.coursera.org/learn/pearson-certified-kubernetes-security-specialist-cks-video-course-7-awakd",
+    "description": "Pearson covers Kubernetes, Incident Response, Computer Security Incident Management, Continuous Monitoring, and MITRE ATT&CK Framework.",
+    "skill_tags": [
+      "kubernetes"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-certified-kubernetes-security-specialist-cks-video-course-7-awakd",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 4.75,
+    "release_date": "2025-08-31",
+    "release_source_url": "https://www.coursera.org/learn/pearson-certified-kubernetes-security-specialist-cks-video-course-7-awakd"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-essential-terraform-in-aws-video-course-nhzoj",
+    "title": "Terrafrom in AWS from Basics to Guru: Essential Terraform",
+    "url": "https://www.coursera.org/learn/pearson-essential-terraform-in-aws-video-course-nhzoj",
+    "description": "Pearson covers Command-Line Interface, Automation, Infrastructure as Code (IaC), Terraform, and Amazon Web Services. Modules include Terraform in AWS from Basics to Guru: Unit 1.",
+    "skill_tags": [
+      "aws",
+      "terraform",
+      "devops"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-essential-terraform-in-aws-video-course-nhzoj",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 7.29,
+    "release_date": "2025-07-31",
+    "release_source_url": "https://www.coursera.org/learn/pearson-essential-terraform-in-aws-video-course-nhzoj"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-google-bigquery-for-data-and-ml-engineers-video-course-rbgah",
+    "title": "Google BigQuery for Data and ML Engineers",
+    "url": "https://www.coursera.org/learn/pearson-google-bigquery-for-data-and-ml-engineers-video-course-rbgah",
+    "description": "Pearson covers Model Evaluation, Data Processing, SQL, Apache Spark, and Applied Machine Learning.",
+    "skill_tags": [
+      "bigquery",
+      "generative-ai",
+      "machine-learning",
+      "sql",
+      "apache-spark",
+      "serverless-architecture",
+      "classification",
+      "time-series-analysis",
+      "data-engineering"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-google-bigquery-for-data-and-ml-engineers-video-course-rbgah",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 6.04,
+    "release_date": "2025-09-30",
+    "release_source_url": "https://www.coursera.org/learn/pearson-google-bigquery-for-data-and-ml-engineers-video-course-rbgah"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-kubernetes-and-cloud-native-associate-kcna-complete-course",
+    "title": "Kubernetes and Cloud Native Associate",
+    "url": "https://www.coursera.org/learn/pearson-kubernetes-and-cloud-native-associate-kcna-complete-course",
+    "description": "Pearson covers Scalability, Configuration Management, Kubernetes, System Monitoring, and Prometheus. Modules include Cloud Native Certifications and Cloud Native Technologies and Solutions.",
+    "skill_tags": [
+      "kubernetes",
+      "containerization",
+      "devops",
+      "grafana",
+      "microservices",
+      "prometheus",
+      "serverless-architecture",
+      "observability"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-kubernetes-and-cloud-native-associate-kcna-complete-course",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 11.01,
+    "release_date": "2025-08-31",
+    "release_source_url": "https://www.coursera.org/learn/pearson-kubernetes-and-cloud-native-associate-kcna-complete-course"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-kubernetes-from-basics-to-guru-video-collection-1-alpby",
+    "title": "Kubernetes From Basics to Guru: Fundamentals",
+    "url": "https://www.coursera.org/learn/pearson-kubernetes-from-basics-to-guru-video-collection-1-alpby",
+    "description": "Pearson covers Kubernetes, Serverless Computing, Containerization, Cloud-Native Computing, and Microservices.",
+    "skill_tags": [
+      "kubernetes",
+      "microservices",
+      "containerization",
+      "serverless-architecture",
+      "docker"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-kubernetes-from-basics-to-guru-video-collection-1-alpby",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 6.63,
+    "release_date": "2025-07-31",
+    "release_source_url": "https://www.coursera.org/learn/pearson-kubernetes-from-basics-to-guru-video-collection-1-alpby"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-kubernetes-from-basics-to-guru-video-collection-3-arajx",
+    "title": "Kubernetes From Basics to Guru: Kubernetes",
+    "url": "https://www.coursera.org/learn/pearson-kubernetes-from-basics-to-guru-video-collection-3-arajx",
+    "description": "Pearson covers Cloud Deployment, Application Deployment, Software Installation, Data Persistence, and Cloud-Native Computing.",
+    "skill_tags": [
+      "kubernetes",
+      "load-balancing"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-kubernetes-from-basics-to-guru-video-collection-3-arajx",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 5.72,
+    "release_date": "2025-07-31",
+    "release_source_url": "https://www.coursera.org/learn/pearson-kubernetes-from-basics-to-guru-video-collection-3-arajx"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-kubernetes-from-basics-to-guru-video-collection-6-gxqul",
+    "title": "Kubernetes From Basics to Guru: GitOps",
+    "url": "https://www.coursera.org/learn/pearson-kubernetes-from-basics-to-guru-video-collection-6-gxqul",
+    "description": "Pearson covers Application Performance Management, Application Deployment, OpenShift, Kubernetes, and Cloud-Native Computing.",
+    "skill_tags": [
+      "kubernetes",
+      "ci-cd",
+      "red-hat-openshift",
+      "observability",
+      "argocd"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-kubernetes-from-basics-to-guru-video-collection-6-gxqul",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 4.42,
+    "release_date": "2025-07-31",
+    "release_source_url": "https://www.coursera.org/learn/pearson-kubernetes-from-basics-to-guru-video-collection-6-gxqul"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-linux-foundation-certified-system-administrator-lfcs-complete-vide-caxci",
+    "title": "LFCS Exam Prep: Managing Storage",
+    "url": "https://www.coursera.org/learn/pearson-linux-foundation-certified-system-administrator-lfcs-complete-vide-caxci",
+    "description": "Pearson covers Data Storage Technologies, File Systems, Linux Administration, Linux, and Data Storage. Modules include Managing Storage.",
+    "skill_tags": [
+      "linux"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-linux-foundation-certified-system-administrator-lfcs-complete-vide-caxci",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 3.78,
+    "release_date": "2025-07-31",
+    "release_source_url": "https://www.coursera.org/learn/pearson-linux-foundation-certified-system-administrator-lfcs-complete-vide-caxci"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-linux-foundation-certified-system-administrator-lfcs-complete-vide-igxpr",
+    "title": "LFCS Exam Prep: Managing Security",
+    "url": "https://www.coursera.org/learn/pearson-linux-foundation-certified-system-administrator-lfcs-complete-vide-igxpr",
+    "description": "Pearson covers Hardening, Linux, Firewall, File Systems, and Security Controls. Modules include Managing Security.",
+    "skill_tags": [
+      "linux",
+      "authorization"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-linux-foundation-certified-system-administrator-lfcs-complete-vide-igxpr",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 2.99,
+    "release_date": "2025-07-31",
+    "release_source_url": "https://www.coursera.org/learn/pearson-linux-foundation-certified-system-administrator-lfcs-complete-vide-igxpr"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-linux-foundation-certified-system-administrator-lfcs-complete-vide-xnqcg",
+    "title": "LFCS Exam Prep: Operating Running Systems",
+    "url": "https://www.coursera.org/learn/pearson-linux-foundation-certified-system-administrator-lfcs-complete-vide-xnqcg",
+    "description": "Pearson covers Remote Access Systems, Package and Software Management, Operating System Administration, OS Process Management, and Linux Administration. Modules include Operating Running Systems.",
+    "skill_tags": [
+      "linux",
+      "computer-networking"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-linux-foundation-certified-system-administrator-lfcs-complete-vide-xnqcg",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 7.26,
+    "release_date": "2025-07-31",
+    "release_source_url": "https://www.coursera.org/learn/pearson-linux-foundation-certified-system-administrator-lfcs-complete-vide-xnqcg"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-linux-networking-basics-and-beyond-video-course-2-netjv",
+    "title": "Linux Networking: Networking Services",
+    "url": "https://www.coursera.org/learn/pearson-linux-networking-basics-and-beyond-video-course-2-netjv",
+    "description": "Pearson covers General Networking, Network Analysis, Linux, System Configuration, and Linux Administration. Modules include Linux Networking - Basics and Beyond: Unit 2.",
+    "skill_tags": [
+      "linux",
+      "ubuntu",
+      "computer-networking"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-linux-networking-basics-and-beyond-video-course-2-netjv",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 4.76,
+    "release_date": "2025-08-31",
+    "release_source_url": "https://www.coursera.org/learn/pearson-linux-networking-basics-and-beyond-video-course-2-netjv"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-rust-programming-essentials-video-course-1-ttffj",
+    "title": "Rust Programming Essentials: The Essentials",
+    "url": "https://www.coursera.org/learn/pearson-rust-programming-essentials-video-course-1-ttffj",
+    "description": "Pearson covers Software Development, Data Structures, Object Oriented Programming (OOP), Rust, and Object-Oriented Programming. Modules include Rust Programming Essentials: Rust Programming Essentials.",
+    "skill_tags": [
+      "rust",
+      "object-oriented-programming"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-rust-programming-essentials-video-course-1-ttffj",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 6.71,
+    "release_date": "2025-07-31",
+    "release_source_url": "https://www.coursera.org/learn/pearson-rust-programming-essentials-video-course-1-ttffj"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-rust-programming-essentials-video-course-3-eclot",
+    "title": "Rust Programming Essentials: Structuring Rust Code",
+    "url": "https://www.coursera.org/learn/pearson-rust-programming-essentials-video-course-3-eclot",
+    "description": "Pearson covers Object Oriented Programming (OOP), Software Development, Memory Management, Data Structures, and Rust.",
+    "skill_tags": [
+      "rust",
+      "object-oriented-programming"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-rust-programming-essentials-video-course-3-eclot",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 6.04,
+    "release_date": "2025-07-31",
+    "release_source_url": "https://www.coursera.org/learn/pearson-rust-programming-essentials-video-course-3-eclot"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-strategic-software-testing-selecting-testing-approaches-to-fit-a-n-y1gx5",
+    "title": "Strategic Software Testing",
+    "url": "https://www.coursera.org/learn/pearson-strategic-software-testing-selecting-testing-approaches-to-fit-a-n-y1gx5",
+    "description": "Pearson covers Test Automation, Test Script Development, Test Planning, and Software Testing.",
+    "skill_tags": [
+      "software-testing",
+      "test-automation"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-strategic-software-testing-selecting-testing-approaches-to-fit-a-n-y1gx5",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 6.78,
+    "release_date": "2025-08-31",
+    "release_source_url": "https://www.coursera.org/learn/pearson-strategic-software-testing-selecting-testing-approaches-to-fit-a-n-y1gx5"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-terraform-core-functionality-video-course-faewe",
+    "title": "Terrafrom in AWS from Basics to Guru: Terraform Core Functionality",
+    "url": "https://www.coursera.org/learn/pearson-terraform-core-functionality-video-course-faewe",
+    "description": "Pearson covers Cloud Computing, Cloud Infrastructure, Code Reusability, Amazon Web Services, and Microsoft Azure. Modules include Terraform in AWS from Basics to Guru: Unit 3.",
+    "skill_tags": [
+      "aws",
+      "terraform",
+      "cloud-computing",
+      "google-cloud",
+      "microsoft-azure"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-terraform-core-functionality-video-course-faewe",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 12.36,
+    "release_date": "2025-07-31",
+    "release_source_url": "https://www.coursera.org/learn/pearson-terraform-core-functionality-video-course-faewe"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-test-driven-development-for-javascript-livelessons-video-training-z1ycj",
+    "title": "Test-Driven Development for JavaScript: Getting Started",
+    "url": "https://www.coursera.org/learn/pearson-test-driven-development-for-javascript-livelessons-video-training-z1ycj",
+    "description": "Pearson covers Code Coverage, Javascript, Test Case, Test Script Development, and TypeScript. Modules include Test-Driven Development.",
+    "skill_tags": [
+      "javascript",
+      "test-driven-development",
+      "typescript",
+      "software-testing"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-test-driven-development-for-javascript-livelessons-video-training-z1ycj",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 6.28,
+    "release_date": "2025-07-31",
+    "release_source_url": "https://www.coursera.org/learn/pearson-test-driven-development-for-javascript-livelessons-video-training-z1ycj"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-test-driven-development-for-javascript-unit2",
+    "title": "Test-Driven Development for JavaScript: Test-Driven Development",
+    "url": "https://www.coursera.org/learn/pearson-test-driven-development-for-javascript-unit2",
+    "description": "Pearson covers Test Driven Development (TDD), Javascript, Test Script Development, Test Tools, and Jest (JavaScript Testing Framework). Modules include Test-Driven Development.",
+    "skill_tags": [
+      "javascript",
+      "test-driven-development",
+      "software-testing",
+      "testing-library"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-test-driven-development-for-javascript-unit2",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 8.3,
+    "release_date": "2025-07-31",
+    "release_source_url": "https://www.coursera.org/learn/pearson-test-driven-development-for-javascript-unit2"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pearson-test-driven-development-for-javascript-unit3",
+    "title": "Test-Driven Development for JavaScript: Testing with React and Angular",
+    "url": "https://www.coursera.org/learn/pearson-test-driven-development-for-javascript-unit3",
+    "description": "Pearson covers Unit Testing, Test Driven Development (TDD), UI Components, Test Tools, and Angular. Modules include Test-Driven Development.",
+    "skill_tags": [
+      "angular",
+      "test-driven-development",
+      "javascript",
+      "react",
+      "software-testing",
+      "unit-testing",
+      "testing-library"
+    ],
+    "source_url": "https://www.coursera.org/learn/pearson-test-driven-development-for-javascript-unit3",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 9.69,
+    "release_date": "2025-07-31",
+    "release_source_url": "https://www.coursera.org/learn/pearson-test-driven-development-for-javascript-unit3"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "plan-your-cloud-next-generation-firewall-needs",
+    "title": "Plan Your Cloud Next Generation Firewall Needs",
+    "url": "https://www.coursera.org/learn/plan-your-cloud-next-generation-firewall-needs",
+    "description": "Google Cloud covers Cloud Security, Firewall, Network Security, Cloud Infrastructure, and Google Cloud Platform. Modules include Understanding Your VPC Network Assets.",
+    "skill_tags": [
+      "google-cloud"
+    ],
+    "source_url": "https://www.coursera.org/learn/plan-your-cloud-next-generation-firewall-needs",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 1.45,
+    "release_date": "2024-12-19",
+    "release_source_url": "https://www.coursera.org/learn/plan-your-cloud-next-generation-firewall-needs"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "playwright-power-techniques-fast-and-reliable-web-testing",
+    "title": "Playwright Power Techniques: Fast and Reliable Web Testing",
+    "url": "https://www.coursera.org/learn/playwright-power-techniques-fast-and-reliable-web-testing",
+    "description": "Coursera covers Test Automation, Scenario Testing, GitLab, Debugging, and Browser Compatibility. Modules include Speed, Stability, and Visual Testing Techniques and CI Integration and Troubleshooting in Production Pipelines.",
+    "skill_tags": [
+      "software-testing",
+      "playwright",
+      "ci-cd",
+      "gitlab",
+      "test-automation",
+      "github",
+      "github-actions"
+    ],
+    "source_url": "https://www.coursera.org/learn/playwright-power-techniques-fast-and-reliable-web-testing",
+    "verified_at": "2026-11-28",
+    "level": "advanced",
+    "duration_hours": 3.4,
+    "release_date": "2025-10-22",
+    "release_source_url": "https://www.coursera.org/learn/playwright-power-techniques-fast-and-reliable-web-testing"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "power-bi-data-analytics-and-data-preparation",
+    "title": "Power BI: Data Analytics and Data Preparation",
+    "url": "https://www.coursera.org/learn/power-bi-data-analytics-and-data-preparation",
+    "description": "Whizlabs covers Analysis, Data Manipulation, Data Processing, Data Cleansing, and Data Integration. Modules include Microsoft Data Analytics: Exploring Power BI Data Sources and Data Cleaning Techniques in Power BI.",
+    "skill_tags": [
+      "microsoft-power-bi",
+      "data-analysis",
+      "data-modeling",
+      "data-visualization"
+    ],
+    "source_url": "https://www.coursera.org/learn/power-bi-data-analytics-and-data-preparation",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 9.66
+  },
+  {
+    "platform": "coursera",
+    "external_id": "power-bi-data-visualization-essentials",
+    "title": "Power BI: Data Visualization and Analysis",
+    "url": "https://www.coursera.org/learn/power-bi-data-visualization-essentials",
+    "description": "Whizlabs covers Graphing, Power BI, Data Visualization Software, Business Reporting, and Business Intelligence. Modules include Power BI Visualizations: Essential Charts for Data Storytelling and Power BI Visualizations: KPI Insights, and Reporting.",
+    "skill_tags": [
+      "microsoft-power-bi",
+      "data-visualization"
+    ],
+    "source_url": "https://www.coursera.org/learn/power-bi-data-visualization-essentials",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 6.49
+  },
+  {
+    "platform": "coursera",
+    "external_id": "power-bi-essentials-data-transformation-modeling-with-dax",
+    "title": "Power BI Essentials: Data Transformation & Modeling with DAX",
+    "url": "https://www.coursera.org/learn/power-bi-essentials-data-transformation-modeling-with-dax",
+    "description": "Edureka covers ETL, Data Integration, Process Improvement and Optimization, Data Transformation, and Data-Driven Decision-Making. Modules include Data Preparation, Transformation, and Modeling and DAX Deep Dive: The Language of Power BI.",
+    "skill_tags": [
+      "microsoft-power-bi",
+      "data-analysis",
+      "data-modeling",
+      "etl"
+    ],
+    "source_url": "https://www.coursera.org/learn/power-bi-essentials-data-transformation-modeling-with-dax",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 12.05,
+    "release_date": "2025-12-25",
+    "release_source_url": "https://www.coursera.org/learn/power-bi-essentials-data-transformation-modeling-with-dax"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "power-bi-fundamentals",
+    "title": "Power BI Fundamentals",
+    "url": "https://www.coursera.org/learn/power-bi-fundamentals",
+    "description": "Corporate Finance Institute covers Data Visualization Software, Data Presentation, Interactive Data Visualization, Power BI, and Business Reporting. Modules include Power Query and Data Modeling & Basic DAX Measures.",
+    "skill_tags": [
+      "microsoft-power-bi",
+      "data-modeling",
+      "data-analysis",
+      "data-visualization"
+    ],
+    "source_url": "https://www.coursera.org/learn/power-bi-fundamentals",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 5.43
+  },
+  {
+    "platform": "coursera",
+    "external_id": "power-bi-modeling-filtering-advanced-analysis-lo095214",
+    "title": "Power BI: Modeling, Filtering, and Advanced Analysis",
+    "url": "https://www.coursera.org/learn/power-bi-modeling-filtering-advanced-analysis-lo095214",
+    "description": "Logical Operations covers Business Intelligence, Power BI, Microsoft 365, Dashboard, and Statistical Visualization. Modules include Modeling Data with Calculations and Customizing and Filtering Reports.",
+    "skill_tags": [
+      "microsoft-power-bi",
+      "data-analysis",
+      "statistical-analysis",
+      "data-modeling",
+      "microsoft-powerpoint",
+      "data-visualization"
+    ],
+    "source_url": "https://www.coursera.org/learn/power-bi-modeling-filtering-advanced-analysis-lo095214",
+    "verified_at": "2026-11-28",
+    "duration_hours": 7.23,
+    "release_date": "2026-01-21",
+    "release_source_url": "https://www.coursera.org/learn/power-bi-modeling-filtering-advanced-analysis-lo095214"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "practical-deep-learning-with-python",
+    "title": "Practical Deep Learning with Python",
+    "url": "https://www.coursera.org/learn/practical-deep-learning-with-python",
+    "description": "Edureka covers Model Evaluation, Fine-tuning, Convolutional Neural Networks, Recurrent Neural Networks (RNNs), and Model Training. Modules include Deep Learning Components and Deep Learning with CNN, RCNN and Faster RCNN.",
+    "skill_tags": [
+      "python",
+      "deep-learning",
+      "fine-tuning",
+      "computer-vision",
+      "machine-learning",
+      "natural-language-processing"
+    ],
+    "source_url": "https://www.coursera.org/learn/practical-deep-learning-with-python",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 12.06,
+    "release_date": "2025-02-20",
+    "release_source_url": "https://www.coursera.org/learn/practical-deep-learning-with-python"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "practical-machine-learning",
+    "title": "Practical Machine Learning",
+    "url": "https://www.coursera.org/learn/practical-machine-learning",
+    "description": "Johns Hopkins University covers Random Forest Algorithm, Feature Engineering, Model Evaluation, Data Preprocessing, and Predictive Modeling. Modules include Prediction, Errors, and Cross Validation and The Caret Package.",
+    "skill_tags": [
+      "machine-learning",
+      "feature-engineering",
+      "predictive-modeling",
+      "classification",
+      "r",
+      "regression"
+    ],
+    "source_url": "https://www.coursera.org/learn/practical-machine-learning",
+    "verified_at": "2026-11-28"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "practical-machine-learning-without-coding",
+    "title": "Practical Machine Learning without Coding",
+    "url": "https://www.coursera.org/learn/practical-machine-learning-without-coding",
+    "description": "LearnQuest covers Applied Machine Learning, Compliance Management, Analytics, Cloud Computing, and Model Evaluation. Modules include Standard ML Models in No-Code Platforms and Advanced Algorithms and Automation for Scale.",
+    "skill_tags": [
+      "machine-learning",
+      "cloud-computing"
+    ],
+    "source_url": "https://www.coursera.org/learn/practical-machine-learning-without-coding",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 3.35,
+    "release_date": "2025-11-01",
+    "release_source_url": "https://www.coursera.org/learn/practical-machine-learning-without-coding"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "practical-python-for-ai-coding--preparation-for-coding",
+    "title": "Practical Python for AI Coding 1",
+    "url": "https://www.coursera.org/learn/practical-python-for-ai-coding--preparation-for-coding",
+    "description": "Korea Advanced Institute of Science and Technology(KAIST) covers Data Structures, NumPy, Programming Principles, Tensorflow, and Development Environment. Modules include Preparation for coding : Setting up AI coding environment and Basic concepts and rules of Python coding.",
+    "skill_tags": [
+      "python",
+      "numpy",
+      "tensorflow",
+      "pandas"
+    ],
+    "source_url": "https://www.coursera.org/learn/practical-python-for-ai-coding--preparation-for-coding",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 11.07
+  },
+  {
+    "platform": "coursera",
+    "external_id": "practical-python-for-ai-coding-2",
+    "title": "Practical Python for AI Coding 2",
+    "url": "https://www.coursera.org/learn/practical-python-for-ai-coding-2",
+    "description": "Korea Advanced Institute of Science and Technology(KAIST) covers Object Oriented Programming (OOP), Data Visualization, Python Programming, Matplotlib, and Tensorflow. Modules include Numpy library: Using arrays and Pandas library: Using DataFrames.",
+    "skill_tags": [
+      "python",
+      "numpy",
+      "data-visualization",
+      "matplotlib",
+      "seaborn",
+      "tensorflow",
+      "pandas",
+      "object-oriented-programming"
+    ],
+    "source_url": "https://www.coursera.org/learn/practical-python-for-ai-coding-2",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 8.89
+  },
+  {
+    "platform": "coursera",
+    "external_id": "practical-python-programming",
+    "title": "Practical Python Programming",
+    "url": "https://www.coursera.org/learn/practical-python-programming",
+    "description": "Chegg Skills covers Computational Thinking, Problem Solving, Data Structures, Computer Programming, and Computational Logic. Modules include Python programming basics and Python strings and numbers.",
+    "skill_tags": [
+      "python",
+      "web-development",
+      "backend-development",
+      "data-analysis",
+      "data-engineering"
+    ],
+    "source_url": "https://www.coursera.org/learn/practical-python-programming",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 11.42,
+    "release_date": "2026-09-02",
+    "release_source_url": "https://www.coursera.org/learn/practical-python-programming"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "practical-software-testing",
+    "title": "Practical Software Testing",
+    "url": "https://www.coursera.org/learn/practical-software-testing",
+    "description": "Board Infinity covers Test Automation, Software Documentation, Software Technical Review, Test Data, and Test Planning. Modules include Manual Test Design Techniques and Test Management Basics.",
+    "skill_tags": [
+      "software-testing",
+      "test-automation"
+    ],
+    "source_url": "https://www.coursera.org/learn/practical-software-testing",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 10.94,
+    "release_date": "2025-09-08",
+    "release_source_url": "https://www.coursera.org/learn/practical-software-testing"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "predictive-analytics-data-engineering-foundations",
+    "title": "Predictive Analytics Data Engineering Foundations",
+    "url": "https://www.coursera.org/learn/predictive-analytics-data-engineering-foundations",
+    "description": "The Skill Valley covers Data Architecture, Feature Engineering, Data Transformation, Data Warehousing, and Data Engineering. Modules include Enterprise Data Infrastructure and Pipelines and Data Quality and Feature Engineering.",
+    "skill_tags": [
+      "data-engineering",
+      "feature-engineering",
+      "time-series-analysis"
+    ],
+    "source_url": "https://www.coursera.org/learn/predictive-analytics-data-engineering-foundations",
+    "verified_at": "2026-11-28",
+    "duration_hours": 4.27,
+    "release_date": "2026-11-11",
+    "release_source_url": "https://www.coursera.org/learn/predictive-analytics-data-engineering-foundations"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "predictive-modeling-with-python",
+    "title": "Predictive Modeling with Python",
+    "url": "https://www.coursera.org/learn/predictive-modeling-with-python",
+    "description": "Edureka covers Data Manipulation, Applied Machine Learning, Data Analysis, Statistics, and Predictive Modeling. Modules include Data and Information and Probability Distribution Function.",
+    "skill_tags": [
+      "predictive-modeling",
+      "python",
+      "data-analysis",
+      "statistical-analysis",
+      "machine-learning",
+      "numpy",
+      "pandas",
+      "scikit-learn"
+    ],
+    "source_url": "https://www.coursera.org/learn/predictive-modeling-with-python",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 16.75,
+    "release_date": "2024-12-27",
+    "release_source_url": "https://www.coursera.org/learn/predictive-modeling-with-python"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "preparing-for-the-az-900-microsoft-azure-fundamentals-exam",
+    "title": "Preparing for the AZ-900 Microsoft Azure Fundamentals Exam",
+    "url": "https://www.coursera.org/learn/preparing-for-the-az-900-microsoft-azure-fundamentals-exam",
+    "description": "Microsoft covers Cloud Security, Microsoft Azure, Cloud Computing, Cloud Platforms, and Cloud Services. Modules include Practice Exam.",
+    "skill_tags": [
+      "microsoft-azure",
+      "cloud-computing"
+    ],
+    "source_url": "https://www.coursera.org/learn/preparing-for-the-az-900-microsoft-azure-fundamentals-exam",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 3.83
+  },
+  {
+    "platform": "coursera",
+    "external_id": "preparing-for-the-professional-cloud-network-engineer-journe",
+    "title": "Build a Certification Study Guide: PCNE Exam Prep",
+    "url": "https://www.coursera.org/learn/preparing-for-the-professional-cloud-network-engineer-journe",
+    "description": "Google Cloud covers AI Personalization, Google Gemini, Prompt Engineering, and Gemini.",
+    "skill_tags": [
+      "prompt-engineering",
+      "gemini"
+    ],
+    "source_url": "https://www.coursera.org/learn/preparing-for-the-professional-cloud-network-engineer-journe",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 1.25
+  },
+  {
+    "platform": "coursera",
+    "external_id": "principles-of-ux-ui-design",
+    "title": "Principles of UX/UI Design",
+    "url": "https://www.coursera.org/learn/principles-of-ux-ui-design",
+    "description": "Meta covers Usability Testing, User Experience Design, Wireframing, UI/UX Research, and Design Research. Modules include Introduction to UX and UI Design and Evaluating Interactive Design.",
+    "skill_tags": [
+      "figma",
+      "web-development"
+    ],
+    "source_url": "https://www.coursera.org/learn/principles-of-ux-ui-design",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 20.68
+  },
+  {
+    "platform": "coursera",
+    "external_id": "program-structure-and-algorithms-part-1",
+    "title": "Program Structure and Algorithms Part 1",
+    "url": "https://www.coursera.org/learn/program-structure-and-algorithms-part-1",
+    "description": "Northeastern University covers Performance Tuning, Computer Programming, Graph Theory, Algorithms, and Caching. Modules include Introduction to Algorithms and Stable Matching and the Gale-Shapley Algorithm.",
+    "skill_tags": [
+      "caching"
+    ],
+    "source_url": "https://www.coursera.org/learn/program-structure-and-algorithms-part-1",
+    "verified_at": "2026-11-28",
+    "duration_hours": 32.57,
+    "release_date": "2025-07-30",
+    "release_source_url": "https://www.coursera.org/learn/program-structure-and-algorithms-part-1"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "prompt-engineering-generative-ai--llm-models-fundamentals",
+    "title": "Prompt Engineering Generative AI & LLM Models Fundamentals",
+    "url": "https://www.coursera.org/learn/prompt-engineering-generative-ai--llm-models-fundamentals",
+    "description": "Whizlabs covers Model Optimization, Data Cleansing, Model Evaluation, Generative Model Architectures, and Retrieval-Augmented Generation. Modules include Foundations of Large Language Models and Generative AI and LLM Training, Optimization, and Evaluation.",
+    "skill_tags": [
+      "generative-ai",
+      "prompt-engineering",
+      "large-language-models",
+      "fine-tuning",
+      "rag",
+      "natural-language-processing"
+    ],
+    "source_url": "https://www.coursera.org/learn/prompt-engineering-generative-ai--llm-models-fundamentals",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 6.48,
+    "release_date": "2026-03-12",
+    "release_source_url": "https://www.coursera.org/learn/prompt-engineering-generative-ai--llm-models-fundamentals"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "prompting-for-generative-ai",
+    "title": "Prompting for Generative AI",
+    "url": "https://www.coursera.org/learn/prompting-for-generative-ai",
+    "description": "Adobe covers Generative AI, Adobe Illustrator, Graphic and Visual Design, AI powered creativity, and Visual Storytelling. Modules include Prompting for Images and Prompting for Video.",
+    "skill_tags": [
+      "generative-ai",
+      "adobe-illustrator",
+      "adobe-photoshop",
+      "prompt-engineering"
+    ],
+    "source_url": "https://www.coursera.org/learn/prompting-for-generative-ai",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 2.63
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pyspark-python-hands-on-guide-data-processing",
+    "title": "PySpark & Python: Hands-On Guide to Data Processing",
+    "url": "https://www.coursera.org/learn/pyspark-python-hands-on-guide-data-processing",
+    "description": "EDUCBA covers Apache Spark, Python, MySQL, Data Analysis, and Functional Programming. Modules include Fundamentals of PySpark and Python and Advanced Data Handling and Joins in PySpark.",
+    "skill_tags": [
+      "apache-spark",
+      "python",
+      "mysql",
+      "data-analysis",
+      "functional-programming"
+    ],
+    "source_url": "https://www.coursera.org/learn/pyspark-python-hands-on-guide-data-processing",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 5.37
+  },
+  {
+    "platform": "coursera",
+    "external_id": "python-and-statistics-foundations",
+    "title": "Python and Statistics Foundations",
+    "url": "https://www.coursera.org/learn/python-and-statistics-foundations",
+    "description": "Edureka covers Matplotlib, Pandas (Python Package), Data Science, Data Visualization, and Plotly. Modules include Python Essentials and Exploring Data with NumPy and Pandas.",
+    "skill_tags": [
+      "python",
+      "numpy",
+      "matplotlib",
+      "plotly",
+      "seaborn",
+      "statistical-analysis",
+      "data-analysis",
+      "data-science",
+      "data-visualization",
+      "pandas"
+    ],
+    "source_url": "https://www.coursera.org/learn/python-and-statistics-foundations",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 11.44,
+    "release_date": "2025-02-20",
+    "release_source_url": "https://www.coursera.org/learn/python-and-statistics-foundations"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "python-basic-structures-lists-strings-and-files",
+    "title": "Python Basic Structures: Lists, Strings, and Files",
+    "url": "https://www.coursera.org/learn/python-basic-structures-lists-strings-and-files",
+    "description": "Codio covers Data Structures, File I/O, Computer Science, Computer Programming, and Python Programming.",
+    "skill_tags": [
+      "python"
+    ],
+    "source_url": "https://www.coursera.org/learn/python-basic-structures-lists-strings-and-files",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 9.72
+  },
+  {
+    "platform": "coursera",
+    "external_id": "python-case-study-cryptography",
+    "title": "Python Case Study - Cryptography",
+    "url": "https://www.coursera.org/learn/python-case-study-cryptography",
+    "description": "EDUCBA covers Algorithms, Design, Key Management, Scripting, and Arithmetic. Modules include Foundations of Cryptography with Python and Brute Force and Transposition Ciphers.",
+    "skill_tags": [
+      "cryptography",
+      "python",
+      "encryption"
+    ],
+    "source_url": "https://www.coursera.org/learn/python-case-study-cryptography",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 10.5
+  },
+  {
+    "platform": "coursera",
+    "external_id": "python-for-data-analytics",
+    "title": "Python for Data Analytics",
+    "url": "https://www.coursera.org/learn/python-for-data-analytics",
+    "description": "DeepLearning.AI covers Programming Principles, Data Manipulation, Time Series Analysis and Forecasting, Pandas (Python Package), and Statistical Modeling. Modules include Programming fundamentals for data analytics and Data structures and descriptive statistics.",
+    "skill_tags": [
+      "python",
+      "statistical-analysis",
+      "data-visualization",
+      "matplotlib",
+      "seaborn",
+      "time-series-analysis",
+      "pandas",
+      "regression"
+    ],
+    "source_url": "https://www.coursera.org/learn/python-for-data-analytics",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 38.08
+  },
+  {
+    "platform": "coursera",
+    "external_id": "python-for-data-visualization",
+    "title": "Data Visualization with Python: Hands-On Projects",
+    "url": "https://www.coursera.org/learn/python-for-data-visualization",
+    "description": "IBM covers Histogram, Plotly, Scatter Plots, Data Visualization, and Datamaps. Modules include Introduction to Data Visualization Tools and Basic and Specialized Visualization Tools.",
+    "skill_tags": [
+      "data-visualization",
+      "python",
+      "plotly",
+      "matplotlib",
+      "seaborn",
+      "data-analysis",
+      "jupyter-notebook"
+    ],
+    "source_url": "https://www.coursera.org/learn/python-for-data-visualization",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 18.65
+  },
+  {
+    "platform": "coursera",
+    "external_id": "python-foundations-for-ai-development",
+    "title": "Python Foundations for AI Development",
+    "url": "https://www.coursera.org/learn/python-foundations-for-ai-development",
+    "description": "SkillsBooster Academy covers Computer Science, Git (Version Control System), Python Programming, Application Development, and Application Programming Interface (API). Modules include Foundations of Python Structures and Functions and Setting Up Python Projects.",
+    "skill_tags": [
+      "python",
+      "generative-ai",
+      "git",
+      "unit-testing",
+      "software-testing"
+    ],
+    "source_url": "https://www.coursera.org/learn/python-foundations-for-ai-development",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 2.06,
+    "release_date": "2026-11-01",
+    "release_source_url": "https://www.coursera.org/learn/python-foundations-for-ai-development"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "python-foundations-strings-operators",
+    "title": "Python Foundations for Strings and Operators",
+    "url": "https://www.coursera.org/learn/python-foundations-strings-operators",
+    "description": "EDUCBA covers Computational Logic, Python Programming, Programming Principles, Development Environment, and Arithmetic. Modules include Python Foundations & Environment Setup and Strings and Operators Mastery.",
+    "skill_tags": [
+      "python"
+    ],
+    "source_url": "https://www.coursera.org/learn/python-foundations-strings-operators",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 4.95,
+    "release_date": "2026-09-19",
+    "release_source_url": "https://www.coursera.org/learn/python-foundations-strings-operators"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "python-fundamentals-apply-data-structures",
+    "title": "Python Fundamentals: Apply Data Structures",
+    "url": "https://www.coursera.org/learn/python-fundamentals-apply-data-structures",
+    "description": "EDUCBA covers Problem Solving, Python Programming, Arithmetic, Data Structures, and Computer Programming. Modules include Building Strong Python Foundations and Advancing with Python Data Handling.",
+    "skill_tags": [
+      "python",
+      "data-analysis"
+    ],
+    "source_url": "https://www.coursera.org/learn/python-fundamentals-apply-data-structures",
+    "verified_at": "2026-11-28",
+    "duration_hours": 6.48
+  },
+  {
+    "platform": "coursera",
+    "external_id": "python-fundamentals-for-designers",
+    "title": "Python Fundamentals for Designers",
+    "url": "https://www.coursera.org/learn/python-fundamentals-for-designers",
+    "description": "University of Michigan covers Programming Principles, Computer Graphics, Graphic and Visual Design, Data Structures, and Computational Logic. Modules include Drawing Primitives / Randomness / Boolean Logic and Conditionals / Boolean Logic / Probability.",
+    "skill_tags": [
+      "python",
+      "data-visualization",
+      "object-oriented-programming"
+    ],
+    "source_url": "https://www.coursera.org/learn/python-fundamentals-for-designers",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 26.1,
+    "release_date": "2024-04-30",
+    "release_source_url": "https://www.coursera.org/learn/python-fundamentals-for-designers"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "python-machine-learning",
+    "title": "Applied Machine Learning in Python",
+    "url": "https://www.coursera.org/learn/python-machine-learning",
+    "description": "University of Michigan covers Supervised Learning, Machine Learning Algorithms, Applied Machine Learning, Artificial Neural Networks, and Feature Engineering. Modules include Fundamentals of Machine Learning - Intro to SciKit Learn and Supervised Machine Learning - Part 1.",
+    "skill_tags": [
+      "machine-learning",
+      "python",
+      "feature-engineering",
+      "predictive-modeling",
+      "scikit-learn",
+      "classification",
+      "clustering"
+    ],
+    "source_url": "https://www.coursera.org/learn/python-machine-learning",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 31.54
+  },
+  {
+    "platform": "coursera",
+    "external_id": "python-object-basics",
+    "title": "Python Object Basics: Functions, Recursion, and Objects",
+    "url": "https://www.coursera.org/learn/python-object-basics",
+    "description": "Codio covers Computer Programming, Programming Principles, Python Programming, Computer Science, and Object Oriented Programming (OOP). Modules include User-Defined Functions and Introduction to Objects.",
+    "skill_tags": [
+      "python",
+      "object-oriented-programming"
+    ],
+    "source_url": "https://www.coursera.org/learn/python-object-basics",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 11.4
+  },
+  {
+    "platform": "coursera",
+    "external_id": "python-plotting",
+    "title": "Applied Plotting, Charting & Data Representation in Python",
+    "url": "https://www.coursera.org/learn/python-plotting",
+    "description": "University of Michigan covers Graphing, Matplotlib, Plot (Graphics), Data Manipulation, and Graphic and Visual Design. Modules include Principles of Information Visualization and Basic Charting.",
+    "skill_tags": [
+      "python",
+      "matplotlib",
+      "data-visualization"
+    ],
+    "source_url": "https://www.coursera.org/learn/python-plotting",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 24.46
+  },
+  {
+    "platform": "coursera",
+    "external_id": "python-programming-essentials-training",
+    "title": "Python Programming Essentials Training",
+    "url": "https://www.coursera.org/learn/python-programming-essentials-training",
+    "description": "Simplilearn covers Programming Principles, Code Reusability, Development Environment, Computational Logic, and Python Programming. Modules include Introduction to Programming and Python Setup and Python Core Concepts.",
+    "skill_tags": [
+      "python",
+      "object-oriented-programming",
+      "functional-programming"
+    ],
+    "source_url": "https://www.coursera.org/learn/python-programming-essentials-training",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 7.64
+  },
+  {
+    "platform": "coursera",
+    "external_id": "python-programming-practical",
+    "title": "Practical Python: Start Your Programming Journey",
+    "url": "https://www.coursera.org/learn/python-programming-practical",
+    "description": "Duke University covers Computational Logic, Design and Product, Computer Programming, Debugging, and Computer Science. Modules include Crafting Your First Interactive Program and Choosing What Code Blocks Execute and Creating Random Behavior.",
+    "skill_tags": [
+      "python"
+    ],
+    "source_url": "https://www.coursera.org/learn/python-programming-practical",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 37.98,
+    "release_date": "2025-01-13",
+    "release_source_url": "https://www.coursera.org/learn/python-programming-practical"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "python-representation",
+    "title": "Python Data Representations",
+    "url": "https://www.coursera.org/learn/python-representation",
+    "description": "Rice University covers File I/O, Data Structures, Development Environment, Data Storage, and Python Programming. Modules include Basics of Lists and List Manipulation.",
+    "skill_tags": [
+      "python"
+    ],
+    "source_url": "https://www.coursera.org/learn/python-representation",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 8.81
+  },
+  {
+    "platform": "coursera",
+    "external_id": "python-rust-linux",
+    "title": "Python and Rust with Linux Command Line Tools",
+    "url": "https://www.coursera.org/learn/python-rust-linux",
+    "description": "Duke University covers Command-Line Interface, System Programming, Software Testing, Rust, and Serverless Computing. Modules include Introduction to Command-line tools with Python and Rust and Advanced Command-line tool development.",
+    "skill_tags": [
+      "python",
+      "linux",
+      "aws",
+      "software-testing",
+      "rust",
+      "serverless-architecture",
+      "aws-lambda"
+    ],
+    "source_url": "https://www.coursera.org/learn/python-rust-linux",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 20.82
+  },
+  {
+    "platform": "coursera",
+    "external_id": "python-scripting-case-study---creating-a-console-application",
+    "title": "Python Scripting Case Study - Creating a Console Application",
+    "url": "https://www.coursera.org/learn/python-scripting-case-study---creating-a-console-application",
+    "description": "EDUCBA covers Debugging, Programming Principles, Program Development, Records Management, and Scripting Languages. Modules include Building a Customer Brokerage Management System in Python.",
+    "skill_tags": [
+      "python"
+    ],
+    "source_url": "https://www.coursera.org/learn/python-scripting-case-study---creating-a-console-application",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 2.63
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pythonforcybersecurity-introduction",
+    "title": "Introduction to Python for Cybersecurity",
+    "url": "https://www.coursera.org/learn/pythonforcybersecurity-introduction",
+    "description": "Infosec covers Cybersecurity, MITRE ATT&CK Framework, IT Automation, Python Programming, and Cyber Operations. Modules include Python for PRE-ATT&CK and Python for Initial Access.",
+    "skill_tags": [
+      "python"
+    ],
+    "source_url": "https://www.coursera.org/learn/pythonforcybersecurity-introduction",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 3.57
+  },
+  {
+    "platform": "coursera",
+    "external_id": "pytorch-fundamentals",
+    "title": "PyTorch: Fundamentals",
+    "url": "https://www.coursera.org/learn/pytorch-fundamentals",
+    "description": "DeepLearning.AI covers Model Training, Machine Learning, Data Quality, Convolutional Neural Networks, and Data Pipelines. Modules include The PyTorch Workflow and Data Management in PyTorch.",
+    "skill_tags": [
+      "pytorch",
+      "machine-learning",
+      "deep-learning"
+    ],
+    "source_url": "https://www.coursera.org/learn/pytorch-fundamentals",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 24.17
+  },
+  {
+    "platform": "coursera",
+    "external_id": "qa-process-optimization-agile-automated-testing",
+    "title": "QA Process Optimization: Agile & Automated Testing",
+    "url": "https://www.coursera.org/learn/qa-process-optimization-agile-automated-testing",
+    "description": "Coursera covers Test Automation, Software Quality Assurance, Software Testing, Agile Methodology, and Quality Assurance. Modules include Agile QA Process Optimization.",
+    "skill_tags": [
+      "test-automation",
+      "agile",
+      "software-testing"
+    ],
+    "source_url": "https://www.coursera.org/learn/qa-process-optimization-agile-automated-testing",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 4.34
+  },
+  {
+    "platform": "coursera",
+    "external_id": "raspberry-pi-interface",
+    "title": "Interfacing with the Raspberry Pi",
+    "url": "https://www.coursera.org/learn/raspberry-pi-interface",
+    "description": "University of California, Irvine covers Python Programming, Application Programming Interface (API), Network Protocols, USB, and Computer Hardware. Modules include Module 1 and Module 2.",
+    "skill_tags": [
+      "computer-networking",
+      "python"
+    ],
+    "source_url": "https://www.coursera.org/learn/raspberry-pi-interface",
+    "verified_at": "2026-11-28",
+    "duration_hours": 11.64
+  },
+  {
+    "platform": "coursera",
+    "external_id": "raspberry-pi-platform",
+    "title": "The Raspberry Pi Platform and Python Programming for the Raspberry Pi",
+    "url": "https://www.coursera.org/learn/raspberry-pi-platform",
+    "description": "University of California, Irvine covers Programming Principles, Computer Hardware, User Interface (UI), Operating Systems, and Software Installation. Modules include Module 1 and Module 2.",
+    "skill_tags": [
+      "python",
+      "linux"
+    ],
+    "source_url": "https://www.coursera.org/learn/raspberry-pi-platform",
+    "verified_at": "2026-11-28",
+    "duration_hours": 10.94
+  },
+  {
+    "platform": "coursera",
+    "external_id": "react-capstone-project",
+    "title": "Capstone Project",
+    "url": "https://www.coursera.org/learn/react-capstone-project",
+    "description": "NIIT covers Application Design, Code Reusability, UI Components, User Flows, and Frontend Integration. Modules include Capstone Project - dgStories.",
+    "skill_tags": [
+      "javascript",
+      "react",
+      "web-development"
+    ],
+    "source_url": "https://www.coursera.org/learn/react-capstone-project",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 4.48,
+    "release_date": "2022-03-11",
+    "release_source_url": "https://www.coursera.org/learn/react-capstone-project"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "react-fundamentals",
+    "title": "React Fundamentals",
+    "url": "https://www.coursera.org/learn/react-fundamentals",
+    "description": "Board Infinity covers Bootstrap (Front-End Framework), HTML and CSS, Javascript, CSS, and HTML. Modules include Introduction to JavaScript Programming and React for Frontend development.",
+    "skill_tags": [
+      "javascript",
+      "css",
+      "html",
+      "frontend-development",
+      "react",
+      "redux",
+      "ajax"
+    ],
+    "source_url": "https://www.coursera.org/learn/react-fundamentals",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 16.21
+  },
+  {
+    "platform": "coursera",
+    "external_id": "react-native-developing-android-and-ios-apps",
+    "title": "React Native: Developing Android and iOS Apps",
+    "url": "https://www.coursera.org/learn/react-native-developing-android-and-ios-apps",
+    "description": "SkillUp covers Apple iOS, Android Development, Mobile Development, Data Persistence, and React Native. Modules include Introduction to React Native and Working with React Native.",
+    "skill_tags": [
+      "react-native",
+      "google-android",
+      "mobile-development",
+      "android-studio",
+      "apple-ios"
+    ],
+    "source_url": "https://www.coursera.org/learn/react-native-developing-android-and-ios-apps",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 23.0
+  },
+  {
+    "platform": "coursera",
+    "external_id": "real-time-embedded-systems-concepts-practices",
+    "title": "Real-Time Embedded Systems Concepts and Practices",
+    "url": "https://www.coursera.org/learn/real-time-embedded-systems-concepts-practices",
+    "description": "University of Colorado Boulder covers Embedded Software, Electronic Hardware, System Configuration, Embedded Systems, and Linux. Modules include Exploration of RT Challenges and Concepts and Quality of Service Theory from Best Effort to Hard Real-Time.",
+    "skill_tags": [
+      "embedded-systems",
+      "linux"
+    ],
+    "source_url": "https://www.coursera.org/learn/real-time-embedded-systems-concepts-practices",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 52.19
+  },
+  {
+    "platform": "coursera",
+    "external_id": "real-time-project-embedded-systems",
+    "title": "Real-Time Project for Embedded Systems",
+    "url": "https://www.coursera.org/learn/real-time-project-embedded-systems",
+    "description": "University of Colorado Boulder covers Systems Architecture, Embedded Systems, Performance Tuning, System Requirements, and System Design and Implementation. Modules include RTES Project Goals and Objectives and Completion of RTES Project and Preliminary Functional Testing.",
+    "skill_tags": [
+      "embedded-systems",
+      "linux",
+      "computer-vision",
+      "system-design",
+      "software-testing"
+    ],
+    "source_url": "https://www.coursera.org/learn/real-time-project-embedded-systems",
+    "verified_at": "2026-11-28",
+    "level": "advanced",
+    "duration_hours": 51.23,
+    "release_date": "2021-01-11",
+    "release_source_url": "https://www.coursera.org/learn/real-time-project-embedded-systems"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "red-hat-enterprise-linux-automation-with-ansible",
+    "title": "Red Hat Enterprise Linux Automation with Ansible",
+    "url": "https://www.coursera.org/learn/red-hat-enterprise-linux-automation-with-ansible",
+    "description": "Red Hat covers Application Deployment, Ansible, Linux Servers, Linux, and IT Automation. Modules include Introducing Ansible and Implementing an Ansible Playbook.",
+    "skill_tags": [
+      "ansible",
+      "linux",
+      "red-hat-enterprise-linux",
+      "containerization"
+    ],
+    "source_url": "https://www.coursera.org/learn/red-hat-enterprise-linux-automation-with-ansible",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 8.98,
+    "release_date": "2025-11-21",
+    "release_source_url": "https://www.coursera.org/learn/red-hat-enterprise-linux-automation-with-ansible"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "red-hat-linux-9-install-configure-administer",
+    "title": "Red Hat Linux 9: Install, Configure & Administer",
+    "url": "https://www.coursera.org/learn/red-hat-linux-9-install-configure-administer",
+    "description": "EDUCBA covers Software Installation, System Monitoring, Linux Administration, Operating System Administration, and Linux. Modules include Mastering the GNOME Desktop Environment and User and Group Management Essentials.",
+    "skill_tags": [
+      "linux",
+      "red-hat-enterprise-linux"
+    ],
+    "source_url": "https://www.coursera.org/learn/red-hat-linux-9-install-configure-administer",
+    "verified_at": "2026-11-28",
+    "duration_hours": 14.6
+  },
+  {
+    "platform": "coursera",
+    "external_id": "red-hat-openshift-virtualization-technical-overview",
+    "title": "Red Hat OpenShift Virtualization Technical Overview",
+    "url": "https://www.coursera.org/learn/red-hat-openshift-virtualization-technical-overview",
+    "description": "Red Hat covers Ansible, Data Migration, YAML, Virtual Machines, and Virtualization. Modules include Technical Introduction and Architecture and VM Creation and Management.",
+    "skill_tags": [
+      "red-hat-openshift",
+      "ansible",
+      "containerization",
+      "kubernetes",
+      "yaml"
+    ],
+    "source_url": "https://www.coursera.org/learn/red-hat-openshift-virtualization-technical-overview",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 1.66,
+    "release_date": "2026-07-30",
+    "release_source_url": "https://www.coursera.org/learn/red-hat-openshift-virtualization-technical-overview"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "redux-in-javascript-and-react",
+    "title": "Redux in JavaScript and React",
+    "url": "https://www.coursera.org/learn/redux-in-javascript-and-react",
+    "description": "Scrimba covers Javascript, Web Development Tools, Web Development, React.js, and React Redux.",
+    "skill_tags": [
+      "javascript",
+      "redux",
+      "react",
+      "web-development"
+    ],
+    "source_url": "https://www.coursera.org/learn/redux-in-javascript-and-react",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 2.8
+  },
+  {
+    "platform": "coursera",
+    "external_id": "relational-database-administration",
+    "title": "Relational Database Administration (DBA)",
+    "url": "https://www.coursera.org/learn/relational-database-administration",
+    "description": "IBM covers IBM DB2, Database Software, Disaster Recovery, MySQL, and IT Automation. Modules include Introduction to Database Management and Managing Databases.",
+    "skill_tags": [
+      "ibm-db2",
+      "mysql",
+      "postgresql"
+    ],
+    "source_url": "https://www.coursera.org/learn/relational-database-administration",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 21.37
+  },
+  {
+    "platform": "coursera",
+    "external_id": "relational-database-administration-capstone-project",
+    "title": "Relational Database Administration Capstone Project",
+    "url": "https://www.coursera.org/learn/relational-database-administration-capstone-project",
+    "description": "IBM covers ETL, Database Management, Database Design, Database Architecture and Administration, and MySQL. Modules include Data Platform Architecture and OLTP Database and Build a Data Warehouse.",
+    "skill_tags": [
+      "apache-airflow",
+      "postgresql",
+      "sql",
+      "mysql",
+      "database-design",
+      "etl",
+      "nosql"
+    ],
+    "source_url": "https://www.coursera.org/learn/relational-database-administration-capstone-project",
+    "verified_at": "2026-11-28",
+    "level": "advanced",
+    "duration_hours": 15.65
+  },
+  {
+    "platform": "coursera",
+    "external_id": "reporting--quality-assurance",
+    "title": "Reporting & Quality Assurance",
+    "url": "https://www.coursera.org/learn/reporting--quality-assurance",
+    "description": "Coursera covers Data Analysis, Meeting Facilitation, Data Quality, Business Operations, and Project Management. Modules include Power BI Dashboard Development - Foundation and Stakeholder Analysis & Process Optimization - Core Application.",
+    "skill_tags": [
+      "microsoft-power-bi",
+      "data-analysis",
+      "asana"
+    ],
+    "source_url": "https://www.coursera.org/learn/reporting--quality-assurance",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 8.88,
+    "release_date": "2026-04-15",
+    "release_source_url": "https://www.coursera.org/learn/reporting--quality-assurance"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "responsive-web-essentials",
+    "title": "Responsive Web Essentials: Design & Navigation",
+    "url": "https://www.coursera.org/learn/responsive-web-essentials",
+    "description": "Scrimba covers Cascading Style Sheets (CSS), Animations, Hypertext Markup Language (HTML), HTML and CSS, and Web Development. Modules include Responsive Design and Responsive Navigations.",
+    "skill_tags": [
+      "web-development",
+      "css",
+      "html"
+    ],
+    "source_url": "https://www.coursera.org/learn/responsive-web-essentials",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 2.5,
+    "release_date": "2024-11-12",
+    "release_source_url": "https://www.coursera.org/learn/responsive-web-essentials"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "rest-assured-java-api-testing-automation",
+    "title": "REST Assured Java API Testing Automation",
+    "url": "https://www.coursera.org/learn/rest-assured-java-api-testing-automation",
+    "description": "EDUCBA covers Test Automation, Test Data, Automation, Behavior-Driven Development, and Java. Modules include Advanced Test Automation with REST Assured and Behavior-Driven and Data-Driven API Testing.",
+    "skill_tags": [
+      "software-testing",
+      "java",
+      "test-automation",
+      "json",
+      "behavior-driven-development",
+      "maven",
+      "authentication",
+      "restful-api"
+    ],
+    "source_url": "https://www.coursera.org/learn/rest-assured-java-api-testing-automation",
+    "verified_at": "2026-11-28",
+    "level": "advanced",
+    "duration_hours": 5.66
+  },
+  {
+    "platform": "coursera",
+    "external_id": "rest-assured-java-testing-employee-database",
+    "title": "REST Assured Java - Testing Employee Database",
+    "url": "https://www.coursera.org/learn/rest-assured-java-testing-employee-database",
+    "description": "EDUCBA covers Test Automation, Application Programming Interface (API), Database Application, Restful API, and API Testing. Modules include REST Assured Java Case Study.",
+    "skill_tags": [
+      "java",
+      "json",
+      "restful-api",
+      "test-automation",
+      "software-testing"
+    ],
+    "source_url": "https://www.coursera.org/learn/rest-assured-java-testing-employee-database",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 3.0
+  },
+  {
+    "platform": "coursera",
+    "external_id": "rest-assured-mastering-api-testing",
+    "title": "REST Assured - Mastering API Testing",
+    "url": "https://www.coursera.org/learn/rest-assured-mastering-api-testing",
+    "description": "EDUCBA covers Test Automation, IT Automation, Java, Data Security, and Security Testing. Modules include API Fundamentals & Setup Essentials and Working with Requests and Responses.",
+    "skill_tags": [
+      "software-testing",
+      "java",
+      "json",
+      "test-automation",
+      "behavior-driven-development",
+      "security-testing",
+      "authorization",
+      "maven",
+      "authentication",
+      "end-to-end-testing"
+    ],
+    "source_url": "https://www.coursera.org/learn/rest-assured-mastering-api-testing",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 6.97
+  },
+  {
+    "platform": "coursera",
+    "external_id": "reusable-typescript-7",
+    "title": "Reusable TypeScript 7 Code",
+    "url": "https://www.coursera.org/learn/reusable-typescript-7",
+    "description": "Pragmatic AI Labs covers Javascript, Code Reusability, Debugging, TypeScript, and Software Design. Modules include Typed Functions and Classes Node Can Run.",
+    "skill_tags": [
+      "typescript",
+      "api-design",
+      "javascript",
+      "node-js",
+      "object-oriented-programming"
+    ],
+    "source_url": "https://www.coursera.org/learn/reusable-typescript-7",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 17.24,
+    "release_date": "2026-11-09",
+    "release_source_url": "https://www.coursera.org/learn/reusable-typescript-7"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "robot-framework-advanced-automation-strategies",
+    "title": "Robot Framework: Advanced Automation Strategies",
+    "url": "https://www.coursera.org/learn/robot-framework-advanced-automation-strategies",
+    "description": "Coursera covers Test Automation, Test Engineering, Code Reusability, Selenium, and Maintainability. Modules include Designing Modular and Scalable Test Suites and Integrating External Libraries for End-to-End Testing.",
+    "skill_tags": [
+      "software-testing",
+      "selenium",
+      "test-automation",
+      "end-to-end-testing",
+      "ci-cd",
+      "microservices",
+      "restful-api"
+    ],
+    "source_url": "https://www.coursera.org/learn/robot-framework-advanced-automation-strategies",
+    "verified_at": "2026-11-28",
+    "level": "advanced",
+    "duration_hours": 3.79,
+    "release_date": "2025-12-27",
+    "release_source_url": "https://www.coursera.org/learn/robot-framework-advanced-automation-strategies"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "robot-framework-test-automation-essentials",
+    "title": "Robot Framework Test Automation Essentials",
+    "url": "https://www.coursera.org/learn/robot-framework-test-automation-essentials",
+    "description": "Coursera covers Test Automation, Selenium, and Code Reusability. Modules include Introduction to Robot Framework and Keyword-Driven Testing and Keywords and Test Case Design: Building Blocks of Robot Framework.",
+    "skill_tags": [
+      "test-automation",
+      "selenium"
+    ],
+    "source_url": "https://www.coursera.org/learn/robot-framework-test-automation-essentials",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 4.13,
+    "release_date": "2025-11-25",
+    "release_source_url": "https://www.coursera.org/learn/robot-framework-test-automation-essentials"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "rust-fundamentals",
+    "title": "Rust Fundamentals",
+    "url": "https://www.coursera.org/learn/rust-fundamentals",
+    "description": "Duke University covers Memory Management, Test Case, Rust, System Programming, and Data Structures. Modules include Installing Rust and Setting Up Your Text Editor and Using Structs, Types, and Enums.",
+    "skill_tags": [
+      "software-testing",
+      "rust"
+    ],
+    "source_url": "https://www.coursera.org/learn/rust-fundamentals",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 40.2
+  },
+  {
+    "platform": "coursera",
+    "external_id": "rust-programming-essentials",
+    "title": "Rust Programming Essentials",
+    "url": "https://www.coursera.org/learn/rust-programming-essentials",
+    "description": "Edureka covers Other Programming Languages, System Programming, Integrated Development Environments, Build Tools, and Memory Management. Modules include Rust Programming Introduction and Setting up Development Environment and Fundamentals of Rust.",
+    "skill_tags": [
+      "rust",
+      "web-development"
+    ],
+    "source_url": "https://www.coursera.org/learn/rust-programming-essentials",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 12.88,
+    "release_date": "2024-11-04",
+    "release_source_url": "https://www.coursera.org/learn/rust-programming-essentials"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "sage-ai-and-machine-learning-essentials",
+    "title": "AI and Machine Learning Essentials",
+    "url": "https://www.coursera.org/learn/sage-ai-and-machine-learning-essentials",
+    "description": "Sage Publications covers Business Transformation, Natural Language Processing, Computer Vision, AI Integrations, and Artificial Intelligence. Modules include What Artificial Intelligence Is, Isn't and Might Become and A Long and Troubled Life Story.",
+    "skill_tags": [
+      "machine-learning",
+      "computer-vision",
+      "natural-language-processing"
+    ],
+    "source_url": "https://www.coursera.org/learn/sage-ai-and-machine-learning-essentials",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 5.29,
+    "release_date": "2026-06-04",
+    "release_source_url": "https://www.coursera.org/learn/sage-ai-and-machine-learning-essentials"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "sage-programming-with-python-for-social-scientists",
+    "title": "Programming with Python for Social Scientists",
+    "url": "https://www.coursera.org/learn/sage-programming-with-python-for-social-scientists",
+    "description": "Sage Publications covers Data Processing, Data Collection, File I/O, Research and Design, and Social Impact. Modules include Programming-as-Social-Science (Critical Coding) and Setting Up to Start Coding.",
+    "skill_tags": [
+      "python",
+      "web-scraping",
+      "data-analysis",
+      "data-visualization",
+      "matplotlib",
+      "json",
+      "xml"
+    ],
+    "source_url": "https://www.coursera.org/learn/sage-programming-with-python-for-social-scientists",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 14.3,
+    "release_date": "2026-06-04",
+    "release_source_url": "https://www.coursera.org/learn/sage-programming-with-python-for-social-scientists"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "sdnetworking",
+    "title": "Software Defined Networking",
+    "url": "https://www.coursera.org/learn/sdnetworking",
+    "description": "Georgia Institute of Technology covers Data Centers, Network Analysis, Debugging, Software-Defined Networking, and Computer Networking. Modules include Evolution of Data Center Networks and Data Center Network Example.",
+    "skill_tags": [
+      "cloud-computing",
+      "computer-networking",
+      "microsoft-azure"
+    ],
+    "source_url": "https://www.coursera.org/learn/sdnetworking",
+    "verified_at": "2026-11-28",
+    "duration_hours": 5.99,
+    "release_date": "2020-08-31",
+    "release_source_url": "https://www.coursera.org/learn/sdnetworking"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "secure-gitops-for-sovereign-cloud-infrastructure",
+    "title": "Secure GitOps for Sovereign Cloud Infrastructure",
+    "url": "https://www.coursera.org/learn/secure-gitops-for-sovereign-cloud-infrastructure",
+    "description": "The Skill Valley covers Infrastructure Security, Governance, Security Management, Kubernetes, and Cloud Security. Modules include GitOps for Enterprise Infrastructure Management and Enterprise GitOps Operations, Security, and Innovation.",
+    "skill_tags": [
+      "kubernetes",
+      "devops",
+      "cloud-computing",
+      "computer-networking",
+      "git",
+      "observability"
+    ],
+    "source_url": "https://www.coursera.org/learn/secure-gitops-for-sovereign-cloud-infrastructure",
+    "verified_at": "2026-11-28",
+    "duration_hours": 4.56,
+    "release_date": "2026-10-28",
+    "release_source_url": "https://www.coursera.org/learn/secure-gitops-for-sovereign-cloud-infrastructure"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "secure-gke-with-cloud-next-generation-firewall",
+    "title": "Secure GKE with Cloud Next Generation Firewall",
+    "url": "https://www.coursera.org/learn/secure-gke-with-cloud-next-generation-firewall",
+    "description": "Google Cloud covers Cloud Security, Firewall, Security Controls, Infrastructure Security, and Network Security. Modules include GKE Security Concerns and Securing GKE Workloads.",
+    "skill_tags": [
+      "gke",
+      "kubernetes"
+    ],
+    "source_url": "https://www.coursera.org/learn/secure-gke-with-cloud-next-generation-firewall",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 2.2,
+    "release_date": "2025-08-22",
+    "release_source_url": "https://www.coursera.org/learn/secure-gke-with-cloud-next-generation-firewall"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "secure-networked-system-with-firewall-ids",
+    "title": "Secure Networked System with Firewall and IDS",
+    "url": "https://www.coursera.org/learn/secure-networked-system-with-firewall-ids",
+    "description": "University of Colorado System covers Network Security, Linux, Cyber Security Policies, Intrusion Detection and Prevention, and Firewall. Modules include Secure Network Defense and Implement Firewall with Linux IPTable.",
+    "skill_tags": [
+      "linux",
+      "snort"
+    ],
+    "source_url": "https://www.coursera.org/learn/secure-networked-system-with-firewall-ids",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 8.9
+  },
+  {
+    "platform": "coursera",
+    "external_id": "security-best-practices-in-google-cloud-compute-en",
+    "title": "Security Best Practices in Google Cloud: Compute",
+    "url": "https://www.coursera.org/learn/security-best-practices-in-google-cloud-compute-en",
+    "description": "Google Cloud covers Cloud Security, Identity and Access Management, Remote Access Systems, Data Sharing, and Encryption. Modules include Securing compute.",
+    "skill_tags": [
+      "google-cloud",
+      "encryption"
+    ],
+    "source_url": "https://www.coursera.org/learn/security-best-practices-in-google-cloud-compute-en",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 2.63,
+    "release_date": "2026-09-23",
+    "release_source_url": "https://www.coursera.org/learn/security-best-practices-in-google-cloud-compute-en"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "selenium-course-for-beginners",
+    "title": "Selenium Course for Beginners",
+    "url": "https://www.coursera.org/learn/selenium-course-for-beginners",
+    "description": "Simplilearn covers Test Automation, Scenario Testing, Scalability, Test Tools, and Browser Compatibility. Modules include Introduction to Selenium and Its Components and Hands-on Selenium and Advanced Features.",
+    "skill_tags": [
+      "selenium",
+      "test-automation",
+      "software-testing",
+      "html",
+      "java",
+      "python"
+    ],
+    "source_url": "https://www.coursera.org/learn/selenium-course-for-beginners",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 3.6,
+    "release_date": "2025-06-21",
+    "release_source_url": "https://www.coursera.org/learn/selenium-course-for-beginners"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "selenium-webdriver-python",
+    "title": "Selenium WebDriver with Python",
+    "url": "https://www.coursera.org/learn/selenium-webdriver-python",
+    "description": "Whizlabs covers Python Programming, Test Tools, Development Environment, Software Installation, and Software Testing. Modules include Web Elements and Web Interactions and Selenium Testing, Advance Features and Best Practices.",
+    "skill_tags": [
+      "selenium",
+      "python",
+      "software-testing",
+      "unit-testing",
+      "pytest"
+    ],
+    "source_url": "https://www.coursera.org/learn/selenium-webdriver-python",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 7.57
+  },
+  {
+    "platform": "coursera",
+    "external_id": "serverless-data-processing-with-dataflow-foundations",
+    "title": "Serverless Data Processing with Dataflow: Foundations",
+    "url": "https://www.coursera.org/learn/serverless-data-processing-with-dataflow-foundations",
+    "description": "Google Cloud covers Identity and Access Management, Cloud Security, Data Security, Dataflow, and Data Pipelines. Modules include Beam Portability and Separating Compute and Storage with Dataflow.",
+    "skill_tags": [
+      "serverless-architecture",
+      "containerization",
+      "google-cloud",
+      "apache-beam"
+    ],
+    "source_url": "https://www.coursera.org/learn/serverless-data-processing-with-dataflow-foundations",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 3.18
+  },
+  {
+    "platform": "coursera",
+    "external_id": "service-meshes-microservices-patterns",
+    "title": "Service Meshes and Microservices Patterns",
+    "url": "https://www.coursera.org/learn/service-meshes-microservices-patterns",
+    "description": "Edureka covers Redis, Cloud-Native Computing, Containerization, Prometheus, and Docker. Modules include Java Microservices Foundations and Distributed Data Management and Resilient Transaction Patterns.",
+    "skill_tags": [
+      "microservices",
+      "java",
+      "kubernetes",
+      "docker",
+      "redis",
+      "spring-boot",
+      "containerization",
+      "postgresql",
+      "apache-kafka",
+      "api-design",
+      "aws-api-gateway"
+    ],
+    "source_url": "https://www.coursera.org/learn/service-meshes-microservices-patterns",
+    "verified_at": "2026-11-28",
+    "level": "advanced",
+    "duration_hours": 7.48,
+    "release_date": "2026-07-09",
+    "release_source_url": "https://www.coursera.org/learn/service-meshes-microservices-patterns"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "shell-programming-essentials",
+    "title": "Shell Programming Essentials",
+    "url": "https://www.coursera.org/learn/shell-programming-essentials",
+    "description": "EDUCBA covers Bash, Environment, IT Automation, Test Script Development, and Automation. Modules include Introduction to Shell and Programming Basics and Understanding Programs and Syntax.",
+    "skill_tags": [
+      "unix",
+      "bash",
+      "unix-shell",
+      "shell-script"
+    ],
+    "source_url": "https://www.coursera.org/learn/shell-programming-essentials",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 16.24
+  },
+  {
+    "platform": "coursera",
+    "external_id": "software-development-practices",
+    "title": "IBM COBOL Software Development Practices",
+    "url": "https://www.coursera.org/learn/software-development-practices",
+    "description": "IBM covers Software Development Life Cycle, Computer Programming, Software Development, Software Development Methodologies, and Software Documentation. Modules include Documenting Your Code and Working with Existing Code.",
+    "skill_tags": [
+      "cobol",
+      "agile",
+      "scrum",
+      "software-testing"
+    ],
+    "source_url": "https://www.coursera.org/learn/software-development-practices",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 15.61
+  },
+  {
+    "platform": "coursera",
+    "external_id": "software-development-practices-sdp",
+    "title": "Software Development Practices",
+    "url": "https://www.coursera.org/learn/software-development-practices-sdp",
+    "description": "Birla Institute of Technology & Science, Pilani covers Version Control, Software Documentation, Software Development Life Cycle, Software Design, and CI/CD. Modules include Overview of Software Development Practices and Software Requirements and Agile Practices.",
+    "skill_tags": [
+      "devops",
+      "ci-cd",
+      "docker",
+      "git",
+      "github",
+      "containerization",
+      "agile"
+    ],
+    "source_url": "https://www.coursera.org/learn/software-development-practices-sdp",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 45.16,
+    "release_date": "2026-04-26",
+    "release_source_url": "https://www.coursera.org/learn/software-development-practices-sdp"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "software-engineering-implementation-and-testing",
+    "title": "Software Engineering: Implementation and Testing",
+    "url": "https://www.coursera.org/learn/software-engineering-implementation-and-testing",
+    "description": "The Hong Kong University of Science and Technology covers Software Configuration Management, Requirements Analysis, Software Development, Debugging, and Waterfall Methodology. Modules include Introduction to Software Development and Software Development Processes.",
+    "skill_tags": [
+      "software-testing",
+      "agile"
+    ],
+    "source_url": "https://www.coursera.org/learn/software-engineering-implementation-and-testing",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 19.68
+  },
+  {
+    "platform": "coursera",
+    "external_id": "software-engineering-software-design-and-project-management",
+    "title": "Software Engineering: Software Design and Project Management",
+    "url": "https://www.coursera.org/learn/software-engineering-software-design-and-project-management",
+    "description": "The Hong Kong University of Science and Technology covers Software Design, Project Management, Systems Design, Systems Analysis, and Software Architecture. Modules include System Analysis and Design and State Machine Diagram.",
+    "skill_tags": [
+      "software-testing"
+    ],
+    "source_url": "https://www.coursera.org/learn/software-engineering-software-design-and-project-management",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 19.67
+  },
+  {
+    "platform": "coursera",
+    "external_id": "software-quality-assurance-and-testing-mqcsa",
+    "title": "Software Quality Assurance and Testing",
+    "url": "https://www.coursera.org/learn/software-quality-assurance-and-testing-mqcsa",
+    "description": "Macquarie University covers Test Automation, User Acceptance Testing (UAT), Software Testing, Software Documentation, and Agile Methodology. Modules include Software quality fundamentals concepts and quality process and Introduction to test phases in SDLC.",
+    "skill_tags": [
+      "software-testing",
+      "test-automation",
+      "unit-testing",
+      "agile",
+      "test-driven-development",
+      "data-analysis",
+      "kanban",
+      "regression"
+    ],
+    "source_url": "https://www.coursera.org/learn/software-quality-assurance-and-testing-mqcsa",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 10.75,
+    "release_date": "2026-08-21",
+    "release_source_url": "https://www.coursera.org/learn/software-quality-assurance-and-testing-mqcsa"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "software-quality-control-management-part2",
+    "title": "Software Quality Control and Management Part 2",
+    "url": "https://www.coursera.org/learn/software-quality-control-management-part2",
+    "description": "Northeastern University covers Test Automation, AI Integrations, Quality Assurance, Usability, and Software Testing. Modules include Career Management & Interviewing Skills & Leadership and Back-End Testing & DBMS.",
+    "skill_tags": [
+      "selenium",
+      "cloud-computing",
+      "software-testing",
+      "test-automation",
+      "agile",
+      "devops"
+    ],
+    "source_url": "https://www.coursera.org/learn/software-quality-control-management-part2",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 12.68,
+    "release_date": "2026-01-02",
+    "release_source_url": "https://www.coursera.org/learn/software-quality-control-management-part2"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "software-quality-testing-strategies-mqcsa",
+    "title": "Software Quality Fundamentals and Test Strategies",
+    "url": "https://www.coursera.org/learn/software-quality-testing-strategies-mqcsa",
+    "description": "Macquarie University covers Test Automation, Test Planning, Software Quality Assurance, Technical Communication, and Software Testing. Modules include Software quality fundamentals concepts and quality process and Introduction to test phases in SDLC.",
+    "skill_tags": [
+      "software-testing",
+      "test-automation",
+      "unit-testing"
+    ],
+    "source_url": "https://www.coursera.org/learn/software-quality-testing-strategies-mqcsa",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 5.5,
+    "release_date": "2026-11-10",
+    "release_source_url": "https://www.coursera.org/learn/software-quality-testing-strategies-mqcsa"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "software-testing-and-automation-sta",
+    "title": "Software Testing and Automation",
+    "url": "https://www.coursera.org/learn/software-testing-and-automation-sta",
+    "description": "Birla Institute of Technology & Science, Pilani covers Test Automation, Software Testing, Test Engineering, Verification And Validation, and Release Management. Modules include Introduction to Software Testing and Black Box Testing Techniques.",
+    "skill_tags": [
+      "software-testing",
+      "test-automation",
+      "integration-testing",
+      "ci-cd",
+      "security-testing"
+    ],
+    "source_url": "https://www.coursera.org/learn/software-testing-and-automation-sta",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 68.03,
+    "release_date": "2026-07-25",
+    "release_source_url": "https://www.coursera.org/learn/software-testing-and-automation-sta"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "software-testing-deployment-and-maintenance-strategies",
+    "title": "Software Testing, Deployment, and Maintenance Strategies",
+    "url": "https://www.coursera.org/learn/software-testing-deployment-and-maintenance-strategies",
+    "description": "IBM covers Software Quality Assurance, Systems Analysis, CI/CD, Digital Transformation, and Release Management. Modules include Testing Strategies and Practices and Software Deployment, Release, and Maintenance Strategies.",
+    "skill_tags": [
+      "software-testing",
+      "behavior-driven-development",
+      "ci-cd",
+      "data-modeling",
+      "test-driven-development"
+    ],
+    "source_url": "https://www.coursera.org/learn/software-testing-deployment-and-maintenance-strategies",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 13.75
+  },
+  {
+    "platform": "coursera",
+    "external_id": "software-testing-for-engineers-part-1",
+    "title": "Software Testing for Engineers Part 1",
+    "url": "https://www.coursera.org/learn/software-testing-for-engineers-part-1",
+    "description": "Northeastern University covers Test Automation, Software Quality Assurance, Scenario Testing, Software Testing, and Quality Assurance. Modules include Introduction and Motivation and Testing Processes and Automation.",
+    "skill_tags": [
+      "software-testing",
+      "integration-testing",
+      "test-automation",
+      "junit",
+      "unit-testing"
+    ],
+    "source_url": "https://www.coursera.org/learn/software-testing-for-engineers-part-1",
+    "verified_at": "2026-11-28",
+    "duration_hours": 22.13,
+    "release_date": "2026-04-30",
+    "release_source_url": "https://www.coursera.org/learn/software-testing-for-engineers-part-1"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "software-testing-for-engineers-part-2",
+    "title": "Software Testing for Engineers Part 2",
+    "url": "https://www.coursera.org/learn/software-testing-for-engineers-part-2",
+    "description": "Northeastern University covers Test Automation, Continuous Integration, Regression Testing, Test Driven Development (TDD), and Usability Testing. Modules include Input Space Partitioning and Syntax-Based Testing.",
+    "skill_tags": [
+      "software-testing",
+      "integration-testing",
+      "security-testing",
+      "test-automation",
+      "ci-cd",
+      "test-driven-development"
+    ],
+    "source_url": "https://www.coursera.org/learn/software-testing-for-engineers-part-2",
+    "verified_at": "2026-11-28",
+    "duration_hours": 20.6,
+    "release_date": "2026-04-30",
+    "release_source_url": "https://www.coursera.org/learn/software-testing-for-engineers-part-2"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "software-testing-fundamentals-and-methodologies",
+    "title": "Software Testing Fundamentals and Methodologies",
+    "url": "https://www.coursera.org/learn/software-testing-fundamentals-and-methodologies",
+    "description": "Microsoft covers Scrum (Software Development), User Acceptance Testing (UAT), Test Tools, Quality Assurance, and Software Testing. Modules include QA Foundations: Distinguish Roles and Principles and QA Foundations: Map Testing to Web Layers.",
+    "skill_tags": [
+      "software-testing",
+      "ci-cd",
+      "behavior-driven-development",
+      "integration-testing",
+      "unit-testing",
+      "agile",
+      "scrum"
+    ],
+    "source_url": "https://www.coursera.org/learn/software-testing-fundamentals-and-methodologies",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 8.02
+  },
+  {
+    "platform": "coursera",
+    "external_id": "software-testing-life-cycle-fundamentals",
+    "title": "Software Testing Life Cycle (STLC) Fundamentals",
+    "url": "https://www.coursera.org/learn/software-testing-life-cycle-fundamentals",
+    "description": "Edureka covers Test Automation, Test Planning, Quality Assurance, Test Driven Development (TDD), and Functional Testing. Modules include Foundations of Software Testing and Defect Management and Debugging.",
+    "skill_tags": [
+      "software-testing",
+      "integration-testing",
+      "test-automation",
+      "unit-testing",
+      "agile",
+      "python",
+      "test-driven-development"
+    ],
+    "source_url": "https://www.coursera.org/learn/software-testing-life-cycle-fundamentals",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 5.64,
+    "release_date": "2026-01-31",
+    "release_source_url": "https://www.coursera.org/learn/software-testing-life-cycle-fundamentals"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "sql-database-fundamentals-modeling-analysis",
+    "title": "Database Management 1: Analysis",
+    "url": "https://www.coursera.org/learn/sql-database-fundamentals-modeling-analysis",
+    "description": "National Taiwan University covers Query Languages, Relational Databases, Data Analysis, Pandas (Python Package), and Database Design. Modules include The Database Landscape and Relational Data Model.",
+    "skill_tags": [
+      "sql",
+      "postgresql",
+      "nosql",
+      "data-analysis",
+      "data-modeling",
+      "database-design",
+      "python",
+      "pandas",
+      "duckdb"
+    ],
+    "source_url": "https://www.coursera.org/learn/sql-database-fundamentals-modeling-analysis",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 13.81,
+    "release_date": "2026-10-04",
+    "release_source_url": "https://www.coursera.org/learn/sql-database-fundamentals-modeling-analysis"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "sql-foundations",
+    "title": "SQL Foundations",
+    "url": "https://www.coursera.org/learn/sql-foundations",
+    "description": "Microsoft covers Data Transformation, SQL, Microsoft SQL Servers, Data Presentation, and Databases. Modules include Retrieve Data from a Database with SQL Queries and Data Transformations with Aliases and Filtering.",
+    "skill_tags": [
+      "sql",
+      "transact-sql",
+      "microsoft-sql-server"
+    ],
+    "source_url": "https://www.coursera.org/learn/sql-foundations",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 21.5
+  },
+  {
+    "platform": "coursera",
+    "external_id": "sql-fundamentals-and-postgresql-training",
+    "title": "SQL Fundamentals and PostgreSQL Training",
+    "url": "https://www.coursera.org/learn/sql-fundamentals-and-postgresql-training",
+    "description": "Simplilearn covers Relational Databases, Data Manipulation, PostgreSQL, Data Management, and Databases. Modules include Querying and Filtering Data and Sorting, Pagination, and Hands-On Practice.",
+    "skill_tags": [
+      "sql",
+      "postgresql"
+    ],
+    "source_url": "https://www.coursera.org/learn/sql-fundamentals-and-postgresql-training",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 8.76,
+    "release_date": "2026-11-16",
+    "release_source_url": "https://www.coursera.org/learn/sql-fundamentals-and-postgresql-training"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "sql-fundamentals-for-business",
+    "title": "SQL Fundamentals for Business Questions",
+    "url": "https://www.coursera.org/learn/sql-fundamentals-for-business",
+    "description": "SkillsBooster Academy covers Data Quality, Data Manipulation, Data Modeling, Analytical Skills, and Data Analysis. Modules include Querying Business Data with SQL and Summarizing Business Data with SQL.",
+    "skill_tags": [
+      "sql",
+      "data-analysis",
+      "data-modeling",
+      "database-design"
+    ],
+    "source_url": "https://www.coursera.org/learn/sql-fundamentals-for-business",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 1.99,
+    "release_date": "2026-11-23",
+    "release_source_url": "https://www.coursera.org/learn/sql-fundamentals-for-business"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "sql-fundamentals-for-data-analysts",
+    "title": "SQL Fundamentals for Data Analysts",
+    "url": "https://www.coursera.org/learn/sql-fundamentals-for-data-analysts",
+    "description": "Corporate Finance Institute covers Data Manipulation, Databases, Data Warehousing, SQL, and Business Intelligence. Modules include Basic SQL Queries and Manipulating Values with Functions.",
+    "skill_tags": [
+      "sql",
+      "data-analysis"
+    ],
+    "source_url": "https://www.coursera.org/learn/sql-fundamentals-for-data-analysts",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 5.2
+  },
+  {
+    "platform": "coursera",
+    "external_id": "sql-performance-testing-and-data-integrity",
+    "title": "SQL Performance, Testing, and Data Integrity",
+    "url": "https://www.coursera.org/learn/sql-performance-testing-and-data-integrity",
+    "description": "Coursera covers Test Automation, Jest (JavaScript Testing Framework), Data Migration, CI/CD, and Debugging. Modules include Analyze Query Performance to Diagnose and Resolve Execution Bottlenecks and Advanced Query Optimization Techniques and Implementation.",
+    "skill_tags": [
+      "sql",
+      "ci-cd",
+      "unit-testing",
+      "software-testing",
+      "javascript",
+      "data-engineering",
+      "test-automation"
+    ],
+    "source_url": "https://www.coursera.org/learn/sql-performance-testing-and-data-integrity",
+    "verified_at": "2026-11-28",
+    "level": "advanced",
+    "duration_hours": 9.5,
+    "release_date": "2026-03-26",
+    "release_source_url": "https://www.coursera.org/learn/sql-performance-testing-and-data-integrity"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "sql-practical-introduction-for-querying-databases",
+    "title": "SQL: A Practical Introduction for Querying Databases",
+    "url": "https://www.coursera.org/learn/sql-practical-introduction-for-querying-databases",
+    "description": "IBM covers MySQL, Query Languages, Stored Procedure, Transaction Processing, and Database Systems. Modules include Introduction to Relational Databases and Tables and Intermediate SQL.",
+    "skill_tags": [
+      "sql",
+      "data-analysis",
+      "ibm-db2",
+      "mysql",
+      "data-engineering",
+      "data-science"
+    ],
+    "source_url": "https://www.coursera.org/learn/sql-practical-introduction-for-querying-databases",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 20.8
+  },
+  {
+    "platform": "coursera",
+    "external_id": "sql-querying-fundamentals-lo094029",
+    "title": "SQL Querying: Fundamentals",
+    "url": "https://www.coursera.org/learn/sql-querying-fundamentals-lo094029",
+    "description": "Logical Operations covers Relational Databases, Extensible Markup Language (XML), Data Presentation, Database Design, and SQL. Modules include Executing a Simple Query and Performing a Conditional Search.",
+    "skill_tags": [
+      "sql",
+      "database-design",
+      "xml",
+      "data-analysis"
+    ],
+    "source_url": "https://www.coursera.org/learn/sql-querying-fundamentals-lo094029",
+    "verified_at": "2026-11-28",
+    "duration_hours": 11.27,
+    "release_date": "2026-01-22",
+    "release_source_url": "https://www.coursera.org/learn/sql-querying-fundamentals-lo094029"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "ssis-design-implement-automate-etl-workflows",
+    "title": "SSIS: Design, Implement & Automate ETL Workflows",
+    "url": "https://www.coursera.org/learn/ssis-design-implement-automate-etl-workflows",
+    "description": "EDUCBA covers ETL, Text Mining, Data Analysis, Data Pipelines, and Data Manipulation. Modules include Core Data Transformations and Expanding ETL Capabilities.",
+    "skill_tags": [
+      "etl",
+      "sql",
+      "data-analysis",
+      "microsoft-sql-server",
+      "microsoft-sql-server-integration-services-ssis"
+    ],
+    "source_url": "https://www.coursera.org/learn/ssis-design-implement-automate-etl-workflows",
+    "verified_at": "2026-11-28",
+    "duration_hours": 13.94,
+    "release_date": "2025-10-16",
+    "release_source_url": "https://www.coursera.org/learn/ssis-design-implement-automate-etl-workflows"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "statistics-for-data-science-with-python",
+    "title": "Statistics for Data Science with Python",
+    "url": "https://www.coursera.org/learn/statistics-for-data-science-with-python",
+    "description": "EDUCBA covers NumPy, Model Evaluation, Statistical Modeling, Data Science, and Probability. Modules include Introduction to Data Science and Descriptive Statistics and Probability, Summation, and Hypothesis Testing.",
+    "skill_tags": [
+      "data-science",
+      "python",
+      "numpy",
+      "data-analysis",
+      "predictive-modeling",
+      "statistical-analysis",
+      "regression",
+      "pandas"
+    ],
+    "source_url": "https://www.coursera.org/learn/statistics-for-data-science-with-python",
+    "verified_at": "2026-11-28",
+    "duration_hours": 8.06,
+    "release_date": "2025-10-08",
+    "release_source_url": "https://www.coursera.org/learn/statistics-for-data-science-with-python"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "step-into-sql-with-jupyter-notebooks",
+    "title": "Step Into SQL with Jupyter Notebooks",
+    "url": "https://www.coursera.org/learn/step-into-sql-with-jupyter-notebooks",
+    "description": "Coursera covers GitHub, SQL, MySQL, Jupyter, and Version Control. Modules include Introduction to SQL and Environment Setup and Version Control Basics with Git.",
+    "skill_tags": [
+      "sql",
+      "jupyter-notebook",
+      "git",
+      "github",
+      "mysql",
+      "data-analysis"
+    ],
+    "source_url": "https://www.coursera.org/learn/step-into-sql-with-jupyter-notebooks",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 8.33
+  },
+  {
+    "platform": "coursera",
+    "external_id": "swift-5-programming-introduction",
+    "title": "Introduction to Programming in Swift 5",
+    "url": "https://www.coursera.org/learn/swift-5-programming-introduction",
+    "description": "LearnQuest covers Development Environment, iOS Development, Object Oriented Programming (OOP), Swift Programming, and Data Structures. Modules include Conditional Logic, Arrays and Loops and Dictionaries, Functions and Optionals.",
+    "skill_tags": [
+      "apple-ios",
+      "mobile-development",
+      "object-oriented-programming",
+      "swift",
+      "xcode"
+    ],
+    "source_url": "https://www.coursera.org/learn/swift-5-programming-introduction",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 11.76
+  },
+  {
+    "platform": "coursera",
+    "external_id": "swift-programming",
+    "title": "Introduction To Swift Programming",
+    "url": "https://www.coursera.org/learn/swift-programming",
+    "description": "University of Toronto covers Application Development, Mobile Development, Object Oriented Programming (OOP), Apple Xcode, and Swift Programming. Modules include Swift Basics and Advanced Swift.",
+    "skill_tags": [
+      "swift",
+      "apple-ios",
+      "mobile-development",
+      "objective-c",
+      "c",
+      "object-oriented-programming",
+      "xcode"
+    ],
+    "source_url": "https://www.coursera.org/learn/swift-programming",
+    "verified_at": "2026-11-28",
+    "duration_hours": 7.88
+  },
+  {
+    "platform": "coursera",
+    "external_id": "system-administration-it-infrastructure-services",
+    "title": "System Administration and IT Infrastructure Services",
+    "url": "https://www.coursera.org/learn/system-administration-it-infrastructure-services",
+    "description": "Google covers Cloud Management, Disaster Recovery, Systems Administration, Lightweight Directory Access Protocols, and Active Directory. Modules include What is System Administration and Network and Infrastructure Services.",
+    "skill_tags": [
+      "computer-networking"
+    ],
+    "source_url": "https://www.coursera.org/learn/system-administration-it-infrastructure-services",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 23.96
+  },
+  {
+    "platform": "coursera",
+    "external_id": "system-administration-with-ibm-aix",
+    "title": "System Administration with IBM AIX: Getting Started",
+    "url": "https://www.coursera.org/learn/system-administration-with-ibm-aix",
+    "description": "IBM covers Systems Administration, File Systems, User Accounts, Operating System Administration, and System Configuration. Modules include AIX System Management Tools and Device Management.",
+    "skill_tags": [
+      "logging"
+    ],
+    "source_url": "https://www.coursera.org/learn/system-administration-with-ibm-aix",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 11.57,
+    "release_date": "2024-12-13",
+    "release_source_url": "https://www.coursera.org/learn/system-administration-with-ibm-aix"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "system-administration-with-ibm-aix-beyond-the-basics",
+    "title": "System Administration with IBM AIX: Beyond the Basics",
+    "url": "https://www.coursera.org/learn/system-administration-with-ibm-aix-beyond-the-basics",
+    "description": "IBM covers TCP/IP, Operating Systems, Hardware Troubleshooting, System Configuration, and Package and Software Management. Modules include Backup and Recovery and Startup and Shutdown.",
+    "skill_tags": [
+      "tcp-ip"
+    ],
+    "source_url": "https://www.coursera.org/learn/system-administration-with-ibm-aix-beyond-the-basics",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 12.81
+  },
+  {
+    "platform": "coursera",
+    "external_id": "system-integration-ui-performance-testing",
+    "title": "System Integration, UI & Performance Testing",
+    "url": "https://www.coursera.org/learn/system-integration-ui-performance-testing",
+    "description": "Edureka covers Test Automation, Python Programming, System Testing, Software Testing, and Browser Compatibility. Modules include Integration and Environment Testing and UI, Performance and Security Testing.",
+    "skill_tags": [
+      "security-testing",
+      "docker",
+      "integration-testing",
+      "software-testing",
+      "test-automation",
+      "python",
+      "microservices"
+    ],
+    "source_url": "https://www.coursera.org/learn/system-integration-ui-performance-testing",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 5.82,
+    "release_date": "2026-01-31",
+    "release_source_url": "https://www.coursera.org/learn/system-integration-ui-performance-testing"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "systemverilog-tutorials-hardware-design--verification",
+    "title": "SystemVerilog Tutorials: Hardware Design & Verification",
+    "url": "https://www.coursera.org/learn/systemverilog-tutorials-hardware-design--verification",
+    "description": "Coursera covers Analysis, Application Specific Integrated Circuits, Process Optimization, Hardware Design, and Data Synthesis. Modules include SystemVerilog Foundations & Basic Modules and Dynamic Data Structures, Custom Types & Operators.",
+    "skill_tags": [
+      "systemverilog",
+      "fpga"
+    ],
+    "source_url": "https://www.coursera.org/learn/systemverilog-tutorials-hardware-design--verification",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 5.1,
+    "release_date": "2026-02-12",
+    "release_source_url": "https://www.coursera.org/learn/systemverilog-tutorials-hardware-design--verification"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "tableau-desktop-data-management-essentials",
+    "title": "Tableau Desktop Data Management Essentials",
+    "url": "https://www.coursera.org/learn/tableau-desktop-data-management-essentials",
+    "description": "The Skill Valley covers Tableau Software, Data Analysis Software, Data Management, Data Maintenance, and Data Integration. Modules include Connecting and Preparing Data in Tableau and Working with Tableau Data Fields.",
+    "skill_tags": [
+      "tableau",
+      "data-analysis"
+    ],
+    "source_url": "https://www.coursera.org/learn/tableau-desktop-data-management-essentials",
+    "verified_at": "2026-11-28",
+    "duration_hours": 5.67,
+    "release_date": "2026-11-04",
+    "release_source_url": "https://www.coursera.org/learn/tableau-desktop-data-management-essentials"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "tableau-fundamentals",
+    "title": "Tableau Fundamentals",
+    "url": "https://www.coursera.org/learn/tableau-fundamentals",
+    "description": "Corporate Finance Institute covers Data Visualization, Interactive Data Visualization, Dashboard Creation, Data Visualization Software, and Tableau Software. Modules include Transforming Data and Mastering Calculations.",
+    "skill_tags": [
+      "tableau",
+      "data-analysis",
+      "data-modeling",
+      "data-visualization"
+    ],
+    "source_url": "https://www.coursera.org/learn/tableau-fundamentals",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 5.95
+  },
+  {
+    "platform": "coursera",
+    "external_id": "tableau-fundamentals-case-study-ecommerce-analysis",
+    "title": "Tableau Fundamentals Case Study - Ecommerce Analysis",
+    "url": "https://www.coursera.org/learn/tableau-fundamentals-case-study-ecommerce-analysis",
+    "description": "Corporate Finance Institute covers Branding, E-Commerce, Dashboard, Data Visualization, and Data Visualization Software. Modules include Create the Data Model and Dashboard 1.",
+    "skill_tags": [
+      "tableau",
+      "data-visualization",
+      "data-analysis",
+      "data-modeling"
+    ],
+    "source_url": "https://www.coursera.org/learn/tableau-fundamentals-case-study-ecommerce-analysis",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 3.82,
+    "release_date": "2024-06-05",
+    "release_source_url": "https://www.coursera.org/learn/tableau-fundamentals-case-study-ecommerce-analysis"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "tailwind-css-practice-project",
+    "title": "Tailwind CSS Practice Projects",
+    "url": "https://www.coursera.org/learn/tailwind-css-practice-project",
+    "description": "Scrimba covers Debugging, Responsive Web Design, User Interface (UI), Web Design, and Cascading Style Sheets (CSS).",
+    "skill_tags": [
+      "css",
+      "tailwind-css",
+      "web-development"
+    ],
+    "source_url": "https://www.coursera.org/learn/tailwind-css-practice-project",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 1.35,
+    "release_date": "2024-11-06",
+    "release_source_url": "https://www.coursera.org/learn/tailwind-css-practice-project"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "talend-etl-design-optimize-apply-workflows",
+    "title": "Talend ETL: Design, Optimize & Apply Workflows",
+    "url": "https://www.coursera.org/learn/talend-etl-design-optimize-apply-workflows",
+    "description": "EDUCBA covers ETL, Metadata Management, Analytics, Collaboration, and Software Documentation. Modules include Talend Basics and Job Creation and Credit Card Transactions Project.",
+    "skill_tags": [
+      "etl",
+      "java",
+      "sqlite"
+    ],
+    "source_url": "https://www.coursera.org/learn/talend-etl-design-optimize-apply-workflows",
+    "verified_at": "2026-11-28",
+    "duration_hours": 6.92,
+    "release_date": "2025-10-13",
+    "release_source_url": "https://www.coursera.org/learn/talend-etl-design-optimize-apply-workflows"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "tcp-ip-advanced",
+    "title": "TCP/IP and Advanced Topics",
+    "url": "https://www.coursera.org/learn/tcp-ip-advanced",
+    "description": "University of Colorado System covers TCP/IP, TCP, Network Protocols, Software-Defined Networking, and Network Security. Modules include Internet Protocol and IP Addressing.",
+    "skill_tags": [
+      "tcp-ip",
+      "computer-networking",
+      "tcp"
+    ],
+    "source_url": "https://www.coursera.org/learn/tcp-ip-advanced",
+    "verified_at": "2026-11-28",
+    "duration_hours": 17.35
+  },
+  {
+    "platform": "coursera",
+    "external_id": "tcpip",
+    "title": "Introduction to TCP/IP",
+    "url": "https://www.coursera.org/learn/tcpip",
+    "description": "Yonsei University covers TCP/IP, TCP, UDP, Cybersecurity, and Routing Protocols. Modules include My PC's Internet & Gateway and TCP/IP Protocol.",
+    "skill_tags": [
+      "tcp-ip",
+      "tcp",
+      "udp",
+      "computer-networking",
+      "wireshark"
+    ],
+    "source_url": "https://www.coursera.org/learn/tcpip",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 7.69,
+    "release_date": "2017-08-24",
+    "release_source_url": "https://www.coursera.org/learn/tcpip"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "teach-java-boolean-expressions-if-statements-iteration",
+    "title": "Learn to Teach Java: Boolean Expressions, If Statements, and Iteration",
+    "url": "https://www.coursera.org/learn/teach-java-boolean-expressions-if-statements-iteration",
+    "description": "University of California San Diego covers Java Programming, Teaching, Computational Logic, Computer Programming, and Java. Modules include Boolean Expressions and If Statements (Unit 3): Teacher Powerup and Iteration (Unit 4): Learn as a Student.",
+    "skill_tags": [
+      "java"
+    ],
+    "source_url": "https://www.coursera.org/learn/teach-java-boolean-expressions-if-statements-iteration",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 17.75,
+    "release_date": "2020-02-11",
+    "release_source_url": "https://www.coursera.org/learn/teach-java-boolean-expressions-if-statements-iteration"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "terraform-advanced-state-management",
+    "title": "Terraform: State Management and Advanced Operations",
+    "url": "https://www.coursera.org/learn/terraform-advanced-state-management",
+    "description": "KodeKloud covers Infrastructure as Code (IaC), Cloud Infrastructure, IT Infrastructure, DevOps, and Application Lifecycle Management. Modules include Understanding Terraform State Management and Working with Terraform.",
+    "skill_tags": [
+      "terraform",
+      "devops"
+    ],
+    "source_url": "https://www.coursera.org/learn/terraform-advanced-state-management",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 7.03,
+    "release_date": "2026-09-03",
+    "release_source_url": "https://www.coursera.org/learn/terraform-advanced-state-management"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "terraform-for-the-absolute-beginner",
+    "title": "Terraform for the Absolute Beginner with Hands-on Labs",
+    "url": "https://www.coursera.org/learn/terraform-for-the-absolute-beginner",
+    "description": "KodeKloud covers Terraform, Cloud Computing, and DevOps. Modules include Introduction to Infrastructure as Code and Terraform Essentials and Introduction to Terraform Configuration.",
+    "skill_tags": [
+      "terraform",
+      "cloud-computing",
+      "devops"
+    ],
+    "source_url": "https://www.coursera.org/learn/terraform-for-the-absolute-beginner",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 15.51
+  },
+  {
+    "platform": "coursera",
+    "external_id": "terraform-training-for-beginners",
+    "title": "Terraform Training for Beginners",
+    "url": "https://www.coursera.org/learn/terraform-training-for-beginners",
+    "description": "Simplilearn covers vCenter Server Management, Private Cloud, Resource Management, Version Control, and Infrastructure as Code (IaC). Modules include Terraform Basics and Terraform Core: Provisioning & CLI.",
+    "skill_tags": [
+      "terraform",
+      "aws"
+    ],
+    "source_url": "https://www.coursera.org/learn/terraform-training-for-beginners",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 18.76,
+    "release_date": "2026-03-31",
+    "release_source_url": "https://www.coursera.org/learn/terraform-training-for-beginners"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "test-automation-for-business-processes-with-worksoft-certify",
+    "title": "Worksoft Certify for Test Automation (Beginner)",
+    "url": "https://www.coursera.org/learn/test-automation-for-business-processes-with-worksoft-certify",
+    "description": "Coursera covers Test Automation, No-Code Development, Test Tools, Maintainability, and Automation. Modules include Streamlining Test Management with Certify.",
+    "skill_tags": [
+      "test-automation",
+      "software-testing",
+      "oracle",
+      "salesforce"
+    ],
+    "source_url": "https://www.coursera.org/learn/test-automation-for-business-processes-with-worksoft-certify",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 3.96,
+    "release_date": "2025-12-29",
+    "release_source_url": "https://www.coursera.org/learn/test-automation-for-business-processes-with-worksoft-certify"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "test-automation-software-quality-metrics-mqcsa",
+    "title": "Test Automation and Software Quality Metrics",
+    "url": "https://www.coursera.org/learn/test-automation-software-quality-metrics-mqcsa",
+    "description": "Macquarie University covers Test Automation, Quality Assurance, Software Quality Assurance, Maintainability, and Test Case. Modules include Test automation & static Analysis and Software quality metrics.",
+    "skill_tags": [
+      "test-automation",
+      "software-testing",
+      "agile"
+    ],
+    "source_url": "https://www.coursera.org/learn/test-automation-software-quality-metrics-mqcsa",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 5.08,
+    "release_date": "2026-11-10",
+    "release_source_url": "https://www.coursera.org/learn/test-automation-software-quality-metrics-mqcsa"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "test-automation-with-playwright-python--robot-framework",
+    "title": "Test Automation with Playwright (Python) & Robot Framework",
+    "url": "https://www.coursera.org/learn/test-automation-with-playwright-python--robot-framework",
+    "description": "Coursera covers Test Automation, Test Data, Continuous Integration, Maintainability, and Debugging. Modules include Playwright Foundations and Robot Framework Integration.",
+    "skill_tags": [
+      "test-automation",
+      "playwright",
+      "python",
+      "ci-cd",
+      "software-testing"
+    ],
+    "source_url": "https://www.coursera.org/learn/test-automation-with-playwright-python--robot-framework",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 3.37,
+    "release_date": "2026-04-07",
+    "release_source_url": "https://www.coursera.org/learn/test-automation-with-playwright-python--robot-framework"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "test-driven-development-overview",
+    "title": "Test-Driven Development Overview",
+    "url": "https://www.coursera.org/learn/test-driven-development-overview",
+    "description": "LearnQuest covers Debugging, Software Testing, Python Programming, Test Driven Development (TDD), and Software Development. Modules include Introduction to Test-Driven Development and Core Concepts.",
+    "skill_tags": [
+      "test-driven-development",
+      "software-testing",
+      "python"
+    ],
+    "source_url": "https://www.coursera.org/learn/test-driven-development-overview",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 14.11
+  },
+  {
+    "platform": "coursera",
+    "external_id": "test-driven-development-workflow",
+    "title": "Integrating Test-Driven Development into Your Workflow",
+    "url": "https://www.coursera.org/learn/test-driven-development-workflow",
+    "description": "LearnQuest covers Test Automation, Continuous Integration, Python Programming, Test Driven Development (TDD), and Agile Methodology. Modules include Refactoring Legacy Code and Continuous Integration in Action.",
+    "skill_tags": [
+      "test-driven-development",
+      "ci-cd",
+      "test-automation",
+      "unit-testing",
+      "python",
+      "agile",
+      "software-testing"
+    ],
+    "source_url": "https://www.coursera.org/learn/test-driven-development-workflow",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 15.53
+  },
+  {
+    "platform": "coursera",
+    "external_id": "test-management-in-software-testing",
+    "title": "Test Management in Software Testing",
+    "url": "https://www.coursera.org/learn/test-management-in-software-testing",
+    "description": "Coursera covers Software Quality (SQA/SQC), Quality Assurance, Software Quality Assurance, Software Testing, and Test Planning.",
+    "skill_tags": [
+      "software-testing"
+    ],
+    "source_url": "https://www.coursera.org/learn/test-management-in-software-testing",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 4.24
+  },
+  {
+    "platform": "coursera",
+    "external_id": "test-planning-execution-and-analytics",
+    "title": "Test Planning, Execution and Analytics",
+    "url": "https://www.coursera.org/learn/test-planning-execution-and-analytics",
+    "description": "Microsoft covers Information Technology, Test Planning, Software Quality Assurance, Dashboard Creation, and Regression Testing. Modules include Requirements Analysis and RTM and Writing High-Quality Test Cases.",
+    "skill_tags": [
+      "data-analysis",
+      "data-science",
+      "prompt-engineering",
+      "software-testing",
+      "atlassian-jira"
+    ],
+    "source_url": "https://www.coursera.org/learn/test-planning-execution-and-analytics",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 8.98,
+    "release_date": "2026-08-06",
+    "release_source_url": "https://www.coursera.org/learn/test-planning-execution-and-analytics"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "threat-hunting-with-aws-network-firewall-deployment",
+    "title": "Lab - Threat Hunting with AWS Network Firewall Deployment",
+    "url": "https://www.coursera.org/learn/threat-hunting-with-aws-network-firewall-deployment",
+    "description": "Amazon Web Services covers Network Security, Cyber Threat Hunting, Threat Detection, Amazon Web Services, and Cyber Operations. Modules include Threat Hunting with AWS Network Firewall Deployment.",
+    "skill_tags": [
+      "aws"
+    ],
+    "source_url": "https://www.coursera.org/learn/threat-hunting-with-aws-network-firewall-deployment",
+    "verified_at": "2026-11-28",
+    "duration_hours": 1.52,
+    "release_date": "2026-09-08",
+    "release_source_url": "https://www.coursera.org/learn/threat-hunting-with-aws-network-firewall-deployment"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "tools-exploratory-data-analysis-business",
+    "title": "Tools for Exploratory Data Analysis in Business",
+    "url": "https://www.coursera.org/learn/tools-exploratory-data-analysis-business",
+    "description": "University of Illinois Urbana-Champaign covers ETL, Exploratory Data Analysis, Data Analysis, Data Storytelling, and Data Manipulation. Modules include ETL and EDA Using Python and ETL and EDA Using SQL.",
+    "skill_tags": [
+      "data-analysis",
+      "sql",
+      "data-visualization",
+      "etl",
+      "python"
+    ],
+    "source_url": "https://www.coursera.org/learn/tools-exploratory-data-analysis-business",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 17.9
+  },
+  {
+    "platform": "coursera",
+    "external_id": "transform-data-sql-window-functions",
+    "title": "Transform Data: SQL Window Functions",
+    "url": "https://www.coursera.org/learn/transform-data-sql-window-functions",
+    "description": "Coursera covers SQL, Data Wrangling, Data Transformation, Azure Synapse Analytics, and Data Manipulation. Modules include Data Normalization with UNPIVOT - Foundation and Window Functions for Rolling Metrics - Core Application.",
+    "skill_tags": [
+      "sql",
+      "time-series-analysis",
+      "data-engineering",
+      "microsoft-sql-server",
+      "teradata-database"
+    ],
+    "source_url": "https://www.coursera.org/learn/transform-data-sql-window-functions",
+    "verified_at": "2026-11-28",
+    "level": "advanced",
+    "duration_hours": 1.74,
+    "release_date": "2026-04-03",
+    "release_source_url": "https://www.coursera.org/learn/transform-data-sql-window-functions"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "tricky-javascript-hoisting-scope-arrow-functions-fetch",
+    "title": "JavaScript Interview Essentials",
+    "url": "https://www.coursera.org/learn/tricky-javascript-hoisting-scope-arrow-functions-fetch",
+    "description": "Scrimba covers Javascript and Web Development. Modules include Tricky JavaScript: Hoisting, Scope, Arrow Functions, Fetch.",
+    "skill_tags": [
+      "javascript",
+      "web-development"
+    ],
+    "source_url": "https://www.coursera.org/learn/tricky-javascript-hoisting-scope-arrow-functions-fetch",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 1.47,
+    "release_date": "2024-09-27",
+    "release_source_url": "https://www.coursera.org/learn/tricky-javascript-hoisting-scope-arrow-functions-fetch"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "ts-aws-solutionsarchitect-foundations-cloud-architecture",
+    "title": "AWS Foundations & Cloud Architecture",
+    "url": "https://www.coursera.org/learn/ts-aws-solutionsarchitect-foundations-cloud-architecture",
+    "description": "Total Seminars covers Cloud Infrastructure, Cloud Services, Solution Architecture, Cloud Computing, and Cloud Platforms. Modules include Introduction to AWS & Certification and Preparing for the SAA-C03 Exam.",
+    "skill_tags": [
+      "aws",
+      "cloud-computing"
+    ],
+    "source_url": "https://www.coursera.org/learn/ts-aws-solutionsarchitect-foundations-cloud-architecture",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 4.15,
+    "release_date": "2026-06-29",
+    "release_source_url": "https://www.coursera.org/learn/ts-aws-solutionsarchitect-foundations-cloud-architecture"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "ts-aws-solutionsarchitect-security-autoscaling-networking",
+    "title": "AWS Security, Auto Scaling, & Networking",
+    "url": "https://www.coursera.org/learn/ts-aws-solutionsarchitect-security-autoscaling-networking",
+    "description": "Total Seminars covers AWS Identity and Access Management (IAM), Cloud Applications, Amazon Elastic Compute Cloud, Scalability, and Cloud Services. Modules include IAM Users & Access Control and Advanced IAM & Security Governance.",
+    "skill_tags": [
+      "aws",
+      "authorization",
+      "cloud-computing",
+      "load-balancing"
+    ],
+    "source_url": "https://www.coursera.org/learn/ts-aws-solutionsarchitect-security-autoscaling-networking",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 5.15,
+    "release_date": "2026-06-29",
+    "release_source_url": "https://www.coursera.org/learn/ts-aws-solutionsarchitect-security-autoscaling-networking"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "ts-comptia-aplus-core2-networking-fundamentals-tcp-ip",
+    "title": "Networking Fundamentals & TCP/IP",
+    "url": "https://www.coursera.org/learn/ts-comptia-aplus-core2-networking-fundamentals-tcp-ip",
+    "description": "Total Seminars covers TCP/IP, Network Routers, Microsoft Windows, IT Infrastructure, and Network Administration. Modules include Essentials of Networking and TCP/IP Basics.",
+    "skill_tags": [
+      "tcp-ip",
+      "computer-networking",
+      "microsoft-windows"
+    ],
+    "source_url": "https://www.coursera.org/learn/ts-comptia-aplus-core2-networking-fundamentals-tcp-ip",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 4.78,
+    "release_date": "2026-05-25",
+    "release_source_url": "https://www.coursera.org/learn/ts-comptia-aplus-core2-networking-fundamentals-tcp-ip"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "ts-comptia-aplus-core2-windows-macos-linux",
+    "title": "Windows, macOS & Linux Fundamentals",
+    "url": "https://www.coursera.org/learn/ts-comptia-aplus-core2-windows-macos-linux",
+    "description": "Total Seminars covers Technical Communication, Microsoft Windows, Mac OS, Computer Literacy, and OS Process Management. Modules include All about the CompTIA A+ and Safety and Professionalism.",
+    "skill_tags": [
+      "linux",
+      "microsoft-windows"
+    ],
+    "source_url": "https://www.coursera.org/learn/ts-comptia-aplus-core2-windows-macos-linux",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 5.66,
+    "release_date": "2026-05-25",
+    "release_source_url": "https://www.coursera.org/learn/ts-comptia-aplus-core2-windows-macos-linux"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "ts-comptia-apluscore1-advanced-networking-wireless-soho",
+    "title": "Advanced Networking — OS, Wireless & SOHO",
+    "url": "https://www.coursera.org/learn/ts-comptia-apluscore1-advanced-networking-wireless-soho",
+    "description": "Total Seminars covers TCP/IP, Network Routers, Network Protocols, General Networking, and Computer Networking. Modules include OS Networking — Fundamentals and OS Networking — Advanced Topics.",
+    "skill_tags": [
+      "computer-networking",
+      "tcp-ip",
+      "encryption"
+    ],
+    "source_url": "https://www.coursera.org/learn/ts-comptia-apluscore1-advanced-networking-wireless-soho",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 6.17,
+    "release_date": "2026-05-20",
+    "release_source_url": "https://www.coursera.org/learn/ts-comptia-apluscore1-advanced-networking-wireless-soho"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "ts-comptia-apluscore1-networking-essentials-tcpip",
+    "title": "Networking Essentials & TCP/IP",
+    "url": "https://www.coursera.org/learn/ts-comptia-apluscore1-networking-essentials-tcpip",
+    "description": "Total Seminars covers TCP/IP, Network Troubleshooting, Network Infrastructure, IT Infrastructure, and General Networking. Modules include Essentials of Networking — Foundations and Essentials of Networking — Cabling & Implementation.",
+    "skill_tags": [
+      "tcp-ip",
+      "computer-networking"
+    ],
+    "source_url": "https://www.coursera.org/learn/ts-comptia-apluscore1-networking-essentials-tcpip",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 4.2,
+    "release_date": "2026-05-19",
+    "release_source_url": "https://www.coursera.org/learn/ts-comptia-apluscore1-networking-essentials-tcpip"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "ts-comptia-linuxplus-automation-scripting-troubleshooting",
+    "title": "Automation, Scripting & Troubleshooting",
+    "url": "https://www.coursera.org/learn/ts-comptia-linuxplus-automation-scripting-troubleshooting",
+    "description": "Total Seminars covers Bash, Python Programming, Hardware Troubleshooting, Linux Servers, and Ansible. Modules include Automation & Infrastructure as Code and Scripting & Version Control.",
+    "skill_tags": [
+      "bash",
+      "linux",
+      "ansible",
+      "git",
+      "shell-script",
+      "python",
+      "kubernetes",
+      "terraform"
+    ],
+    "source_url": "https://www.coursera.org/learn/ts-comptia-linuxplus-automation-scripting-troubleshooting",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 4.8,
+    "release_date": "2026-06-16",
+    "release_source_url": "https://www.coursera.org/learn/ts-comptia-linuxplus-automation-scripting-troubleshooting"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "ts-comptia-linuxplus-foundations-architecture",
+    "title": "Linux Foundations & System Architecture",
+    "url": "https://www.coursera.org/learn/ts-comptia-linuxplus-foundations-architecture",
+    "description": "Total Seminars covers System Configuration, Open Source Technology, Software Installation, Linux Administration, and Data Storage. Modules include About Linux and the CompTIA Linux+ Exam and Introduction & Linux Foundations.",
+    "skill_tags": [
+      "linux"
+    ],
+    "source_url": "https://www.coursera.org/learn/ts-comptia-linuxplus-foundations-architecture",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 4.97,
+    "release_date": "2026-06-16",
+    "release_source_url": "https://www.coursera.org/learn/ts-comptia-linuxplus-foundations-architecture"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "ts-comptia-linuxplus-networking-shell-management",
+    "title": "Networking, Shell & System Management",
+    "url": "https://www.coursera.org/learn/ts-comptia-linuxplus-networking-shell-management",
+    "description": "Total Seminars covers Bash, Network Administration, Network Troubleshooting, Software Installation, and Operating System Administration. Modules include Linux Networking and The Linux Shell.",
+    "skill_tags": [
+      "linux",
+      "bash",
+      "shell-script",
+      "computer-networking",
+      "unix-shell",
+      "awk"
+    ],
+    "source_url": "https://www.coursera.org/learn/ts-comptia-linuxplus-networking-shell-management",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 6.05,
+    "release_date": "2026-06-16",
+    "release_source_url": "https://www.coursera.org/learn/ts-comptia-linuxplus-networking-shell-management"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "ts-comptia-linuxplus-systemd-containers-security",
+    "title": "systemd, Containers & Linux Security",
+    "url": "https://www.coursera.org/learn/ts-comptia-linuxplus-systemd-containers-security",
+    "description": "Total Seminars covers Security Controls, Linux Administration, Authorization (Computing), Cryptography, and Containerization. Modules include systemd & System Services and Container Fundamentals.",
+    "skill_tags": [
+      "linux",
+      "docker",
+      "containerization",
+      "cryptography",
+      "authorization"
+    ],
+    "source_url": "https://www.coursera.org/learn/ts-comptia-linuxplus-systemd-containers-security",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 6.1,
+    "release_date": "2026-06-16",
+    "release_source_url": "https://www.coursera.org/learn/ts-comptia-linuxplus-systemd-containers-security"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "ts-comptia-networkplus-tcpip-routing",
+    "title": "TCP/IP Fundamentals & Routing",
+    "url": "https://www.coursera.org/learn/ts-comptia-networkplus-tcpip-routing",
+    "description": "Total Seminars covers TCP/IP, Network Security, Network Routing, Routing Protocols, and Network Architecture. Modules include TCP/IP Basics & IP Addressing and Course Assessment.",
+    "skill_tags": [
+      "tcp-ip",
+      "computer-networking"
+    ],
+    "source_url": "https://www.coursera.org/learn/ts-comptia-networkplus-tcpip-routing",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 4.96,
+    "release_date": "2026-06-05",
+    "release_source_url": "https://www.coursera.org/learn/ts-comptia-networkplus-tcpip-routing"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "typescript-7-type-system",
+    "title": "TypeScript 7 Type System",
+    "url": "https://www.coursera.org/learn/typescript-7-type-system",
+    "description": "Pragmatic AI Labs covers Javascript, TypeScript, Debugging, and Data Structures. Modules include Values, Arrays and Literal Types and Modeling Objects.",
+    "skill_tags": [
+      "typescript",
+      "javascript"
+    ],
+    "source_url": "https://www.coursera.org/learn/typescript-7-type-system",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 13.21,
+    "release_date": "2026-11-09",
+    "release_source_url": "https://www.coursera.org/learn/typescript-7-type-system"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "unify-multimodal-data-with-automated-etl",
+    "title": "Unify Multimodal Data with Automated ETL",
+    "url": "https://www.coursera.org/learn/unify-multimodal-data-with-automated-etl",
+    "description": "Coursera covers ETL, Feature Engineering, Data Integration, Data Infrastructure, and Data Processing. Modules include Create Unified Data Schema for Multimodal ML Features and Implement Automated ETL Pipelines with Workflow Orchestration.",
+    "skill_tags": [
+      "etl",
+      "apache-airflow",
+      "data-modeling",
+      "database-design",
+      "feature-engineering",
+      "machine-learning"
+    ],
+    "source_url": "https://www.coursera.org/learn/unify-multimodal-data-with-automated-etl",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 1.64,
+    "release_date": "2026-02-18",
+    "release_source_url": "https://www.coursera.org/learn/unify-multimodal-data-with-automated-etl"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "unit-testing-test-driven-development",
+    "title": "Unit Testing & Test-Driven Development",
+    "url": "https://www.coursera.org/learn/unit-testing-test-driven-development",
+    "description": "Edureka covers Test Automation, Software Testing, Behavior-Driven Development, API Testing, and Unit Testing. Modules include Unit Testing Essentials and TDD, BDD and Test Tooling.",
+    "skill_tags": [
+      "software-testing",
+      "unit-testing",
+      "test-driven-development",
+      "behavior-driven-development",
+      "test-automation",
+      "python"
+    ],
+    "source_url": "https://www.coursera.org/learn/unit-testing-test-driven-development",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 5.6,
+    "release_date": "2026-01-31",
+    "release_source_url": "https://www.coursera.org/learn/unit-testing-test-driven-development"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "unix-performance-signals-and-system-internals",
+    "title": "Unix Performance, Signals, and System Internals",
+    "url": "https://www.coursera.org/learn/unix-performance-signals-and-system-internals",
+    "description": "EDUCBA covers Performance Metric, File Systems, Systems Administration, Unix Shell, and Operating System Administration. Modules include Unix System Performance and Signal Mechanics and Unix File System, Commands, and Final Review.",
+    "skill_tags": [
+      "unix",
+      "unix-shell",
+      "logging"
+    ],
+    "source_url": "https://www.coursera.org/learn/unix-performance-signals-and-system-internals",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 5.82
+  },
+  {
+    "platform": "coursera",
+    "external_id": "unix-processes-and-communications",
+    "title": "Unix Processes and Communications",
+    "url": "https://www.coursera.org/learn/unix-processes-and-communications",
+    "description": "EDUCBA covers TCP/IP, Unix, Unix Commands, Computer Networking, and Network Protocols. Modules include Introduction to Unix Processes and Programs and Process Control and Execution.",
+    "skill_tags": [
+      "unix",
+      "computer-networking",
+      "tcp-ip"
+    ],
+    "source_url": "https://www.coursera.org/learn/unix-processes-and-communications",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 9.32
+  },
+  {
+    "platform": "coursera",
+    "external_id": "unix-system-overview-and-command",
+    "title": "Unix System Overview and Command",
+    "url": "https://www.coursera.org/learn/unix-system-overview-and-command",
+    "description": "EDUCBA covers Authorization (Computing), Systems Administration, Remote Access Systems, Unix, and File Management. Modules include Core Unix Concepts and File System Basics and File Handling, Commands, and Text Processing.",
+    "skill_tags": [
+      "unix",
+      "unix-shell",
+      "authorization"
+    ],
+    "source_url": "https://www.coursera.org/learn/unix-system-overview-and-command",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 8.24
+  },
+  {
+    "platform": "coursera",
+    "external_id": "use-tableau-for-your-data-science-workflow",
+    "title": "Use Tableau for your Data Science Workflow",
+    "url": "https://www.coursera.org/learn/use-tableau-for-your-data-science-workflow",
+    "description": "Edureka covers Data Presentation, Data Science, Plot (Graphics), Advanced Analytics, and Data Ethics. Modules include Data Exploration and Visualization with Tableau in Data Science.",
+    "skill_tags": [
+      "data-science",
+      "tableau",
+      "data-visualization",
+      "r",
+      "predictive-modeling",
+      "python"
+    ],
+    "source_url": "https://www.coursera.org/learn/use-tableau-for-your-data-science-workflow",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 3.64,
+    "release_date": "2023-12-29",
+    "release_source_url": "https://www.coursera.org/learn/use-tableau-for-your-data-science-workflow"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "using-apis-for-network-automation",
+    "title": "Using APIs for Network Automation",
+    "url": "https://www.coursera.org/learn/using-apis-for-network-automation",
+    "description": "Cisco Learning and Certifications covers Postman, API Testing, Automation, Python Programming, and YAML. Modules include Reviewing Data Formats and Data Encoding and Introducing HTTP Network APIs.",
+    "skill_tags": [
+      "restful-api",
+      "json",
+      "yaml",
+      "python",
+      "postman",
+      "software-testing",
+      "xml"
+    ],
+    "source_url": "https://www.coursera.org/learn/using-apis-for-network-automation",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 3.71
+  },
+  {
+    "platform": "coursera",
+    "external_id": "ux-design-fundamentals",
+    "title": "UX Design Fundamentals",
+    "url": "https://www.coursera.org/learn/ux-design-fundamentals",
+    "description": "California Institute of the Arts covers Wireframing, Application Design, User Experience Design, User Experience, and User Interface and User Experience (UI/UX) Design. Modules include Ideation, Articulation, and Development and Planning, Testing, Researching, Mapping.",
+    "skill_tags": [
+      "adobe-illustrator",
+      "adobe-indesign"
+    ],
+    "source_url": "https://www.coursera.org/learn/ux-design-fundamentals",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 16.33
+  },
+  {
+    "platform": "coursera",
+    "external_id": "ux-design-research-prototyping-accessible-interactions",
+    "title": "UX Design: Research, Prototyping, Accessible Interactions",
+    "url": "https://www.coursera.org/learn/ux-design-research-prototyping-accessible-interactions",
+    "description": "Coursera covers Interactive Design, Design, Design Strategies, User Interface (UI) Design, and User Interface and User Experience (UI/UX) Design.",
+    "skill_tags": [
+      "figma"
+    ],
+    "source_url": "https://www.coursera.org/learn/ux-design-research-prototyping-accessible-interactions",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 1.7
+  },
+  {
+    "platform": "coursera",
+    "external_id": "ux-interface-design-embedded-systems",
+    "title": "UX and Interface Design for Embedded Systems",
+    "url": "https://www.coursera.org/learn/ux-interface-design-embedded-systems",
+    "description": "University of Colorado Boulder covers User Interface (UI), Verification And Validation, Embedded Systems, User Research, and User Experience Design. Modules include Introduction to UX and UI and UX Analysis and Planning.",
+    "skill_tags": [
+      "embedded-systems"
+    ],
+    "source_url": "https://www.coursera.org/learn/ux-interface-design-embedded-systems",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 11.87
+  },
+  {
+    "platform": "coursera",
+    "external_id": "uxui-design-fundamentals-usability-and-visual-principles",
+    "title": "UX/UI Design Fundamentals: Usability and Visual Principles",
+    "url": "https://www.coursera.org/learn/uxui-design-fundamentals-usability-and-visual-principles",
+    "description": "SkillUp covers UI/UX Research, User Research, Graphic and Visual Design, User Interface (UI) Design, and User Interface and User Experience (UI/UX) Design. Modules include Introduction to UX/UI and Design Thinking and Usability and Interaction Design.",
+    "skill_tags": [
+      "figma"
+    ],
+    "source_url": "https://www.coursera.org/learn/uxui-design-fundamentals-usability-and-visual-principles",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 15.29
+  },
+  {
+    "platform": "coursera",
+    "external_id": "vibe-coding-build-full-stack-app-using-ai-without-writing-code",
+    "title": "Vibe Coding: Build Full-Stack AI Apps Without Writing Code",
+    "url": "https://www.coursera.org/learn/vibe-coding-build-full-stack-app-using-ai-without-writing-code",
+    "description": "Board Infinity covers Vibe coding, Software Architecture, Application Design, Authentications, and Back-End Web Development. Modules include Introduction to Vibe Coding and Prompting for Code Generation.",
+    "skill_tags": [
+      "prompt-engineering",
+      "claude",
+      "web-development",
+      "authentication",
+      "large-language-models"
+    ],
+    "source_url": "https://www.coursera.org/learn/vibe-coding-build-full-stack-app-using-ai-without-writing-code",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 13.6,
+    "release_date": "2026-07-07",
+    "release_source_url": "https://www.coursera.org/learn/vibe-coding-build-full-stack-app-using-ai-without-writing-code"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "vibe-coding-foundations-of-ai-assisted-web-development",
+    "title": "Foundations of AI-Assisted Web Development",
+    "url": "https://www.coursera.org/learn/vibe-coding-foundations-of-ai-assisted-web-development",
+    "description": "LearnQuest covers Web Applications, Application Deployment, Prompt Engineering, Version Control, and Application Programming Interface (API). Modules include Understanding the Anatomy of Web Applications and Crafting Effective AI Prompts for Code Generation.",
+    "skill_tags": [
+      "web-development",
+      "git",
+      "github",
+      "prompt-engineering",
+      "javascript",
+      "node-js",
+      "claude",
+      "css",
+      "html"
+    ],
+    "source_url": "https://www.coursera.org/learn/vibe-coding-foundations-of-ai-assisted-web-development",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 2.8,
+    "release_date": "2026-07-13",
+    "release_source_url": "https://www.coursera.org/learn/vibe-coding-foundations-of-ai-assisted-web-development"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "virtualization-linux-administration-fundamentals",
+    "title": "Virtualization and Linux Administration Fundamentals",
+    "url": "https://www.coursera.org/learn/virtualization-linux-administration-fundamentals",
+    "description": "The Skill Valley covers Administration, Operating System Administration, Dynamic Host Configuration Protocol (DHCP), Virtualization and Virtual Machines, and Linux Administration. Modules include Linux Navigation and File Operations and Linux Commands and Virtualization Fundamentals.",
+    "skill_tags": [
+      "linux",
+      "microsoft-windows-server",
+      "vmware"
+    ],
+    "source_url": "https://www.coursera.org/learn/virtualization-linux-administration-fundamentals",
+    "verified_at": "2026-11-28",
+    "duration_hours": 16.4,
+    "release_date": "2026-11-26",
+    "release_source_url": "https://www.coursera.org/learn/virtualization-linux-administration-fundamentals"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "vsp-applied-machine-learning-i-supervised-learning",
+    "title": "Supervised Machine Learning",
+    "url": "https://www.coursera.org/learn/vsp-applied-machine-learning-i-supervised-learning",
+    "description": "Coursera covers Machine Learning Algorithms, Model Optimization, Artificial Intelligence and Machine Learning (AI/ML), Classification Algorithms, and Model Evaluation. Modules include Start Here: Get Oriented and Check Your Skills and Job Task 1: Plan and Select Your ML Approach.",
+    "skill_tags": [
+      "machine-learning",
+      "predictive-modeling",
+      "classification",
+      "regression",
+      "data-science"
+    ],
+    "source_url": "https://www.coursera.org/learn/vsp-applied-machine-learning-i-supervised-learning",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 16.78,
+    "release_date": "2026-07-01",
+    "release_source_url": "https://www.coursera.org/learn/vsp-applied-machine-learning-i-supervised-learning"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "web-automation-testing-for-beginners",
+    "title": "Web Automation Testing for Beginners",
+    "url": "https://www.coursera.org/learn/web-automation-testing-for-beginners",
+    "description": "The Skill Valley covers Test Automation, Verification And Validation, IT Automation, Web Components, and Selenium. Modules include Selenium IDE Fundamentals and Test Creation and Locators, Forms, and Browser Inspection.",
+    "skill_tags": [
+      "test-automation",
+      "selenium",
+      "software-testing"
+    ],
+    "source_url": "https://www.coursera.org/learn/web-automation-testing-for-beginners",
+    "verified_at": "2026-11-28",
+    "duration_hours": 5.69,
+    "release_date": "2026-11-19",
+    "release_source_url": "https://www.coursera.org/learn/web-automation-testing-for-beginners"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "web-development-fundamentals",
+    "title": "Web Development Fundamentals",
+    "url": "https://www.coursera.org/learn/web-development-fundamentals",
+    "description": "Microsoft covers Responsive Web Design, Front-End Web Development, Data Storage Technologies, Secure Coding, and Web Applications. Modules include HTML Foundations and CSS Essentials.",
+    "skill_tags": [
+      "web-development",
+      "javascript",
+      "css",
+      "html"
+    ],
+    "source_url": "https://www.coursera.org/learn/web-development-fundamentals",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 27.2,
+    "release_date": "2025-06-17",
+    "release_source_url": "https://www.coursera.org/learn/web-development-fundamentals"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "web-development-fundamentals-html-css-javascript",
+    "title": "Web Development Fundamentals: HTML, CSS, and JavaScript",
+    "url": "https://www.coursera.org/learn/web-development-fundamentals-html-css-javascript",
+    "description": "University of Michigan covers Javascript, Hypertext Markup Language (HTML), Web Development, Cascading Style Sheets (CSS), and Computer Programming. Modules include HTML (HyperText Markup Language) Fundamentals and CSS (Cascading Style Sheets) Fundamentals.",
+    "skill_tags": [
+      "javascript",
+      "web-development",
+      "css",
+      "html",
+      "full-stack-development"
+    ],
+    "source_url": "https://www.coursera.org/learn/web-development-fundamentals-html-css-javascript",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 42.21,
+    "release_date": "2026-08-07",
+    "release_source_url": "https://www.coursera.org/learn/web-development-fundamentals-html-css-javascript"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "web-element-handling-test-automation",
+    "title": "Web Element Handling for Test Automation",
+    "url": "https://www.coursera.org/learn/web-element-handling-test-automation",
+    "description": "The Skill Valley covers Test Automation, Automation, Test Tools, Cascading Style Sheets (CSS), and Software Testing. Modules include Text Fields, Links, and Element Locators and Multiple Elements and Exception Handling.",
+    "skill_tags": [
+      "test-automation",
+      "software-testing",
+      "css",
+      "html"
+    ],
+    "source_url": "https://www.coursera.org/learn/web-element-handling-test-automation",
+    "verified_at": "2026-11-28",
+    "duration_hours": 6.33,
+    "release_date": "2026-11-19",
+    "release_source_url": "https://www.coursera.org/learn/web-element-handling-test-automation"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "wiley-computer-networks-internet-wireless-technology",
+    "title": "Computer Networks, the Internet, and Wireless Technology",
+    "url": "https://www.coursera.org/learn/wiley-computer-networks-internet-wireless-technology",
+    "description": "John Wiley & Sons covers TCP/IP, Wireless Networks, Information Technology, Mobile Development, and Digital Communications. Modules include Networking Fundamentals and the Internet and Network Applications.",
+    "skill_tags": [
+      "computer-networking",
+      "mobile-development",
+      "tcp-ip"
+    ],
+    "source_url": "https://www.coursera.org/learn/wiley-computer-networks-internet-wireless-technology",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 5.97,
+    "release_date": "2026-09-04",
+    "release_source_url": "https://www.coursera.org/learn/wiley-computer-networks-internet-wireless-technology"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "wiley-excel-formulas-and-data-analysis-essentials",
+    "title": "Excel Formulas and Data Analysis Essentials",
+    "url": "https://www.coursera.org/learn/wiley-excel-formulas-and-data-analysis-essentials",
+    "description": "John Wiley & Sons covers Data Management, Excel Formulas, Data Security, Data Presentation, and Finance. Modules include Building Basic Formulas and Logical Functions and Error Trapping.",
+    "skill_tags": [
+      "data-analysis",
+      "data-science",
+      "data-visualization",
+      "microsoft-excel"
+    ],
+    "source_url": "https://www.coursera.org/learn/wiley-excel-formulas-and-data-analysis-essentials",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 14.45,
+    "release_date": "2026-05-05",
+    "release_source_url": "https://www.coursera.org/learn/wiley-excel-formulas-and-data-analysis-essentials"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "wiley-foundations-of-machine-learning-concepts-tools-and-math",
+    "title": "Foundations of Machine Learning: Concepts, Tools, and Math",
+    "url": "https://www.coursera.org/learn/wiley-foundations-of-machine-learning-concepts-tools-and-math",
+    "description": "John Wiley & Sons covers Generative AI, Responsible AI, Applied Machine Learning, Machine Learning Algorithms, and Algorithms. Modules include Getting the Real Story About AI and Learning in the Age of Computers.",
+    "skill_tags": [
+      "machine-learning",
+      "data-science",
+      "feature-engineering",
+      "generative-ai",
+      "numpy",
+      "python"
+    ],
+    "source_url": "https://www.coursera.org/learn/wiley-foundations-of-machine-learning-concepts-tools-and-math",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 6.23,
+    "release_date": "2026-07-17",
+    "release_source_url": "https://www.coursera.org/learn/wiley-foundations-of-machine-learning-concepts-tools-and-math"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "wiley-foundations-of-prompt-engineering-for-generative-ai",
+    "title": "Foundations of Prompt Engineering for Generative AI",
+    "url": "https://www.coursera.org/learn/wiley-foundations-of-prompt-engineering-for-generative-ai",
+    "description": "John Wiley & Sons covers Generative AI, Responsible AI, Artificial Intelligence and Machine Learning (AI/ML), Natural Language Processing, and Prompt Engineering. Modules include The Basics of Generative Artificial Intelligence and The Role of Prompts in Generative AI.",
+    "skill_tags": [
+      "generative-ai",
+      "prompt-engineering",
+      "natural-language-processing",
+      "machine-learning"
+    ],
+    "source_url": "https://www.coursera.org/learn/wiley-foundations-of-prompt-engineering-for-generative-ai",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 4.38,
+    "release_date": "2026-06-25",
+    "release_source_url": "https://www.coursera.org/learn/wiley-foundations-of-prompt-engineering-for-generative-ai"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "wiley-foundations-of-relational-databases-and-sql",
+    "title": "Foundations of Relational Databases and SQL",
+    "url": "https://www.coursera.org/learn/wiley-foundations-of-relational-databases-and-sql",
+    "description": "John Wiley & Sons covers Database Theory, Requirements Elicitation, Databases, Database Development, and Database Management. Modules include Understanding Relational Databases and Modeling a System.",
+    "skill_tags": [
+      "sql",
+      "database-design",
+      "data-modeling"
+    ],
+    "source_url": "https://www.coursera.org/learn/wiley-foundations-of-relational-databases-and-sql",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 8.36,
+    "release_date": "2026-07-10",
+    "release_source_url": "https://www.coursera.org/learn/wiley-foundations-of-relational-databases-and-sql"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "wiley-getting-started-with-linux-installation-and-everyday-use",
+    "title": "Getting Started with Linux Installation and Everyday Use",
+    "url": "https://www.coursera.org/learn/wiley-getting-started-with-linux-installation-and-everyday-use",
+    "description": "John Wiley & Sons covers Operating Systems, Virtualization, System Configuration, Software Installation, and File Systems. Modules include Introducing Linux and Installing Linux.",
+    "skill_tags": [
+      "linux",
+      "shell-script",
+      "computer-networking",
+      "embedded-systems"
+    ],
+    "source_url": "https://www.coursera.org/learn/wiley-getting-started-with-linux-installation-and-everyday-use",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 9.07,
+    "release_date": "2026-06-15",
+    "release_source_url": "https://www.coursera.org/learn/wiley-getting-started-with-linux-installation-and-everyday-use"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "wiley-java-se-21-fundamentals-syntax-control-flow-and-core-apis",
+    "title": "Java SE 21 Fundamentals: Syntax, Control Flow, and Core APIs",
+    "url": "https://www.coursera.org/learn/wiley-java-se-21-fundamentals-syntax-control-flow-and-core-apis",
+    "description": "John Wiley & Sons covers Computer Programming, Java Programming, Java, Object Oriented Programming (OOP), and Programming Principles. Modules include Building Blocks and Making Decisions.",
+    "skill_tags": [
+      "java",
+      "api-design",
+      "object-oriented-programming"
+    ],
+    "source_url": "https://www.coursera.org/learn/wiley-java-se-21-fundamentals-syntax-control-flow-and-core-apis",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 6.53,
+    "release_date": "2026-05-21",
+    "release_source_url": "https://www.coursera.org/learn/wiley-java-se-21-fundamentals-syntax-control-flow-and-core-apis"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "wiley-linux-administration-and-networking-essentials",
+    "title": "Linux Administration and Networking Essentials",
+    "url": "https://www.coursera.org/learn/wiley-linux-administration-and-networking-essentials",
+    "description": "John Wiley & Sons covers Apache, User Accounts, Command-Line Interface, Systems Administration, and File Systems. Modules include Working with the Shell and Introducing Basic System Administration.",
+    "skill_tags": [
+      "linux",
+      "computer-networking"
+    ],
+    "source_url": "https://www.coursera.org/learn/wiley-linux-administration-and-networking-essentials",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 6.72,
+    "release_date": "2026-06-15",
+    "release_source_url": "https://www.coursera.org/learn/wiley-linux-administration-and-networking-essentials"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "wiley-linux-security-scripting-and-certification-preparation",
+    "title": "Linux Security Scripting and Certification Preparation",
+    "url": "https://www.coursera.org/learn/wiley-linux-security-scripting-and-certification-preparation",
+    "description": "John Wiley & Sons covers Bash, System Monitoring, Computer Security Incident Management, Linux, and Vulnerability Assessments. Modules include Introducing Linux Security and Securing Linux.",
+    "skill_tags": [
+      "linux",
+      "shell-script",
+      "bash",
+      "security-testing",
+      "unix-shell"
+    ],
+    "source_url": "https://www.coursera.org/learn/wiley-linux-security-scripting-and-certification-preparation",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 5.8,
+    "release_date": "2026-06-15",
+    "release_source_url": "https://www.coursera.org/learn/wiley-linux-security-scripting-and-certification-preparation"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "working-with-devops-mindset",
+    "title": "Working With DevOps Mindset",
+    "url": "https://www.coursera.org/learn/working-with-devops-mindset",
+    "description": "University of California, Davis covers Software Development, Culture Transformation, Continuous Improvement Process, DevOps, and Organizational Development. Modules include Reflection and Final Quiz.",
+    "skill_tags": [
+      "devops"
+    ],
+    "source_url": "https://www.coursera.org/learn/working-with-devops-mindset",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 1.63,
+    "release_date": "2026-06-23",
+    "release_source_url": "https://www.coursera.org/learn/working-with-devops-mindset"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "xhtml-practical-case-study-on-xyz-bank",
+    "title": "XHTML Practical - Case Study on XYZ Bank",
+    "url": "https://www.coursera.org/learn/xhtml-practical-case-study-on-xyz-bank",
+    "description": "EDUCBA covers Debugging, Interactive Design, Banking, Design, and Development Testing. Modules include Developing and Deploying XHTML Web Applications.",
+    "skill_tags": [
+      "html",
+      "javascript",
+      "web-development"
+    ],
+    "source_url": "https://www.coursera.org/learn/xhtml-practical-case-study-on-xyz-bank",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 2.87,
+    "release_date": "2025-07-30",
+    "release_source_url": "https://www.coursera.org/learn/xhtml-practical-case-study-on-xyz-bank"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "xhtml-practical-creating-website-engineering-college",
+    "title": "XHTML Practical - Creating Website Engineering College",
+    "url": "https://www.coursera.org/learn/xhtml-practical-creating-website-engineering-college",
+    "description": "EDUCBA covers Verification And Validation, Semantic Web, Cascading Style Sheets (CSS), Extensible Languages and XML, and Web Design and Development. Modules include Foundations of XHTML Website Development and Page Development and Finalization.",
+    "skill_tags": [
+      "html",
+      "web-development",
+      "css",
+      "xml",
+      "software-testing"
+    ],
+    "source_url": "https://www.coursera.org/learn/xhtml-practical-creating-website-engineering-college",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 5.27,
+    "release_date": "2025-07-30",
+    "release_source_url": "https://www.coursera.org/learn/xhtml-practical-creating-website-engineering-college"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "xhtml-practical-styling-with-xhtml-and-css",
+    "title": "XHTML Practical - Styling with XHTML and CSS",
+    "url": "https://www.coursera.org/learn/xhtml-practical-styling-with-xhtml-and-css",
+    "description": "EDUCBA covers Web Content, Web Design, Web Language, HTML and CSS, and User Interface (UI) Design. Modules include Building the XHTML Project Foundation and Interactive Elements and Project Finalization.",
+    "skill_tags": [
+      "html",
+      "css"
+    ],
+    "source_url": "https://www.coursera.org/learn/xhtml-practical-styling-with-xhtml-and-css",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 5.66
+  },
+  {
+    "platform": "coursera",
+    "external_id": "xml-practical-style-sheets-with-css-and-xsl",
+    "title": "XML Practical - Style Sheets with CSS and XSL",
+    "url": "https://www.coursera.org/learn/xml-practical-style-sheets-with-css-and-xsl",
+    "description": "EDUCBA covers Data Mapping, Web Design, Computational Logic, Extensible Markup Language (XML), and Extensible Languages and XML. Modules include Introduction to CSS for XML and Exploring XSL and its Role.",
+    "skill_tags": [
+      "css",
+      "xml",
+      "html"
+    ],
+    "source_url": "https://www.coursera.org/learn/xml-practical-style-sheets-with-css-and-xsl",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 7.12
+  },
+  {
+    "platform": "coursera",
+    "external_id": "xml-practical-web-development-with-xml",
+    "title": "XML Practical - Web Development with XML",
+    "url": "https://www.coursera.org/learn/xml-practical-web-development-with-xml",
+    "description": "EDUCBA covers Data Processing, Data Mapping, Design, Data Transformation, and Extensible Markup Language (XML). Modules include Introduction to XML and Its Fundamentals and Defining Data with XML Schema.",
+    "skill_tags": [
+      "web-development",
+      "xml",
+      "java",
+      "css",
+      "html"
+    ],
+    "source_url": "https://www.coursera.org/learn/xml-practical-web-development-with-xml",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 15.75
+  }
+]

@@ -1149,7 +1149,7 @@
     "category": "cloud",
     "priority_rank": 3,
     "aliases": [
-      "lambda"
+      "amazon lambda"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -2272,6 +2272,26 @@
     "bundle_expands_to": null
   },
   {
+    "id": "computer-architecture",
+    "canonical_name": "Computer Architecture",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "computer-networking",
+    "canonical_name": "Computer Networking",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "computer networks"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "computer-vision",
     "canonical_name": "Computer Vision",
     "category": "technique",
@@ -3108,6 +3128,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "embedded-systems",
+    "canonical_name": "Embedded Systems",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "embedded system"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "embeddings",
     "canonical_name": "Embeddings",
     "category": "technique",
@@ -3532,6 +3563,19 @@
     "category": "language",
     "priority_rank": 1,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "fpga",
+    "canonical_name": "FPGA",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "fpgas",
+      "field-programmable gate array",
+      "field programmable gate array"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -4632,6 +4676,19 @@
     "bundle_expands_to": null
   },
   {
+    "id": "i2c",
+    "canonical_name": "I2C",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "i²c",
+      "inter-integrated circuit",
+      "inter-integrated circuit bus"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "ibm-db2",
     "canonical_name": "IBM DB2",
     "category": "database",
@@ -4850,6 +4907,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "ipmi",
+    "canonical_name": "IPMI",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "intelligent platform management interface"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "isabelle",
     "canonical_name": "Isabelle",
     "category": "language",
@@ -4997,9 +5065,6 @@
     "category": "library",
     "priority_rank": 3,
     "aliases": [
-      "jax-rs",
-      "jaxb",
-      "jax-ws",
       "jax api",
       "jax library"
     ],
@@ -6903,10 +6968,7 @@
     "canonical_name": "Neo4j",
     "category": "database",
     "priority_rank": 3,
-    "aliases": [
-      "graph database",
-      "nosql database"
-    ],
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -7901,6 +7963,18 @@
     "bundle_expands_to": null
   },
   {
+    "id": "pcie",
+    "canonical_name": "PCIe",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "pci express",
+      "peripheral component interconnect express"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "pddl",
     "canonical_name": "PDDL",
     "category": "language",
@@ -8818,6 +8892,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "redfish",
+    "canonical_name": "Redfish",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "dmtf redfish"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "redis",
     "canonical_name": "Redis",
     "category": "database",
@@ -9647,6 +9732,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "software-testing",
+    "canonical_name": "Software Testing",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "solarwinds",
     "canonical_name": "SolarWinds",
     "category": "tool",
@@ -10133,6 +10227,29 @@
     "bundle_expands_to": null
   },
   {
+    "id": "tcp",
+    "canonical_name": "TCP",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "transmission control protocol"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "tcp-ip",
+    "canonical_name": "TCP/IP",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "tcp ip",
+      "internet protocol suite"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "tcsh",
     "canonical_name": "Tcsh",
     "category": "language",
@@ -10198,6 +10315,18 @@
     "category": "devops",
     "priority_rank": 3,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "test-automation",
+    "canonical_name": "Test Automation",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "automated testing",
+      "automated software testing"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -10300,7 +10429,7 @@
     "category": "tool",
     "priority_rank": 3,
     "aliases": [
-      "together"
+      "together.ai"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -10505,6 +10634,17 @@
     "aliases": [
       "ubuntu linux",
       "ubuntu server"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "udp",
+    "canonical_name": "UDP",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "user datagram protocol"
     ],
     "is_bundle": false,
     "bundle_expands_to": null

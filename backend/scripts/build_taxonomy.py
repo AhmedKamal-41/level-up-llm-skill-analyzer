@@ -150,6 +150,20 @@ MISSING_CANONICALS = [
     ("Octave", "language", []),
     ("Pandoc", "tool", []),
     ("OpenTofu", "devops", ["opentofu"]),
+    # System interfaces used in hardware validation and network programming.
+    ("I2C", "technique", ["i²c", "inter-integrated circuit", "inter-integrated circuit bus"]),
+    ("PCIe", "technique", ["pci express", "peripheral component interconnect express"]),
+    ("IPMI", "technique", ["intelligent platform management interface"]),
+    ("Redfish", "technique", ["dmtf redfish"]),
+    ("TCP/IP", "technique", ["tcp ip", "internet protocol suite"]),
+    ("TCP", "technique", ["transmission control protocol"]),
+    ("UDP", "technique", ["user datagram protocol"]),
+    ("Software Testing", "technique", []),
+    ("Test Automation", "technique", ["automated testing", "automated software testing"]),
+    ("Computer Networking", "technique", ["computer networks"]),
+    ("Embedded Systems", "technique", ["embedded system"]),
+    ("Computer Architecture", "technique", []),
+    ("FPGA", "tool", ["fpgas", "field-programmable gate array", "field programmable gate array"]),
 ]
 
 # Duplicate canonicals to merge: keep the first, delete the second, fold the
@@ -187,6 +201,10 @@ CROSS_ENTRY_ALIAS_DROPS = {
 # generate_aliases.py can't catch these (they collide with nothing in the
 # taxonomy), so they are dropped here at build time. Keyed by canonical_name.
 OVERLY_GENERIC_ALIAS_DROPS = {
+    "Neo4j": {"nosql database", "graph database"},  # categories, not vendor aliases
+    "JAX": {"jax-rs", "jax-ws", "jaxb"},  # unrelated Java XML/Web Services standards
+    "Together AI": {"together"},  # unrelated to the common English word
+    "AWS Lambda": {"lambda"},  # also an anonymous function in many programming languages
     "Berry": {"be"},
     "DigitalOcean": {"do"},
     "Batchfile": {"batch"},
@@ -265,6 +283,8 @@ SUBSTRING_COLLISION_DROPS = {
 # omitted — the canonical is already a surface — to avoid an alias/canonical
 # collision. Keyed by canonical_name.
 RECALL_ALIAS_ADDITIONS = {
+    "Together AI": {"together.ai"},
+    "AWS Lambda": {"amazon lambda"},
     "RESTful API": {"restful", "rest apis", "restful apis"},  # "rest api" already seeded
     "WebSockets": {"websocket"},
     "Google Analytics": {"ga4"},

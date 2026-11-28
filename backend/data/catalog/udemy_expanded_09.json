@@ -1,0 +1,3518 @@
+[
+  {
+    "platform": "udemy",
+    "external_id": "4g-lte-epc-advanced-troubleshooting-using-wireshark",
+    "title": "4G LTE EPC - Advanced Troubleshooting using Wireshark",
+    "url": "https://www.udemy.com/course/4g-lte-epc-advanced-troubleshooting-using-wireshark/",
+    "description": "The curriculum covers Wireshark. Topics include routing and switching. Specific subjects include DNS.",
+    "skill_tags": [
+      "wireshark"
+    ],
+    "source_url": "https://www.udemy.com/course/4g-lte-epc-advanced-troubleshooting-using-wireshark/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/4g-lte-epc-advanced-troubleshooting-using-wireshark/",
+    "duration_hours": 4.05
+  },
+  {
+    "platform": "udemy",
+    "external_id": "a-practical-guide-to-deep-learning-with-keras",
+    "title": "A Practical Guide to Deep Learning with Keras",
+    "url": "https://www.udemy.com/course/a-practical-guide-to-deep-learning-with-keras/",
+    "description": "The curriculum covers Keras, Deep Learning, Python, Computer Vision and Docker. Specific subjects include neural networks.",
+    "skill_tags": [
+      "keras",
+      "deep-learning",
+      "python",
+      "computer-vision",
+      "docker",
+      "jupyter-notebook"
+    ],
+    "source_url": "https://www.udemy.com/course/a-practical-guide-to-deep-learning-with-keras/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/a-practical-guide-to-deep-learning-with-keras/",
+    "level": "intermediate",
+    "duration_hours": 3.87
+  },
+  {
+    "platform": "udemy",
+    "external_id": "advanced-kubernetes-production-operations",
+    "title": "Advanced Kubernetes Course: Real Production Scenarios",
+    "url": "https://www.udemy.com/course/advanced-kubernetes-production-operations/",
+    "description": "The curriculum covers Kubernetes. Topics include container orchestration and backups and recovery. Specific subjects include webhooks.",
+    "skill_tags": [
+      "kubernetes"
+    ],
+    "source_url": "https://www.udemy.com/course/advanced-kubernetes-production-operations/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/advanced-kubernetes-production-operations/",
+    "level": "intermediate",
+    "duration_hours": 7.93
+  },
+  {
+    "platform": "udemy",
+    "external_id": "advanced-node-js",
+    "title": "NodeJS Pro: Advanced Streams, Design Patterns, Performance",
+    "url": "https://www.udemy.com/course/advanced-node-js/",
+    "description": "The curriculum covers Node.js. Topics include design patterns, conditional logic and loops and parallel execution. Specific subjects include streams.",
+    "skill_tags": [
+      "node-js"
+    ],
+    "source_url": "https://www.udemy.com/course/advanced-node-js/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/advanced-node-js/",
+    "level": "intermediate",
+    "duration_hours": 16.72
+  },
+  {
+    "platform": "udemy",
+    "external_id": "advanced-terraform-aws-eks-vpc-devops-iac-best-practices",
+    "title": "Advanced Terraform for AWS EKS and VPC (TF v1.5. K8s v.1.27)",
+    "url": "https://www.udemy.com/course/advanced-terraform-aws-eks-vpc-devops-iac-best-practices/",
+    "description": "The curriculum covers Terraform, AWS, Kubernetes, AWS EKS and Authorization. Topics include IP addressing, access control and compute instances. Specific subjects include EKS, VPC and IAM.",
+    "skill_tags": [
+      "terraform",
+      "aws",
+      "kubernetes",
+      "aws-eks",
+      "authorization",
+      "authentication"
+    ],
+    "source_url": "https://www.udemy.com/course/advanced-terraform-aws-eks-vpc-devops-iac-best-practices/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/advanced-terraform-aws-eks-vpc-devops-iac-best-practices/",
+    "level": "intermediate",
+    "duration_hours": 6.07
+  },
+  {
+    "platform": "udemy",
+    "external_id": "advanced-testing-for-react-with-vitest-rtl-and-playwright",
+    "title": "Advanced Testing for React with Vitest, RTL and Playwright",
+    "url": "https://www.udemy.com/course/advanced-testing-for-react-with-vitest-rtl-and-playwright/",
+    "description": "The curriculum covers React, Playwright, Vitest, Test Automation and Integration Testing. Topics include web interfaces. Curriculum units include Unit testing with Vitest and Digging Depper into Unit Testing.",
+    "skill_tags": [
+      "react",
+      "playwright",
+      "vitest",
+      "test-automation",
+      "integration-testing",
+      "unit-testing",
+      "end-to-end-testing",
+      "testing-library",
+      "software-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/advanced-testing-for-react-with-vitest-rtl-and-playwright/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/advanced-testing-for-react-with-vitest-rtl-and-playwright/",
+    "level": "intermediate",
+    "duration_hours": 5.92
+  },
+  {
+    "platform": "udemy",
+    "external_id": "agentic-ai-n8n-for-autonomous-snowflake-data-operations",
+    "title": "Autonomous DataOps with AI Agents:n8n & Snowflake Automation",
+    "url": "https://www.udemy.com/course/agentic-ai-n8n-for-autonomous-snowflake-data-operations/",
+    "description": "The curriculum covers Snowflake, Agentic AI, DataOps, RESTful API and SQL. Topics include automated provisioning and web services.",
+    "skill_tags": [
+      "snowflake",
+      "agentic-ai",
+      "dataops",
+      "restful-api",
+      "sql",
+      "rag"
+    ],
+    "source_url": "https://www.udemy.com/course/agentic-ai-n8n-for-autonomous-snowflake-data-operations/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/agentic-ai-n8n-for-autonomous-snowflake-data-operations/",
+    "level": "intermediate",
+    "duration_hours": 1.77
+  },
+  {
+    "platform": "udemy",
+    "external_id": "ai-observability-production-evals-for-qa-engineers",
+    "title": "AI Observability & Production Evals for QA Engineers",
+    "url": "https://www.udemy.com/course/ai-observability-production-evals-for-qa-engineers/",
+    "description": "The curriculum covers Observability and OpenTelemetry. Topics include service monitoring and conditional logic and loops. Curriculum units include The Production Gap and Tracing an AI Agent.",
+    "skill_tags": [
+      "observability",
+      "opentelemetry"
+    ],
+    "source_url": "https://www.udemy.com/course/ai-observability-production-evals-for-qa-engineers/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/ai-observability-production-evals-for-qa-engineers/",
+    "level": "intermediate",
+    "duration_hours": 2.95
+  },
+  {
+    "platform": "udemy",
+    "external_id": "ai-powered-software-testing-qa-for-beginners",
+    "title": "AI-Powered Software Testing & QA for Beginners",
+    "url": "https://www.udemy.com/course/ai-powered-software-testing-qa-for-beginners/",
+    "description": "The curriculum covers Software Testing, Test Automation and Generative AI. Topics include quality assurance methods. Curriculum units include SDLC & STLC and Testing Fundamentals.",
+    "skill_tags": [
+      "software-testing",
+      "test-automation",
+      "generative-ai"
+    ],
+    "source_url": "https://www.udemy.com/course/ai-powered-software-testing-qa-for-beginners/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/ai-powered-software-testing-qa-for-beginners/",
+    "level": "beginner",
+    "duration_hours": 3.27
+  },
+  {
+    "platform": "udemy",
+    "external_id": "ai-powered-test-automation-with-playwright",
+    "title": "AI-Powered Test Automation with Playwright",
+    "url": "https://www.udemy.com/course/ai-powered-test-automation-with-playwright/",
+    "description": "The curriculum covers Playwright, Agentic AI, CI/CD, Test Automation and Model Context Protocol. Topics include release pipelines, test design, web application development and browser element locators.",
+    "skill_tags": [
+      "playwright",
+      "agentic-ai",
+      "ci-cd",
+      "test-automation",
+      "model-context-protocol"
+    ],
+    "source_url": "https://www.udemy.com/course/ai-powered-test-automation-with-playwright/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/ai-powered-test-automation-with-playwright/",
+    "duration_hours": 0.57
+  },
+  {
+    "platform": "udemy",
+    "external_id": "alteryx-masterclass-for-data-analytics-etl-and-reporting",
+    "title": "Alteryx Masterclass for Data Analytics, ETL and Reporting",
+    "url": "https://www.udemy.com/course/alteryx-masterclass-for-data-analytics-etl-and-reporting/",
+    "description": "The curriculum covers Alteryx, ETL, Data Analysis, SQL and AWS. Specific subjects include streams.",
+    "skill_tags": [
+      "alteryx",
+      "etl",
+      "data-analysis",
+      "sql",
+      "aws",
+      "xml"
+    ],
+    "source_url": "https://www.udemy.com/course/alteryx-masterclass-for-data-analytics-etl-and-reporting/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/alteryx-masterclass-for-data-analytics-etl-and-reporting/",
+    "duration_hours": 6.02
+  },
+  {
+    "platform": "udemy",
+    "external_id": "apache-kafka-for-developers-using-springboot",
+    "title": "Kafka MicroServices with Spring Boot, Docker, Kubernetes, AI",
+    "url": "https://www.udemy.com/course/apache-kafka-for-developers-using-springboot/",
+    "description": "The curriculum covers Apache Kafka, Microservices, Spring Boot, Docker and Kubernetes. Topics include error handling, record creation and updates, running containers and service monitoring. Specific subjects include Swagger and OpenAPI.",
+    "skill_tags": [
+      "apache-kafka",
+      "microservices",
+      "spring-boot",
+      "docker",
+      "kubernetes",
+      "integration-testing",
+      "postgresql",
+      "test-automation"
+    ],
+    "source_url": "https://www.udemy.com/course/apache-kafka-for-developers-using-springboot/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/apache-kafka-for-developers-using-springboot/",
+    "duration_hours": 27.17
+  },
+  {
+    "platform": "udemy",
+    "external_id": "arduino-projects-to-embedded-systems-engineering",
+    "title": "From Arduino Projects to Embedded Systems Engineering",
+    "url": "https://www.udemy.com/course/arduino-projects-to-embedded-systems-engineering/",
+    "description": "The curriculum covers Embedded Systems. Topics include microcontroller programming, interrupt handling and statistical analysis. Specific subjects include Arduino and oscilloscopes.",
+    "skill_tags": [
+      "embedded-systems"
+    ],
+    "source_url": "https://www.udemy.com/course/arduino-projects-to-embedded-systems-engineering/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/arduino-projects-to-embedded-systems-engineering/",
+    "level": "intermediate",
+    "duration_hours": 6.03
+  },
+  {
+    "platform": "udemy",
+    "external_id": "autocad-programming-using-csharp-with-windows-forms",
+    "title": "AutoCAD Programming using C# with Windows Forms",
+    "url": "https://www.udemy.com/course/autocad-programming-using-csharp-with-windows-forms/",
+    "description": "The curriculum covers C# and Microsoft Windows. Curriculum units include Windows Form and Controls and Developing Real World Projects.",
+    "skill_tags": [
+      "csharp",
+      "microsoft-windows"
+    ],
+    "source_url": "https://www.udemy.com/course/autocad-programming-using-csharp-with-windows-forms/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/autocad-programming-using-csharp-with-windows-forms/",
+    "level": "intermediate",
+    "duration_hours": 9.27
+  },
+  {
+    "platform": "udemy",
+    "external_id": "aws-cdk-v2-with-typescript-build-and-deploy-projects",
+    "title": "AWS CDK v2 with TypeScript – Build and Deploy Projects",
+    "url": "https://www.udemy.com/course/aws-cdk-v2-with-typescript-build-and-deploy-projects/",
+    "description": "The curriculum covers AWS, TypeScript and DynamoDB. Topics include infrastructure as code. Specific subjects include S3, Lambda and API Gateway.",
+    "skill_tags": [
+      "aws",
+      "typescript",
+      "dynamodb"
+    ],
+    "source_url": "https://www.udemy.com/course/aws-cdk-v2-with-typescript-build-and-deploy-projects/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/aws-cdk-v2-with-typescript-build-and-deploy-projects/",
+    "level": "beginner",
+    "duration_hours": 7.42
+  },
+  {
+    "platform": "udemy",
+    "external_id": "azure-devops-and-github-for-microsoft-fabric",
+    "title": "Microsoft Fabric - Master Azure DevOps and GitHub for Fabric",
+    "url": "https://www.udemy.com/course/azure-devops-and-github-for-microsoft-fabric/",
+    "description": "The curriculum covers Azure DevOps, GitHub and Git. Topics include version control and release pipelines. Specific subjects include Fabric.",
+    "skill_tags": [
+      "azure-devops",
+      "github",
+      "git"
+    ],
+    "source_url": "https://www.udemy.com/course/azure-devops-and-github-for-microsoft-fabric/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/azure-devops-and-github-for-microsoft-fabric/",
+    "duration_hours": 2.12
+  },
+  {
+    "platform": "udemy",
+    "external_id": "azure-devops-for-net-developer",
+    "title": "Azure DevOps for .NET Developer (CI/CD, Boards, Repo & Wiki)",
+    "url": "https://www.udemy.com/course/azure-devops-for-net-developer/",
+    "description": "The curriculum covers Azure DevOps, CI/CD, .NET and DevOps. Topics include release pipelines. Curriculum units include Organization and Project and Azure Boards.",
+    "skill_tags": [
+      "azure-devops",
+      "ci-cd",
+      "dotnet",
+      "devops"
+    ],
+    "source_url": "https://www.udemy.com/course/azure-devops-for-net-developer/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/azure-devops-for-net-developer/",
+    "level": "intermediate",
+    "duration_hours": 3.97
+  },
+  {
+    "platform": "udemy",
+    "external_id": "azure-devops-with-cicd-pipelines-end-to-end-setup",
+    "title": "Learn Azure DevOps for beginner and Automation testers",
+    "url": "https://www.udemy.com/course/azure-devops-with-cicd-pipelines-end-to-end-setup/",
+    "description": "The curriculum covers Azure DevOps, Behavior-Driven Development, CI/CD, Selenium and Microsoft Azure. Topics include release pipelines and browser element locators. Specific subjects include Selenium WebDriver and Cucumber.",
+    "skill_tags": [
+      "azure-devops",
+      "behavior-driven-development",
+      "ci-cd",
+      "selenium",
+      "microsoft-azure"
+    ],
+    "source_url": "https://www.udemy.com/course/azure-devops-with-cicd-pipelines-end-to-end-setup/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/azure-devops-with-cicd-pipelines-end-to-end-setup/",
+    "duration_hours": 6.42
+  },
+  {
+    "platform": "udemy",
+    "external_id": "bash-linux-command-from-scratch",
+    "title": "Linux - Shell Bash Commands From Scratch",
+    "url": "https://www.udemy.com/course/bash-linux-command-from-scratch/",
+    "description": "The curriculum covers Linux and Bash. Topics include file and directory handling and command-line workflows. Curriculum units include Install Debian and File system commands.",
+    "skill_tags": [
+      "linux",
+      "bash"
+    ],
+    "source_url": "https://www.udemy.com/course/bash-linux-command-from-scratch/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/bash-linux-command-from-scratch/",
+    "level": "beginner",
+    "duration_hours": 2.5
+  },
+  {
+    "platform": "udemy",
+    "external_id": "bash-shell-scripting-bootcamp",
+    "title": "Bash Shell Scripting Bootcamp: Linux Automation +50 Projects",
+    "url": "https://www.udemy.com/course/bash-shell-scripting-bootcamp/",
+    "description": "The curriculum covers Linux, Bash, Microsoft Windows, Shell script and DevOps. Topics include conditional logic and loops, variables and data types, shell scripting and command-line workflows. Specific subjects include arrays.",
+    "skill_tags": [
+      "linux",
+      "bash",
+      "microsoft-windows",
+      "shell-script",
+      "devops",
+      "ubuntu"
+    ],
+    "source_url": "https://www.udemy.com/course/bash-shell-scripting-bootcamp/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/bash-shell-scripting-bootcamp/",
+    "duration_hours": 8.1
+  },
+  {
+    "platform": "udemy",
+    "external_id": "basics-data-science-with-numpy-pandas-and-matplotlib",
+    "title": "Learn Basic Data science and Python Libraries",
+    "url": "https://www.udemy.com/course/basics-data-science-with-numpy-pandas-and-matplotlib/",
+    "description": "The curriculum covers Data Science, Python, NumPy, Pandas and Machine Learning. Curriculum units include Numpy and Pandas operation.",
+    "skill_tags": [
+      "data-science",
+      "python",
+      "numpy",
+      "pandas",
+      "machine-learning",
+      "matplotlib",
+      "plotly",
+      "seaborn"
+    ],
+    "source_url": "https://www.udemy.com/course/basics-data-science-with-numpy-pandas-and-matplotlib/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/basics-data-science-with-numpy-pandas-and-matplotlib/",
+    "level": "beginner",
+    "duration_hours": 2.5
+  },
+  {
+    "platform": "udemy",
+    "external_id": "bdd-testing-with-python",
+    "title": "Cucumber BDD with Python Behave and Selenium WebDriver 2026",
+    "url": "https://www.udemy.com/course/bdd-testing-with-python/",
+    "description": "The curriculum covers Python, Behavior-Driven Development, Selenium, SQL and MySQL. Topics include browser element locators, API testing, querying databases and versioned builds. Specific subjects include Cucumber and Selenium WebDriver.",
+    "skill_tags": [
+      "python",
+      "behavior-driven-development",
+      "selenium",
+      "sql",
+      "mysql",
+      "software-testing",
+      "test-automation"
+    ],
+    "source_url": "https://www.udemy.com/course/bdd-testing-with-python/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/bdd-testing-with-python/",
+    "duration_hours": 19.13
+  },
+  {
+    "platform": "udemy",
+    "external_id": "become-oracle-dbalearn-database-administration-from-scratch",
+    "title": "Oracle Database Administrator DBA",
+    "url": "https://www.udemy.com/course/become-oracle-dbalearn-database-administration-from-scratch/",
+    "description": "The curriculum covers Oracle Database. Topics include database administration. Curriculum units include Oracle Database Setting Up and After Installations in Oracle DBA.",
+    "skill_tags": [
+      "oracle-database"
+    ],
+    "source_url": "https://www.udemy.com/course/become-oracle-dbalearn-database-administration-from-scratch/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/become-oracle-dbalearn-database-administration-from-scratch/",
+    "duration_hours": 8.47
+  },
+  {
+    "platform": "udemy",
+    "external_id": "build-a-rest-api-with-mariadb-python-django",
+    "title": "Build a REST API with MariaDB ,Python, Django",
+    "url": "https://www.udemy.com/course/build-a-rest-api-with-mariadb-python-django/",
+    "description": "The curriculum covers Django, MariaDB, Python and RESTful API. Topics include web services. Curriculum units include MariaDB Database Django Setup and Model and Serializer.",
+    "skill_tags": [
+      "django",
+      "mariadb",
+      "python",
+      "restful-api"
+    ],
+    "source_url": "https://www.udemy.com/course/build-a-rest-api-with-mariadb-python-django/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/build-a-rest-api-with-mariadb-python-django/",
+    "level": "beginner",
+    "duration_hours": 2.07
+  },
+  {
+    "platform": "udemy",
+    "external_id": "build-a-todolist-with-nestjs-mongodb-and-react-native",
+    "title": "Build A TodoList with NestJS, MongoDB and React Native",
+    "url": "https://www.udemy.com/course/build-a-todolist-with-nestjs-mongodb-and-react-native/",
+    "description": "The curriculum covers NestJS, React Native, MongoDB, JSON and React. Topics include record creation and updates and web services. Specific subjects include Mongoose.",
+    "skill_tags": [
+      "nestjs",
+      "react-native",
+      "mongodb",
+      "json",
+      "react",
+      "restful-api"
+    ],
+    "source_url": "https://www.udemy.com/course/build-a-todolist-with-nestjs-mongodb-and-react-native/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/build-a-todolist-with-nestjs-mongodb-and-react-native/",
+    "level": "intermediate",
+    "duration_hours": 1.55
+  },
+  {
+    "platform": "udemy",
+    "external_id": "build-a-user-authentication-web-app-with-python-and-django",
+    "title": "Build a User Authentication Web App With Python and Django",
+    "url": "https://www.udemy.com/course/build-a-user-authentication-web-app-with-python-and-django/",
+    "description": "The curriculum covers Django, Authentication, Python and Authorization. Topics include web application development and access control.",
+    "skill_tags": [
+      "django",
+      "authentication",
+      "python",
+      "authorization"
+    ],
+    "source_url": "https://www.udemy.com/course/build-a-user-authentication-web-app-with-python-and-django/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/build-a-user-authentication-web-app-with-python-and-django/",
+    "level": "beginner",
+    "duration_hours": 2.32
+  },
+  {
+    "platform": "udemy",
+    "external_id": "build-a-web-app-with-python-and-django-in-less-than-2-hours",
+    "title": "Build a web app with Python and Django in less than 2 hours",
+    "url": "https://www.udemy.com/course/build-a-web-app-with-python-and-django-in-less-than-2-hours/",
+    "description": "The curriculum covers Django and Python. Topics include web application development. Curriculum units include Python and Django Setup and Build an Image Upload App.",
+    "skill_tags": [
+      "django",
+      "python"
+    ],
+    "source_url": "https://www.udemy.com/course/build-a-web-app-with-python-and-django-in-less-than-2-hours/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/build-a-web-app-with-python-and-django-in-less-than-2-hours/",
+    "level": "beginner",
+    "duration_hours": 1.5
+  },
+  {
+    "platform": "udemy",
+    "external_id": "build-a-web-application-with-python-flask-and-nlp",
+    "title": "Build a Web Application with Python, Flask and NLP",
+    "url": "https://www.udemy.com/course/build-a-web-application-with-python-flask-and-nlp/",
+    "description": "The curriculum covers Python, Flask and Natural Language Processing. Topics include web application development.",
+    "skill_tags": [
+      "python",
+      "flask",
+      "natural-language-processing"
+    ],
+    "source_url": "https://www.udemy.com/course/build-a-web-application-with-python-flask-and-nlp/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/build-a-web-application-with-python-flask-and-nlp/",
+    "level": "intermediate",
+    "duration_hours": 1.98
+  },
+  {
+    "platform": "udemy",
+    "external_id": "build-an-employee-attendance-system-with-flutter-supabase",
+    "title": "Build an Employee Attendance System with Flutter & Supabase",
+    "url": "https://www.udemy.com/course/build-an-employee-attendance-system-with-flutter-supabase/",
+    "description": "The curriculum covers Supabase and Flutter. Topics include application state and mobile apps. Curriculum units include Project Configuration and Work on Attendance Screen.",
+    "skill_tags": [
+      "supabase",
+      "flutter"
+    ],
+    "source_url": "https://www.udemy.com/course/build-an-employee-attendance-system-with-flutter-supabase/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/build-an-employee-attendance-system-with-flutter-supabase/",
+    "level": "intermediate",
+    "duration_hours": 4.08
+  },
+  {
+    "platform": "udemy",
+    "external_id": "build-radio-music-player-from-scratch-android-studio-2024",
+    "title": "Android App Development : Build Modern Radio / Music Player",
+    "url": "https://www.udemy.com/course/build-radio-music-player-from-scratch-android-studio-2024/",
+    "description": "The curriculum covers Google Android and Java. Topics include web interfaces and mobile apps. Curriculum units include Implementing Fragments in Radio App and Designing the Home Screen UI.",
+    "skill_tags": [
+      "google-android",
+      "java"
+    ],
+    "source_url": "https://www.udemy.com/course/build-radio-music-player-from-scratch-android-studio-2024/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/build-radio-music-player-from-scratch-android-studio-2024/",
+    "duration_hours": 1.27
+  },
+  {
+    "platform": "udemy",
+    "external_id": "build-real-world-website-with-php-pdo-and-mysql",
+    "title": "Build Real World Website with PHP, PDO & MySQL",
+    "url": "https://www.udemy.com/course/build-real-world-website-with-php-pdo-and-mysql/",
+    "description": "The curriculum covers PHP and MySQL. Curriculum units include Task List Project with PDO.",
+    "skill_tags": [
+      "php",
+      "mysql"
+    ],
+    "source_url": "https://www.udemy.com/course/build-real-world-website-with-php-pdo-and-mysql/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/build-real-world-website-with-php-pdo-and-mysql/",
+    "duration_hours": 7.92
+  },
+  {
+    "platform": "udemy",
+    "external_id": "building-a-modern-data-warehouse-data-engineering-bootcamp",
+    "title": "Building a Modern Data Warehouse - Data Engineering Bootcamp",
+    "url": "https://www.udemy.com/course/building-a-modern-data-warehouse-data-engineering-bootcamp/",
+    "description": "The curriculum covers ETL, SQL, Data Engineering, Data Modeling and Notion. Topics include relational data modeling, data ingestion and data pipelines.",
+    "skill_tags": [
+      "etl",
+      "sql",
+      "data-engineering",
+      "data-modeling",
+      "notion"
+    ],
+    "source_url": "https://www.udemy.com/course/building-a-modern-data-warehouse-data-engineering-bootcamp/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/building-a-modern-data-warehouse-data-engineering-bootcamp/",
+    "duration_hours": 6.45
+  },
+  {
+    "platform": "udemy",
+    "external_id": "building-an-api-application-with-spring-boot-and-vaadin",
+    "title": "Vaadin 19+, REST, Java, Spring Boot, JPA, Maven, MySQL",
+    "url": "https://www.udemy.com/course/building-an-api-application-with-spring-boot-and-vaadin/",
+    "description": "The curriculum covers Spring Boot, Java, Maven, MySQL and RESTful API. Topics include error handling and web services. Curriculum units include Build API and Error Handling and Input Verification.",
+    "skill_tags": [
+      "spring-boot",
+      "java",
+      "maven",
+      "mysql",
+      "restful-api",
+      "authentication"
+    ],
+    "source_url": "https://www.udemy.com/course/building-an-api-application-with-spring-boot-and-vaadin/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/building-an-api-application-with-spring-boot-and-vaadin/",
+    "duration_hours": 5.58
+  },
+  {
+    "platform": "udemy",
+    "external_id": "building-microservices-with-spring-boot-and-spring-cloud",
+    "title": "Microservices with Spring Boot, Spring Cloud, Docker & Kafka",
+    "url": "https://www.udemy.com/course/building-microservices-with-spring-boot-and-spring-cloud/",
+    "description": "The curriculum covers Spring Boot, Microservices, RESTful API, Apache Kafka and Docker. Topics include web services, record creation and updates, web application development and error handling. Specific subjects include RabbitMQ and API Gateway.",
+    "skill_tags": [
+      "spring-boot",
+      "microservices",
+      "restful-api",
+      "apache-kafka",
+      "docker",
+      "react",
+      "java",
+      "mysql"
+    ],
+    "source_url": "https://www.udemy.com/course/building-microservices-with-spring-boot-and-spring-cloud/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/building-microservices-with-spring-boot-and-spring-cloud/",
+    "level": "beginner",
+    "duration_hours": 46.33
+  },
+  {
+    "platform": "udemy",
+    "external_id": "c-and-php-complete-course-2023",
+    "title": "C++ And PHP Complete Course for C++ and PHP Beginners",
+    "url": "https://www.udemy.com/course/c-and-php-complete-course-2023/",
+    "description": "The curriculum covers C++, PHP and Java. Topics include variables and data types and conditional logic and loops.",
+    "skill_tags": [
+      "cpp",
+      "php",
+      "java"
+    ],
+    "source_url": "https://www.udemy.com/course/c-and-php-complete-course-2023/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/c-and-php-complete-course-2023/",
+    "level": "beginner",
+    "duration_hours": 4.47
+  },
+  {
+    "platform": "udemy",
+    "external_id": "camunda-bpmn-from-zero-to-real-app-with-spring-boot",
+    "title": "Camunda BPMN: From Zero to Real App with Java & Spring Boot",
+    "url": "https://www.udemy.com/course/camunda-bpmn-from-zero-to-real-app-with-spring-boot/",
+    "description": "The curriculum covers Spring Boot, Java, Integration Testing, Unit Testing and JavaScript. Topics include variables and data types.",
+    "skill_tags": [
+      "spring-boot",
+      "java",
+      "integration-testing",
+      "unit-testing",
+      "javascript"
+    ],
+    "source_url": "https://www.udemy.com/course/camunda-bpmn-from-zero-to-real-app-with-spring-boot/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/camunda-bpmn-from-zero-to-real-app-with-spring-boot/",
+    "duration_hours": 13.12
+  },
+  {
+    "platform": "udemy",
+    "external_id": "chatgpt-api-postman-for-developers-step-by-step-api-guide",
+    "title": "ChatGPT OpenAI Developers Course: OpenAI for Developers",
+    "url": "https://www.udemy.com/course/chatgpt-api-postman-for-developers-step-by-step-api-guide/",
+    "description": "The curriculum covers OpenAI, Postman and Software Testing. Topics include API testing. Curriculum units include Setting Up Accounts and Understanding APIs Important Terms.",
+    "skill_tags": [
+      "openai",
+      "postman",
+      "software-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/chatgpt-api-postman-for-developers-step-by-step-api-guide/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/chatgpt-api-postman-for-developers-step-by-step-api-guide/",
+    "duration_hours": 3.9
+  },
+  {
+    "platform": "udemy",
+    "external_id": "chatgpt-using-ai-for-software-testing",
+    "title": "ChatGPT: Using AI for Software Testing",
+    "url": "https://www.udemy.com/course/chatgpt-using-ai-for-software-testing/",
+    "description": "The curriculum covers Software Testing and SQL. Topics include test design, load testing and database queries. Curriculum units include Create Test Plans with ChatGPT and Create Test Cases with ChatGPT.",
+    "skill_tags": [
+      "software-testing",
+      "sql"
+    ],
+    "source_url": "https://www.udemy.com/course/chatgpt-using-ai-for-software-testing/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/chatgpt-using-ai-for-software-testing/",
+    "duration_hours": 1.8
+  },
+  {
+    "platform": "udemy",
+    "external_id": "chef-devops-for-the-absolute-beginners",
+    "title": "Chef DevOps Essentials",
+    "url": "https://www.udemy.com/course/chef-devops-for-the-absolute-beginners/",
+    "description": "The curriculum covers DevOps. Topics include infrastructure as code and version control.",
+    "skill_tags": [
+      "devops"
+    ],
+    "source_url": "https://www.udemy.com/course/chef-devops-for-the-absolute-beginners/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/chef-devops-for-the-absolute-beginners/",
+    "level": "beginner",
+    "duration_hours": 2.2
+  },
+  {
+    "platform": "udemy",
+    "external_id": "cicd-with-databricks-asset-bundles",
+    "title": "CI/CD with Databricks (Declarative Automation Bundles)",
+    "url": "https://www.udemy.com/course/cicd-with-databricks-asset-bundles/",
+    "description": "The curriculum covers Databricks, CI/CD, Python, Unit Testing and DevOps. Topics include release pipelines and variables and data types.",
+    "skill_tags": [
+      "databricks",
+      "ci-cd",
+      "python",
+      "unit-testing",
+      "devops",
+      "github-actions"
+    ],
+    "source_url": "https://www.udemy.com/course/cicd-with-databricks-asset-bundles/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/cicd-with-databricks-asset-bundles/",
+    "level": "intermediate",
+    "duration_hours": 6.67
+  },
+  {
+    "platform": "udemy",
+    "external_id": "complete-csharp-masterclass",
+    "title": "Complete C# Masterclass",
+    "url": "https://www.udemy.com/course/complete-csharp-masterclass/",
+    "description": "The curriculum covers C#, Object-Oriented Programming, Unit Testing, .NET and Microsoft Windows. Topics include variables and data types, conditional logic and loops, object-oriented design and error handling. Specific subjects include generics, Lambda and inheritance.",
+    "skill_tags": [
+      "csharp",
+      "object-oriented-programming",
+      "unit-testing",
+      "dotnet",
+      "microsoft-windows",
+      "dotnet-framework"
+    ],
+    "source_url": "https://www.udemy.com/course/complete-csharp-masterclass/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/complete-csharp-masterclass/",
+    "duration_hours": 46.2
+  },
+  {
+    "platform": "udemy",
+    "external_id": "complete-data-wrangling-data-visualization-with-r",
+    "title": "Complete Data Wrangling & Data Visualisation In R",
+    "url": "https://www.udemy.com/course/complete-data-wrangling-data-visualization-with-r/",
+    "description": "The curriculum covers Data Visualization, Data Science and Data Analysis. Curriculum units include Common Data Pre-Processing Techniques and Basic Data Visualization.",
+    "skill_tags": [
+      "data-visualization",
+      "data-science",
+      "data-analysis"
+    ],
+    "source_url": "https://www.udemy.com/course/complete-data-wrangling-data-visualization-with-r/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/complete-data-wrangling-data-visualization-with-r/",
+    "duration_hours": 6.28
+  },
+  {
+    "platform": "udemy",
+    "external_id": "complete-databricks-pyspark-bootcamp-zero-to-hero",
+    "title": "Complete Databricks & PySpark Bootcamp: Zero to Hero",
+    "url": "https://www.udemy.com/course/complete-databricks-pyspark-bootcamp-zero-to-hero/",
+    "description": "The curriculum covers Databricks, Apache Spark, SQL, Data Engineering and ETL. Topics include data lakehouse layers and release pipelines. Specific subjects include Unity Catalog.",
+    "skill_tags": [
+      "databricks",
+      "apache-spark",
+      "sql",
+      "data-engineering",
+      "etl",
+      "delta-lake"
+    ],
+    "source_url": "https://www.udemy.com/course/complete-databricks-pyspark-bootcamp-zero-to-hero/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/complete-databricks-pyspark-bootcamp-zero-to-hero/",
+    "duration_hours": 16.9
+  },
+  {
+    "platform": "udemy",
+    "external_id": "complete-java-programming-bootcamp-learn-to-code-in-java",
+    "title": "Complete Java Programming Bootcamp: Learn to Code in Java",
+    "url": "https://www.udemy.com/course/complete-java-programming-bootcamp-learn-to-code-in-java/",
+    "description": "The curriculum covers Java and Object-Oriented Programming. Topics include conditional logic and loops, parallel execution, object-oriented design and variables and data types. Specific subjects include concurrency.",
+    "skill_tags": [
+      "java",
+      "object-oriented-programming"
+    ],
+    "source_url": "https://www.udemy.com/course/complete-java-programming-bootcamp-learn-to-code-in-java/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/complete-java-programming-bootcamp-learn-to-code-in-java/",
+    "duration_hours": 4.63
+  },
+  {
+    "platform": "udemy",
+    "external_id": "complete-lms-admin-panel-development-in-node-express-js",
+    "title": "Complete LMS Admin Panel Development in Node & Express Js",
+    "url": "https://www.udemy.com/course/complete-lms-admin-panel-development-in-node-express-js/",
+    "description": "The curriculum covers Sequelize, MySQL, jQuery and Web Development. Topics include querying databases. Curriculum units include Node Js Basics and Project Background Settings.",
+    "skill_tags": [
+      "sequelize",
+      "mysql",
+      "jquery",
+      "web-development"
+    ],
+    "source_url": "https://www.udemy.com/course/complete-lms-admin-panel-development-in-node-express-js/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/complete-lms-admin-panel-development-in-node-express-js/",
+    "duration_hours": 12.18
+  },
+  {
+    "platform": "udemy",
+    "external_id": "complete-mysql-bootcamp-learn-sql-step-by-step",
+    "title": "Complete MySQL Bootcamp: Learn SQL Step by Step",
+    "url": "https://www.udemy.com/course/complete-mysql-bootcamp-learn-sql-step-by-step/",
+    "description": "The curriculum covers MySQL and SQL. Topics include command-line workflows, database administration, joins and aggregations and database queries.",
+    "skill_tags": [
+      "mysql",
+      "sql"
+    ],
+    "source_url": "https://www.udemy.com/course/complete-mysql-bootcamp-learn-sql-step-by-step/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/complete-mysql-bootcamp-learn-sql-step-by-step/",
+    "duration_hours": 3.85
+  },
+  {
+    "platform": "udemy",
+    "external_id": "complete-php-web-development-course",
+    "title": "The big PHP Bootcamp - Lern PHP - Become a PHP Fullstack Dev",
+    "url": "https://www.udemy.com/course/complete-php-web-development-course/",
+    "description": "The curriculum covers PHP, CSS, HTML, MySQL and Object-Oriented Programming. Topics include web application development, conditional logic and loops, object-oriented design and routing and switching. Specific subjects include arrays.",
+    "skill_tags": [
+      "php",
+      "css",
+      "html",
+      "mysql",
+      "object-oriented-programming"
+    ],
+    "source_url": "https://www.udemy.com/course/complete-php-web-development-course/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/complete-php-web-development-course/",
+    "level": "beginner",
+    "duration_hours": 26.95
+  },
+  {
+    "platform": "udemy",
+    "external_id": "complete-react-redux-and-graphql-bootcamp-with-real-projects",
+    "title": "Practical React Bootcamp (Hooks, Router, Redux, & GraphQL)",
+    "url": "https://www.udemy.com/course/complete-react-redux-and-graphql-bootcamp-with-real-projects/",
+    "description": "The curriculum covers React, Redux, GraphQL, CSS and HTML. Topics include web application development and web services.",
+    "skill_tags": [
+      "react",
+      "redux",
+      "graphql",
+      "css",
+      "html",
+      "javascript",
+      "sass"
+    ],
+    "source_url": "https://www.udemy.com/course/complete-react-redux-and-graphql-bootcamp-with-real-projects/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/complete-react-redux-and-graphql-bootcamp-with-real-projects/",
+    "duration_hours": 30.12
+  },
+  {
+    "platform": "udemy",
+    "external_id": "complete-training-design-uart-using-verilog-or-vhdl-on-fpga",
+    "title": "VERILOG / VHDL guided project tutorial UART design on FPGA",
+    "url": "https://www.udemy.com/course/complete-training-design-uart-using-verilog-or-vhdl-on-fpga/",
+    "description": "The curriculum covers VHDL, FPGA and Verilog. Topics include serial communication and hardware description languages. Specific subjects include UART.",
+    "skill_tags": [
+      "vhdl",
+      "fpga",
+      "verilog"
+    ],
+    "source_url": "https://www.udemy.com/course/complete-training-design-uart-using-verilog-or-vhdl-on-fpga/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/complete-training-design-uart-using-verilog-or-vhdl-on-fpga/",
+    "level": "intermediate",
+    "duration_hours": 3.62
+  },
+  {
+    "platform": "udemy",
+    "external_id": "complete-xunit-testing-aspnet-core-dotnet",
+    "title": "Master Unit Testing in Asp.Net Core 10 with xUnit",
+    "url": "https://www.udemy.com/course/complete-xunit-testing-aspnet-core-dotnet/",
+    "description": "The curriculum covers ASP.NET Core and Unit Testing. Topics include working with services and test doubles and fixtures. Specific subjects include xUnit.",
+    "skill_tags": [
+      "asp-net-core",
+      "unit-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/complete-xunit-testing-aspnet-core-dotnet/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/complete-xunit-testing-aspnet-core-dotnet/",
+    "duration_hours": 3.25
+  },
+  {
+    "platform": "udemy",
+    "external_id": "computer-vision-fundamentals",
+    "title": "Computer Vision Fundamentals",
+    "url": "https://www.udemy.com/course/computer-vision-fundamentals/",
+    "description": "The curriculum covers Computer Vision. Curriculum units include Image Representation and Processing and Image Features and Descriptors.",
+    "skill_tags": [
+      "computer-vision"
+    ],
+    "source_url": "https://www.udemy.com/course/computer-vision-fundamentals/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/computer-vision-fundamentals/",
+    "level": "beginner",
+    "duration_hours": 0.85
+  },
+  {
+    "platform": "udemy",
+    "external_id": "concurrency-by-example-swiftui-projects-that-teach-you",
+    "title": "Concurrency by Example: SwiftUI Projects that Teach You",
+    "url": "https://www.udemy.com/course/concurrency-by-example-swiftui-projects-that-teach-you/",
+    "description": "The curriculum covers Swift and Caching. Topics include parallel execution and dependency injection. Specific subjects include concurrency and SwiftUI.",
+    "skill_tags": [
+      "swift",
+      "caching"
+    ],
+    "source_url": "https://www.udemy.com/course/concurrency-by-example-swiftui-projects-that-teach-you/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/concurrency-by-example-swiftui-projects-that-teach-you/",
+    "duration_hours": 3.3
+  },
+  {
+    "platform": "udemy",
+    "external_id": "crash-course-bitcoin-and-blockchain-hands-on-javascript",
+    "title": "Build a Blockchain from Zero: Bitcoin and Ethereum clone.",
+    "url": "https://www.udemy.com/course/crash-course-bitcoin-and-blockchain-hands-on-javascript/",
+    "description": "The curriculum covers Cryptography. Specific subjects include Ethereum.",
+    "skill_tags": [
+      "cryptography"
+    ],
+    "source_url": "https://www.udemy.com/course/crash-course-bitcoin-and-blockchain-hands-on-javascript/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/crash-course-bitcoin-and-blockchain-hands-on-javascript/",
+    "level": "intermediate",
+    "duration_hours": 8.52
+  },
+  {
+    "platform": "udemy",
+    "external_id": "create-an-android-app-in-12-minutes-with-android-studio",
+    "title": "Mobile App Development in 27 Minutes: Android",
+    "url": "https://www.udemy.com/course/create-an-android-app-in-12-minutes-with-android-studio/",
+    "description": "The curriculum covers Google Android, Android Studio and Java. Topics include mobile apps.",
+    "skill_tags": [
+      "google-android",
+      "android-studio",
+      "java"
+    ],
+    "source_url": "https://www.udemy.com/course/create-an-android-app-in-12-minutes-with-android-studio/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/create-an-android-app-in-12-minutes-with-android-studio/",
+    "level": "beginner",
+    "duration_hours": 0.5
+  },
+  {
+    "platform": "udemy",
+    "external_id": "creating-a-quiz-game-app-from-scratch-android-studio",
+    "title": "Android App Development - Make a Quiz Game App",
+    "url": "https://www.udemy.com/course/creating-a-quiz-game-app-from-scratch-android-studio/",
+    "description": "The curriculum covers Google Android and Android Studio. Topics include mobile apps.",
+    "skill_tags": [
+      "google-android",
+      "android-studio"
+    ],
+    "source_url": "https://www.udemy.com/course/creating-a-quiz-game-app-from-scratch-android-studio/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/creating-a-quiz-game-app-from-scratch-android-studio/",
+    "duration_hours": 0.57
+  },
+  {
+    "platform": "udemy",
+    "external_id": "csharp-basics-for-beginners-learn-csharp-fundamentals-by-coding",
+    "title": "C# Basics for Beginners - Learn C# Fundamentals by Coding",
+    "url": "https://www.udemy.com/course/csharp-basics-for-beginners-learn-csharp-fundamentals-by-coding/",
+    "description": "The curriculum covers C# and .NET Framework. Topics include conditional logic and loops, variables and data types, object-oriented design and error handling. Specific subjects include arrays.",
+    "skill_tags": [
+      "csharp",
+      "dotnet-framework"
+    ],
+    "source_url": "https://www.udemy.com/course/csharp-basics-for-beginners-learn-csharp-fundamentals-by-coding/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/csharp-basics-for-beginners-learn-csharp-fundamentals-by-coding/",
+    "level": "beginner",
+    "duration_hours": 13.27
+  },
+  {
+    "platform": "udemy",
+    "external_id": "csharp-fundamentals-crash-course-for-beginners",
+    "title": "C# .NET Fundamentals: in 8-Hours Crash Course for Beginners",
+    "url": "https://www.udemy.com/course/csharp-fundamentals-crash-course-for-beginners/",
+    "description": "The curriculum covers C# and .NET. Topics include variables and data types and conditional logic and loops. Specific subjects include arrays.",
+    "skill_tags": [
+      "csharp",
+      "dotnet"
+    ],
+    "source_url": "https://www.udemy.com/course/csharp-fundamentals-crash-course-for-beginners/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/csharp-fundamentals-crash-course-for-beginners/",
+    "duration_hours": 8.3
+  },
+  {
+    "platform": "udemy",
+    "external_id": "cumulus-linux-fundamentals-plus-ansible-automation",
+    "title": "Cumulus Linux Fundamentals, plus Ansible automation",
+    "url": "https://www.udemy.com/course/cumulus-linux-fundamentals-plus-ansible-automation/",
+    "description": "The curriculum covers Linux and Ansible. Topics include routing and switching and network emulation. Specific subjects include GNS3.",
+    "skill_tags": [
+      "linux",
+      "ansible"
+    ],
+    "source_url": "https://www.udemy.com/course/cumulus-linux-fundamentals-plus-ansible-automation/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/cumulus-linux-fundamentals-plus-ansible-automation/",
+    "level": "beginner",
+    "duration_hours": 6.07
+  },
+  {
+    "platform": "udemy",
+    "external_id": "cursor-ai-for-react-native-build-apps-with-ai-from-scratch",
+    "title": "Cursor AI for React Native – Build Apps with AI from Scratch",
+    "url": "https://www.udemy.com/course/cursor-ai-for-react-native-build-apps-with-ai-from-scratch/",
+    "description": "The curriculum covers React Native and Figma. Topics include mobile apps. Curriculum units include Environment Setup.",
+    "skill_tags": [
+      "react-native",
+      "figma"
+    ],
+    "source_url": "https://www.udemy.com/course/cursor-ai-for-react-native-build-apps-with-ai-from-scratch/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/cursor-ai-for-react-native-build-apps-with-ai-from-scratch/",
+    "duration_hours": 2.48
+  },
+  {
+    "platform": "udemy",
+    "external_id": "data-analysis-practical-spss",
+    "title": "Data Analysis: Practical SPSS",
+    "url": "https://www.udemy.com/course/data-analysis-practical-spss/",
+    "description": "The curriculum covers Data Analysis. Curriculum units include Practical categorical data presentation.",
+    "skill_tags": [
+      "data-analysis"
+    ],
+    "source_url": "https://www.udemy.com/course/data-analysis-practical-spss/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/data-analysis-practical-spss/",
+    "level": "intermediate",
+    "duration_hours": 3.77
+  },
+  {
+    "platform": "udemy",
+    "external_id": "data-engineering-101-with-kestra",
+    "title": "Data Engineering 101 with Kestra",
+    "url": "https://www.udemy.com/course/data-engineering-101-with-kestra/",
+    "description": "The curriculum covers Data Engineering. Curriculum units include Kestra Architecture and Installation and ETL using Kestra.",
+    "skill_tags": [
+      "data-engineering"
+    ],
+    "source_url": "https://www.udemy.com/course/data-engineering-101-with-kestra/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/data-engineering-101-with-kestra/",
+    "level": "beginner",
+    "duration_hours": 1.95
+  },
+  {
+    "platform": "udemy",
+    "external_id": "data-modeling-with-ai-chatgpt-copilot",
+    "title": "Data Modeling with AI: Foundations & AI-Driven Data Modeling",
+    "url": "https://www.udemy.com/course/data-modeling-with-ai-chatgpt-copilot/",
+    "description": "The curriculum covers Data Modeling, ETL, ELT and MySQL. Topics include relational data modeling. Specific subjects include OLAP.",
+    "skill_tags": [
+      "data-modeling",
+      "etl",
+      "elt",
+      "mysql"
+    ],
+    "source_url": "https://www.udemy.com/course/data-modeling-with-ai-chatgpt-copilot/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/data-modeling-with-ai-chatgpt-copilot/",
+    "duration_hours": 14.7
+  },
+  {
+    "platform": "udemy",
+    "external_id": "data-science-machine-learning-a-z-hands-on-python",
+    "title": "Machine Learning & Data Science A-Z: Hands-on Python",
+    "url": "https://www.udemy.com/course/data-science-machine-learning-a-z-hands-on-python/",
+    "description": "The curriculum covers Machine Learning, Python, Data Science, NumPy and Pandas. Topics include machine learning models. Curriculum units include Data Preprocessing and Supervised Learning - Classification.",
+    "skill_tags": [
+      "machine-learning",
+      "python",
+      "data-science",
+      "numpy",
+      "pandas",
+      "matplotlib",
+      "scikit-learn",
+      "scipy",
+      "seaborn",
+      "data-visualization"
+    ],
+    "source_url": "https://www.udemy.com/course/data-science-machine-learning-a-z-hands-on-python/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/data-science-machine-learning-a-z-hands-on-python/",
+    "duration_hours": 14.45
+  },
+  {
+    "platform": "udemy",
+    "external_id": "database-performance-for-hibernate-developers",
+    "title": "Get best performance from database used by Hibernate app",
+    "url": "https://www.udemy.com/course/database-performance-for-hibernate-developers/",
+    "description": "The curriculum covers Hibernate ORM and SQL. Topics include database queries and variables and data types. Specific subjects include Hibernate.",
+    "skill_tags": [
+      "hibernate-orm",
+      "sql"
+    ],
+    "source_url": "https://www.udemy.com/course/database-performance-for-hibernate-developers/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/database-performance-for-hibernate-developers/",
+    "duration_hours": 4.27
+  },
+  {
+    "platform": "udemy",
+    "external_id": "database-testing-and-sql-for-testers",
+    "title": "Database Testing and SQL for Testers (top SQL interview Qs)",
+    "url": "https://www.udemy.com/course/database-testing-and-sql-for-testers/",
+    "description": "The curriculum covers SQL and Microsoft SQL Server. Topics include test design, joins and aggregations and database queries. Curriculum units include CREATE DATABASE AND CREATE TABLE and SQL String Functions.",
+    "skill_tags": [
+      "sql",
+      "microsoft-sql-server"
+    ],
+    "source_url": "https://www.udemy.com/course/database-testing-and-sql-for-testers/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/database-testing-and-sql-for-testers/",
+    "level": "beginner",
+    "duration_hours": 2.15
+  },
+  {
+    "platform": "udemy",
+    "external_id": "design-patterns-with-java",
+    "title": "Design Patterns with Java(Beginner to Advance)",
+    "url": "https://www.udemy.com/course/design-patterns-with-java/",
+    "description": "The curriculum covers Java. Topics include design patterns. Curriculum units include Types Of Design Patterns and Creational Design Patterns.",
+    "skill_tags": [
+      "java"
+    ],
+    "source_url": "https://www.udemy.com/course/design-patterns-with-java/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/design-patterns-with-java/",
+    "duration_hours": 6.8
+  },
+  {
+    "platform": "udemy",
+    "external_id": "develop-graphql-backend-faster-with-hasura",
+    "title": "Performant GraphQL Backend in 1 Day Using Hasura Engine 2022",
+    "url": "https://www.udemy.com/course/develop-graphql-backend-faster-with-hasura/",
+    "description": "The curriculum covers GraphQL, Angular, Authentication, PostgreSQL and React. Specific subjects include webhooks.",
+    "skill_tags": [
+      "graphql",
+      "angular",
+      "authentication",
+      "postgresql",
+      "react",
+      "jwt"
+    ],
+    "source_url": "https://www.udemy.com/course/develop-graphql-backend-faster-with-hasura/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/develop-graphql-backend-faster-with-hasura/",
+    "duration_hours": 7.53
+  },
+  {
+    "platform": "udemy",
+    "external_id": "devops-cicd-zero-to-hero-ship-real-projects-crack-inter",
+    "title": "DevOps & CI/CD Zero to Hero: Ship Real Projects, Crack Inter",
+    "url": "https://www.udemy.com/course/devops-cicd-zero-to-hero-ship-real-projects-crack-inter/",
+    "description": "The curriculum covers CI/CD, Git, Kubernetes, DevOps and GitHub Actions. Topics include release pipelines, container images and infrastructure as code.",
+    "skill_tags": [
+      "ci-cd",
+      "git",
+      "kubernetes",
+      "devops",
+      "github-actions",
+      "docker",
+      "jenkins",
+      "terraform",
+      "dockerfile",
+      "yaml"
+    ],
+    "source_url": "https://www.udemy.com/course/devops-cicd-zero-to-hero-ship-real-projects-crack-inter/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/devops-cicd-zero-to-hero-ship-real-projects-crack-inter/",
+    "duration_hours": 1.47
+  },
+  {
+    "platform": "udemy",
+    "external_id": "django-and-python-full-stack-developer-masterclass",
+    "title": "Django 4 and Python Full-Stack Developer Masterclass",
+    "url": "https://www.udemy.com/course/django-and-python-full-stack-developer-masterclass/",
+    "description": "The curriculum covers Django, Python, CSS, HTML and Bootstrap. Topics include routing and switching. Curriculum units include HTML 5 and Advanced Python.",
+    "skill_tags": [
+      "django",
+      "python",
+      "css",
+      "html",
+      "bootstrap",
+      "sql"
+    ],
+    "source_url": "https://www.udemy.com/course/django-and-python-full-stack-developer-masterclass/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/django-and-python-full-stack-developer-masterclass/",
+    "duration_hours": 19.3
+  },
+  {
+    "platform": "udemy",
+    "external_id": "easy-python-programming-for-absolute-beginners-r",
+    "title": "Python for Beginners: Foundation for AI & Machine Learning",
+    "url": "https://www.udemy.com/course/easy-python-programming-for-absolute-beginners-r/",
+    "description": "The curriculum covers Python and Machine Learning. Topics include variables and data types and conditional logic and loops. Curriculum units include Using Google Colaboratory and Built-in Functions and Import Statements.",
+    "skill_tags": [
+      "python",
+      "machine-learning"
+    ],
+    "source_url": "https://www.udemy.com/course/easy-python-programming-for-absolute-beginners-r/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/easy-python-programming-for-absolute-beginners-r/",
+    "level": "beginner",
+    "duration_hours": 10.88
+  },
+  {
+    "platform": "udemy",
+    "external_id": "embedded-essentials-hands-on-projects-with-atmega328p",
+    "title": "Embedded Essentials: Hands-on Projects with ATmega328P",
+    "url": "https://www.udemy.com/course/embedded-essentials-hands-on-projects-with-atmega328p/",
+    "description": "The curriculum covers I2C. Topics include microcontroller programming and serial communication. Specific subjects include Arduino, GPIO and ADC.",
+    "skill_tags": [
+      "i2c"
+    ],
+    "source_url": "https://www.udemy.com/course/embedded-essentials-hands-on-projects-with-atmega328p/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/embedded-essentials-hands-on-projects-with-atmega328p/",
+    "duration_hours": 3.37
+  },
+  {
+    "platform": "udemy",
+    "external_id": "embedded-system-for-internet-of-things-pna",
+    "title": "Embedded System for Internet of Things",
+    "url": "https://www.udemy.com/course/embedded-system-for-internet-of-things-pna/",
+    "description": "The curriculum covers Embedded Systems. Topics include microcontroller programming.",
+    "skill_tags": [
+      "embedded-systems"
+    ],
+    "source_url": "https://www.udemy.com/course/embedded-system-for-internet-of-things-pna/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/embedded-system-for-internet-of-things-pna/",
+    "level": "beginner",
+    "duration_hours": 1.38
+  },
+  {
+    "platform": "udemy",
+    "external_id": "employee-management-system-with-jenkins",
+    "title": "Employee Management System with Jenkins",
+    "url": "https://www.udemy.com/course/employee-management-system-with-jenkins/",
+    "description": "The curriculum covers Jenkins, Git and Java. Topics include error handling and version control.",
+    "skill_tags": [
+      "jenkins",
+      "git",
+      "java"
+    ],
+    "source_url": "https://www.udemy.com/course/employee-management-system-with-jenkins/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/employee-management-system-with-jenkins/",
+    "duration_hours": 1.53
+  },
+  {
+    "platform": "udemy",
+    "external_id": "fast-start-python-serverless-apps-with-aws-and-terraform",
+    "title": "Fast Start Python Serverless Apps with AWS and Terraform",
+    "url": "https://www.udemy.com/course/fast-start-python-serverless-apps-with-aws-and-terraform/",
+    "description": "The curriculum covers AWS, Terraform, Python, Authentication and DevOps. Topics include infrastructure as code and IP addressing. Specific subjects include VPC.",
+    "skill_tags": [
+      "aws",
+      "terraform",
+      "python",
+      "authentication",
+      "devops",
+      "websockets",
+      "dynamodb"
+    ],
+    "source_url": "https://www.udemy.com/course/fast-start-python-serverless-apps-with-aws-and-terraform/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/fast-start-python-serverless-apps-with-aws-and-terraform/",
+    "duration_hours": 1.8
+  },
+  {
+    "platform": "udemy",
+    "external_id": "feature-engineering-for-machine-learning-101",
+    "title": "Feature Engineering for Machine Learning with Python",
+    "url": "https://www.udemy.com/course/feature-engineering-for-machine-learning-101/",
+    "description": "The curriculum covers Python, Machine Learning, Feature Engineering and Pandas. Topics include machine learning models. Curriculum units include Handling missing values and Feature Selection.",
+    "skill_tags": [
+      "python",
+      "machine-learning",
+      "feature-engineering",
+      "pandas"
+    ],
+    "source_url": "https://www.udemy.com/course/feature-engineering-for-machine-learning-101/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/feature-engineering-for-machine-learning-101/",
+    "duration_hours": 2.15
+  },
+  {
+    "platform": "udemy",
+    "external_id": "flutter-20-firebase-build-a-chat-app-for-ios-android",
+    "title": "Flutter & Firebase Chat App: Master Flutter and Firebase",
+    "url": "https://www.udemy.com/course/flutter-20-firebase-build-a-chat-app-for-ios-android/",
+    "description": "The curriculum covers Flutter and Google Android. Topics include mobile apps. Curriculum units include Firebase Setup and Spalsh Page and Internal Services.",
+    "skill_tags": [
+      "flutter",
+      "google-android"
+    ],
+    "source_url": "https://www.udemy.com/course/flutter-20-firebase-build-a-chat-app-for-ios-android/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/flutter-20-firebase-build-a-chat-app-for-ios-android/",
+    "duration_hours": 10.23
+  },
+  {
+    "platform": "udemy",
+    "external_id": "flutter-dart-for-beginners-50-exercises-no-setup-needed",
+    "title": "Flutter & Dart for Beginners: 50 Exercises, No Setup Needed",
+    "url": "https://www.udemy.com/course/flutter-dart-for-beginners-50-exercises-no-setup-needed/",
+    "description": "The curriculum covers Flutter and JSON. Topics include conditional logic and loops, variables and data types, application state and object-oriented design. Specific subjects include HTTP.",
+    "skill_tags": [
+      "flutter",
+      "json"
+    ],
+    "source_url": "https://www.udemy.com/course/flutter-dart-for-beginners-50-exercises-no-setup-needed/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/flutter-dart-for-beginners-50-exercises-no-setup-needed/",
+    "level": "beginner",
+    "duration_hours": 4.82
+  },
+  {
+    "platform": "udemy",
+    "external_id": "flutter-with-firebase-build-an-e-commerce-app-from-scratch",
+    "title": "Flutter 1.2 with Firebase&Stripe Build shop app from scratch",
+    "url": "https://www.udemy.com/course/flutter-with-firebase-build-an-e-commerce-app-from-scratch/",
+    "description": "The curriculum covers Flutter and Stripe. Topics include application state. Curriculum units include State management and Cart state management.",
+    "skill_tags": [
+      "flutter",
+      "stripe"
+    ],
+    "source_url": "https://www.udemy.com/course/flutter-with-firebase-build-an-e-commerce-app-from-scratch/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/flutter-with-firebase-build-an-e-commerce-app-from-scratch/",
+    "level": "intermediate",
+    "duration_hours": 14.68
+  },
+  {
+    "platform": "udemy",
+    "external_id": "full-stack-web-development-with-vue-js-nodejs-mongodb-js",
+    "title": "Full Stack Web Development with Vue Js, NodeJS, MongoDB, JS",
+    "url": "https://www.udemy.com/course/full-stack-web-development-with-vue-js-nodejs-mongodb-js/",
+    "description": "The curriculum covers Vue.js, MongoDB, JavaScript, Node.js and Web Development. Topics include web application development, routing and switching, conditional logic and loops and data structures. Specific subjects include Nuxt, arrays and HTTP.",
+    "skill_tags": [
+      "vue-js",
+      "mongodb",
+      "javascript",
+      "node-js",
+      "web-development",
+      "bootstrap",
+      "vuex",
+      "css",
+      "html"
+    ],
+    "source_url": "https://www.udemy.com/course/full-stack-web-development-with-vue-js-nodejs-mongodb-js/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/full-stack-web-development-with-vue-js-nodejs-mongodb-js/",
+    "duration_hours": 51.87
+  },
+  {
+    "platform": "udemy",
+    "external_id": "fundamental-knowledge-for-software-testing-professionals",
+    "title": "Software Testing and Quality Assurance Fundamentals",
+    "url": "https://www.udemy.com/course/fundamental-knowledge-for-software-testing-professionals/",
+    "description": "The curriculum covers Software Testing and Agile. Topics include quality assurance methods and test design. Curriculum units include Software Quality Assurance and Software Testing and Management.",
+    "skill_tags": [
+      "software-testing",
+      "agile"
+    ],
+    "source_url": "https://www.udemy.com/course/fundamental-knowledge-for-software-testing-professionals/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/fundamental-knowledge-for-software-testing-professionals/",
+    "level": "beginner",
+    "duration_hours": 3.07
+  },
+  {
+    "platform": "udemy",
+    "external_id": "fundamentals-of-machine-learning-regression",
+    "title": "Fundamentals of Machine Learning Regression",
+    "url": "https://www.udemy.com/course/fundamentals-of-machine-learning-regression/",
+    "description": "The curriculum covers Machine Learning, Pandas and Scikit-Learn. Topics include variables and data types. Specific subjects include linear regression.",
+    "skill_tags": [
+      "machine-learning",
+      "pandas",
+      "scikit-learn"
+    ],
+    "source_url": "https://www.udemy.com/course/fundamentals-of-machine-learning-regression/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/fundamentals-of-machine-learning-regression/",
+    "duration_hours": 0.83
+  },
+  {
+    "platform": "udemy",
+    "external_id": "fundamentals-of-python-for-data-science",
+    "title": "Fundamentals of Python for Data Science",
+    "url": "https://www.udemy.com/course/fundamentals-of-python-for-data-science/",
+    "description": "The curriculum covers Python, Data Science, Data Analysis, NumPy and Pandas. Topics include variables and data types and conditional logic and loops.",
+    "skill_tags": [
+      "python",
+      "data-science",
+      "data-analysis",
+      "numpy",
+      "pandas"
+    ],
+    "source_url": "https://www.udemy.com/course/fundamentals-of-python-for-data-science/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/fundamentals-of-python-for-data-science/",
+    "duration_hours": 1.6
+  },
+  {
+    "platform": "udemy",
+    "external_id": "gcp-devops-terraform-iac-azure-devops-cicd-masterclass",
+    "title": "GCP DevOps: Terraform IaC & Azure DevOps CI/CD Masterclass",
+    "url": "https://www.udemy.com/course/gcp-devops-terraform-iac-azure-devops-cicd-masterclass/",
+    "description": "The curriculum covers Google Cloud, Terraform, Azure DevOps, DevOps and CI/CD. Topics include release pipelines and application state.",
+    "skill_tags": [
+      "google-cloud",
+      "terraform",
+      "azure-devops",
+      "devops",
+      "ci-cd"
+    ],
+    "source_url": "https://www.udemy.com/course/gcp-devops-terraform-iac-azure-devops-cicd-masterclass/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/gcp-devops-terraform-iac-azure-devops-cicd-masterclass/",
+    "duration_hours": 2.7
+  },
+  {
+    "platform": "udemy",
+    "external_id": "git-and-github-for-devops-ci-cd",
+    "title": "Learn Git, Github and Github Actions for DevOps CI/CD",
+    "url": "https://www.udemy.com/course/git-and-github-for-devops-ci-cd/",
+    "description": "The curriculum covers Git, GitHub, DevOps, GitHub Actions and CI/CD. Topics include release pipelines and version control. Curriculum units include Creating First Repo and Gitignore file.",
+    "skill_tags": [
+      "git",
+      "github",
+      "devops",
+      "github-actions",
+      "ci-cd",
+      "bash",
+      "linux"
+    ],
+    "source_url": "https://www.udemy.com/course/git-and-github-for-devops-ci-cd/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/git-and-github-for-devops-ci-cd/",
+    "duration_hours": 1.72
+  },
+  {
+    "platform": "udemy",
+    "external_id": "google-cloud-digital-leader-certification-bootcamp-2023",
+    "title": "Google Cloud Digital Leader Certification BootCamp",
+    "url": "https://www.udemy.com/course/google-cloud-digital-leader-certification-bootcamp-2023/",
+    "description": "The curriculum covers Google Cloud and Cloud Computing. Curriculum units include Resource Hierarchy and Global Infrastructure.",
+    "skill_tags": [
+      "google-cloud",
+      "cloud-computing"
+    ],
+    "source_url": "https://www.udemy.com/course/google-cloud-digital-leader-certification-bootcamp-2023/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/google-cloud-digital-leader-certification-bootcamp-2023/",
+    "level": "beginner",
+    "duration_hours": 3.82
+  },
+  {
+    "platform": "udemy",
+    "external_id": "google-cloud-generative-ai-leader-complete-course",
+    "title": "Google Cloud Generative AI Leader – Complete Course",
+    "url": "https://www.udemy.com/course/google-cloud-generative-ai-leader-complete-course/",
+    "description": "The curriculum covers Google Cloud, Generative AI, Gemini, RAG and Vertex AI. Curriculum units include Gen AI agents and applications.",
+    "skill_tags": [
+      "google-cloud",
+      "generative-ai",
+      "gemini",
+      "rag",
+      "vertex-ai",
+      "agentic-ai",
+      "large-language-models",
+      "mlops"
+    ],
+    "source_url": "https://www.udemy.com/course/google-cloud-generative-ai-leader-complete-course/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/google-cloud-generative-ai-leader-complete-course/",
+    "duration_hours": 1.83
+  },
+  {
+    "platform": "udemy",
+    "external_id": "how-to-build-groups-chat-server-with-gogolang-mongo-redis",
+    "title": "How to Build a Chat Server with Golang and Redis Pub/Sub",
+    "url": "https://www.udemy.com/course/how-to-build-groups-chat-server-with-gogolang-mongo-redis/",
+    "description": "The curriculum covers Redis, Go, Pub/Sub, MongoDB and WebSockets. Topics include web application development. Curriculum units include Start Here.",
+    "skill_tags": [
+      "redis",
+      "go",
+      "pub-sub",
+      "mongodb",
+      "websockets"
+    ],
+    "source_url": "https://www.udemy.com/course/how-to-build-groups-chat-server-with-gogolang-mongo-redis/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/how-to-build-groups-chat-server-with-gogolang-mongo-redis/",
+    "level": "advanced",
+    "duration_hours": 1.2
+  },
+  {
+    "platform": "udemy",
+    "external_id": "how-to-test-powershell-with-pester",
+    "title": "How to Test PowerShell with Pester",
+    "url": "https://www.udemy.com/course/how-to-test-powershell-with-pester/",
+    "description": "The curriculum covers PowerShell, Integration Testing and Unit Testing. Topics include shell scripting, test doubles and fixtures, error handling and test design.",
+    "skill_tags": [
+      "powershell",
+      "integration-testing",
+      "unit-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/how-to-test-powershell-with-pester/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/how-to-test-powershell-with-pester/",
+    "duration_hours": 2.22
+  },
+  {
+    "platform": "udemy",
+    "external_id": "icfpga-design-p2-s2-verilog-for-design-and-verification",
+    "title": "VLSI/FPGA Design P2-S2: Verilog for Design and Verification",
+    "url": "https://www.udemy.com/course/icfpga-design-p2-s2-verilog-for-design-and-verification/",
+    "description": "The curriculum covers Verilog and FPGA. Topics include digital logic and conditional logic and loops.",
+    "skill_tags": [
+      "verilog",
+      "fpga"
+    ],
+    "source_url": "https://www.udemy.com/course/icfpga-design-p2-s2-verilog-for-design-and-verification/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/icfpga-design-p2-s2-verilog-for-design-and-verification/",
+    "level": "beginner",
+    "duration_hours": 1.68
+  },
+  {
+    "platform": "udemy",
+    "external_id": "icfpga-design-p2-s5-verilog-for-design-and-verification",
+    "title": "VLSI/FPGA Design P2-S5: Verilog for Design and Verification",
+    "url": "https://www.udemy.com/course/icfpga-design-p2-s5-verilog-for-design-and-verification/",
+    "description": "The curriculum covers Verilog and FPGA. Topics include conditional logic and loops and digital logic. Curriculum units include Function and Task and Concept of Design Testbench.",
+    "skill_tags": [
+      "verilog",
+      "fpga"
+    ],
+    "source_url": "https://www.udemy.com/course/icfpga-design-p2-s5-verilog-for-design-and-verification/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/icfpga-design-p2-s5-verilog-for-design-and-verification/",
+    "level": "beginner",
+    "duration_hours": 1.87
+  },
+  {
+    "platform": "udemy",
+    "external_id": "intelligent-document-processing-with-openai-gpt-langchain",
+    "title": "Intelligent Document Processing with OpenAI GPT & LangChain",
+    "url": "https://www.udemy.com/course/intelligent-document-processing-with-openai-gpt-langchain/",
+    "description": "The curriculum covers OpenAI, LangChain, MongoDB, FastAPI and Pydantic. Topics include web application development. Specific subjects include HTTP.",
+    "skill_tags": [
+      "openai",
+      "langchain",
+      "mongodb",
+      "fastapi",
+      "pydantic",
+      "python"
+    ],
+    "source_url": "https://www.udemy.com/course/intelligent-document-processing-with-openai-gpt-langchain/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/intelligent-document-processing-with-openai-gpt-langchain/",
+    "duration_hours": 18.48
+  },
+  {
+    "platform": "udemy",
+    "external_id": "intro-to-claude-code-for-data-analysis",
+    "title": "Intro to Claude Code for Data Analysis",
+    "url": "https://www.udemy.com/course/intro-to-claude-code-for-data-analysis/",
+    "description": "The curriculum covers Claude, Data Analysis, Data Engineering, Agentic AI and Microsoft Windows. Topics include web application development and management dashboards.",
+    "skill_tags": [
+      "claude",
+      "data-analysis",
+      "data-engineering",
+      "agentic-ai",
+      "microsoft-windows"
+    ],
+    "source_url": "https://www.udemy.com/course/intro-to-claude-code-for-data-analysis/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/intro-to-claude-code-for-data-analysis/",
+    "duration_hours": 1.55
+  },
+  {
+    "platform": "udemy",
+    "external_id": "introduction-to-ai-and-machine-learning-with-go-golang",
+    "title": "Introduction to AI and Machine Learning with Go (Golang)",
+    "url": "https://www.udemy.com/course/introduction-to-ai-and-machine-learning-with-go-golang/",
+    "description": "The curriculum covers Machine Learning, Go, Hugging Face and Natural Language Processing. Topics include machine learning models. Specific subjects include linear regression and neural networks.",
+    "skill_tags": [
+      "machine-learning",
+      "go",
+      "hugging-face",
+      "natural-language-processing"
+    ],
+    "source_url": "https://www.udemy.com/course/introduction-to-ai-and-machine-learning-with-go-golang/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/introduction-to-ai-and-machine-learning-with-go-golang/",
+    "level": "intermediate",
+    "duration_hours": 36.2
+  },
+  {
+    "platform": "udemy",
+    "external_id": "introduction-to-kafka-with-spring-boot",
+    "title": "Introduction to Kafka with Spring Boot",
+    "url": "https://www.udemy.com/course/introduction-to-kafka-with-spring-boot/",
+    "description": "The curriculum covers Apache Kafka, Spring Boot, Integration Testing, Microservices and JSON. Topics include error handling. Curriculum units include Message Driven Architectures and Messaging with Kafka.",
+    "skill_tags": [
+      "apache-kafka",
+      "spring-boot",
+      "integration-testing",
+      "microservices",
+      "json",
+      "unit-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/introduction-to-kafka-with-spring-boot/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/introduction-to-kafka-with-spring-boot/",
+    "level": "beginner",
+    "duration_hours": 5.6
+  },
+  {
+    "platform": "udemy",
+    "external_id": "java-programming-beginner-to-guru",
+    "title": "Java Programming: Beginner to Guru",
+    "url": "https://www.udemy.com/course/java-programming-beginner-to-guru/",
+    "description": "The curriculum covers Java. Topics include object-oriented design. Curriculum units include Start Programming with Java.",
+    "skill_tags": [
+      "java"
+    ],
+    "source_url": "https://www.udemy.com/course/java-programming-beginner-to-guru/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/java-programming-beginner-to-guru/",
+    "level": "beginner",
+    "duration_hours": 2.53
+  },
+  {
+    "platform": "udemy",
+    "external_id": "java-programming-for-beginners-w",
+    "title": "Java Programming for Beginners",
+    "url": "https://www.udemy.com/course/java-programming-for-beginners-w/",
+    "description": "The curriculum covers Java. Topics include conditional logic and loops. Specific subjects include recursion, sorting algorithms and arrays.",
+    "skill_tags": [
+      "java"
+    ],
+    "source_url": "https://www.udemy.com/course/java-programming-for-beginners-w/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/java-programming-for-beginners-w/",
+    "duration_hours": 4.15
+  },
+  {
+    "platform": "udemy",
+    "external_id": "javascript-angular-with-hands-on-examples",
+    "title": "JavaScript & Angular with Hands-on Examples",
+    "url": "https://www.udemy.com/course/javascript-angular-with-hands-on-examples/",
+    "description": "The curriculum covers Angular, JavaScript and React. Topics include conditional logic and loops, routing and switching and variables and data types. Specific subjects include arrays, HTTP and streams.",
+    "skill_tags": [
+      "angular",
+      "javascript",
+      "react"
+    ],
+    "source_url": "https://www.udemy.com/course/javascript-angular-with-hands-on-examples/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/javascript-angular-with-hands-on-examples/",
+    "duration_hours": 21.23
+  },
+  {
+    "platform": "udemy",
+    "external_id": "javascript-fundamentals-for-absolute-beginners-m",
+    "title": "JavaScript Fundamentals for Beginners",
+    "url": "https://www.udemy.com/course/javascript-fundamentals-for-absolute-beginners-m/",
+    "description": "The curriculum covers JavaScript. Topics include conditional logic and loops and variables and data types. Specific subjects include arrays.",
+    "skill_tags": [
+      "javascript"
+    ],
+    "source_url": "https://www.udemy.com/course/javascript-fundamentals-for-absolute-beginners-m/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/javascript-fundamentals-for-absolute-beginners-m/",
+    "level": "beginner",
+    "duration_hours": 5.45
+  },
+  {
+    "platform": "udemy",
+    "external_id": "jenkins-for-beginners-master-cicd-automation",
+    "title": "Jenkins for Beginners: Master CI/CD Automation from Scratch",
+    "url": "https://www.udemy.com/course/jenkins-for-beginners-master-cicd-automation/",
+    "description": "The curriculum covers Jenkins and CI/CD. Topics include release pipelines, error handling and test automation. Curriculum units include Integrating Jenkins with Tools and Environment Variable in Jenkins.",
+    "skill_tags": [
+      "jenkins",
+      "ci-cd"
+    ],
+    "source_url": "https://www.udemy.com/course/jenkins-for-beginners-master-cicd-automation/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/jenkins-for-beginners-master-cicd-automation/",
+    "level": "beginner",
+    "duration_hours": 4.23
+  },
+  {
+    "platform": "udemy",
+    "external_id": "kubernetes-for-beginners-learning-kubernetes-in-2h",
+    "title": "Kubernetes for Beginners: Learning Kubernetes in 2h",
+    "url": "https://www.udemy.com/course/kubernetes-for-beginners-learning-kubernetes-in-2h/",
+    "description": "The curriculum covers Kubernetes and YAML. Curriculum units include Kubernetes in 2h.",
+    "skill_tags": [
+      "kubernetes",
+      "yaml"
+    ],
+    "source_url": "https://www.udemy.com/course/kubernetes-for-beginners-learning-kubernetes-in-2h/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/kubernetes-for-beginners-learning-kubernetes-in-2h/",
+    "level": "beginner",
+    "duration_hours": 2.17
+  },
+  {
+    "platform": "udemy",
+    "external_id": "kubernetes-masterclass-for-application-developers",
+    "title": "Kubernetes Masterclass for Application Developers",
+    "url": "https://www.udemy.com/course/kubernetes-masterclass-for-application-developers/",
+    "description": "The curriculum covers Kubernetes and AWS. Topics include container orchestration. Curriculum units include A short recap about Containers and General Kubernetes Concepts.",
+    "skill_tags": [
+      "kubernetes",
+      "aws"
+    ],
+    "source_url": "https://www.udemy.com/course/kubernetes-masterclass-for-application-developers/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/kubernetes-masterclass-for-application-developers/",
+    "duration_hours": 7.63
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-aws-with-terraform-in-a-weekend",
+    "title": "Learn AWS with Terraform in a Weekend!",
+    "url": "https://www.udemy.com/course/learn-aws-with-terraform-in-a-weekend/",
+    "description": "The curriculum covers AWS and Terraform. Topics include infrastructure as code.",
+    "skill_tags": [
+      "aws",
+      "terraform"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-aws-with-terraform-in-a-weekend/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learn-aws-with-terraform-in-a-weekend/",
+    "level": "beginner",
+    "duration_hours": 0.67
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-cassandra-from-scratch",
+    "title": "Learn Apache Cassandra in 2 hours | NoSQL Database",
+    "url": "https://www.udemy.com/course/learn-cassandra-from-scratch/",
+    "description": "The curriculum covers Cassandra and NoSQL. Curriculum units include Cassandra Architecture and Repair Mechanism.",
+    "skill_tags": [
+      "cassandra",
+      "nosql"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-cassandra-from-scratch/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learn-cassandra-from-scratch/",
+    "duration_hours": 2.25
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-d3js-for-data-visualization",
+    "title": "Learn and Understand D3.js for Data Visualization",
+    "url": "https://www.udemy.com/course/learn-d3js-for-data-visualization/",
+    "description": "The curriculum covers Data Visualization. Curriculum units include Understanding SVG and Drawing A Scatterplot.",
+    "skill_tags": [
+      "data-visualization"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-d3js-for-data-visualization/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learn-d3js-for-data-visualization/",
+    "duration_hours": 8.97
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-dbt-from-scratch",
+    "title": "Learn DBT from Scratch",
+    "url": "https://www.udemy.com/course/learn-dbt-from-scratch/",
+    "description": "The curriculum covers dbt, SQL and Snowflake. Curriculum units include Connect DBT and Snowflake and Deploying and DBT Cloud.",
+    "skill_tags": [
+      "dbt",
+      "sql",
+      "snowflake"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-dbt-from-scratch/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learn-dbt-from-scratch/",
+    "level": "intermediate",
+    "duration_hours": 3.05
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-docker-with-net-core-for-absolute-beginners",
+    "title": "Learn Docker with .Net Core For Absolute Beginners",
+    "url": "https://www.udemy.com/course/learn-docker-with-net-core-for-absolute-beginners/",
+    "description": "The curriculum covers Docker, .NET, Containerization and Microsoft Azure. Topics include container images, running containers and web application development.",
+    "skill_tags": [
+      "docker",
+      "dotnet",
+      "containerization",
+      "microsoft-azure"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-docker-with-net-core-for-absolute-beginners/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learn-docker-with-net-core-for-absolute-beginners/",
+    "level": "beginner",
+    "duration_hours": 0.87
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-software-testing-from-scratch-with-jira",
+    "title": "Learn Software Testing from scratch with JIRA",
+    "url": "https://www.udemy.com/course/learn-software-testing-from-scratch-with-jira/",
+    "description": "The curriculum covers Software Testing. Topics include test design. Curriculum units include Test design for Functional Testing and Non-Functional Testing.",
+    "skill_tags": [
+      "software-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-software-testing-from-scratch-with-jira/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learn-software-testing-from-scratch-with-jira/",
+    "duration_hours": 4.68
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learning-aws-cdk-by-building-event-driven-architecture-app",
+    "title": "Learning AWS CDK by Building Event-Driven Architecture App",
+    "url": "https://www.udemy.com/course/learning-aws-cdk-by-building-event-driven-architecture-app/",
+    "description": "The curriculum covers AWS, Event-Driven Architecture, DynamoDB and Serverless Architecture. Specific subjects include Lambda and API Gateway.",
+    "skill_tags": [
+      "aws",
+      "event-driven-architecture",
+      "dynamodb",
+      "serverless-architecture"
+    ],
+    "source_url": "https://www.udemy.com/course/learning-aws-cdk-by-building-event-driven-architecture-app/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learning-aws-cdk-by-building-event-driven-architecture-app/",
+    "level": "intermediate",
+    "duration_hours": 3.7
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learning-graphql-with-nodejs",
+    "title": "GraphQL: Learning GraphQL with Node.Js",
+    "url": "https://www.udemy.com/course/learning-graphql-with-nodejs/",
+    "description": "The curriculum covers GraphQL, Node.js, MongoDB and Sequelize. Curriculum units include Understanding GraphQL Queries and Handling Data In GraphQL.",
+    "skill_tags": [
+      "graphql",
+      "node-js",
+      "mongodb",
+      "sequelize"
+    ],
+    "source_url": "https://www.udemy.com/course/learning-graphql-with-nodejs/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learning-graphql-with-nodejs/",
+    "duration_hours": 1.88
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learning-pyspark-with-cloud-computing",
+    "title": "Big-Data with PySpark, Spark Streaming, Spark ML and Kafka",
+    "url": "https://www.udemy.com/course/learning-pyspark-with-cloud-computing/",
+    "description": "The curriculum covers Apache Spark, Apache Kafka, Batch Processing and ETL. Topics include batch and stream processing. Curriculum units include PySpark Installation and Spark Core.",
+    "skill_tags": [
+      "apache-spark",
+      "apache-kafka",
+      "batch-processing",
+      "etl"
+    ],
+    "source_url": "https://www.udemy.com/course/learning-pyspark-with-cloud-computing/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learning-pyspark-with-cloud-computing/",
+    "duration_hours": 3.75
+  },
+  {
+    "platform": "udemy",
+    "external_id": "linux-bash-shell-scripting-foundation-for-devops-cloud",
+    "title": "Linux & Bash Shell Scripting: Foundation for DevOps & Cloud",
+    "url": "https://www.udemy.com/course/linux-bash-shell-scripting-foundation-for-devops-cloud/",
+    "description": "The curriculum covers Linux, Bash, Shell script, DevOps and Awk. Topics include shell scripting, command-line workflows, file permissions and conditional logic and loops.",
+    "skill_tags": [
+      "linux",
+      "bash",
+      "shell-script",
+      "devops",
+      "awk",
+      "monitoring",
+      "sed"
+    ],
+    "source_url": "https://www.udemy.com/course/linux-bash-shell-scripting-foundation-for-devops-cloud/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/linux-bash-shell-scripting-foundation-for-devops-cloud/",
+    "duration_hours": 5.82
+  },
+  {
+    "platform": "udemy",
+    "external_id": "machine-learning-and-deep-learning-for-earth-observation",
+    "title": "Machine Learning and Deep Learning for Earth Observation",
+    "url": "https://www.udemy.com/course/machine-learning-and-deep-learning-for-earth-observation/",
+    "description": "The curriculum covers Deep Learning, Machine Learning and Python. Specific subjects include logistic regression and CNNs.",
+    "skill_tags": [
+      "deep-learning",
+      "machine-learning",
+      "python"
+    ],
+    "source_url": "https://www.udemy.com/course/machine-learning-and-deep-learning-for-earth-observation/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/machine-learning-and-deep-learning-for-earth-observation/",
+    "duration_hours": 3.22
+  },
+  {
+    "platform": "udemy",
+    "external_id": "machine-learning-with-python-predicting-customer-churn",
+    "title": "Machine Learning With Python: Predicting Customer Churn",
+    "url": "https://www.udemy.com/course/machine-learning-with-python-predicting-customer-churn/",
+    "description": "The curriculum covers Python and Machine Learning. Curriculum units include Building the Models.",
+    "skill_tags": [
+      "python",
+      "machine-learning"
+    ],
+    "source_url": "https://www.udemy.com/course/machine-learning-with-python-predicting-customer-churn/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/machine-learning-with-python-predicting-customer-churn/",
+    "level": "intermediate",
+    "duration_hours": 1.68
+  },
+  {
+    "platform": "udemy",
+    "external_id": "master-aspnet-webforms-for-beginners",
+    "title": "ASP.NET Web Forms for Absolute Beginners | Learn by Building",
+    "url": "https://www.udemy.com/course/master-aspnet-webforms-for-beginners/",
+    "description": "The curriculum covers ASP.NET, SQL, .NET and Microsoft SQL Server. Topics include record creation and updates. Curriculum units include Real-World ASP.NET Project Demonstrations.",
+    "skill_tags": [
+      "asp-net",
+      "sql",
+      "dotnet",
+      "microsoft-sql-server"
+    ],
+    "source_url": "https://www.udemy.com/course/master-aspnet-webforms-for-beginners/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/master-aspnet-webforms-for-beginners/",
+    "level": "beginner",
+    "duration_hours": 0.97
+  },
+  {
+    "platform": "udemy",
+    "external_id": "master-linux-admin-for-devops-sre-become-job-ready",
+    "title": "Hands-On Linux Bootcamp: Real World Skills to Get You Hired",
+    "url": "https://www.udemy.com/course/master-linux-admin-for-devops-sre-become-job-ready/",
+    "description": "The curriculum covers Linux, DevOps, Bash, Shell script and Site Reliability Engineering. Topics include shell scripting, command-line workflows, process management and file and directory handling.",
+    "skill_tags": [
+      "linux",
+      "devops",
+      "bash",
+      "shell-script",
+      "site-reliability-engineering"
+    ],
+    "source_url": "https://www.udemy.com/course/master-linux-admin-for-devops-sre-become-job-ready/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/master-linux-admin-for-devops-sre-become-job-ready/",
+    "duration_hours": 25.4
+  },
+  {
+    "platform": "udemy",
+    "external_id": "master-pandas-and-python-for-data-handling",
+    "title": "Master Pandas and Python for Data Handling [2026]",
+    "url": "https://www.udemy.com/course/master-pandas-and-python-for-data-handling/",
+    "description": "The curriculum covers Pandas, Python, Data Analysis, Data Science and Machine Learning. Topics include data structures and object-oriented design. Specific subjects include transformers.",
+    "skill_tags": [
+      "pandas",
+      "python",
+      "data-analysis",
+      "data-science",
+      "machine-learning",
+      "object-oriented-programming"
+    ],
+    "source_url": "https://www.udemy.com/course/master-pandas-and-python-for-data-handling/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/master-pandas-and-python-for-data-handling/",
+    "duration_hours": 32.77
+  },
+  {
+    "platform": "udemy",
+    "external_id": "master-postgresql-from-basics-to-advanced-management",
+    "title": "Master PostgreSQL: From Basics to Advanced Management",
+    "url": "https://www.udemy.com/course/master-postgresql-from-basics-to-advanced-management/",
+    "description": "The curriculum covers PostgreSQL and Performance Optimization. Topics include backups and recovery. Curriculum units include Database Cluster and Database fundamentals.",
+    "skill_tags": [
+      "postgresql",
+      "performance-optimization"
+    ],
+    "source_url": "https://www.udemy.com/course/master-postgresql-from-basics-to-advanced-management/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/master-postgresql-from-basics-to-advanced-management/",
+    "level": "beginner",
+    "duration_hours": 8.33
+  },
+  {
+    "platform": "udemy",
+    "external_id": "master-regression-prediction-with-pandas-and-python-2024",
+    "title": "Master Regression & Prediction with Pandas and Python [2026]",
+    "url": "https://www.udemy.com/course/master-regression-prediction-with-pandas-and-python-2024/",
+    "description": "The curriculum covers Pandas, Python, Machine Learning, Data Analysis and Data Science. Curriculum units include Master Python for Data Handling and Master Pandas for Data Handling.",
+    "skill_tags": [
+      "pandas",
+      "python",
+      "machine-learning",
+      "data-analysis",
+      "data-science",
+      "lasso",
+      "matplotlib",
+      "scikit-learn",
+      "seaborn",
+      "statsmodels"
+    ],
+    "source_url": "https://www.udemy.com/course/master-regression-prediction-with-pandas-and-python-2024/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/master-regression-prediction-with-pandas-and-python-2024/",
+    "duration_hours": 43.13
+  },
+  {
+    "platform": "udemy",
+    "external_id": "master-salesforce-cicd-with-azure-devops",
+    "title": "Master Salesforce CI/CD with Azure DevOps",
+    "url": "https://www.udemy.com/course/master-salesforce-cicd-with-azure-devops/",
+    "description": "The curriculum covers Salesforce, Azure DevOps, CI/CD, Authentication and YAML. Topics include release pipelines and version control.",
+    "skill_tags": [
+      "salesforce",
+      "azure-devops",
+      "ci-cd",
+      "authentication",
+      "yaml"
+    ],
+    "source_url": "https://www.udemy.com/course/master-salesforce-cicd-with-azure-devops/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/master-salesforce-cicd-with-azure-devops/",
+    "duration_hours": 1.85
+  },
+  {
+    "platform": "udemy",
+    "external_id": "master-spring-boot-testing-junit5-from-basics-to-advanced",
+    "title": "Master Spring Boot with Junit5: From basics to Advanced",
+    "url": "https://www.udemy.com/course/master-spring-boot-testing-junit5-from-basics-to-advanced/",
+    "description": "The curriculum covers Spring Boot, JUnit and Unit Testing. Topics include web application development. Specific subjects include Mockito.",
+    "skill_tags": [
+      "spring-boot",
+      "junit",
+      "unit-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/master-spring-boot-testing-junit5-from-basics-to-advanced/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/master-spring-boot-testing-junit5-from-basics-to-advanced/",
+    "duration_hours": 3.93
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-code-architecture-for-nodejs-application",
+    "title": "Mastering Code Architecture for Node.js Application",
+    "url": "https://www.udemy.com/course/mastering-code-architecture-for-nodejs-application/",
+    "description": "The curriculum covers Node.js and Logging. Topics include error handling and component rendering.",
+    "skill_tags": [
+      "node-js",
+      "logging"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-code-architecture-for-nodejs-application/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-code-architecture-for-nodejs-application/",
+    "level": "beginner",
+    "duration_hours": 1.62
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-data-filtering-sorting-with-sql-server-and-ssms",
+    "title": "Mastering Data Filtering & Sorting with SQL Server and SSMS",
+    "url": "https://www.udemy.com/course/mastering-data-filtering-sorting-with-sql-server-and-ssms/",
+    "description": "The curriculum covers Microsoft SQL Server and SQL. Topics include database queries. Curriculum units include Setting Up SQL Server and Filtering Data in SQL Server.",
+    "skill_tags": [
+      "microsoft-sql-server",
+      "sql"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-data-filtering-sorting-with-sql-server-and-ssms/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-data-filtering-sorting-with-sql-server-and-ssms/",
+    "level": "beginner",
+    "duration_hours": 1.93
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-design-patterns-and-software-design-swift-ios",
+    "title": "Mastering Design Patterns and Software Design - Swift, iOS",
+    "url": "https://www.udemy.com/course/mastering-design-patterns-and-software-design-swift-ios/",
+    "description": "The curriculum covers Swift. Topics include design patterns. Curriculum units include Prototype Design Pattern (CREATIONAL) and Singleton Design Pattern (CREATIONAL).",
+    "skill_tags": [
+      "swift"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-design-patterns-and-software-design-swift-ios/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-design-patterns-and-software-design-swift-ios/",
+    "duration_hours": 5.63
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-docker-for-devops-newbies",
+    "title": "Mastering Docker for DevOps Newbies 2026",
+    "url": "https://www.udemy.com/course/mastering-docker-for-devops-newbies/",
+    "description": "The curriculum covers Docker, DevOps, WordPress, Dockerfile and Linux. Topics include running containers, container images and querying databases.",
+    "skill_tags": [
+      "docker",
+      "devops",
+      "wordpress",
+      "dockerfile",
+      "linux",
+      "microsoft-windows",
+      "mysql"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-docker-for-devops-newbies/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/mastering-docker-for-devops-newbies/",
+    "level": "beginner",
+    "duration_hours": 1.03
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-ios-development-and-deployment-with-xcode",
+    "title": "Mastering iOS Development and Deployment with Xcode",
+    "url": "https://www.udemy.com/course/mastering-ios-development-and-deployment-with-xcode/",
+    "description": "The curriculum covers Xcode, Apple iOS and Swift. Topics include mobile apps. Curriculum units include Building & Exploring Swift and Advanced Deployment & Language Practice.",
+    "skill_tags": [
+      "xcode",
+      "apple-ios",
+      "swift"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-ios-development-and-deployment-with-xcode/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-ios-development-and-deployment-with-xcode/",
+    "duration_hours": 5.18
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-katalon-studio-web-api-test-automation-2025",
+    "title": "Katalon Studio for Web & API Test Automation (2026)",
+    "url": "https://www.udemy.com/course/mastering-katalon-studio-web-api-test-automation-2025/",
+    "description": "The curriculum covers Test Automation, Authentication, End-to-End Testing, JWT and RESTful API. Topics include variables and data types, API testing and web services. Specific subjects include Katalon.",
+    "skill_tags": [
+      "test-automation",
+      "authentication",
+      "end-to-end-testing",
+      "jwt",
+      "restful-api"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-katalon-studio-web-api-test-automation-2025/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-katalon-studio-web-api-test-automation-2025/",
+    "level": "beginner",
+    "duration_hours": 1.48
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-kotlin-from-basics-to-advanced-concepts",
+    "title": "Mastering Kotlin: From Basics to Advanced Concepts",
+    "url": "https://www.udemy.com/course/mastering-kotlin-from-basics-to-advanced-concepts/",
+    "description": "The curriculum covers Kotlin, Google Android, Functional Programming and Object-Oriented Programming. Topics include object-oriented design and mobile apps.",
+    "skill_tags": [
+      "kotlin",
+      "google-android",
+      "functional-programming",
+      "object-oriented-programming"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-kotlin-from-basics-to-advanced-concepts/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-kotlin-from-basics-to-advanced-concepts/",
+    "duration_hours": 3.05
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-mvvm-with-net-maui-build-modern-mobile-apps",
+    "title": "Mastering MVVM with .NET MAUI: Build Modern Mobile Apps",
+    "url": "https://www.udemy.com/course/mastering-mvvm-with-net-maui-build-modern-mobile-apps/",
+    "description": "The curriculum covers .NET MAUI and RESTful API. Topics include web services and mobile apps. Curriculum units include MVVM Fundamentals and Understanding the MVVM Pattern.",
+    "skill_tags": [
+      "dotnet-maui",
+      "restful-api"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-mvvm-with-net-maui-build-modern-mobile-apps/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-mvvm-with-net-maui-build-modern-mobile-apps/",
+    "duration_hours": 4.47
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-software-architecture-patterns-for-system-design",
+    "title": "Mastering Software Architecture Patterns and System Design",
+    "url": "https://www.udemy.com/course/mastering-software-architecture-patterns-for-system-design/",
+    "description": "The curriculum covers System Design, JWT, Microservices and Observability. Topics include service monitoring. Specific subjects include API Gateway.",
+    "skill_tags": [
+      "system-design",
+      "jwt",
+      "microservices",
+      "observability"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-software-architecture-patterns-for-system-design/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-software-architecture-patterns-for-system-design/",
+    "level": "intermediate",
+    "duration_hours": 13.65
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-system-design-interviews-strategies-for-success",
+    "title": "Mastering System Design Interviews: Strategies for Success",
+    "url": "https://www.udemy.com/course/mastering-system-design-interviews-strategies-for-success/",
+    "description": "The curriculum covers System Design and Microservices. Curriculum units include Core Concepts of System Design and Components of System Design.",
+    "skill_tags": [
+      "system-design",
+      "microservices"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-system-design-interviews-strategies-for-success/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-system-design-interviews-strategies-for-success/",
+    "duration_hours": 1.92
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-the-basics-of-generative-ai-and-machine-learning",
+    "title": "Mastering the Basics of Generative AI and Machine Learning",
+    "url": "https://www.udemy.com/course/mastering-the-basics-of-generative-ai-and-machine-learning/",
+    "description": "The curriculum covers Generative AI, Machine Learning, Deep Learning, Large Language Models and Data Analysis. Topics include language model applications and training and evaluation.",
+    "skill_tags": [
+      "generative-ai",
+      "machine-learning",
+      "deep-learning",
+      "large-language-models",
+      "data-analysis",
+      "recommendation-systems"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-the-basics-of-generative-ai-and-machine-learning/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/mastering-the-basics-of-generative-ai-and-machine-learning/",
+    "level": "intermediate",
+    "duration_hours": 1.28
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-zephyr-rtos-with-devicetree",
+    "title": "Mastering Zephyr RTOS with DeviceTree and Board Bring Up",
+    "url": "https://www.udemy.com/course/mastering-zephyr-rtos-with-devicetree/",
+    "description": "The curriculum covers Microsoft Windows and Ubuntu. Topics include interrupt handling, software build configuration, message queues and microcontroller programming. Specific subjects include Zephyr, STM32 and GPIO.",
+    "skill_tags": [
+      "microsoft-windows",
+      "ubuntu"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-zephyr-rtos-with-devicetree/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-zephyr-rtos-with-devicetree/",
+    "duration_hours": 11.22
+  },
+  {
+    "platform": "udemy",
+    "external_id": "microservices-spring-cloud-microservice-with-rest-api",
+    "title": "Microservices | Spring Cloud Microservice with Rest API",
+    "url": "https://www.udemy.com/course/microservices-spring-cloud-microservice-with-rest-api/",
+    "description": "The curriculum covers Microservices, RESTful API, Elasticsearch, Spring Boot and Spring Framework. Topics include web services. Specific subjects include RabbitMQ.",
+    "skill_tags": [
+      "microservices",
+      "restful-api",
+      "elasticsearch",
+      "spring-boot",
+      "spring-framework",
+      "java",
+      "mongodb",
+      "postman"
+    ],
+    "source_url": "https://www.udemy.com/course/microservices-spring-cloud-microservice-with-rest-api/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/microservices-spring-cloud-microservice-with-rest-api/",
+    "duration_hours": 8.62
+  },
+  {
+    "platform": "udemy",
+    "external_id": "microsoft-excel-mastering-data-analysis-with-pivot-table",
+    "title": "Microsoft Excel : Mastering Data Analysis with Pivot Table",
+    "url": "https://www.udemy.com/course/microsoft-excel-mastering-data-analysis-with-pivot-table/",
+    "description": "The curriculum covers Data Analysis and Microsoft Excel. Curriculum units include Creating Pivot Tables and Pivot Table Calculations.",
+    "skill_tags": [
+      "data-analysis",
+      "microsoft-excel"
+    ],
+    "source_url": "https://www.udemy.com/course/microsoft-excel-mastering-data-analysis-with-pivot-table/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/microsoft-excel-mastering-data-analysis-with-pivot-table/",
+    "duration_hours": 2.2
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mobile-software-testing-guide-for-manual-qa-engineer",
+    "title": "Mobile Software Testing Guide for Manual QA Engineer",
+    "url": "https://www.udemy.com/course/mobile-software-testing-guide-for-manual-qa-engineer/",
+    "description": "The curriculum covers Software Testing, Google Android, Android Studio and Xcode.",
+    "skill_tags": [
+      "software-testing",
+      "google-android",
+      "android-studio",
+      "xcode"
+    ],
+    "source_url": "https://www.udemy.com/course/mobile-software-testing-guide-for-manual-qa-engineer/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mobile-software-testing-guide-for-manual-qa-engineer/",
+    "level": "beginner",
+    "duration_hours": 2.83
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mobilewright-with-typescript-ai-mobile-automation",
+    "title": "MobileWright TypeScript Mobile Automation Testing",
+    "url": "https://www.udemy.com/course/mobilewright-with-typescript-ai-mobile-automation/",
+    "description": "The curriculum covers TypeScript, Google Android, Test Automation, Model Context Protocol and Agentic AI. Topics include mobile apps and browser element locators.",
+    "skill_tags": [
+      "typescript",
+      "google-android",
+      "test-automation",
+      "model-context-protocol",
+      "agentic-ai"
+    ],
+    "source_url": "https://www.udemy.com/course/mobilewright-with-typescript-ai-mobile-automation/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mobilewright-with-typescript-ai-mobile-automation/",
+    "level": "beginner",
+    "duration_hours": 21.17
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mouse-actions-with-selenium-webdriver",
+    "title": "How to Automate Mouse Actions with Selenium WebDriver",
+    "url": "https://www.udemy.com/course/mouse-actions-with-selenium-webdriver/",
+    "description": "The curriculum covers Selenium and Java. Topics include browser element locators. Specific subjects include Selenium WebDriver.",
+    "skill_tags": [
+      "selenium",
+      "java"
+    ],
+    "source_url": "https://www.udemy.com/course/mouse-actions-with-selenium-webdriver/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/mouse-actions-with-selenium-webdriver/",
+    "duration_hours": 0.68
+  },
+  {
+    "platform": "udemy",
+    "external_id": "neo4j-jdbc-spring-data-neo4j-basic-to-advanced-hands-on",
+    "title": "Neo4j Basic to Advanced #Hands on #JDBC #SpringDataNeo4j",
+    "url": "https://www.udemy.com/course/neo4j-jdbc-spring-data-neo4j-basic-to-advanced-hands-on/",
+    "description": "The curriculum covers Neo4j, Spring Boot, Cypher, Maven and Microsoft Windows. Curriculum units include Filtering and Transformation and Spring Boot JDBCTemplate.",
+    "skill_tags": [
+      "neo4j",
+      "spring-boot",
+      "cypher",
+      "maven",
+      "microsoft-windows"
+    ],
+    "source_url": "https://www.udemy.com/course/neo4j-jdbc-spring-data-neo4j-basic-to-advanced-hands-on/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/neo4j-jdbc-spring-data-neo4j-basic-to-advanced-hands-on/",
+    "duration_hours": 1.27
+  },
+  {
+    "platform": "udemy",
+    "external_id": "network-programming-from-scratch",
+    "title": "Networking Concepts with Socket Programming - Academic Level",
+    "url": "https://www.udemy.com/course/network-programming-from-scratch/",
+    "description": "The curriculum covers TCP, UDP, GitHub and Linux. Topics include routing and switching, socket programming, switch configuration and data structures. Specific subjects include HTTP and VLAN.",
+    "skill_tags": [
+      "tcp",
+      "udp",
+      "github",
+      "linux"
+    ],
+    "source_url": "https://www.udemy.com/course/network-programming-from-scratch/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/network-programming-from-scratch/",
+    "duration_hours": 23.47
+  },
+  {
+    "platform": "udemy",
+    "external_id": "nodejs-api-with-mongodb-for-beginners",
+    "title": "Building Nodejs API with MongoDB For Beginners",
+    "url": "https://www.udemy.com/course/nodejs-api-with-mongodb-for-beginners/",
+    "description": "The curriculum covers MongoDB, Node.js and RESTful API. Topics include record creation and updates, routing and switching and web services.",
+    "skill_tags": [
+      "mongodb",
+      "node-js",
+      "restful-api"
+    ],
+    "source_url": "https://www.udemy.com/course/nodejs-api-with-mongodb-for-beginners/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/nodejs-api-with-mongodb-for-beginners/",
+    "level": "beginner",
+    "duration_hours": 0.78
+  },
+  {
+    "platform": "udemy",
+    "external_id": "office-365-power-bi-beginner",
+    "title": "M365 Power BI Desktop - Beginner",
+    "url": "https://www.udemy.com/course/office-365-power-bi-beginner/",
+    "description": "The curriculum covers Microsoft Power BI. Topics include management dashboards. Curriculum units include Understanding Self-Service BI and Connecting to Data.",
+    "skill_tags": [
+      "microsoft-power-bi"
+    ],
+    "source_url": "https://www.udemy.com/course/office-365-power-bi-beginner/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/office-365-power-bi-beginner/",
+    "level": "beginner",
+    "duration_hours": 2.25
+  },
+  {
+    "platform": "udemy",
+    "external_id": "oop-with-csharp",
+    "title": "Complete Introduction to Object-Oriented Programming with C#",
+    "url": "https://www.udemy.com/course/oop-with-csharp/",
+    "description": "The curriculum covers C# and Object-Oriented Programming. Topics include object-oriented design and conditional logic and loops. Curriculum units include Applying Encapsulation to Classes and Practicing Object-Oriented Modeling.",
+    "skill_tags": [
+      "csharp",
+      "object-oriented-programming"
+    ],
+    "source_url": "https://www.udemy.com/course/oop-with-csharp/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/oop-with-csharp/",
+    "level": "intermediate",
+    "duration_hours": 8.6
+  },
+  {
+    "platform": "udemy",
+    "external_id": "php-5-introduction-to-coding-tutorial-bootcamp",
+    "title": "PHP 5 Introduction to coding Tutorial bootcamp",
+    "url": "https://www.udemy.com/course/php-5-introduction-to-coding-tutorial-bootcamp/",
+    "description": "The curriculum covers PHP. Topics include web application development. Curriculum units include Working with PHP.",
+    "skill_tags": [
+      "php"
+    ],
+    "source_url": "https://www.udemy.com/course/php-5-introduction-to-coding-tutorial-bootcamp/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/php-5-introduction-to-coding-tutorial-bootcamp/",
+    "duration_hours": 2.13
+  },
+  {
+    "platform": "udemy",
+    "external_id": "php-shell-scripting-for-linux-unix-administrators",
+    "title": "PHP Shell Scripting for Linux/Unix Administrators",
+    "url": "https://www.udemy.com/course/php-shell-scripting-for-linux-unix-administrators/",
+    "description": "The curriculum covers PHP, Shell script, Linux and UNIX. Topics include shell scripting. Curriculum units include Intro to PHP Scripting and PHP By Coding.",
+    "skill_tags": [
+      "php",
+      "shell-script",
+      "linux",
+      "unix"
+    ],
+    "source_url": "https://www.udemy.com/course/php-shell-scripting-for-linux-unix-administrators/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/php-shell-scripting-for-linux-unix-administrators/",
+    "duration_hours": 2.17
+  },
+  {
+    "platform": "udemy",
+    "external_id": "plumbing-system-design-calculations-for-buildings-mep",
+    "title": "Plumbing System Design & Calculations for Buildings (MEP)",
+    "url": "https://www.udemy.com/course/plumbing-system-design-calculations-for-buildings-mep/",
+    "description": "The curriculum covers System Design. Curriculum units include Water Demand and Storage and Pump and Rising Main Design.",
+    "skill_tags": [
+      "system-design"
+    ],
+    "source_url": "https://www.udemy.com/course/plumbing-system-design-calculations-for-buildings-mep/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/plumbing-system-design-calculations-for-buildings-mep/",
+    "level": "beginner",
+    "duration_hours": 1.77
+  },
+  {
+    "platform": "udemy",
+    "external_id": "postgresql-database-administration-masterclass",
+    "title": "PostgreSQL Database Administration Masterclass",
+    "url": "https://www.udemy.com/course/postgresql-database-administration-masterclass/",
+    "description": "The curriculum covers PostgreSQL. Topics include database administration, joins and aggregations and backups and recovery. Curriculum units include Features of PostgreSQL and Use and Installation.",
+    "skill_tags": [
+      "postgresql"
+    ],
+    "source_url": "https://www.udemy.com/course/postgresql-database-administration-masterclass/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/postgresql-database-administration-masterclass/",
+    "level": "beginner",
+    "duration_hours": 5.07
+  },
+  {
+    "platform": "udemy",
+    "external_id": "postman-api-testing-the-complete-guide",
+    "title": "POSTMAN API TESTING - The Complete Guide",
+    "url": "https://www.udemy.com/course/postman-api-testing-the-complete-guide/",
+    "description": "The curriculum covers Postman, Software Testing, CI/CD, GitHub and HTML. Topics include API testing, variables and data types, release pipelines and service monitoring. Specific subjects include HTTP and SOAP.",
+    "skill_tags": [
+      "postman",
+      "software-testing",
+      "ci-cd",
+      "github",
+      "html",
+      "jenkins",
+      "json",
+      "monitoring",
+      "test-automation"
+    ],
+    "source_url": "https://www.udemy.com/course/postman-api-testing-the-complete-guide/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/postman-api-testing-the-complete-guide/",
+    "duration_hours": 4.9
+  },
+  {
+    "platform": "udemy",
+    "external_id": "power-bi-and-tableau-for-data-visualization",
+    "title": "Power BI and Tableau for Data Visualization [2-in-1 Bundle]",
+    "url": "https://www.udemy.com/course/power-bi-and-tableau-for-data-visualization/",
+    "description": "The curriculum covers Microsoft Power BI, Tableau, Data Visualization, Data Analysis and Snowflake. Specific subjects include Power Query and DAX.",
+    "skill_tags": [
+      "microsoft-power-bi",
+      "tableau",
+      "data-visualization",
+      "data-analysis",
+      "snowflake",
+      "sql"
+    ],
+    "source_url": "https://www.udemy.com/course/power-bi-and-tableau-for-data-visualization/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/power-bi-and-tableau-for-data-visualization/",
+    "duration_hours": 17.62
+  },
+  {
+    "platform": "udemy",
+    "external_id": "power-bi-building-interactive-dashboards",
+    "title": "Power BI - Building Interactive Dashboards",
+    "url": "https://www.udemy.com/course/power-bi-building-interactive-dashboards/",
+    "description": "The curriculum covers Microsoft Power BI and Data Analysis. Topics include management dashboards. Specific subjects include Power Query and DAX.",
+    "skill_tags": [
+      "microsoft-power-bi",
+      "data-analysis"
+    ],
+    "source_url": "https://www.udemy.com/course/power-bi-building-interactive-dashboards/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/power-bi-building-interactive-dashboards/",
+    "level": "intermediate",
+    "duration_hours": 1.05
+  },
+  {
+    "platform": "udemy",
+    "external_id": "power-bi-dax-beginner-to-pro-with-gen-ai-build-100-measures-with-ai",
+    "title": "Power BI DAX from Scratch: Build 100+ Measures with AI",
+    "url": "https://www.udemy.com/course/power-bi-dax-beginner-to-pro-with-gen-ai-build-100-measures-with-ai/",
+    "description": "The curriculum covers Microsoft Power BI. Specific subjects include DAX.",
+    "skill_tags": [
+      "microsoft-power-bi"
+    ],
+    "source_url": "https://www.udemy.com/course/power-bi-dax-beginner-to-pro-with-gen-ai-build-100-measures-with-ai/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/power-bi-dax-beginner-to-pro-with-gen-ai-build-100-measures-with-ai/",
+    "level": "beginner",
+    "duration_hours": 3.9
+  },
+  {
+    "platform": "udemy",
+    "external_id": "power-bi-for-data-analysis",
+    "title": "Power BI for Data Analysis",
+    "url": "https://www.udemy.com/course/power-bi-for-data-analysis/",
+    "description": "The curriculum covers Microsoft Power BI and Data Analysis. Topics include relational data modeling and data visualization. Specific subjects include DAX and Power Query.",
+    "skill_tags": [
+      "microsoft-power-bi",
+      "data-analysis"
+    ],
+    "source_url": "https://www.udemy.com/course/power-bi-for-data-analysis/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/power-bi-for-data-analysis/",
+    "level": "beginner",
+    "duration_hours": 3.2
+  },
+  {
+    "platform": "udemy",
+    "external_id": "powershell-made-easy-quick-start-for-beginners",
+    "title": "PowerShell Made Easy: Quick Start for Beginners",
+    "url": "https://www.udemy.com/course/powershell-made-easy-quick-start-for-beginners/",
+    "description": "The curriculum covers PowerShell. Topics include shell scripting and shell commands.",
+    "skill_tags": [
+      "powershell"
+    ],
+    "source_url": "https://www.udemy.com/course/powershell-made-easy-quick-start-for-beginners/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/powershell-made-easy-quick-start-for-beginners/",
+    "duration_hours": 1.62
+  },
+  {
+    "platform": "udemy",
+    "external_id": "practical-neural-networks-and-deep-learning-in-python",
+    "title": "Practical Neural Networks and Deep Learning in Python",
+    "url": "https://www.udemy.com/course/practical-neural-networks-and-deep-learning-in-python/",
+    "description": "The curriculum covers Deep Learning, Python, Keras, TensorFlow and PyTorch. Specific subjects include neural networks.",
+    "skill_tags": [
+      "deep-learning",
+      "python",
+      "keras",
+      "tensorflow",
+      "pytorch",
+      "data-science",
+      "machine-learning"
+    ],
+    "source_url": "https://www.udemy.com/course/practical-neural-networks-and-deep-learning-in-python/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/practical-neural-networks-and-deep-learning-in-python/",
+    "duration_hours": 8.77
+  },
+  {
+    "platform": "udemy",
+    "external_id": "projects-in-expressjs-learn-expressjs-building-10-projects",
+    "title": "Projects in ExpressJS - Learn ExpressJs building 10 projects",
+    "url": "https://www.udemy.com/course/projects-in-expressjs-learn-expressjs-building-10-projects/",
+    "description": "The curriculum covers Express, Web Development, MongoDB and Node.js. Specific subjects include Mongoose.",
+    "skill_tags": [
+      "express",
+      "web-development",
+      "mongodb",
+      "node-js"
+    ],
+    "source_url": "https://www.udemy.com/course/projects-in-expressjs-learn-expressjs-building-10-projects/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/projects-in-expressjs-learn-expressjs-building-10-projects/",
+    "duration_hours": 15.38
+  },
+  {
+    "platform": "udemy",
+    "external_id": "python-course-for-data-analysis-become-data-analyst",
+    "title": "Python Course for Data Analysis - Become Data Analyst (2026)",
+    "url": "https://www.udemy.com/course/python-course-for-data-analysis-become-data-analyst/",
+    "description": "The curriculum covers Python, Data Analysis, Matplotlib, Pandas and NumPy. Topics include data visualization. Curriculum units include Basics of Python and Basics of Pandas.",
+    "skill_tags": [
+      "python",
+      "data-analysis",
+      "matplotlib",
+      "pandas",
+      "numpy",
+      "seaborn"
+    ],
+    "source_url": "https://www.udemy.com/course/python-course-for-data-analysis-become-data-analyst/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/python-course-for-data-analysis-become-data-analyst/",
+    "duration_hours": 16.32
+  },
+  {
+    "platform": "udemy",
+    "external_id": "python-data-analysis-with-pandas-intermediate-course",
+    "title": "Python Data Analysis with pandas: Intermediate",
+    "url": "https://www.udemy.com/course/python-data-analysis-with-pandas-intermediate-course/",
+    "description": "The curriculum covers Pandas, Data Analysis and Python. Topics include conditional logic and loops. Curriculum units include Step by step and Rankings and running totals.",
+    "skill_tags": [
+      "pandas",
+      "data-analysis",
+      "python"
+    ],
+    "source_url": "https://www.udemy.com/course/python-data-analysis-with-pandas-intermediate-course/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/python-data-analysis-with-pandas-intermediate-course/",
+    "level": "intermediate",
+    "duration_hours": 2.12
+  },
+  {
+    "platform": "udemy",
+    "external_id": "python-django-learn-django-core-from-scratch",
+    "title": "Python Django: Learn Django Core From Scratch",
+    "url": "https://www.udemy.com/course/python-django-learn-django-core-from-scratch/",
+    "description": "The curriculum covers Python, Django, Web Development, pip and PostgreSQL. Specific subjects include Django REST Framework.",
+    "skill_tags": [
+      "python",
+      "django",
+      "web-development",
+      "pip",
+      "postgresql",
+      "visual-studio"
+    ],
+    "source_url": "https://www.udemy.com/course/python-django-learn-django-core-from-scratch/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/python-django-learn-django-core-from-scratch/",
+    "level": "beginner",
+    "duration_hours": 5.32
+  },
+  {
+    "platform": "udemy",
+    "external_id": "python-pandas-programming-with-coding-exercises",
+    "title": "100+ Python Pandas Coding Exercises for Data Analysis",
+    "url": "https://www.udemy.com/course/python-pandas-programming-with-coding-exercises/",
+    "description": "The curriculum covers Pandas, Python and Data Analysis. Topics include data visualization. Specific subjects include time series.",
+    "skill_tags": [
+      "pandas",
+      "python",
+      "data-analysis"
+    ],
+    "source_url": "https://www.udemy.com/course/python-pandas-programming-with-coding-exercises/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/python-pandas-programming-with-coding-exercises/",
+    "duration_hours": 2.38
+  },
+  {
+    "platform": "udemy",
+    "external_id": "python-programming-course-beginner-to-advanced",
+    "title": "Python Programming Course: Beginner to Advanced",
+    "url": "https://www.udemy.com/course/python-programming-course-beginner-to-advanced/",
+    "description": "The curriculum covers Python and PyCharm. Topics include variables and data types. Curriculum units include Learn Python and Programming Challenge.",
+    "skill_tags": [
+      "python",
+      "pycharm"
+    ],
+    "source_url": "https://www.udemy.com/course/python-programming-course-beginner-to-advanced/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/python-programming-course-beginner-to-advanced/",
+    "duration_hours": 6.6
+  },
+  {
+    "platform": "udemy",
+    "external_id": "quick-javascript-core-learning-course-javascript-essentials",
+    "title": "Quick JavaScript Core learning Course JavaScript Essentials",
+    "url": "https://www.udemy.com/course/quick-javascript-core-learning-course-javascript-essentials/",
+    "description": "The curriculum covers JavaScript. Curriculum units include Coding JavaScript.",
+    "skill_tags": [
+      "javascript"
+    ],
+    "source_url": "https://www.udemy.com/course/quick-javascript-core-learning-course-javascript-essentials/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/quick-javascript-core-learning-course-javascript-essentials/",
+    "level": "beginner",
+    "duration_hours": 1.37
+  },
+  {
+    "platform": "udemy",
+    "external_id": "random-forests-with-python-scikit-learn-machine-learning",
+    "title": "Random forests with Python & Scikit-Learn Machine Learning",
+    "url": "https://www.udemy.com/course/random-forests-with-python-scikit-learn-machine-learning/",
+    "description": "The curriculum covers Scikit-Learn, Python and Machine Learning. Specific subjects include random forests and decision trees.",
+    "skill_tags": [
+      "scikit-learn",
+      "python",
+      "machine-learning"
+    ],
+    "source_url": "https://www.udemy.com/course/random-forests-with-python-scikit-learn-machine-learning/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/random-forests-with-python-scikit-learn-machine-learning/",
+    "level": "beginner",
+    "duration_hours": 0.5
+  },
+  {
+    "platform": "udemy",
+    "external_id": "react-django-advanced",
+    "title": "React, Next.js and Django: A Rapid Guide - Advanced",
+    "url": "https://www.udemy.com/course/react-django-advanced/",
+    "description": "The curriculum covers React, Next.js, Django, TypeScript and Docker. Topics include application state. Curriculum units include Django Admin and Django Ambassadors.",
+    "skill_tags": [
+      "react",
+      "next-js",
+      "django",
+      "typescript",
+      "docker",
+      "redis",
+      "stripe",
+      "redux",
+      "caching",
+      "material-ui"
+    ],
+    "source_url": "https://www.udemy.com/course/react-django-advanced/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/react-django-advanced/",
+    "level": "intermediate",
+    "duration_hours": 8.32
+  },
+  {
+    "platform": "udemy",
+    "external_id": "react-redux-firebase-authentication-with-crud-application",
+    "title": "React Redux Firebase Authentication with CRUD Application",
+    "url": "https://www.udemy.com/course/react-redux-firebase-authentication-with-crud-application/",
+    "description": "The curriculum covers Redux, React and Authentication. Topics include record creation and updates. Curriculum units include Project Set-up and Firebase Sign Up with Redux.",
+    "skill_tags": [
+      "redux",
+      "react",
+      "authentication"
+    ],
+    "source_url": "https://www.udemy.com/course/react-redux-firebase-authentication-with-crud-application/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/react-redux-firebase-authentication-with-crud-application/",
+    "duration_hours": 4.23
+  },
+  {
+    "platform": "udemy",
+    "external_id": "react-state-management-mastering-redux-and-project",
+    "title": "React Redux Ultimate - State Management (/w Typescript, JWT)",
+    "url": "https://www.udemy.com/course/react-state-management-mastering-redux-and-project/",
+    "description": "The curriculum covers Redux, React, TypeScript, JWT and Authentication. Topics include application state and record creation and updates.",
+    "skill_tags": [
+      "redux",
+      "react",
+      "typescript",
+      "jwt",
+      "authentication",
+      "javascript"
+    ],
+    "source_url": "https://www.udemy.com/course/react-state-management-mastering-redux-and-project/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/react-state-management-mastering-redux-and-project/",
+    "level": "intermediate",
+    "duration_hours": 12.45
+  },
+  {
+    "platform": "udemy",
+    "external_id": "reactive-web-applications-with-vertx-and-vuejs",
+    "title": "Learn Vert.x - Reactive microservices with Java",
+    "url": "https://www.udemy.com/course/reactive-web-applications-with-vertx-and-vuejs/",
+    "description": "The curriculum covers Java, Microservices and RESTful API. Topics include web application development and web services. Curriculum units include Vert.x Core and Vert.x Web.",
+    "skill_tags": [
+      "java",
+      "microservices",
+      "restful-api"
+    ],
+    "source_url": "https://www.udemy.com/course/reactive-web-applications-with-vertx-and-vuejs/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/reactive-web-applications-with-vertx-and-vuejs/",
+    "duration_hours": 10.13
+  },
+  {
+    "platform": "udemy",
+    "external_id": "rest-api-with-nodejs-express-and-mongodb",
+    "title": "Building a REST API with NodeJS, Express, and MongoDB [2024]",
+    "url": "https://www.udemy.com/course/rest-api-with-nodejs-express-and-mongodb/",
+    "description": "The curriculum covers RESTful API, MongoDB, Node.js and Software Testing. Topics include web services, API testing, record creation and updates and routing and switching.",
+    "skill_tags": [
+      "restful-api",
+      "mongodb",
+      "node-js",
+      "software-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/rest-api-with-nodejs-express-and-mongodb/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/rest-api-with-nodejs-express-and-mongodb/",
+    "duration_hours": 1.73
+  },
+  {
+    "platform": "udemy",
+    "external_id": "rest-assured-fundamentals",
+    "title": "REST Assured Fundamentals",
+    "url": "https://www.udemy.com/course/rest-assured-fundamentals/",
+    "description": "The curriculum covers Java and Test Automation. Specific subjects include REST Assured and HTTP.",
+    "skill_tags": [
+      "java",
+      "test-automation"
+    ],
+    "source_url": "https://www.udemy.com/course/rest-assured-fundamentals/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/rest-assured-fundamentals/",
+    "duration_hours": 3.33
+  },
+  {
+    "platform": "udemy",
+    "external_id": "rest-assured-java-api-automation-testing-for-beginners",
+    "title": "Rest Assured + Java : API automation testing for beginners",
+    "url": "https://www.udemy.com/course/rest-assured-java-api-automation-testing-for-beginners/",
+    "description": "The curriculum covers Java, RESTful API, Test Automation, Authentication and JSON. Topics include web services and access control. Specific subjects include REST Assured and HTTP.",
+    "skill_tags": [
+      "java",
+      "restful-api",
+      "test-automation",
+      "authentication",
+      "json"
+    ],
+    "source_url": "https://www.udemy.com/course/rest-assured-java-api-automation-testing-for-beginners/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/rest-assured-java-api-automation-testing-for-beginners/",
+    "level": "beginner",
+    "duration_hours": 4.07
+  },
+  {
+    "platform": "udemy",
+    "external_id": "restful-api-with-laravel-php-homestead-passport-hateoas",
+    "title": "RESTful API with Laravel: Build a Real API with Laravel",
+    "url": "https://www.udemy.com/course/restful-api-with-laravel-php-homestead-passport-hateoas/",
+    "description": "The curriculum covers Laravel, RESTful API, PHP, Sublime Text and Composer. Topics include web services. Specific subjects include HTTP.",
+    "skill_tags": [
+      "laravel",
+      "restful-api",
+      "php",
+      "sublime-text",
+      "composer",
+      "git",
+      "github"
+    ],
+    "source_url": "https://www.udemy.com/course/restful-api-with-laravel-php-homestead-passport-hateoas/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/restful-api-with-laravel-php-homestead-passport-hateoas/",
+    "duration_hours": 14.82
+  },
+  {
+    "platform": "udemy",
+    "external_id": "securing-your-spring-boot-3-applications-with-jwt-token",
+    "title": "NEW: Spring Boot 3 Securing Your Application with JWT Token",
+    "url": "https://www.udemy.com/course/securing-your-spring-boot-3-applications-with-jwt-token/",
+    "description": "The curriculum covers JWT, Spring Boot, Authentication, Authorization and JSON. Topics include access control. Specific subjects include Spring Security.",
+    "skill_tags": [
+      "jwt",
+      "spring-boot",
+      "authentication",
+      "authorization",
+      "json"
+    ],
+    "source_url": "https://www.udemy.com/course/securing-your-spring-boot-3-applications-with-jwt-token/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/securing-your-spring-boot-3-applications-with-jwt-token/",
+    "level": "intermediate",
+    "duration_hours": 1.97
+  },
+  {
+    "platform": "udemy",
+    "external_id": "selenium-webdriver-with-java-web-automation-testing",
+    "title": "Selenium WebDriver with Java - Web Automation for Beginners",
+    "url": "https://www.udemy.com/course/selenium-webdriver-with-java-web-automation-testing/",
+    "description": "The curriculum covers Selenium, Java, Test Automation and Docker. Topics include browser element locators, variables and data types, browser testing and conditional logic and loops. Specific subjects include Selenium WebDriver, WebDriver and Selenium Grid.",
+    "skill_tags": [
+      "selenium",
+      "java",
+      "test-automation",
+      "docker"
+    ],
+    "source_url": "https://www.udemy.com/course/selenium-webdriver-with-java-web-automation-testing/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/selenium-webdriver-with-java-web-automation-testing/",
+    "duration_hours": 57.5
+  },
+  {
+    "platform": "udemy",
+    "external_id": "site-reliability-engineering-mastering-slo-and-error-budget",
+    "title": "Site Reliability Engineering: Mastering SLO and Error Budget",
+    "url": "https://www.udemy.com/course/site-reliability-engineering-mastering-slo-and-error-budget/",
+    "description": "The curriculum covers Site Reliability Engineering, Monitoring, Observability and System Design. Topics include service monitoring.",
+    "skill_tags": [
+      "site-reliability-engineering",
+      "monitoring",
+      "observability",
+      "system-design"
+    ],
+    "source_url": "https://www.udemy.com/course/site-reliability-engineering-mastering-slo-and-error-budget/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/site-reliability-engineering-mastering-slo-and-error-budget/",
+    "level": "beginner",
+    "duration_hours": 0.85
+  },
+  {
+    "platform": "udemy",
+    "external_id": "software-testing-qa-fundamentals-and-manual-testing-concept",
+    "title": "Software Testing,QA Testing, Manual Testing,SDLC,Test Plan",
+    "url": "https://www.udemy.com/course/software-testing-qa-fundamentals-and-manual-testing-concept/",
+    "description": "The curriculum covers Software Testing. Topics include test design. Curriculum units include Mid Level.",
+    "skill_tags": [
+      "software-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/software-testing-qa-fundamentals-and-manual-testing-concept/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/software-testing-qa-fundamentals-and-manual-testing-concept/",
+    "duration_hours": 1.98
+  },
+  {
+    "platform": "udemy",
+    "external_id": "software-testing-with-java",
+    "title": "Software Testing with Java - Advanced Topics",
+    "url": "https://www.udemy.com/course/software-testing-with-java/",
+    "description": "The curriculum covers Java, Software Testing and Selenium.",
+    "skill_tags": [
+      "java",
+      "software-testing",
+      "selenium"
+    ],
+    "source_url": "https://www.udemy.com/course/software-testing-with-java/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/software-testing-with-java/",
+    "level": "advanced",
+    "duration_hours": 0.82
+  },
+  {
+    "platform": "udemy",
+    "external_id": "specialize-in-software-testing-with-real-examples-agile-jira",
+    "title": "Specialize in QA Manual Testing with Live Project+AGILE+JIRA",
+    "url": "https://www.udemy.com/course/specialize-in-software-testing-with-real-examples-agile-jira/",
+    "description": "The curriculum covers Software Testing and Agile. Topics include test design. Curriculum units include Types of Software Testing and Requirements Analysis & Test Planning.",
+    "skill_tags": [
+      "software-testing",
+      "agile"
+    ],
+    "source_url": "https://www.udemy.com/course/specialize-in-software-testing-with-real-examples-agile-jira/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/specialize-in-software-testing-with-real-examples-agile-jira/",
+    "level": "beginner",
+    "duration_hours": 10.5
+  },
+  {
+    "platform": "udemy",
+    "external_id": "springboot-with-spring-framework",
+    "title": "Spring Boot with Spring Framework",
+    "url": "https://www.udemy.com/course/springboot-with-spring-framework/",
+    "description": "The curriculum covers Spring Boot, Spring Framework, Java, Microservices and RESTful API. Topics include record creation and updates and web services. Specific subjects include Spring MVC and Spring Security.",
+    "skill_tags": [
+      "spring-boot",
+      "spring-framework",
+      "java",
+      "microservices",
+      "restful-api"
+    ],
+    "source_url": "https://www.udemy.com/course/springboot-with-spring-framework/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/springboot-with-spring-framework/",
+    "level": "beginner",
+    "duration_hours": 2.52
+  },
+  {
+    "platform": "udemy",
+    "external_id": "sql-bootcamp-sql-and-postgresql-database-for-beginners",
+    "title": "PostgreSQL Bootcamp: SQL and PostgreSQL Database Masterclass",
+    "url": "https://www.udemy.com/course/sql-bootcamp-sql-and-postgresql-database-for-beginners/",
+    "description": "The curriculum covers PostgreSQL, SQL and Data Analysis. Topics include database queries and variables and data types. Curriculum units include Retrieve data using SELECT statement and Data Filter in SELECT.",
+    "skill_tags": [
+      "postgresql",
+      "sql",
+      "data-analysis"
+    ],
+    "source_url": "https://www.udemy.com/course/sql-bootcamp-sql-and-postgresql-database-for-beginners/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/sql-bootcamp-sql-and-postgresql-database-for-beginners/",
+    "level": "beginner",
+    "duration_hours": 5.95
+  },
+  {
+    "platform": "udemy",
+    "external_id": "sql-server-certification-querying-data-with-transact-sql",
+    "title": "SQL Server Certification: Querying Data with Transact-SQL",
+    "url": "https://www.udemy.com/course/sql-server-certification-querying-data-with-transact-sql/",
+    "description": "The curriculum covers Transact-SQL, Microsoft SQL Server and SQL. Topics include error handling, querying databases, stored procedures and database queries.",
+    "skill_tags": [
+      "transact-sql",
+      "microsoft-sql-server",
+      "sql"
+    ],
+    "source_url": "https://www.udemy.com/course/sql-server-certification-querying-data-with-transact-sql/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/sql-server-certification-querying-data-with-transact-sql/",
+    "duration_hours": 6.67
+  },
+  {
+    "platform": "udemy",
+    "external_id": "system-design-for-big-data-pipelines",
+    "title": "System Design for Big Data Pipelines",
+    "url": "https://www.udemy.com/course/system-design-for-big-data-pipelines/",
+    "description": "The curriculum covers System Design. Topics include data pipelines and design patterns. Specific subjects include data acquisition.",
+    "skill_tags": [
+      "system-design"
+    ],
+    "source_url": "https://www.udemy.com/course/system-design-for-big-data-pipelines/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/system-design-for-big-data-pipelines/",
+    "level": "intermediate",
+    "duration_hours": 6.53
+  },
+  {
+    "platform": "udemy",
+    "external_id": "system-design-masterclass-for-test-engineering-ai-and-scale",
+    "title": "System Design Masterclass for Test Engineering: AI and Scale",
+    "url": "https://www.udemy.com/course/system-design-masterclass-for-test-engineering-ai-and-scale/",
+    "description": "The curriculum covers RAG, System Design, Agentic AI, Caching and Microservices. Topics include routing and switching, design patterns and language model applications. Specific subjects include streams.",
+    "skill_tags": [
+      "rag",
+      "system-design",
+      "agentic-ai",
+      "caching",
+      "microservices"
+    ],
+    "source_url": "https://www.udemy.com/course/system-design-masterclass-for-test-engineering-ai-and-scale/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/system-design-masterclass-for-test-engineering-ai-and-scale/",
+    "duration_hours": 23.12
+  },
+  {
+    "platform": "udemy",
+    "external_id": "test-driven-development-in-java-with-mockito-framework",
+    "title": "Test driven development in Java with Mockito Framework",
+    "url": "https://www.udemy.com/course/test-driven-development-in-java-with-mockito-framework/",
+    "description": "The curriculum covers Java, Test-Driven Development and Unit Testing. Topics include test doubles and fixtures. Specific subjects include Mockito.",
+    "skill_tags": [
+      "java",
+      "test-driven-development",
+      "unit-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/test-driven-development-in-java-with-mockito-framework/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/test-driven-development-in-java-with-mockito-framework/",
+    "level": "intermediate",
+    "duration_hours": 2.95
+  },
+  {
+    "platform": "udemy",
+    "external_id": "the-complete-backend-system-design-guide",
+    "title": "The Complete Backend System Design Guide",
+    "url": "https://www.udemy.com/course/the-complete-backend-system-design-guide/",
+    "description": "The curriculum covers System Design, Caching, Distributed Systems and Load Balancing. Curriculum units include Directing Traffic and Storing Data at Scale.",
+    "skill_tags": [
+      "system-design",
+      "caching",
+      "distributed-systems",
+      "load-balancing"
+    ],
+    "source_url": "https://www.udemy.com/course/the-complete-backend-system-design-guide/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/the-complete-backend-system-design-guide/",
+    "level": "beginner",
+    "duration_hours": 2.23
+  },
+  {
+    "platform": "udemy",
+    "external_id": "the-complete-d3js-data-visualization-guide",
+    "title": "d3.js - Complete Developer Data Visualization Guide",
+    "url": "https://www.udemy.com/course/the-complete-d3js-data-visualization-guide/",
+    "description": "The curriculum covers Data Visualization, JavaScript, HTML, CSS and Web Development. Topics include conditional logic and loops. Specific subjects include arrays.",
+    "skill_tags": [
+      "data-visualization",
+      "javascript",
+      "html",
+      "css",
+      "web-development"
+    ],
+    "source_url": "https://www.udemy.com/course/the-complete-d3js-data-visualization-guide/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/the-complete-d3js-data-visualization-guide/",
+    "duration_hours": 17.35
+  },
+  {
+    "platform": "udemy",
+    "external_id": "the-complete-flutter-and-dart-guide",
+    "title": "The Complete Flutter and Dart Guide",
+    "url": "https://www.udemy.com/course/the-complete-flutter-and-dart-guide/",
+    "description": "The curriculum covers Flutter, Google Android and Object-Oriented Programming. Topics include application state, object-oriented design and mobile apps.",
+    "skill_tags": [
+      "flutter",
+      "google-android",
+      "object-oriented-programming"
+    ],
+    "source_url": "https://www.udemy.com/course/the-complete-flutter-and-dart-guide/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/the-complete-flutter-and-dart-guide/",
+    "duration_hours": 8.2
+  },
+  {
+    "platform": "udemy",
+    "external_id": "the-complete-python-django-rest-api-development-bootcamp",
+    "title": "Python & Django REST API Bootcamp - Build A Python Web API",
+    "url": "https://www.udemy.com/course/the-complete-python-django-rest-api-development-bootcamp/",
+    "description": "The curriculum covers Django, RESTful API, Python, Google Cloud and Heroku. Topics include web services, API testing and working with services. Specific subjects include Django REST Framework.",
+    "skill_tags": [
+      "django",
+      "restful-api",
+      "python",
+      "google-cloud",
+      "heroku",
+      "postman",
+      "software-testing"
+    ],
+    "source_url": "https://www.udemy.com/course/the-complete-python-django-rest-api-development-bootcamp/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/the-complete-python-django-rest-api-development-bootcamp/",
+    "duration_hours": 8.22
+  },
+  {
+    "platform": "udemy",
+    "external_id": "the-ultimate-pandas-bootcamp-advanced-python-data-analysis",
+    "title": "The Ultimate Pandas Bootcamp: Advanced Python Data Analysis",
+    "url": "https://www.udemy.com/course/the-ultimate-pandas-bootcamp-advanced-python-data-analysis/",
+    "description": "The curriculum covers Pandas, Python and Data Analysis. Topics include data structures and data visualization. Specific subjects include pointers.",
+    "skill_tags": [
+      "pandas",
+      "python",
+      "data-analysis"
+    ],
+    "source_url": "https://www.udemy.com/course/the-ultimate-pandas-bootcamp-advanced-python-data-analysis/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/the-ultimate-pandas-bootcamp-advanced-python-data-analysis/",
+    "duration_hours": 32.13
+  },
+  {
+    "platform": "udemy",
+    "external_id": "ultimate-react-bootcamp-react-nextjs-redux-ai-more",
+    "title": "Ultimate React Bootcamp (React, Next.js, Redux, AI & More)",
+    "url": "https://www.udemy.com/course/ultimate-react-bootcamp-react-nextjs-redux-ai-more/",
+    "description": "The curriculum covers React, Next.js, Redux and Redux Toolkit. Topics include application state. Curriculum units include React Advanced Topics and Redux from Basics to Advanced.",
+    "skill_tags": [
+      "react",
+      "next-js",
+      "redux",
+      "redux-toolkit"
+    ],
+    "source_url": "https://www.udemy.com/course/ultimate-react-bootcamp-react-nextjs-redux-ai-more/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/ultimate-react-bootcamp-react-nextjs-redux-ai-more/",
+    "duration_hours": 41.42
+  },
+  {
+    "platform": "udemy",
+    "external_id": "understand-php-57-sql-queries-with-mysql-database",
+    "title": "PHP 5 and 7 & SQL Queries with MySQL database hands on",
+    "url": "https://www.udemy.com/course/understand-php-57-sql-queries-with-mysql-database/",
+    "description": "The curriculum covers PHP, MySQL, SQL and Web Development. Topics include querying databases and database queries. Curriculum units include PHP Concepts & Web Development.",
+    "skill_tags": [
+      "php",
+      "mysql",
+      "sql",
+      "web-development"
+    ],
+    "source_url": "https://www.udemy.com/course/understand-php-57-sql-queries-with-mysql-database/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/understand-php-57-sql-queries-with-mysql-database/",
+    "level": "beginner",
+    "duration_hours": 14.1
+  },
+  {
+    "platform": "udemy",
+    "external_id": "unix-administration-with-freebsd",
+    "title": "Essentials of UNIX Administration with FreeBSD 12.1",
+    "url": "https://www.udemy.com/course/unix-administration-with-freebsd/",
+    "description": "The curriculum covers UNIX and Linux. Topics include command-line workflows, file permissions, file and directory handling and service monitoring.",
+    "skill_tags": [
+      "unix",
+      "linux"
+    ],
+    "source_url": "https://www.udemy.com/course/unix-administration-with-freebsd/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/unix-administration-with-freebsd/",
+    "level": "beginner",
+    "duration_hours": 6.32
+  },
+  {
+    "platform": "udemy",
+    "external_id": "verilog-hdl-for-beginners-digital-logic-rtl-design",
+    "title": "Verilog HDL for Beginners — Digital Logic & RTL Design",
+    "url": "https://www.udemy.com/course/verilog-hdl-for-beginners-digital-logic-rtl-design/",
+    "description": "The curriculum covers Verilog. Topics include digital logic and conditional logic and loops. Specific subjects include Vivado.",
+    "skill_tags": [
+      "verilog"
+    ],
+    "source_url": "https://www.udemy.com/course/verilog-hdl-for-beginners-digital-logic-rtl-design/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/verilog-hdl-for-beginners-digital-logic-rtl-design/",
+    "level": "beginner",
+    "duration_hours": 6.18
+  },
+  {
+    "platform": "udemy",
+    "external_id": "visual-studio-code-for-dotnet-devs",
+    "title": "Visual Studio Code - for .NET (C#) developers",
+    "url": "https://www.udemy.com/course/visual-studio-code-for-dotnet-devs/",
+    "description": "The curriculum covers .NET, Visual Studio, C#, Git and VS Code.",
+    "skill_tags": [
+      "dotnet",
+      "visual-studio",
+      "csharp",
+      "git",
+      "vs-code"
+    ],
+    "source_url": "https://www.udemy.com/course/visual-studio-code-for-dotnet-devs/",
+    "verified_at": "2026-11-28",
+    "access_type": "free",
+    "access_source_url": "https://www.udemy.com/course/visual-studio-code-for-dotnet-devs/",
+    "level": "beginner",
+    "duration_hours": 0.92
+  },
+  {
+    "platform": "udemy",
+    "external_id": "web-scraping-for-data-science-python-selenium-basics",
+    "title": "Web Scraping for Data Science - Python & Selenium - Basics",
+    "url": "https://www.udemy.com/course/web-scraping-for-data-science-python-selenium-basics/",
+    "description": "The curriculum covers Selenium, Web Scraping, Data Science, Python and Pandas. Topics include browser element locators. Specific subjects include XPath.",
+    "skill_tags": [
+      "selenium",
+      "web-scraping",
+      "data-science",
+      "python",
+      "pandas"
+    ],
+    "source_url": "https://www.udemy.com/course/web-scraping-for-data-science-python-selenium-basics/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/web-scraping-for-data-science-python-selenium-basics/",
+    "level": "beginner",
+    "duration_hours": 3.35
+  },
+  {
+    "platform": "udemy",
+    "external_id": "windows-powershell-for-beginners",
+    "title": "Windows PowerShell for beginners",
+    "url": "https://www.udemy.com/course/windows-powershell-for-beginners/",
+    "description": "The curriculum covers PowerShell and Microsoft Windows. Topics include shell commands and language syntax. Curriculum units include Working with PowerShell.",
+    "skill_tags": [
+      "powershell",
+      "microsoft-windows"
+    ],
+    "source_url": "https://www.udemy.com/course/windows-powershell-for-beginners/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/windows-powershell-for-beginners/",
+    "level": "beginner",
+    "duration_hours": 1.95
+  },
+  {
+    "platform": "udemy",
+    "external_id": "xpath-for-selenium",
+    "title": "Master XPath for Selenium: From Basics to Advanced",
+    "url": "https://www.udemy.com/course/xpath-for-selenium/",
+    "description": "The curriculum covers Selenium. Topics include browser element locators. Specific subjects include XPath.",
+    "skill_tags": [
+      "selenium"
+    ],
+    "source_url": "https://www.udemy.com/course/xpath-for-selenium/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/xpath-for-selenium/",
+    "duration_hours": 2.82
+  }
+]
