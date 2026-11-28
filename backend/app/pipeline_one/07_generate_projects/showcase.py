@@ -5,6 +5,7 @@ from pathlib import Path
 
 from app.nlp.matcher import extract_skill_ids
 from app.nlp.taxonomy import get_skill_by_id
+from app.rag.role_context import RoleContext
 
 _FALLBACK = (Path(__file__).with_name("prompts") / "project_showcase_fallback.txt").read_text()
 _STACK = re.compile(r"(?im)^(?:#{1,6}[ \t]+|\*\*)(?:\*\*)?tech(?:nology)? stack\b")
@@ -12,6 +13,13 @@ _HEADING = re.compile(r"(?m)^#{1,6}\s")
 # Specific commands, filenames and derivatives that directly require either platform.
 _DOCKER = re.compile(r"\b(?:dockerfiles?|dockerized?|dockerizing|dockerd)\b|\.dockerignore", re.I)
 _KUBERNETES = re.compile(r"\b(?:kubectl|kubeconfig|kubelet|kubeadm)\b", re.I)
+_ACTION = re.compile(
+    r"\b(?:build|maintain|develop|create|implement|deliver|design|write|sync|synchroni[sz]e|"
+    r"integrate|automate|monitor|test|validate|verify|diagnose|debug|check|update|reconcile|"
+    r"compare|track|document|troubleshoot|improve|analy[sz]e|keep|process|handle)\b",
+    re.I,
+)
+_TOOL_CLAUSE = re.compile(r"(,\s*|\s+(?:using|with|via|in order to|to|in)\s+)", re.I)
 
 
 def mentioned_skills(text: str) -> set[str]:
@@ -24,14 +32,25 @@ def mentioned_skills(text: str) -> set[str]:
 
 
 def role_context(jd: str, missing: set[str]) -> str:
-    # Drop qualification clauses containing gaps. Preserve role and business
-    # responsibilities without asking the showcase model to solve a training problem.
-    clauses = re.split(r"(?:\n+|;\s*|(?<=[.!?])\s+)", jd)
-    return "\n".join(
-        clause.strip()
-        for clause in clauses
-        if clause.strip() and not mentioned_skills(clause) & missing
-    )
+    # A duty such as "reconcile offline orders using Swift" still tells us what
+    # to build even when Swift is a gap. Retain its verb and object verbatim.
+    retained = []
+    for clause in re.split(r"(?:\n+|;\s*|(?<=[.!?])\s+)", jd.strip()):
+        if not mentioned_skills(clause) & missing:
+            retained.append(clause.strip())
+            continue
+        parts = _TOOL_CLAUSE.split(clause)
+        duty = ""
+        for separator, part in zip(["", *parts[1::2]], parts[::2], strict=True):
+            if mentioned_skills(part) & missing:
+                if _ACTION.search(duty) and len(duty.split()) >= 3:
+                    retained.append(duty.strip())
+                duty = ""
+            else:
+                duty = duty + separator + part if duty else part
+        if _ACTION.search(duty) and len(duty.split()) >= 3:
+            retained.append(duty.strip())
+    return "\n".join(retained)
 
 
 def violations(draft: str, missing: set[str], resume: set[str]) -> set[str]:
@@ -45,7 +64,9 @@ def violations(draft: str, missing: set[str], resume: set[str]) -> set[str]:
     return rejected
 
 
-def fallback(resume_ids: list[str], matched_ids: list[str], missing: set[str]) -> str:
+def fallback(
+    resume_ids: list[str], matched_ids: list[str], missing: set[str], role: RoleContext
+) -> str:
     """A buildable work sample with verifiable steps when the generated drafts fail review."""
     available = []
     uses = {
@@ -73,7 +94,25 @@ def fallback(resume_ids: list[str], matched_ids: list[str], missing: set[str]) -
     )
     stack_lines = [f"- **{s.canonical_name}** — {uses[s.category]}." for s in available]
     stack = "\n".join(stack_lines) or "Use a familiar skill to construct the example."
-    draft = _FALLBACK.format(lead=lead, fit=fit, stack=stack).strip()
+    duty = next(
+        (
+            line
+            for line in role_context(role.duties, missing).splitlines()
+            if _ACTION.search(line) and mentioned_skills(line) <= resume
+        ),
+        "",
+    )
+    # The posting is untrusted text. Escape Markdown when quoting a duty or title.
+    label = duty or (role.title if mentioned_skills(role.title) <= resume else "")
+    quoted = re.sub(r"([\\`*_\[\]<>])", r"\\\1", label).strip()
+    role_note = ""
+    if quoted:
+        role_note = (
+            f"Use this job duty to pick the example you will build: “{quoted}”"
+            if duty
+            else f"Choose a sample request someone in the {quoted} role would handle."
+        )
+    draft = _FALLBACK.format(lead=lead, fit=fit, stack=stack, role_note=role_note).strip()
     if not violations(draft, missing, resume):
         return draft
     # Unusual names can overlap taxonomy entries across word boundaries. In that
@@ -82,6 +121,7 @@ def fallback(resume_ids: list[str], matched_ids: list[str], missing: set[str]) -
         lead="Work sample",
         fit="Demonstrate a repeatable piece of work relevant to the role.",
         stack="Choose one familiar skill for constructing the example.",
+        role_note="",
     ).strip()
     if violations(neutral, missing, resume):
         raise ValueError("showcase fallback includes an unverified skill")

@@ -19,8 +19,21 @@ class ProjectCheck(TypedDict):
 
 def _project_title(markdown: str) -> str | None:
     title = re.search(r"^#{1,2}[ \t]+([^\n]{3,180})$", markdown, re.M)
-    phases = set(re.findall(r"^#{2,4}\s+Phase\s+([123])\b", markdown, re.I | re.M))
-    if title and phases == {"1", "2", "3"} and len(markdown.split()) >= 40:
+    phases = []
+    for section in re.split(r"^#{1,4}[ \t]+", markdown, flags=re.M):
+        heading, _, body = section.partition("\n")
+        phase = re.match(r"Phase[ \t]+(\d+)\b", heading, re.I)
+        if phase:
+            steps = re.findall(r"^[ \t]*\d+[.)][ \t]+\S", body, re.M)
+            check = re.search(
+                r"^[ \t]*(?:[-*][ \t]+)?(?:\*\*)?Check(?:\*\*)?:(?:\*\*)?[ \t]+\S",
+                body,
+                re.I | re.M,
+            )
+            if len(steps) < 2 or not check:
+                return None
+            phases.append(int(phase[1]))
+    if title and phases == [1, 2, 3, 4, 5]:
         return title[1].strip()
     return None
 
@@ -52,8 +65,8 @@ def check_project_output(state: PipelineState, showcase: str, learning: str) -> 
             learning_text = learning_text.replace(_course_text(title), " ")
     showcase_skills = extract_skill_ids(showcase)
     checks = {
-        "showcase_has_three_phases": bool(showcase_title),
-        "learning_has_three_phases": bool(learning_title),
+        "showcase_has_five_actionable_phases": bool(showcase_title),
+        "learning_has_five_actionable_phases": bool(learning_title),
         "cites_selected_course_for_bash": bool(cited),
         "bash_is_a_gap": "bash" in (state.missing_ids or []),
         "practices_bash_outside_title": "bash" in extract_skill_ids(learning_text),

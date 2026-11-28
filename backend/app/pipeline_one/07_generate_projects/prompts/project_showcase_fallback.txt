@@ -1,24 +1,43 @@
 ## {lead} case-review workbook
 
-Build a small working example and a record showing where its results agree with expectations.
+Build a small example that someone can try twice and get the same result. Give them a sheet with the inputs, the answers you expect, and the answers your example produces.
 
 ### Why this fits
-{fit} Give a reviewer a finished artifact they can check independently.
+{fit} A reviewer can change an input and see whether your example handles it correctly.
+{role_note}
 
 ### Tech stack
 {stack}
 
-### Phase 1 — Define the cases
-1. Choose one routine request relevant to the role. Describe the expected result for an ordinary input, an empty input and a repeated input.
-2. Save all three examples and one visible condition each result must satisfy.
+### Phase 1 — Write down two examples
+1. Pick a routine task from the posting, or choose a task you already know well. Write one sentence explaining what goes in and what should come out.
+2. Make up two sample requests: one complete and one with a needed value missing. Write down the result you expect for each.
 
-### Phase 2 — Build the working example
-1. Implement the ordinary case. Record the steps needed to reproduce the result from the input.
-2. Handle the empty and repeated cases. Record each expected and observed outcome side by side.
+**Check:** Read the sheet without running anything. You should see two inputs and two expected results.
 
-### Phase 3 — Verify the evidence
-1. Repeat all three cases from a fresh starting point. Check that all three outcomes agree with their expectations.
-2. Change one input deliberately. Confirm that its outcome changes as predicted and the other two stay stable.
+### Phase 2 — Make one request work
+1. Build the smallest version that handles the complete request. Use the first row of your sheet as the input.
+2. Put its actual answer next to the expected answer, and write down how to run the example again.
+
+**Check:** Follow your own instructions a second time. Both runs should give the answer in the first row.
+
+### Phase 3 — Handle the missing value
+1. Run the incomplete request. Write down what the person using your example needs to fix.
+2. Make your example point out the missing value. Fill it in and try the request again.
+
+**Check:** The incomplete request should name the missing value. After you fill it in, it should give a normal result.
+
+### Phase 4 — Try a change
+1. Copy the first request. Change one value that should change the answer.
+2. Write your prediction in a third row before you run it. Then add the actual answer beside it.
+
+**Check:** The changed request should match your new prediction. The original request should still give its first answer.
+
+### Phase 5 — Make it easy to try
+1. Put the finished example, the three sample requests, and the short run instructions together.
+2. Start from a fresh copy and follow the instructions. Fill in the actual results again.
+
+**Check:** Someone following the instructions should be able to reproduce all three rows, including the missing-value message.
 
 ### What to show
-Share the finished example, the inputs and the results. Demonstrate one successful run and one corrected failure, then explain one trade-off.
+Walk a reviewer through the complete request, then remove the needed value and show the message. Give them the sheet to try a change themselves. Explain why that value matters to the task you chose.
