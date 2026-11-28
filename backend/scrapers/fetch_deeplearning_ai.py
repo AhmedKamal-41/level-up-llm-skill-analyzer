@@ -20,6 +20,7 @@ Usage:
 """
 
 import argparse
+from contextlib import suppress
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -52,12 +53,11 @@ def main() -> None:
         print("If a Cloudflare 'Verify you are human' check appears, complete")
         print("it in the browser window now.")
         print()
-        input("Once the actual course listing is visible on the page, press Enter here to save it... ")
+        input("Once the actual course listing is visible, press Enter to save it... ")
 
-        try:
+        # Save the current page even when it never reaches network idle.
+        with suppress(Exception):
             page.wait_for_load_state("networkidle", timeout=10_000)
-        except Exception:
-            pass  # best-effort; we save whatever is rendered regardless
 
         html = page.content()
         args.output.parent.mkdir(parents=True, exist_ok=True)
