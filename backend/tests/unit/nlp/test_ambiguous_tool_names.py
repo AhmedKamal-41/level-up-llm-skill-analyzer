@@ -65,3 +65,35 @@ def test_context_stays_with_its_own_occurrence() -> None:
     assert "hashicorp-packer" not in extract_skill_ids("Terraform, warehouse packer.")
     assert "sigstore-cosign" not in extract_skill_ids("Tools: cosign a lease.")
     assert "apache-parquet" in extract_skill_ids("Refinished parquet floors, then read Parquet.")
+
+
+@pytest.mark.parametrize(
+    ("mention", "expected"),
+    [
+        ("SQL joins", {"sql", "sql-joins"}),
+        ("sql join operations", {"sql", "sql-joins"}),
+        ("SQL\nwindow functions", {"sql", "sql-window-functions"}),
+        ("left join", {"sql-joins"}),
+        ("window functions", {"sql-window-functions"}),
+        ("MySQL joins", {"mysql"}),
+    ],
+)
+def test_sql_techniques_preserve_an_explicit_language(mention: str, expected: set[str]) -> None:
+    assert extract_skill_ids(mention) == expected
+
+
+@pytest.mark.parametrize(
+    ("sentence", "is_tool"),
+    [
+        ("Used Great Expectations to flag incomplete batches.", True),
+        ("Using Great Expectations to define completeness checks.", True),
+        ("We integrated Great Expectations into release checks.", True),
+        ("The Great Expectations library caught a duplicated record.", True),
+        ("Students used Great Expectations to compare two fictional characters.", False),
+        ("Used Great Expectations to teach a class about Dickens.", False),
+        ("Our sponsors have great expectations for the new workflow.", False),
+        ("The project is called Great Expectations.", False),
+    ],
+)
+def test_great_expectations_needs_evidence_of_tool_use(sentence: str, is_tool: bool) -> None:
+    assert ("great-expectations" in extract_skill_ids(sentence)) is is_tool

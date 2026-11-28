@@ -93,6 +93,21 @@ _ORDINARY_PHRASES = {
 }
 _GUARDED_SURFACES = _DOMAIN_CUES.keys() | _ORDINARY_PHRASES.keys()
 _DISTINCTIVE_CASE = {"REST Assured", "Core Data", "Accessibility Insights"}
+_NAMED_SQL_TECHNIQUES = {"sql-joins", "sql-window-functions"}
+# Great Expectations is also a book title. Require an explicit software action,
+# technical purpose, or product noun to resolve a title-cased name on its own.
+_GX_SETUP = re.compile(
+    r"\b(?:install(?:ed)?|configur(?:e|ed)|integrat(?:e|ed)|deploy(?:ed)?) $", re.I
+)
+_GX_USE = re.compile(r"\b(?:use[sd]?|using|run|ran|running|appl(?:y|ied)) $", re.I)
+_GX_PURPOSE = re.compile(
+    r"^ to (?:assert|audit|automate|block|catch|check|compare|detect|enforce|fail|flag|"
+    r"gate|inspect|monitor|profile|quarantine|reject|scan|screen|test|track|validate|verify|"
+    r"(?:\w+ ){1,6}(?:checks?|assertions?|schemas?|datasets?|pipelines?|validators?))\b",
+    re.I,
+)
+_GX_PRODUCT = re.compile(r"^ (?:data checks?|validators?|checkpoints?|library|framework)\b", re.I)
+_GX_LITERATURE = re.compile(r"\b(?:novel|book|literary|literature|fiction(?:al)?|dickens)\b", re.I)
 _CLAUSE_BOUNDARY = re.compile(r"[\n;!?•|]|\.(?=\s|$)")
 _TECH_LIST_HEADING = re.compile(r"\b(?:technical skills|tech stack|technologies|tools)\s*:", re.I)
 _LIST_SEPARATOR = re.compile(r" *(?:[,/|]|,? and) *", re.I)
@@ -226,6 +241,11 @@ def _has_tool_context(
         return False
     if surface == "parquet" or spelling in _DISTINCTIVE_CASE:
         return True
+    if spelling == "Great Expectations" and not _GX_LITERATURE.search(clause):
+        if _GX_SETUP.search(before) or _GX_PRODUCT.match(after):
+            return True
+        if _GX_USE.search(before) and _GX_PURPOSE.match(after):
+            return True
     command = _COMMAND_ARGUMENT.get(surface)
     if command and command.match(after):
         return True
@@ -258,15 +278,18 @@ def extract_skill_ids(text: str) -> set[str]:
     lines = _JAVA_XML_API.sub(" ", _REQUISITION.sub(" ", lines))
     cleaned = lines.replace("\n", " ")
     matches = _keyword_processor.extract_keywords(cleaned, span_info=True)
-    ids = {
-        skill_id
-        for i, (skill_id, start, end) in enumerate(matches)
-        if not _is_js_file_suffix(cleaned, start, end)
-        and (
-            (surface := cleaned[start:end].lower()) not in _GUARDED_SURFACES
-            or _has_tool_context(lines, matches, i, surface)
-        )
-    }
+    ids: set[str] = set()
+    for i, (skill_id, start, end) in enumerate(matches):
+        if _is_js_file_suffix(cleaned, start, end):
+            continue
+        surface = cleaned[start:end].lower()
+        if surface in _GUARDED_SURFACES and not _has_tool_context(lines, matches, i, surface):
+            continue
+        ids.add(skill_id)
+        # A longest-match technique span may contain its own explicit language
+        # mention. Aliases such as "left join" do not name the language.
+        if skill_id in _NAMED_SQL_TECHNIQUES and "sql" in surface.split():
+            ids.add("sql")
     # The case-sensitive pass also knows bare "AD". Mask this specific compound
     # only once the loaded taxonomy has actually identified its Entra ID owner.
     case_sensitive_text = (
