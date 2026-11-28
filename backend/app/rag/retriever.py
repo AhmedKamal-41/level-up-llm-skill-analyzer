@@ -3,8 +3,8 @@
 The gap — the skills the resume is missing for a job — is turned into a query
 string from the skills' display names, embedded with the SAME model the corpus was
 embedded with (app.llm.embeddings), and matched against course_embeddings by cosine
-distance over the HNSW index. The ranker (ranker.py) turns these candidates into the
-final two picks.
+distance among records mapped to at least one of the actual gaps. The ranker
+selects the final recommendations.
 """
 
 import uuid
@@ -29,6 +29,7 @@ class CandidateCourse:
     url: str
     duration_hours: Decimal | None
     skill_ids: frozenset[str]
+    access_type: str | None = None
 
 
 def build_query_text(missing_skill_ids: list[str]) -> str:
@@ -52,11 +53,20 @@ async def retrieve_candidates(
         return []
 
     query_vector = await embed_text(build_query_text(missing_skill_ids))
-    distance = CourseEmbedding.embedding.cosine_distance(query_vector)
+    # Exclude unrelated courses before the top-K cutoff. Otherwise a common skill can
+    # hide the only tagged course for a rarer gap behind fifty unrelated vectors.
+    eligible_ids = select(CourseSkill.course_id).where(CourseSkill.skill_id.in_(missing_skill_ids))
+    eligible = (
+        select(CourseEmbedding.course_id, CourseEmbedding.embedding)
+        .where(CourseEmbedding.course_id.in_(eligible_ids))
+        .cte("eligible_embeddings")
+        .prefix_with("MATERIALIZED")
+    )
+    distance = eligible.c.embedding.cosine_distance(query_vector)
     statement = (
         select(Course)
-        .join(CourseEmbedding, CourseEmbedding.course_id == Course.id)
-        .order_by(distance)
+        .join(eligible, eligible.c.course_id == Course.id)
+        .order_by(distance, Course.id)
         .limit(top_k)
     )
     courses = list((await session.scalars(statement)).all())
@@ -92,6 +102,7 @@ def _build_candidates(
             title=course.title,
             url=course.url,
             duration_hours=course.duration_hours,
+            access_type=course.access_type,
             skill_ids=skills_by_course.get(course.id, frozenset()),
         )
         for course in courses

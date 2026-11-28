@@ -16,7 +16,7 @@ export default function StickySaveBar() {
       initial={reduced ? { opacity: 0 } : { y: 40, opacity: 0 }}
       animate={reduced ? { opacity: 1 } : { y: 0, opacity: 1 }}
       transition={{ duration: 0.25, delay: 0.4, ease: ease.drawer }}
-      className="fixed bottom-6 left-1/2 z-30 w-[calc(100%-48px)] max-w-[720px] -translate-x-1/2 rounded-card border border-border bg-elevated p-4"
+      className="fixed inset-x-0 bottom-6 z-30 mx-auto w-[calc(100%-48px)] max-w-[720px] rounded-card border border-border bg-elevated p-4"
       style={{ boxShadow: "0 8px 32px rgba(0, 0, 0, 0.4)" }}
       role="region"
       aria-label="Save plan"

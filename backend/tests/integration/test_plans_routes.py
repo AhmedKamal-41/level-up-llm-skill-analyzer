@@ -61,6 +61,9 @@ async def make_plan(session: AsyncSession, user: User, *, with_course: bool = Fa
     if with_course:
         course = Course(
             platform="plans-test",
+            duration_hours=3,
+            level="intermediate",
+            access_type="free_audit",
             external_id=f"c-{uuid.uuid4()}",
             title="RAG From Scratch",
             description="Build a retrieval-augmented generation pipeline.",
@@ -158,6 +161,9 @@ async def test_get_plan_returns_full_detail_with_skill_objects_and_course(
     assert course["rank"] == 1
     assert course["title"] == "RAG From Scratch"
     assert course["provider"] == "plans-test"
+    assert course["duration_hours"] == 3.0 and course["level"] == "intermediate"
+    assert course["access_type"] == "free_audit"
+    assert body["score_breakdown"] is None and body["fit_score"] == 50
     assert {s["id"] for s in course["skills_covered"]} == {"docker", "rag"}
     # Projects are Markdown.
     assert body["project_one_md"].startswith("# Project One")

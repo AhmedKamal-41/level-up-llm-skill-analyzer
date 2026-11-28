@@ -9,6 +9,7 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 from app.guest_runs import create_guest_run, read_guest_run
 from app.models import Plan, Run, Skill, User, UserSkill
+from app.nlp.requirements import RequirementGroups
 from app.nlp.taxonomy import get_skill_by_id
 from app.pipeline_one.state import PipelineState
 
@@ -75,7 +76,8 @@ async def test_persist_writes_plan_and_completes_run(db_sessionmaker, monkeypatc
         resume_text="resume text",
         matched_ids=["python"],
         missing_ids=["docker"],
-        fit_score=50,
+        fit_score=67,
+        requirement_groups=RequirementGroups(required=["python"], preferred=["docker"]),
         course_a_covered=["docker"],
         course_b_covered=[],
         project_one_md="project one",
@@ -95,7 +97,8 @@ async def test_persist_writes_plan_and_completes_run(db_sessionmaker, monkeypatc
         assert plan is not None
         assert plan.matched_skill_ids == ["python"]
         assert plan.missing_skill_ids == ["docker"]
-        assert plan.fit_score == 50
+        assert plan.fit_score == 67
+        assert plan.requirement_groups == {"required": ["python"], "preferred": ["docker"]}
         assert plan.project_one_md == "project one"
 
         await session.execute(delete(User).where(User.id == user_id))  # cascades run + plan
@@ -178,7 +181,8 @@ async def test_guest_persist_writes_the_plan_to_redis_no_db_rows(monkeypatch) ->
         resume_text="resume",
         matched_ids=["python"],
         missing_ids=["docker"],
-        fit_score=50,
+        fit_score=67,
+        requirement_groups=RequirementGroups(required=["python"], preferred=["docker"]),
         course_a_covered=[],
         course_b_covered=[],
         project_one_md="p1",
@@ -192,6 +196,8 @@ async def test_guest_persist_writes_the_plan_to_redis_no_db_rows(monkeypatch) ->
     assert record["status"] == "completed"
     assert record["current_stage"] == 8
     plan = record["plan"]
-    assert plan["fit_score"] == 50
+    assert plan["fit_score"] == 67
+    assert plan["score_breakdown"]["overall_percent"] == 66.7
+    assert plan["score_breakdown"]["required"]["matched_skills"][0]["id"] == "python"
     assert [s["id"] for s in plan["matched_skills"]] == ["python"]
     assert plan["project_one_md"] == "p1"

@@ -35,6 +35,9 @@ async def persist(session: AsyncSession, state: PipelineState) -> PersistResult:
         matched_skill_ids=state.matched_ids or [],
         missing_skill_ids=state.missing_ids or [],
         fit_score=state.fit_score if state.fit_score is not None else 0,
+        requirement_groups=state.requirement_groups.model_dump()
+        if state.requirement_groups
+        else None,
         course_a_id=state.course_a_id,
         course_b_id=state.course_b_id,
         course_a_covered=state.course_a_covered or [],
@@ -84,6 +87,9 @@ async def persist_guest(state: PipelineState) -> None:
         fit_score=state.fit_score if state.fit_score is not None else 0,
         matched_skill_ids=state.matched_ids or [],
         missing_skill_ids=state.missing_ids or [],
+        requirement_groups=state.requirement_groups.model_dump()
+        if state.requirement_groups
+        else None,
         course_a_id=state.course_a_id,
         course_b_id=state.course_b_id,
         course_a_covered=state.course_a_covered or [],

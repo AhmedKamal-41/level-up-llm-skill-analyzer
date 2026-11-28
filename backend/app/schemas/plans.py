@@ -20,6 +20,7 @@ import uuid
 from pydantic import BaseModel
 
 from app.models import Course, Plan
+from app.nlp.requirements import RequirementGroups
 from app.nlp.taxonomy import get_skill_by_id
 
 
@@ -27,6 +28,34 @@ class SkillRef(BaseModel):
     id: str
     display_name: str
     category: str
+
+
+class SkillCoverage(BaseModel):
+    matched_skills: list[SkillRef]
+    missing_skills: list[SkillRef]
+
+
+class ScoreBreakdown(BaseModel):
+    overall_percent: float
+    required: SkillCoverage
+    preferred: SkillCoverage
+
+    @classmethod
+    def from_groups(
+        cls, groups: RequirementGroups, matched_ids: list[str], missing_ids: list[str]
+    ) -> "ScoreBreakdown":
+        def coverage(ids: list[str]) -> SkillCoverage:
+            bucket = set(ids)
+            return SkillCoverage(
+                matched_skills=_skill_refs([key for key in matched_ids if key in bucket]),
+                missing_skills=_skill_refs([key for key in missing_ids if key in bucket]),
+            )
+
+        return cls(
+            overall_percent=round(groups.overall(set(matched_ids)), 1),
+            required=coverage(groups.required),
+            preferred=coverage(groups.preferred),
+        )
 
 
 class PlanCourseRef(BaseModel):
@@ -37,6 +66,9 @@ class PlanCourseRef(BaseModel):
     description: str | None
     url: str
     skills_covered: list[SkillRef]
+    duration_hours: float | None = None
+    level: str | None = None
+    access_type: str | None = None
 
 
 class PlanSummary(BaseModel):
@@ -70,6 +102,7 @@ class PlanDetail(BaseModel):
     fit_score: int
     matched_skills: list[SkillRef]
     missing_skills: list[SkillRef]
+    score_breakdown: ScoreBreakdown | None = None
     courses: list[PlanCourseRef]
     project_one_md: str
     project_two_md: str
@@ -81,6 +114,7 @@ class PlanDetail(BaseModel):
             jd_text=plan.jd_text,
             created_at=plan.created_at.date().isoformat(),
             fit_score=plan.fit_score,
+            requirement_groups=plan.requirement_groups,
             matched_skill_ids=plan.matched_skill_ids,
             missing_skill_ids=plan.missing_skill_ids,
             course_a_id=plan.course_a_id,
@@ -109,6 +143,7 @@ class PlanDetail(BaseModel):
         project_one_md: str,
         project_two_md: str,
         courses_by_id: dict[uuid.UUID, Course],
+        requirement_groups: dict[str, list[str]] | None = None,
     ) -> "PlanDetail":
         """Build from raw fields — used by from_plan (a Plan row) and by the guest
         path (which has no Plan row, just the pipeline state)."""
@@ -130,6 +165,11 @@ class PlanDetail(BaseModel):
                     description=course.description,
                     url=course.url,
                     skills_covered=_skill_refs(covered),
+                    duration_hours=(
+                        float(course.duration_hours) if course.duration_hours is not None else None
+                    ),
+                    level=course.level,
+                    access_type=course.access_type,
                 )
             )
 
@@ -138,6 +178,13 @@ class PlanDetail(BaseModel):
             jd_text=jd_text,
             created_at=created_at,
             fit_score=fit_score,
+            score_breakdown=ScoreBreakdown.from_groups(
+                RequirementGroups.model_validate(requirement_groups),
+                matched_skill_ids,
+                missing_skill_ids,
+            )
+            if requirement_groups
+            else None,
             matched_skills=_skill_refs(matched_skill_ids),
             missing_skills=_skill_refs(missing_skill_ids),
             courses=courses,

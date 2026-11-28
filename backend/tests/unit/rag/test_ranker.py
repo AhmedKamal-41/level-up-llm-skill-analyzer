@@ -97,3 +97,24 @@ def test_degenerate_single_course_covers() -> None:
 
 def test_empty_candidates() -> None:
     assert select_courses([], ["rag"]) == (None, None)
+
+
+def test_second_pick_adds_new_skills_before_repeating_the_first() -> None:
+    first = make_course("a", {"python", "docker"})
+    duplicate = make_course("b", {"python", "docker"})
+    complement = make_course("c", {"rag"})
+    a, b = select_courses([first, duplicate, complement], ["python", "docker", "rag"])
+    assert a.course == first and b.course == complement
+
+
+def test_verified_access_can_break_a_coverage_tie() -> None:
+    from dataclasses import replace
+
+    paid_a = replace(make_course("a", {"python"}), access_type="paid")
+    paid_b = replace(make_course("b", {"python"}), access_type="paid")
+    audit = replace(make_course("c", {"python"}), access_type="free_audit")
+    free = replace(make_course("d", {"python"}), access_type="free")
+    a, b = select_courses([paid_a, paid_b, audit, free], ["python"])
+    assert [a.course, b.course] == [paid_a, free]
+    a, b = select_courses([paid_a, paid_b, audit], ["python"])
+    assert [a.course, b.course] == [paid_a, audit]

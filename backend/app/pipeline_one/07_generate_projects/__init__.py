@@ -10,9 +10,5 @@ from .logic import generate_projects
 
 
 async def run(state: PipelineState) -> PipelineState:
-    assert state.matched_ids is not None  # set by step 04
-    course_a_covered = state.course_a_covered or []  # set by step 06 (may be empty)
-    result = await generate_projects(
-        state.matched_ids, state.jd_text, course_a_covered, run_id=state.run_id
-    )
+    result = await generate_projects(state)
     return state.model_copy(update=result.model_dump())

@@ -136,7 +136,7 @@ function ScoreVisual() {
     <div className="relative mx-auto h-[120px] w-full max-w-[260px] overflow-hidden rounded-card border border-border bg-bg-secondary p-4">
       <div className="flex items-baseline gap-2">
         <span className="font-mono text-[28px] font-semibold leading-none tracking-tight text-score [text-shadow:0_0_18px_var(--score-glow)]">
-          74%
+          72%
         </span>
         <span className="text-[10px] uppercase tracking-[0.18em] text-subtle">
           fit
@@ -146,13 +146,13 @@ function ScoreVisual() {
       <div className="mt-4 space-y-3">
         <WeightLine
           label="Required"
-          weight="×0.8"
+          weight="×1.0"
           pct={77}
           tone="accent"
         />
         <WeightLine
           label="Preferred"
-          weight="×0.2"
+          weight="×0.5"
           pct={62}
           tone="muted"
         />

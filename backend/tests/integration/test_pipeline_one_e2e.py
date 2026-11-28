@@ -141,7 +141,7 @@ async def test_full_run_completes_and_writes_a_plan(sessionmaker_, moto_r2, monk
     monkeypatch.setattr(retriever, "embed_text", fake_embed)
 
     async def fake_chat(messages, *, model, temperature=0.7, max_tokens=None, run_id=None):  # type: ignore[no-untyped-def]
-        is_skillbridge = "BOTH sets together" in messages[0]["content"]
+        is_skillbridge = "Design a learning project" in messages[0]["content"]
         return ChatResult(
             text="skillbridge" if is_skillbridge else "fast-apply",
             model=model,
@@ -219,7 +219,7 @@ def _mock_openai_and_r2(monkeypatch, moto_r2) -> None:  # type: ignore[no-untype
     monkeypatch.setattr(retriever, "embed_text", fake_embed)
 
     async def fake_chat(messages, *, model, temperature=0.7, max_tokens=None, run_id=None):  # type: ignore[no-untyped-def]
-        is_skillbridge = "BOTH sets together" in messages[0]["content"]
+        is_skillbridge = "Design a learning project" in messages[0]["content"]
         return ChatResult(
             text="skillbridge" if is_skillbridge else "fast-apply",
             model=model,

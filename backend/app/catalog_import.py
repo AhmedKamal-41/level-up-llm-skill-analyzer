@@ -54,6 +54,8 @@ class CatalogItem(BaseModel):
     skill_tags: list[str] = Field(validation_alias=AliasChoices("skill_tags", "skills"))
     source_url: str
     verified_at: date
+    access_type: Literal["free", "paid", "free_audit"] | None = None
+    access_source_url: str | None = None
     level: Literal["beginner", "intermediate", "advanced"] | None = None
     duration_hours: Decimal | None = Field(default=None, gt=0)
 
@@ -89,6 +91,22 @@ def read_catalog(paths: Sequence[Path]) -> list[CatalogItem]:
                 parsed = urlsplit(link)
                 if parsed.scheme != "https" or parsed.netloc.lower() not in allowed:
                     raise ValueError(f"{key}: expected an official HTTPS provider URL, got {link}")
+            if entry.access_type and not entry.access_source_url:
+                raise ValueError(f"{key}: access_type requires an official access_source_url")
+            if entry.access_source_url:
+                parsed = urlsplit(entry.access_source_url)
+                domain = {
+                    "coursera": "coursera.org",
+                    "udemy": "udemy.com",
+                    "deeplearning_ai": "deeplearning.ai",
+                }[entry.platform]
+                host = parsed.netloc.lower()
+                if (
+                    parsed.scheme != "https"
+                    or host != parsed.hostname
+                    or not (host == domain or host.endswith("." + domain))
+                ):
+                    raise ValueError(f"{key}: expected an official HTTPS access_source_url")
             if key in seen_ids or url in seen_urls:
                 raise ValueError(f"Duplicate catalog identity: {key}, {entry.url}")
             if not resolve_skills(entry.skill_tags):
@@ -158,9 +176,11 @@ async def import_catalog(
         if not has_vector or (course.title, course.description) != (entry.title, entry.description):
             to_embed.append(course)
         course.title, course.description, course.url = entry.title, entry.description, entry.url
-        # Unknown values in an incoming catalog must not erase previous known metadata.
+        # Unknown level or duration must not erase previous known metadata.
         if entry.level is not None:
             course.level = entry.level
+        # Removing a price claim from a verified manifest should remove it from reports.
+        course.access_type = entry.access_type
         if entry.duration_hours is not None:
             course.duration_hours = entry.duration_hours
         course.scraped_at = datetime.combine(entry.verified_at, datetime.min.time(), UTC)
@@ -206,7 +226,7 @@ async def verify_catalog(
     matches = await match_existing(session, entries)
     expected = Counter(entry.platform for entry in entries)
     result: dict[str, dict[str, int]] = {
-        p: {"expected": count, "courses": 0, "embedded": 0, "mapped": 0}
+        p: {"expected": count, "courses": 0, "embedded": 0, "mapped": 0, "access_matches": 0}
         for p, count in sorted(expected.items())
     }
     course_ids = [course.id for _, course, _ in matches if course is not None]
@@ -221,6 +241,7 @@ async def verify_catalog(
         counts = result[entry.platform]
         if course is not None:
             counts["courses"] += 1
+            counts["access_matches"] += int(course.access_type == entry.access_type)
             counts["embedded"] += int(has_vector)
             counts["mapped"] += int(mappings.get(course.id) == resolve_skills(entry.skill_tags))
     return result
@@ -240,9 +261,7 @@ async def run(args: argparse.Namespace) -> None:
                 count = await import_catalog(session, entries)
             result = await verify_catalog(session, entries)
             if any(len(set(counts.values())) != 1 for counts in result.values()):
-                raise RuntimeError(
-                    "Some manifest courses are missing a row, embedding, or mapping."
-                )
+                raise RuntimeError(f"Catalog verification failed: {result}")
         if count is not None:
             print(
                 json.dumps({"model": EMBEDDING_MODEL, "new_or_updated_embeddings": count}),

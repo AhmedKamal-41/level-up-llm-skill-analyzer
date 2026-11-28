@@ -26,6 +26,7 @@ RUN uv sync --frozen --no-dev
 # NOT scrapers/, tests/, or the scrapers' HTML dumps.
 COPY app ./app
 COPY data ./data
+COPY scripts/sync_taxonomy_to_db.py ./scripts/
 COPY alembic ./alembic
 COPY alembic.ini ./
 

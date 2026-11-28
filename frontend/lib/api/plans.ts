@@ -16,6 +16,17 @@ export type SkillRef = {
   category: string;
 };
 
+export type SkillCoverage = {
+  matched_skills: SkillRef[];
+  missing_skills: SkillRef[];
+};
+
+export type ScoreBreakdown = {
+  overall_percent: number;
+  required: SkillCoverage;
+  preferred: SkillCoverage;
+};
+
 export type PlanCourseRef = {
   course_id: string;
   rank: number;
@@ -24,6 +35,9 @@ export type PlanCourseRef = {
   description: string | null;
   url: string;
   skills_covered: SkillRef[];
+  duration_hours?: number | null;
+  level?: string | null;
+  access_type?: "free" | "free_audit" | "paid" | null;
 };
 
 export type PlanSummary = {
@@ -40,6 +54,7 @@ export type PlanDetail = {
   jd_text: string;
   created_at: string;
   fit_score: number;
+  score_breakdown?: ScoreBreakdown | null;
   matched_skills: SkillRef[];
   missing_skills: SkillRef[];
   courses: PlanCourseRef[];

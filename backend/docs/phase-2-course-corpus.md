@@ -1,5 +1,19 @@
 # Phase 2 — Course corpus + RAG retrieval
 
+## Current production catalog
+
+The Railway web release migrates Postgres, syncs the taxonomy used by signed-in
+reports, and imports the verified provider manifests from `data/catalog/`. Each
+record includes its source, verification date and the taxonomy skills it teaches.
+Update a provider manifest to add or refresh courses. The importer preserves
+course IDs referenced by saved plans and regenerates embeddings only when needed.
+
+From `backend/`, run `python -m app.catalog_import --validate-only` to validate
+the manifests offline. With the configured database and OpenAI key, run
+`python -m app.catalog_import --verify-only --search docker kubernetes` for a
+read-only database check and a live nearest-neighbor query. The remaining sections
+describe the initial DeepLearning.AI-only corpus and its offline tooling.
+
 What Phase 2 added: a queryable course corpus and the retrieval/ranking that turns a
 skill gap into two recommended courses.
 

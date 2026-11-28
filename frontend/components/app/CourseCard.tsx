@@ -1,68 +1,95 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
-import { Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { Card, Chip } from "@/components/ui";
-import { ease } from "@/lib/motion";
-import type { Course } from "@/lib/mock-data/courses";
-import type { Skill } from "@/lib/mock-data/skills";
+import type { PlanCourseRef, ScoreBreakdown } from "@/lib/api/plans";
 
-type CourseCardProps = {
-  rank: 1 | 2;
-  course: Course;
-  skillsCovered: Skill[];
+const providerNames: Record<string, string> = {
+  deeplearning_ai: "DeepLearning.AI",
+  coursera: "Coursera",
+  udemy: "Udemy",
 };
+const accessLabels = { free: "Free", free_audit: "Free to audit", paid: "Paid" };
 
-const chipFadeVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { duration: 0.2, ease: ease.out },
-  },
-};
+const skillNames = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
 
-export default function CourseCard({ rank, course, skillsCovered }: CourseCardProps) {
-  const reduced = useReducedMotion() ?? false;
-  const chipStaggerVariants = {
-    hidden: {},
-    visible: {
-      transition: {
-        delayChildren: reduced ? 0 : 0.2,
-        staggerChildren: reduced ? 0 : 0.04,
-      },
-    },
-  };
-  const badgeText = rank === 1 ? "Covers most of your gap" : "Covers the rest";
+function coverageReason(course: PlanCourseRef, breakdown?: ScoreBreakdown | null) {
+  const covered = new Map(course.skills_covered.map((skill) => [skill.id, skill.display_name]));
+  if (!covered.size) return null;
+  if (breakdown) {
+    const groups = [ { tier: "required", ...breakdown.required }, { tier: "preferred", ...breakdown.preferred } ];
+    const reasons = groups.flatMap(({ tier, missing_skills }) => {
+      const names = missing_skills.filter((skill) => covered.has(skill.id)).map((skill) => skill.display_name);
+      if (!names.length) return [];
+      return [`${skillNames.format(names)} ${names.length === 1 ? "is a" : "are"} ${tier} ${names.length === 1 ? "skill" : "skills"} you can practice in this course.`];
+    });
+    if (reasons.length) return reasons.join(" ");
+  }
+  return `This course teaches ${skillNames.format(covered.values())}, filling ${covered.size === 1 ? "a gap" : "gaps"} between your résumé and this role.`;
+}
+
+function courseDuration(hours: number | null | undefined, provider: string) {
+  if (hours == null || hours <= 0) return null;
+  const minutes = Math.max(1, Math.round(hours * 60));
+  const wholeHours = Math.floor(minutes / 60);
+  const remaining = minutes % 60;
+  const duration = [wholeHours && `${wholeHours} hr`, remaining && `${remaining} min`].filter(Boolean).join(" ");
+  if (provider === "coursera") return `${duration} study time`;
+  if (provider === "udemy") return `${duration} video`;
+  return duration;
+}
+
+type CourseCardProps = { course: PlanCourseRef; breakdown?: ScoreBreakdown | null };
+
+export default function CourseCard({ course, breakdown }: CourseCardProps) {
+  const reason = coverageReason(course, breakdown);
+  const courseUrl = /^https?:\/\//i.test(course.url) ? course.url : null;
+  const provider = providerNames[course.provider] ?? course.provider;
+  const access = course.access_type === "free_audit" && course.provider === "deeplearning_ai"
+    ? "Free videos · paid labs"
+    : course.access_type && accessLabels[course.access_type];
+  const metadata = [
+    provider,
+    courseDuration(course.duration_hours, course.provider),
+    course.level && course.level.charAt(0).toUpperCase() + course.level.slice(1),
+  ].filter(Boolean);
+
   return (
-    <Card className="border-l-2 border-l-score">
-      <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0 flex-1">
-          <p className="text-caption uppercase tracking-wide text-text-muted">
-            {course.provider}
-          </p>
-          <h3 className="mt-1 text-h5">{course.title}</h3>
-          <p className="mt-2 line-clamp-2 text-[14px] leading-[1.6] text-text-muted">
-            {course.description}
-          </p>
-        </div>
-        <span className="shrink-0 rounded-pill border border-score-border bg-score-bg px-2.5 py-1 text-caption text-score">
-          {badgeText}
-        </span>
+    <Card className="border-l-[3px] border-l-[color:var(--report-accent)] p-5 sm:p-6">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        {access && (
+          <span className="rounded-pill bg-[color:var(--report-tint)] px-2.5 py-1 text-xs font-semibold text-[color:var(--report-accent)]">
+            {access}
+          </span>
+        )}
+        <p className="text-sm text-text-muted">{metadata.join(" · ")}</p>
       </div>
-      <motion.div
-        variants={chipStaggerVariants}
-        className="mt-4 flex flex-wrap items-center gap-2"
-      >
-        <span className="text-caption text-text-muted">Covers:</span>
-        {skillsCovered.map((s) => (
-          <motion.div key={s.id} variants={chipFadeVariants}>
-            <Chip variant="score" icon={<Sparkles />}>
-              {s.canonical_name}
-            </Chip>
-          </motion.div>
-        ))}
-      </motion.div>
+      <h3 className="mt-2 text-xl font-semibold leading-snug">{course.title}</h3>
+      {course.description && (
+        <p className="mt-3 max-w-prose text-sm leading-relaxed text-text-muted">{course.description}</p>
+      )}
+      {reason && (
+        <div className="mt-5 border-t border-border pt-4">
+          <h4 className="text-sm font-semibold">Why this course</h4>
+          <p className="mt-1 text-sm leading-relaxed text-text-muted">{reason}</p>
+          <ul className="mt-3 flex flex-wrap gap-2" aria-label="Missing skills taught">
+            {course.skills_covered.map((skill) => (
+              <li key={skill.id}>
+                <Chip variant="matched" className="h-auto min-h-[26px]">{skill.display_name}</Chip>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {courseUrl && (
+        <a
+          href={courseUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-5 inline-flex items-center gap-1.5 rounded text-sm font-semibold text-[color:var(--report-accent)] underline underline-offset-4 hover:no-underline focus-visible:outline-accent"
+        >
+          View course{provider ? ` on ${provider}` : ""}<ArrowUpRight className="size-4" aria-hidden />
+        </a>
+      )}
     </Card>
   );
 }

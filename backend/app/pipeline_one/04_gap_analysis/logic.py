@@ -2,11 +2,12 @@
 
 matched = resume ∩ jd, missing = jd − resume. Missing skills are sorted by
 priority_rank ascending (languages first, techniques last) so the UI shows the most
-foundational gaps first; ties break on id for determinism. fit_score is the share of
-the JD's skills the resume already covers.
+foundational gaps first. A fully classified JD uses the original 2:1 required/preferred
+fit. Other postings use overall JD skill coverage.
 """
 
 from app.common.errors import PipelineStepError
+from app.nlp.requirements import classify_requirements
 from app.nlp.taxonomy import get_priority_rank
 
 from .schemas import GapResult
@@ -19,7 +20,7 @@ NO_SKILLS = (
 )
 
 
-def analyze_gap(resume_skill_ids: list[str], jd_skill_ids: list[str]) -> GapResult:
+def analyze_gap(resume_skill_ids: list[str], jd_skill_ids: list[str], jd_text: str) -> GapResult:
     resume = set(resume_skill_ids)
     jd = set(jd_skill_ids)
     if not resume or not jd:
@@ -28,6 +29,11 @@ def analyze_gap(resume_skill_ids: list[str], jd_skill_ids: list[str]) -> GapResu
     matched = resume & jd
     missing = jd - resume
     missing_sorted = sorted(missing, key=lambda skill_id: (get_priority_rank(skill_id), skill_id))
-    fit_score = round(100 * len(matched) / len(jd))
-
-    return GapResult(matched_ids=sorted(matched), missing_ids=missing_sorted, fit_score=fit_score)
+    groups = classify_requirements(jd_text, jd)
+    score = groups.overall(matched) if groups else 100 * len(matched) / len(jd)
+    return GapResult(
+        matched_ids=sorted(matched),
+        missing_ids=missing_sorted,
+        fit_score=round(score),
+        requirement_groups=groups,
+    )
