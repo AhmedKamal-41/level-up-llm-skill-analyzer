@@ -89,12 +89,57 @@ async def test_renders_prompts_with_evidence_for_both_projects(monkeypatch) -> N
         else:
             assert set(context) == {"role_context", "resume_skills", "matched_skills"}
             assert context["role_context"] == JD
-        assert "### Phase 3" in messages[0]["content"]
+        system = messages[0]["content"]
+        for number in range(1, 6):
+            assert f"### Phase {number}" in system
+        assert "**Check:**" in system
+        assert "plain english" in system.lower()
         assert "### What to show" in messages[0]["content"]
 
     assert result.project_one_md == "fast-apply"
     assert result.project_two_md.startswith("skillbridge\n")
     assert "Retrieval Fundamentals" in result.project_two_md
+
+
+@pytest.mark.parametrize("force_fallback", [False, True])
+async def test_project_evidence_keeps_a_job_duty_that_mentions_a_missing_tool(
+    monkeypatch, force_fallback: bool
+) -> None:  # type: ignore[no-untyped-def]
+    evidence = {}
+
+    async def capture(messages, **kwargs):  # type: ignore[no-untyped-def]
+        learning = is_skillbridge_prompt(messages)
+        evidence[learning] = json.loads(messages[1]["content"])
+        if force_fallback and not learning:
+            return result_with("Write the order tracker in Swift.")
+        return result_with("Build an order tracker.")
+
+    monkeypatch.setattr(projects_logic, "chat", capture)
+    state = project_state().model_copy(
+        update={
+            "jd_text": "Mobile Software Developer\nResponsibilities\n"
+            "Sync offline orders using Swift.\nRequired skills: Swift.",
+            "missing_ids": ["swift"],
+            "resume_skill_ids": ["python"],
+            "matched_ids": [],
+            "course_a_title": "Swift Foundations",
+            "course_a_covered": ["swift"],
+            "course_b_title": None,
+            "course_b_covered": None,
+        }
+    )
+    result = await projects_logic.generate_projects(state)
+    if force_fallback:
+        assert "offline orders" in result.project_one_md
+        assert "Swift" not in result.project_one_md
+        evaluation = check_project_output(state, result.project_one_md, result.project_two_md)
+        assert evaluation["checks"]["showcase_has_five_actionable_phases"]
+    assert "offline orders" in evidence[False]["role_context"]
+    assert "Swift" not in evidence[False]["role_context"]
+    assert "offline orders" in evidence[True]["job_duties"]
+    assert evidence[True]["job_title"] == "Mobile Software Developer"
+    assert evidence[True]["practice_skills"] == ["Swift"]
+    assert evidence[False]["resume_skills"] == evidence[True]["resume_skills"] == ["Python"]
 
 
 async def test_no_catalog_match_uses_self_directed_gaps(monkeypatch) -> None:  # type: ignore[no-untyped-def]
@@ -182,6 +227,47 @@ async def test_learning_resolves_valid_refs_and_checks_only_outstanding_gaps(mon
     assert "Bash" not in checks and "ETL" not in learning
 
 
+BOARD_PHASES = """
+### Phase 1 — Define two boards
+1. Label two sample boards A and B.
+2. Write down the expected temperature for each board.
+**Check:** Both entries have a name and a temperature.
+### Phase 2 — Read a board
+1. Read the first sample.
+2. Record its measured temperature beside the expected value.
+**Check:** Board A shows the same value in both columns.
+### Phase 3 — Flag a failure
+1. Raise the measured temperature of board B above the limit.
+2. Mark any board that crosses the limit as failed.
+**Check:** Only board B is marked failed.
+### Phase 4 — Repeat a reading
+1. Send the same reading for board A twice.
+2. Count the distinct boards in the report.
+**Check:** The report still contains two boards.
+### Phase 5 — Show the result
+1. Restore the original reading for board B.
+2. Run the check again and save both reports.
+**Check:** The new report contains two passes and the saved one contains one failure.
+"""
+
+
+@pytest.mark.parametrize(
+    "modified",
+    [
+        BOARD_PHASES.split("### Phase 4")[0],
+        BOARD_PHASES.replace("### Phase 5", "### Phase 4"),
+        BOARD_PHASES.replace("2. Record its", "Record its"),
+        BOARD_PHASES.replace("Both entries have a name and a temperature.", ""),
+    ],
+)
+def test_project_evaluation_rejects_short_or_incomplete_briefs(modified: str) -> None:
+    complete = "## Board checker\nUse Python to measure temperatures." + BOARD_PHASES
+    incomplete = "## Station script\nUse Bash to collect the readings." + modified
+    evidence = check_project_output(project_state(), complete, incomplete)["checks"]
+    assert evidence["showcase_has_five_actionable_phases"]
+    assert not evidence["learning_has_five_actionable_phases"]
+
+
 @pytest.mark.parametrize(
     ("exercise", "passed"),
     [
@@ -214,11 +300,7 @@ async def test_read_only_project_check(monkeypatch, exercise, passed) -> None:  
             project = f"## Station script\nStudy **{cited_title}**. {exercise}"
         else:
             project = "## Board checker\nUse Python to check the board readings."
-        text = (
-            project + "\n### Phase 1\nRecord the fixture inputs for a known good board.\n"
-            "### Phase 2\nAdd a failing record and compare its output to the baseline.\n"
-            "### Phase 3\nRun the two records together and verify the expected pass and failure."
-        )
+        text = project + BOARD_PHASES
         raw_projects.append(text)
         return result_with(text)
 
@@ -399,6 +481,8 @@ async def test_showcase_fallback_remains_buildable_with_no_matching_skills(
         "### Phase 1",
         "### Phase 2",
         "### Phase 3",
+        "### Phase 4",
+        "### Phase 5",
         "### What to show",
     ):
         assert heading in result.project_one_md

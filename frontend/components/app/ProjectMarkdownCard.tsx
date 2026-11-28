@@ -17,24 +17,6 @@ function stripOuterFence(markdown: string): string {
   return body.trim();
 }
 
-// Navigation uses a literal leading title when present. Unusual or free-form briefs
-// keep their full Markdown in the card and use the navigation's generic label.
-export function projectTitle(markdown: string): string | null {
-  const source = stripOuterFence(markdown);
-  const [firstLine, underline] = source.split(/\r?\n/, 2);
-  const atx = /^ {0,3}#{1,6}[ \t]+(.+?)\s*$/.exec(firstLine);
-  let heading = "";
-  if (atx) heading = atx[1].replace(/\s+#+$/, "");
-  else if (/^ {0,3}(?:=+|-+)\s*$/.test(underline ?? "")) heading = firstLine;
-  const plain = heading
-    .replace(/(?<!\w)(\*{1,3}|_{1,3})(?=\S)(.+?)(?<=\S)\1(?!\w)/g, "$2")
-    .replace(/(`+)(.+?)\1/g, "$2")
-    .trim();
-  if (!plain || /[\[\]<>\\`*]|&(?:#\d+|#x[\da-f]+|[a-z]+);/i.test(plain)) return null;
-  if (/^(?:phase\s+\d+|why this fits|tech(?:nology)? stack|what to show|implementation (?:steps|phases))\b/i.test(plain)) return null;
-  return plain;
-}
-
 const markdownComponents: Components = {
   h1: ({ children }) => (
     <h4 className="mb-2 mt-5 text-xl font-semibold tracking-tight text-text first:mt-0">{children}</h4>

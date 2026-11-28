@@ -21,14 +21,15 @@ from app.common.errors import PipelineStepError
 from app.llm.client import chat
 from app.nlp.taxonomy import get_skill_by_id
 from app.pipeline_one.state import PipelineState
+from app.rag.role_context import RoleContext, extract_role_context
 
 from . import showcase
 from .course_practice import LearningCourse, resolve_references
 from .schemas import GenerateResult
 
 MODEL = "gpt-4o"
-# Bounds each response, keeping two calls well under the $0.10/analysis ceiling.
-MAX_OUTPUT_TOKENS = 1500
+# Allow five worked phases and a demo in each brief, while bounding generation cost.
+MAX_OUTPUT_TOKENS = 2000
 
 _PROMPTS_DIR = Path(__file__).resolve().parent / "prompts"
 _env = Environment(
@@ -79,14 +80,13 @@ async def generate_projects(state: PipelineState, *, record_ledger: bool = True)
         "resume_skills": _display_names(state.resume_skill_ids),
         "matched_skills": _display_names(state.matched_ids or []),
     }
-    showcase_evidence = {
-        **strengths,
-        "role_context": showcase.role_context(state.jd_text, missing),
-    }
+    role = extract_role_context(state.jd_text)
     learning_context = json.dumps(
         {
             **strengths,
             "job_description": state.jd_text,
+            "job_title": role.title,
+            "job_duties": role.duties,
             "practice_skills": _display_names([s for s in state.missing_ids if s in practice]),
             "required_missing": _display_names([s for s in groups.required if s in practice])
             if groups
@@ -99,7 +99,7 @@ async def generate_projects(state: PipelineState, *, record_ledger: bool = True)
         ensure_ascii=False,
     )
     ledger_run_id = state.run_id if record_ledger else None
-    requests = [_showcase(state, showcase_evidence, missing, ledger_run_id)]
+    requests = [_showcase(state, strengths, role, missing, ledger_run_id)]
     if missing:
         requests.append(_generate("project_skillbridge.j2", learning_context, ledger_run_id))
     outcomes = await asyncio.gather(*requests, return_exceptions=True)
@@ -116,12 +116,17 @@ async def generate_projects(state: PipelineState, *, record_ledger: bool = True)
 
 async def _showcase(
     state: PipelineState,
-    evidence: dict[str, list[str] | str],
+    strengths: dict[str, list[str]],
+    role: RoleContext,
     missing: set[str],
     ledger_run_id: uuid.UUID | None,
 ) -> str:
     resume_ids = state.resume_skill_ids or []
     resume = set(resume_ids)
+    evidence = {
+        **strengths,
+        "role_context": showcase.role_context(role.text or state.jd_text, missing),
+    }
     template = "project_fast_apply.j2"
     first = await _generate(template, json.dumps(evidence, ensure_ascii=False), ledger_run_id)
     rejected = showcase.violations(first, missing, resume)
@@ -136,7 +141,7 @@ async def _showcase(
         retry = ""
     if retry.strip() and not showcase.violations(retry, missing, resume):
         return retry
-    return showcase.fallback(resume_ids, state.matched_ids or [], missing)
+    return showcase.fallback(resume_ids, state.matched_ids or [], missing, role)
 
 
 async def _generate(template: str, context: str, run_id: uuid.UUID | None) -> str:
