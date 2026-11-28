@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpDown, Filter } from "lucide-react";
 
+import RequireSignIn from "@/components/session/RequireSignIn";
 import PlanRow from "@/components/app/PlanRow";
 import { Button, ButtonLink, Divider } from "@/components/ui";
 import { deletePlan, fetchPlanSummaries, type PlanSummary } from "@/lib/api/plans";
@@ -15,6 +16,14 @@ const rowStaggerVariants = {
 };
 
 export default function SavedPage() {
+  return (
+    <RequireSignIn what="your saved plans">
+      <SavedContent />
+    </RequireSignIn>
+  );
+}
+
+function SavedContent() {
   const reduced = useReducedMotion() ?? false;
   const rowFadeUpVariants = {
     hidden: reduced ? { opacity: 0 } : { opacity: 0, y: 8 },

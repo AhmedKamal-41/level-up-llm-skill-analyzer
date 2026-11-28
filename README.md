@@ -96,8 +96,9 @@ coincidental.
   manual entries.
 - **Ranked job matches** — recent postings from tracked Greenhouse boards, ordered by skill overlap,
   with per-posting matched and missing skill chips.
-- **Guest runs** — a full analysis without signing in. The result lives only in Redis under a
-  one-hour TTL and is returned inline; no database rows are created for a guest.
+- **Guest runs** — one free analysis per guest browser without signing in. The result lives only in
+  Redis under a one-hour TTL, is readable only by the browser that created it, and is returned
+  inline; no database rows are created for a guest.
 - **Google sign-in** — OAuth only, no passwords stored anywhere in the system.
 
 ## Engineering highlights
@@ -152,8 +153,13 @@ coincidental.
 
 - **Guest runs without database rows.** A guest analysis lives entirely in one Redis key with a
   one-hour TTL. The pipeline writes stage transitions into that record instead of a `runs` row, and
-  the final step writes the whole plan payload into it, which `GET /runs/{run_id}` returns inline.
-  When the TTL lapses the run is gone.
+  the final step writes the whole plan payload into it, which `GET /runs/{run_id}` returns inline —
+  but only to the browser holding the matching guest cookie. When the TTL lapses the run is gone.
+- **One free analysis per guest browser.** `POST /guest/session` ("Continue as guest") issues an
+  opaque HttpOnly `gid` cookie; Redis stores only its SHA-256. A submission claims the allowance with
+  an atomic `SET NX`, so double-clicks and parallel tabs produce one run. Invalid input is rejected
+  before the claim; an enqueue failure or a failed pipeline run releases it. Report expiry and
+  sign-out leave it spent.
 
 - **Server-side sessions, no tokens in the browser.** Google OAuth returns verified claims that are
   upserted into a user row; the session is 32 random bytes stored in Redis, carried by an HttpOnly
@@ -237,7 +243,7 @@ orchestrator threads a single `PipelineState` through them and updates the run's
 flowchart TD
     A["POST /analyze<br/>résumé file + JD text"] --> B{"Signed in?"}
     B -->|yes| C["Create Resume + Run rows<br/>rate limit per user"]
-    B -->|no| D["Create Redis guest record<br/>1-hour TTL, rate limit per hashed IP"]
+    B -->|no| D["Claim the guest's one free analysis<br/>Redis record bound to the gid cookie, 1-hour TTL<br/>separate per-IP abuse cap"]
     C --> E["Enqueue run_pipeline_one on Arq"]
     D --> E
 
@@ -433,8 +439,9 @@ Only mechanisms present in the code are listed here.
 - **Explicit CORS allowlist.** Credentialed CORS cannot use a wildcard, so `FRONTEND_ORIGIN` names
   exactly one permitted origin and the allowed methods are enumerated.
 - **Rate limiting on the expensive and abusable paths.** Redis fixed-window counters cap guest
-  analyses per IP per day, signed-in analyses per user per day, and requests to the `/auth/*`
-  endpoints per IP per minute. Exceeding a limit returns `429` with `Retry-After`.
+  analyses and new guest identities per IP per day (an abuse cap, separate from the one-per-browser
+  allowance), signed-in analyses per user per day, and requests to the `/auth/*` endpoints per IP
+  per minute. Exceeding a limit returns `429` with `Retry-After`.
 - **IP addresses are never stored.** The guest and auth limiters key on a SHA-256 of the client IP
   salted with a value derived from `SESSION_SECRET` and the current UTC date, so the identifier is
   non-reversible and rotates daily.
@@ -553,8 +560,10 @@ running.
 | `GET` | `/auth/google/login` | none | Redirect into the Google OAuth consent flow |
 | `GET` | `/auth/google/callback` | none | OAuth callback; upserts the user, creates the session, sets `sid` and `csrf_token` |
 | `POST` | `/auth/google/logout` | session | Revokes the Redis session and clears both cookies |
-| `GET` | `/me` | session | The current authenticated user |
-| `POST` | `/analyze` | optional | Multipart `resume` file + `jd_text`; enqueues a run, returns `202` with `run_id` |
+| `GET` | `/me` | session | The current authenticated user (`401` when logged out) |
+| `GET` | `/guest/session` | none | Guest status — `established`, `trial_available`, live `run_id`; never creates anything |
+| `POST` | `/guest/session` | none | "Continue as guest": issues the HttpOnly `gid` cookie if needed; never spends the allowance |
+| `POST` | `/analyze` | optional | Multipart `resume` file + `jd_text`; enqueues a run, returns `202` with `run_id`. Guests: `401 guest_session_required`, `403 guest_trial_used`, `422` invalid input |
 | `GET` | `/runs/{run_id}` | optional | Run status, UI stage, and either `plan_id` (signed in) or the inline `plan` (guest) |
 | `GET` | `/dashboard` | session | The user's skills grouped by category, with the source résumé filename and date |
 | `PATCH` | `/dashboard` | session + CSRF | Add or remove manual skills; unknown skill ids are rejected with 422 |
@@ -701,11 +710,12 @@ defaults for everything except the credentials you must supply yourself. Never c
 | `SESSION_COOKIE_NAME` | backend | no | Session cookie name. Defaults to `sid` |
 | `SESSION_TTL_SECONDS` | backend | no | Sliding session lifetime. Defaults to `604800` (7 days) |
 | `COOKIE_SECURE` | backend | no | HTTPS-only cookies. Defaults to `false`; must be `true` in production |
-| `COOKIE_SAMESITE` | backend | no | `lax`, `strict`, or `none`. Defaults to `lax`; cross-origin production needs `none` with `COOKIE_SECURE=true` |
+| `COOKIE_SAMESITE` | backend | no | `lax`, `strict`, or `none`. Defaults to `lax`, which is also correct in production because the frontend proxies `/api` same-origin |
 | `FRONTEND_ORIGIN` | backend | no | The single origin allowed to make credentialed requests. Defaults to `http://localhost:3000` |
 | `SENTRY_DSN` | backend | no | Empty disables Sentry entirely |
 | `LOGFIRE_TOKEN` | backend | no | Empty keeps Logfire local — nothing is exported |
-| `NEXT_PUBLIC_API_URL` | frontend | no | Base URL of the backend API. Falls back to `http://localhost:8000` |
+| `NEXT_PUBLIC_API_URL` | frontend | prod: yes | Base URL the browser calls. Production builds use `/api` (same-origin, proxied). Falls back to `http://localhost:8000` |
+| `API_PROXY_TARGET` | frontend | prod: yes | Backend base URL that `/api/:path*` is rewritten to (`next.config.mjs`). Read at **build** time. Defaults to `http://localhost:8000` |
 
 ## Deployment
 
@@ -718,7 +728,7 @@ and rollback — is [`backend/docs/deploy.md`](backend/docs/deploy.md).
 
 | Component | Where it runs | Configuration in this repository |
 |---|---|---|
-| Frontend | Next.js host on its own origin; Vercel in the runbook | `frontend/` — no deployment config file is committed; only `NEXT_PUBLIC_API_URL` must be set |
+| Frontend | Railway service running Next.js at `skillbridge.cv` | `frontend/` — `next.config.mjs` proxies `/api/:path*` to the backend; build with `NEXT_PUBLIC_API_URL=/api` and `API_PROXY_TARGET` |
 | API / web service | Railway service built from `backend/Dockerfile` | [`backend/railway.toml`](backend/railway.toml) — starts `uvicorn app.main:app`, health-checks `/healthz`, restarts on failure |
 | Background worker | Railway service, same image, different start command | [`backend/railway.worker.toml`](backend/railway.worker.toml) — starts `arq app.workers.settings.WorkerSettings`; no health check |
 | Database | Managed Postgres with pgvector | `DATABASE_URL` must use `postgresql+asyncpg://`; the first migration creates the extension and HNSW index |
@@ -728,11 +738,11 @@ and rollback — is [`backend/docs/deploy.md`](backend/docs/deploy.md).
 
 Production-specific settings that differ from local development:
 
-- `COOKIE_SECURE=true` and `COOKIE_SAMESITE=none`, because the frontend and API are separate origins
-  and browsers only accept `SameSite=None` alongside `Secure`.
-- `FRONTEND_ORIGIN` set to the exact frontend origin — credentialed CORS cannot use a wildcard.
-- `OAUTH_REDIRECT_URI` set to the deployed API's callback and allowlisted in the Google Cloud
-  console, with the frontend origin registered as an authorized JavaScript origin.
+- The browser only talks to `https://skillbridge.cv`; the Next.js server proxies `/api/:path*` to the
+  FastAPI service, so cookies are first-party: `COOKIE_SECURE=true`, `COOKIE_SAMESITE=lax`.
+- `FRONTEND_ORIGIN=https://skillbridge.cv` (CORS is effectively unused for same-origin calls).
+- `OAUTH_REDIRECT_URI=https://skillbridge.cv/api/auth/google/callback`, allowlisted in the Google Cloud
+  console.
 - `R2_ENDPOINT_URL` left empty so the Cloudflare endpoint is derived from `R2_ACCOUNT_ID`.
 - `APP_ENV=production`, plus `SENTRY_DSN` and `LOGFIRE_TOKEN` if telemetry is wanted.
 
@@ -741,10 +751,6 @@ the image: the scrapers and seed scripts are deliberately excluded from `backend
 that `/readyz` checks that the taxonomy file loads and that the OpenAI key authenticates — it does
 not verify that the database has been seeded, so confirm the `skills`, `courses`, and
 `course_embeddings` tables are populated before treating a release as live.
-
-> Note: `backend/docs/deploy.md` uses placeholder hostnames from an earlier plan
-> (`api.skillbridge.app`, `skillbridge.vercel.app`) rather than the live `skillbridge.cv` domain.
-> Treat the hostnames there as examples and the surrounding procedure as current.
 
 ## Project structure
 

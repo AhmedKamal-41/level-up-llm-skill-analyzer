@@ -4,11 +4,20 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
+import RequireSignIn from "@/components/session/RequireSignIn";
 import PlanView from "@/components/app/PlanView";
 import StickySaveBar from "@/components/app/StickySaveBar";
 import { fetchPlanDetail, type PlanDetail } from "@/lib/api/plans";
 
 export default function PlanPage({ params }: { params: { id: string } }) {
+  return (
+    <RequireSignIn what="this plan">
+      <PlanContent params={params} />
+    </RequireSignIn>
+  );
+}
+
+function PlanContent({ params }: { params: { id: string } }) {
   const [plan, setPlan] = useState<PlanDetail | null>(null);
 
   useEffect(() => {

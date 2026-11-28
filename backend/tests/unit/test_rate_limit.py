@@ -18,7 +18,7 @@ from app.main import create_app
 from app.models import User
 from app.workers.queue import get_arq_pool
 
-PDF = ("r.pdf", b"%PDF-1.4", "application/pdf")
+PDF = ("r.pdf", b"%PDF-1.4", "application/pdf")  # passes the magic-byte check
 
 
 class FakeArqPool:
@@ -44,20 +44,53 @@ async def test_enforce_allows_up_to_limit_then_raises(fake_redis) -> None:  # ty
     assert await fake_redis.ttl("k") > 0  # the window TTL was set
 
 
-async def test_guest_analyze_limited_to_five_per_day(fake_redis) -> None:  # type: ignore[no-untyped-def]
+def guest_app(fake_redis):  # type: ignore[no-untyped-def]
     app = create_app()
     app.dependency_overrides[get_db] = override_get_db_noop
     app.dependency_overrides[get_redis] = lambda: fake_redis
     app.dependency_overrides[get_arq_pool] = lambda: FakeArqPool()
+    return app
 
+
+async def new_guest_submit(app):  # type: ignore[no-untyped-def]
+    """A different guest browser (own cookie jar) on the same IP: choose guest, submit."""
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
-        for _ in range(5):  # a guest (no cookie) — 5 allowed
-            ok = await client.post("/analyze", data={"jd_text": "x"}, files={"resume": PDF})
-            assert ok.status_code == 202
-        blocked = await client.post("/analyze", data={"jd_text": "x"}, files={"resume": PDF})
+        await client.post("/guest/session")
+        response = await client.post("/analyze", data={"jd_text": "x"}, files={"resume": PDF})
+        return response, client.cookies.get("gid")
 
-    assert blocked.status_code == 429  # the 6th
+
+async def test_guests_on_shared_wifi_each_get_their_own_trial(fake_redis) -> None:  # type: ignore[no-untyped-def]
+    app = guest_app(fake_redis)
+    first, _ = await new_guest_submit(app)
+    second, _ = await new_guest_submit(app)  # same IP, different browser
+
+    assert first.status_code == 202
+    assert second.status_code == 202  # not blocked by the first person's trial
+
+
+async def test_guest_analyses_capped_per_ip_without_spending_the_trial(fake_redis) -> None:  # type: ignore[no-untyped-def]
+    app = guest_app(fake_redis)
+    for _ in range(5):  # the per-IP abuse cap: 5 guest analyses per day
+        ok, _ = await new_guest_submit(app)
+        assert ok.status_code == 202
+    blocked, gid = await new_guest_submit(app)
+
+    assert blocked.status_code == 429  # the 6th from this IP
     assert blocked.json()["error"] == "rate_limited"
+    # That 6th guest's own free analysis was not consumed by the refusal.
+    assert len(await fake_redis.keys("guest:trial:*")) == 5
+
+
+async def test_guest_identities_minted_per_ip_are_capped(fake_redis) -> None:  # type: ignore[no-untyped-def]
+    app = guest_app(fake_redis)
+    statuses = []
+    for _ in range(31):  # each a fresh browser with no cookie
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
+            statuses.append((await c.post("/guest/session")).status_code)
+
+    assert statuses[:30] == [200] * 30
+    assert statuses[30] == 429
 
 
 async def test_authed_analyze_limited_to_twenty_per_day(fake_redis) -> None:  # type: ignore[no-untyped-def]

@@ -167,7 +167,7 @@ async def _cleanup_user(db_sessionmaker, user_id) -> None:  # type: ignore[no-un
 async def test_guest_persist_writes_the_plan_to_redis_no_db_rows(monkeypatch) -> None:  # type: ignore[no-untyped-def]
     fake_redis = fakeredis.aioredis.FakeRedis(decode_responses=True)
     run_id = uuid.uuid4()
-    await create_guest_run(fake_redis, run_id, "jd")
+    await create_guest_run(fake_redis, run_id, "jd", owner="test-owner")
 
     monkeypatch.setattr(persist_logic, "get_redis_client", lambda: fake_redis)
     # No courses on this state, so the read-only course lookup does no DB work.

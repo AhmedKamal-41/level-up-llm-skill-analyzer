@@ -58,7 +58,7 @@ export default function FinalCTA() {
 
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <Link
-              href="/analyze"
+              href="/start"
               className="inline-block rounded-btn outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
             >
               <motion.span

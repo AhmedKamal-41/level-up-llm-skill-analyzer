@@ -48,13 +48,13 @@ class Settings(BaseSettings):
     session_ttl_seconds: int = 604800  # 7 days
     # Secure cookies require HTTPS. False for local http dev; True in production.
     cookie_secure: bool = False
-    # SameSite for the app cookies (sid + csrf). The Vercel frontend is a DIFFERENT
-    # origin than the Railway API, so cross-site fetch needs "none" in prod — which
-    # browsers only accept alongside Secure. Local dev (same-origin-ish) uses "lax".
+    # SameSite for the app cookies (sid + csrf + gid). Production serves the API
+    # same-origin through the frontend's /api proxy, so "lax" is right everywhere;
+    # "none" (with Secure) is only needed if the API is ever called cross-site.
     cookie_samesite: Literal["lax", "strict", "none"] = "lax"
 
     # The frontend origin allowed to make credentialed (cookie) requests. In prod
-    # this is the Vercel URL. Credentialed CORS can't use "*", so it's explicit.
+    # this is https://skillbridge.cv. Credentialed CORS can't use "*", so it's explicit.
     frontend_origin: str = "http://localhost:3000"
 
     # Observability — optional in local dev, so they default to empty.

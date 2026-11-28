@@ -3,7 +3,9 @@
 Topology (design §5): **two Railway services from one repo + one image** — a `web`
 service (FastAPI) and a `worker` service (Arq: Pipeline 1 jobs + the 6-hour jobs cron)
 — plus managed **Postgres (pgvector)**, **Redis**, and a **Cloudflare R2** bucket. The
-Next.js frontend is on Vercel (a different origin).
+Next.js frontend serves `https://skillbridge.cv` and proxies `/api/:path*` to the `web`
+service's `/:path*` (`frontend/next.config.mjs`), so the browser only ever talks to one
+origin and every cookie is first-party.
 
 Config-as-code lives in `railway.toml` (web) and `railway.worker.toml` (worker); the
 image is `Dockerfile`. The steps below (provisioning, secrets, DNS) are **human steps**.
@@ -28,22 +30,26 @@ shared Postgres/Redis via Railway variable references where possible.
 | `R2_ENDPOINT_URL` | no | *(empty)* | Local-dev override to point storage at MinIO. **Leave empty in prod** — the endpoint is derived from `R2_ACCOUNT_ID`. |
 | `GOOGLE_CLIENT_ID` | yes | `<id>.apps.googleusercontent.com` | OAuth. |
 | `GOOGLE_CLIENT_SECRET` | yes | `<secret>` | OAuth. |
-| `OAUTH_REDIRECT_URI` | yes | `https://api.skillbridge.app/auth/google/callback` | Must be allowlisted in the Google console (step 5). |
-| `SESSION_SECRET` | yes | 32+ random bytes | Signs the OAuth-transaction cookie **and** seeds the guest IP daily-salt. Rotating it logs everyone out and rotates the salt. |
+| `OAUTH_REDIRECT_URI` | yes | `https://skillbridge.cv/api/auth/google/callback` | Goes through the frontend's `/api` proxy. Must be allowlisted in the Google console (step 5). |
+| `SESSION_SECRET` | yes | 32+ random bytes | Signs the OAuth-transaction cookie **and** seeds the guest IP daily-salt. Rotating it invalidates in-flight sign-ins and rotates the salt (sessions and guest identities are Redis-backed and survive). |
 | `SESSION_COOKIE_NAME` | no | `sid` | Default is fine. |
 | `SESSION_TTL_SECONDS` | no | `604800` | 7-day sliding session. |
-| `COOKIE_SECURE` | **yes (prod)** | `true` | HTTPS-only cookies. Required for `COOKIE_SAMESITE=none`. |
-| `COOKIE_SAMESITE` | **yes (prod)** | `none` | The Vercel frontend is a different origin, so cross-site `fetch` needs `none` to carry the `sid`/`csrf` cookies. Local http dev uses `lax`. |
-| `FRONTEND_ORIGIN` | **yes (prod)** | `https://skillbridge.vercel.app` | The CORS allowlist (credentialed CORS can't use `*`). Exactly the frontend's origin. |
+| `COOKIE_SECURE` | **yes (prod)** | `true` | HTTPS-only cookies (`sid`, `csrf_token`, guest `gid`, OAuth state). |
+| `COOKIE_SAMESITE` | **yes (prod)** | `lax` | Same-origin via the `/api` proxy, so `lax` works (and keeps CSRF protection). |
+| `FRONTEND_ORIGIN` | **yes (prod)** | `https://skillbridge.cv` | The CORS allowlist (credentialed CORS can't use `*`). Exactly the frontend's origin. |
 | `SENTRY_DSN` | no | `https://…@sentry.io/…` | Empty → Sentry disabled (safe no-op). |
 | `LOGFIRE_TOKEN` | no | `<token>` | Empty → Logfire local no-op (nothing leaves the box). |
 
 There is **no plaintext-secret file** in the repo or image — everything is env-only,
 and a pre-commit secret scanner blocks `.env` commits. `.env.example` mirrors this list.
 
-**Frontend (Vercel):** set `NEXT_PUBLIC_API_URL=https://api.skillbridge.app` so the SPA
-calls the API. It must equal `OAUTH_REDIRECT_URI`'s host and be listed in
-`FRONTEND_ORIGIN` on the backend.
+**Frontend service** (root directory `frontend/`). Both variables are read by `next build`,
+so they must be present at **build time**; change either → redeploy (rebuild) the frontend.
+
+| Variable | Value | Notes |
+|---|---|---|
+| `NEXT_PUBLIC_API_URL` | `/api` | The browser calls same-origin `/api/...`. Inlined into the JS bundle at build. |
+| `API_PROXY_TARGET` | the `web` service's URL, e.g. `https://<web>.up.railway.app` | Where `/api/:path*` is proxied. No trailing slash, no `/api`. The build fails fast if `NEXT_PUBLIC_API_URL` is a path and this is unset. |
 
 ---
 
@@ -101,25 +107,29 @@ All seeders are idempotent, so re-running is safe.
 
 ## 5. Point OAuth + CORS at the real domains
 
-1. **Google Cloud console** (OAuth client): add the authorized redirect URI
-   `https://api.skillbridge.app/auth/google/callback` and the authorized JavaScript
-   origin `https://skillbridge.vercel.app`. Set `OAUTH_REDIRECT_URI` to match.
-2. **CORS**: set `FRONTEND_ORIGIN` to the exact Vercel origin.
-3. **Cookies**: `COOKIE_SECURE=true` + `COOKIE_SAMESITE=none` so the cross-origin SPA
-   can carry the `sid`/`csrf` cookies. (Cross-site CSRF is still covered by the
-   double-submit token; SameSite is no longer the only guard.)
+1. **Google Cloud console** (OAuth client): the authorized redirect URI is
+   `https://skillbridge.cv/api/auth/google/callback`; the authorized JavaScript origin is
+   `https://skillbridge.cv`. Set `OAUTH_REDIRECT_URI` to exactly the redirect URI.
+2. **CORS**: `FRONTEND_ORIGIN=https://skillbridge.cv`.
+3. **Cookies**: `COOKIE_SECURE=true` + `COOKIE_SAMESITE=lax` — the API is same-origin
+   through the proxy, so cookies are first-party.
 
 ---
 
 ## 6. Verify
 
-- `GET https://api.skillbridge.app/healthz` → **200** `{"status":"ok",…}` (Postgres +
-  Redis reachable). Railway's healthcheck also polls this.
-- `GET https://api.skillbridge.app/readyz` → **200** `{"status":"ready",…}` (adds
+- `GET https://skillbridge.cv/api/healthz` → **200** `{"status":"ok",…}` (Postgres +
+  Redis reachable, through the proxy). Railway's healthcheck polls `/healthz` on `web`.
+- `curl -sI https://skillbridge.cv/api/auth/google/login` → **302** to
+  `accounts.google.com` with `redirect_uri=https%3A%2F%2Fskillbridge.cv%2Fapi%2Fauth%2Fgoogle%2Fcallback`.
+- `GET https://skillbridge.cv/api/readyz` → **200** `{"status":"ready",…}` (adds
   taxonomy-loaded + OpenAI-authenticates). If `readyz` is 503 but `healthz` is 200,
   check `OPENAI_API_KEY` and that seeding (section 4) ran.
-- Sign in end-to-end from the Vercel app: Google → callback → `/analyze` → a completed
-  plan. Confirm the `sid` cookie is set with `Secure; SameSite=None`.
+- Sign in end-to-end at `https://skillbridge.cv`: Google → callback → `/analyze`;
+  `/api/me` returns the user; a completed plan appears in Saved Plans. Confirm the `sid`
+  cookie is `HttpOnly; Secure; SameSite=Lax` on `skillbridge.cv`. Sign out → `/api/me` 401.
+- Guest: Continue as guest → one analysis completes; a second submission shows the
+  "You’ve used your free analysis…" message.
 
 ---
 
@@ -132,7 +142,8 @@ All seeders are idempotent, so re-running is safe.
 - [ ] Taxonomy synced (`skills` populated) and course corpus seeded (`courses` /
       `course_embeddings` populated).
 - [ ] Google OAuth redirect URI + JS origin allowlisted; `OAUTH_REDIRECT_URI` matches.
-- [ ] `FRONTEND_ORIGIN` = the Vercel origin; `COOKIE_SECURE=true`; `COOKIE_SAMESITE=none`.
+- [ ] `FRONTEND_ORIGIN=https://skillbridge.cv`; `COOKIE_SECURE=true`; `COOKIE_SAMESITE=lax`.
+- [ ] Frontend built with `NEXT_PUBLIC_API_URL=/api` and `API_PROXY_TARGET` set.
 - [ ] `/healthz` and `/readyz` both 200.
 - [ ] One real signed-in analysis produces a saved plan; `/jobs` returns ranked jobs
       after the first cron run (or trigger `refresh_jobs` once).

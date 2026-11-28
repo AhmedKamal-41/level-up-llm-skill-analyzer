@@ -209,7 +209,7 @@ export default function Hero() {
           className="mt-10 flex flex-wrap items-center justify-center gap-3"
         >
           <MagneticButton>
-            <ButtonLink href="/analyze" size="lg" rightIcon={<ArrowRight />}>
+            <ButtonLink href="/start" size="lg" rightIcon={<ArrowRight />}>
               Analyze my resume
             </ButtonLink>
           </MagneticButton>
