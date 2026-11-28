@@ -8,6 +8,7 @@ the run 'failed'.
 
 import importlib
 import io
+import json
 import uuid
 from collections.abc import AsyncIterator, Iterator
 
@@ -19,6 +20,7 @@ from sqlalchemy import NullPool, delete, select, text
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
+from app.api.plans import get_plan
 from app.common.errors import PipelineStepError
 from app.config import get_settings
 from app.guest_runs import create_guest_run, read_guest_run
@@ -36,12 +38,26 @@ from moto import mock_aws  # noqa: E402
 orchestrator = importlib.import_module("app.pipeline_one")
 step01 = importlib.import_module("app.pipeline_one.01_ingest")
 step02 = importlib.import_module("app.pipeline_one.02_extract_text")
+step06_logic = importlib.import_module("app.pipeline_one.06_select_courses.logic")
 step07_logic = importlib.import_module("app.pipeline_one.07_generate_projects.logic")
 step08_logic = importlib.import_module("app.pipeline_one.08_persist.logic")
 
-QUERY_VECTOR = [1.0] * 1536
+QUERY_VECTOR = [1.0] + [0.0] * 1535
 RESUME_TEXT = "Experienced Python developer skilled in FastAPI."
-JD_TEXT = "We need Python, FastAPI, Docker, and RAG experience."
+JD_TEXT = """Platform Engineer
+Build reliable services for customer requests.
+We need Python, FastAPI, Docker, and RAG experience."""
+
+# Ordered by increasing cosine distance. The mocked model will select the fourth
+# and second courses, so returning the first two by distance fails this test.
+COURSES = [
+    ("Managing Docker Images", "Inspect and maintain Docker image layers.", "docker"),
+    ("Building Retrieval Services", "Build RAG services for customer requests.", "rag"),
+    ("Docker Networking", "Connect Docker containers across hosts.", "docker"),
+    ("Docker for Service Releases", "Deploy and roll back Docker services.", "docker"),
+    ("Document Retrieval", "Use RAG to retrieve relevant passages.", "rag"),
+    ("Container Resource Limits", "Set Docker resource limits.", "docker"),
+]
 
 
 @pytest.fixture
@@ -92,18 +108,31 @@ async def _make_user_and_run(maker) -> tuple[uuid.UUID, uuid.UUID]:  # type: ign
         return user.id, run.id
 
 
-async def _seed_course(maker, external_id: str, skills: set[str]) -> uuid.UUID:  # type: ignore[no-untyped-def]
-    async with maker() as session:
-        course = Course(
-            platform="test", external_id=external_id, title=external_id, url="https://x/c"
-        )
-        session.add(course)
-        await session.flush()
-        for skill_id in skills:
+@pytest.fixture
+async def course_ids(sessionmaker_) -> AsyncIterator[list[uuid.UUID]]:  # type: ignore[no-untyped-def]
+    ids = []
+    async with sessionmaker_() as session:
+        for position, (title, description, skill_id) in enumerate(COURSES):
+            course = Course(
+                platform="test",
+                external_id=f"e2e-{position}",
+                title=title,
+                description=description,
+                url=f"https://example.org/courses/{position}",
+            )
+            session.add(course)
+            await session.flush()
+            vector = [1.0, position / 10] + [0.0] * 1534
             session.add(CourseSkill(course_id=course.id, skill_id=skill_id))
-        session.add(CourseEmbedding(course_id=course.id, embedding=QUERY_VECTOR))
+            session.add(CourseEmbedding(course_id=course.id, embedding=vector))
+            ids.append(course.id)
         await session.commit()
-        return course.id
+    try:
+        yield ids
+    finally:
+        async with sessionmaker_() as session:
+            await session.execute(delete(Course).where(Course.id.in_(ids)))
+            await session.commit()
 
 
 async def _seed_skill(maker, skill_id: str) -> None:  # type: ignore[no-untyped-def]
@@ -123,34 +152,17 @@ async def _seed_skill(maker, skill_id: str) -> None:  # type: ignore[no-untyped-
         await session.commit()
 
 
-async def test_full_run_completes_and_writes_a_plan(sessionmaker_, moto_r2, monkeypatch) -> None:  # type: ignore[no-untyped-def]
+async def test_full_run_completes_and_writes_a_plan(
+    sessionmaker_, moto_r2, monkeypatch, course_ids
+) -> None:  # type: ignore[no-untyped-def]
     user_id, run_id = await _make_user_and_run(sessionmaker_)
-    course_a = await _seed_course(sessionmaker_, "e2e-a", {"docker", "rag"})  # score 2+1
-    course_b = await _seed_course(sessionmaker_, "e2e-b", {"docker"})  # score 2
+    course_a, course_b = course_ids[3], course_ids[1]
     # The resume's extracted skills need skills rows for the F5 merge's FK.
     await _seed_skill(sessionmaker_, "python")
     await _seed_skill(sessionmaker_, "fastapi")
 
     use_test_db(monkeypatch, sessionmaker_)
-    monkeypatch.setattr(step01, "get_r2", lambda: moto_r2)
-    monkeypatch.setattr(step02, "get_r2", lambda: moto_r2)
-
-    async def fake_embed(_text: str) -> list[float]:
-        return QUERY_VECTOR
-
-    monkeypatch.setattr(retriever, "embed_text", fake_embed)
-
-    async def fake_chat(messages, *, model, temperature=0.7, max_tokens=None, run_id=None):  # type: ignore[no-untyped-def]
-        is_skillbridge = "Design a learning project" in messages[0]["content"]
-        return ChatResult(
-            text="skillbridge" if is_skillbridge else "fast-apply",
-            model=model,
-            prompt_tokens=10,
-            completion_tokens=20,
-            cost_usd=0.0,
-        )
-
-    monkeypatch.setattr(step07_logic, "chat", fake_chat)
+    prompts = _mock_openai_and_r2(monkeypatch, moto_r2, course_ids)
 
     try:
         await tasks.run_pipeline_one(
@@ -169,8 +181,16 @@ async def test_full_run_completes_and_writes_a_plan(sessionmaker_, moto_r2, monk
             assert plan.missing_skill_ids == ["docker", "rag"]  # priority-sorted
             assert plan.fit_score == 50  # round(100 * 2/4)
             assert plan.course_a_id == course_a and plan.course_b_id == course_b
-            assert plan.course_a_covered == ["docker", "rag"]
-            assert plan.course_b_covered == ["docker"]
+            assert plan.course_a_covered == ["docker"]
+            assert plan.course_b_covered == ["rag"]
+            _check_model_inputs(prompts, course_ids)
+            user = await session.get(User, user_id)
+            detail = await get_plan(plan.id, user=user, db=session)
+            assert len(detail.courses) == 2
+            for course in detail.courses:
+                assert course.selection_reason == plan.course_reasons[str(course.course_id)]
+                assert course.selection_reason
+
             assert plan.project_one_md == "fast-apply"
             assert plan.project_two_md == "skillbridge"
 
@@ -184,7 +204,7 @@ async def test_full_run_completes_and_writes_a_plan(sessionmaker_, moto_r2, monk
             ).all()
             assert set(extracted) == {"fastapi", "python"}
     finally:
-        await _cleanup(sessionmaker_, user_id, [course_a, course_b])
+        await _delete_user(sessionmaker_, user_id)
 
 
 async def test_failing_step_marks_the_run_failed(sessionmaker_, monkeypatch) -> None:  # type: ignore[no-untyped-def]
@@ -205,40 +225,72 @@ async def test_failing_step_marks_the_run_failed(sessionmaker_, monkeypatch) -> 
             assert run.status == "failed"
             assert "couldn't read this file" in (run.error_message or "")
     finally:
-        await _cleanup(sessionmaker_, user_id, [])
+        await _delete_user(sessionmaker_, user_id)
 
 
-def _mock_openai_and_r2(monkeypatch, moto_r2) -> None:  # type: ignore[no-untyped-def]
-    """Shared mocks: R2 (steps 01/02), embeddings (retrieve), chat (generate)."""
+def _mock_openai_and_r2(monkeypatch, moto_r2, course_ids) -> dict:  # type: ignore[no-untyped-def]
     monkeypatch.setattr(step01, "get_r2", lambda: moto_r2)
     monkeypatch.setattr(step02, "get_r2", lambda: moto_r2)
+    prompts = {}
 
-    async def fake_embed(_text: str) -> list[float]:
+    async def fake_embed(query: str) -> list[float]:
+        prompts["embedding"] = query
         return QUERY_VECTOR
 
+    async def fake_selector(messages, *, model, **kwargs):  # type: ignore[no-untyped-def]
+        prompts["selection"] = json.loads(messages[1]["content"])
+        picks = [
+            {
+                "course_id": str(course_ids[index]),
+                "skill_id": COURSES[index][2],
+                "course_evidence": COURSES[index][1].rstrip("."),
+                "job_evidence": "Build reliable services",
+            }
+            for index in (3, 1)
+        ]
+        return ChatResult(json.dumps({"selections": picks}), model, 10, 20, 0.0)
+
+    async def fake_projects(messages, *, model, **kwargs):  # type: ignore[no-untyped-def]
+        context = json.loads(messages[1]["content"])
+        key = "learning" if "courses" in context else "showcase"
+        prompts[key] = context
+        return ChatResult("skillbridge" if key == "learning" else "fast-apply", model, 10, 20, 0.0)
+
     monkeypatch.setattr(retriever, "embed_text", fake_embed)
+    monkeypatch.setattr(step06_logic, "chat", fake_selector)
+    monkeypatch.setattr(step07_logic, "chat", fake_projects)
+    return prompts
 
-    async def fake_chat(messages, *, model, temperature=0.7, max_tokens=None, run_id=None):  # type: ignore[no-untyped-def]
-        is_skillbridge = "Design a learning project" in messages[0]["content"]
-        return ChatResult(
-            text="skillbridge" if is_skillbridge else "fast-apply",
-            model=model,
-            prompt_tokens=10,
-            completion_tokens=20,
-            cost_usd=0.0,
-        )
 
-    monkeypatch.setattr(step07_logic, "chat", fake_chat)
+def _check_model_inputs(prompts: dict, course_ids: list[uuid.UUID]) -> None:
+    assert all(term in prompts["embedding"] for term in ("Docker", "RAG", "Platform Engineer"))
+    selection = prompts["selection"]
+    assert selection["job_title"] == "Platform Engineer"
+    assert "Build reliable services" in selection["job_duties"]
+    assert {skill["id"] for skill in selection["missing_skills"]} == {"docker", "rag"}
+    candidates = selection["courses"]
+    assert [course["course_id"] for course in candidates] == [str(key) for key in course_ids[:5]]
+    for course, (title, description, skill_id) in zip(candidates, COURSES[:5], strict=True):
+        assert course["title"] == title
+        assert course["description"] == description
+        assert course["covered_gaps"] == [skill_id]
+
+    assert prompts["learning"]["courses"] == [
+        {"title": COURSES[3][0], "covers": ["Docker"]},
+        {"title": COURSES[1][0], "covers": ["RAG"]},
+    ]
+    assert set(prompts["learning"]["practice_skills"]) == {"Docker", "RAG"}
+    assert set(prompts["showcase"]["resume_skills"]) == {"Python", "FastAPI"}
+    assert "courses" not in prompts["showcase"]
 
 
 async def test_guest_run_completes_in_redis_with_zero_db_writes(
-    sessionmaker_, moto_r2, monkeypatch
+    sessionmaker_, moto_r2, monkeypatch, course_ids
 ) -> None:  # type: ignore[no-untyped-def]
-    course_a = await _seed_course(sessionmaker_, "guest-a", {"docker", "rag"})
-    course_b = await _seed_course(sessionmaker_, "guest-b", {"docker"})
+    course_a, course_b = course_ids[3], course_ids[1]
 
     use_test_db(monkeypatch, sessionmaker_)  # reads (retrieve/select/course lookup)
-    _mock_openai_and_r2(monkeypatch, moto_r2)
+    prompts = _mock_openai_and_r2(monkeypatch, moto_r2, course_ids)
 
     # A guest has no DB rows — just a Redis record. The pipeline reaches Redis via
     # get_redis_client() in the orchestrator (stage bumps) and step 08 (the plan).
@@ -249,39 +301,34 @@ async def test_guest_run_completes_in_redis_with_zero_db_writes(
     run_id = uuid.uuid4()
     await create_guest_run(fake_redis, run_id, JD_TEXT, owner="test-owner")
 
-    try:
-        await tasks.run_pipeline_one(
-            {}, str(run_id), make_docx(RESUME_TEXT), JD_TEXT, "resume.docx", True
-        )
+    await tasks.run_pipeline_one(
+        {}, str(run_id), make_docx(RESUME_TEXT), JD_TEXT, "resume.docx", True
+    )
 
-        record = await read_guest_run(fake_redis, run_id)
-        assert record is not None
-        assert record["status"] == "completed"
-        assert record["current_stage"] == 8
+    record = await read_guest_run(fake_redis, run_id)
+    assert record is not None
+    assert record["status"] == "completed"
+    assert record["current_stage"] == 8
 
-        plan = record["plan"]
-        assert plan is not None
-        assert [s["id"] for s in plan["matched_skills"]] == ["fastapi", "python"]
-        assert [s["id"] for s in plan["missing_skills"]] == ["docker", "rag"]
-        assert plan["fit_score"] == 50
-        assert plan["project_one_md"] == "fast-apply"
-        assert plan["project_two_md"] == "skillbridge"
-        assert {c["course_id"] for c in plan["courses"]} == {str(course_a), str(course_b)}
+    plan = record["plan"]
+    assert plan is not None
+    assert [s["id"] for s in plan["matched_skills"]] == ["fastapi", "python"]
+    assert [s["id"] for s in plan["missing_skills"]] == ["docker", "rag"]
+    assert plan["fit_score"] == 50
+    assert plan["project_one_md"] == "fast-apply"
+    assert plan["project_two_md"] == "skillbridge"
+    assert [c["course_id"] for c in plan["courses"]] == [str(course_a), str(course_b)]
+    assert all(c["selection_reason"] for c in plan["courses"])
+    _check_model_inputs(prompts, course_ids)
 
-        # ZERO DB writes for the guest: no run or plan rows exist for this run_id.
-        async with sessionmaker_() as session:
-            assert await session.get(Run, run_id) is None
-            leftover = (await session.scalars(select(Plan).where(Plan.run_id == run_id))).first()
-            assert leftover is None
-    finally:
-        async with sessionmaker_() as session:
-            await session.execute(delete(Course).where(Course.id.in_([course_a, course_b])))
-            await session.commit()
+    # ZERO DB writes for the guest: no run or plan rows exist for this run_id.
+    async with sessionmaker_() as session:
+        assert await session.get(Run, run_id) is None
+        leftover = (await session.scalars(select(Plan).where(Plan.run_id == run_id))).first()
+        assert leftover is None
 
 
-async def _cleanup(maker, user_id, course_ids) -> None:  # type: ignore[no-untyped-def]
+async def _delete_user(maker, user_id) -> None:  # type: ignore[no-untyped-def]
     async with maker() as session:
         await session.execute(delete(User).where(User.id == user_id))  # cascades run + plan
-        if course_ids:
-            await session.execute(delete(Course).where(Course.id.in_(course_ids)))
         await session.commit()

@@ -1,9 +1,9 @@
 """Exercise production retrieval and ranking with fictional résumés and realistic job text.
 
-Run `python -m app.catalog_evaluation` after catalog import. Each case uses one real query
-embedding, with read-only Postgres transactions. No resume upload, guest claim, chat completion,
-or saved plan is involved. The course-title/description checks below are independent of the
-ranker's own relevance scores.
+Each case runs the normal extraction, retrieval and model selection stages on synthetic text.
+A second query embedding and an exhaustive cosine-distance sort independently check the
+shortlist. All PostgreSQL transactions are read-only. No résumé, guest claim or plan is saved.
+Run `python -m app.catalog_evaluation` after importing the production catalog.
 """
 
 import asyncio
@@ -17,9 +17,11 @@ from sqlalchemy import Connection, event, select
 
 from app.common.errors import PipelineStepError
 from app.db.engine import get_engine, get_sessionmaker
-from app.models import Course
+from app.llm import embeddings
+from app.models import Course, CourseEmbedding, CourseSkill
 from app.pipeline_one.state import PipelineState
-from app.rag.role_context import course_relevance, extract_role_context
+from app.rag.retriever import build_query_text
+from app.rag.role_context import extract_role_context
 
 
 @dataclass(frozen=True)
@@ -30,6 +32,7 @@ class Case:
     gap: str
     top_evidence: str
     reject_title: str = ""
+    additional_gaps: tuple[str, ...] = ()
 
 
 DATA_PIPELINES = r"\betl\b|data pipelines?|data engineering|\bairflow\b|\bkafka\b|data warehouse"
@@ -146,6 +149,20 @@ defects on Linux, and maintained a repeatable test suite for an application.""",
         TESTING,
         DATA_PIPELINES,
     ),
+    Case(
+        "qa_two_frameworks",
+        """Browser QA Automation Engineer
+Build, debug and maintain end-to-end web application tests in Playwright and Cypress. Migrate
+Cypress regression scenarios to Playwright while preserving the existing suite. Use TypeScript and
+Git. Required skills: Playwright, Cypress, TypeScript, Git.""",
+        """Fictional browser QA automation engineer. Built and debugged end-to-end web application
+tests, reproduced a browser regression, and maintained a test suite. Wrote TypeScript and used
+Git for code reviews.""",
+        "playwright",
+        TESTING,
+        DATA_PIPELINES,
+        additional_gaps=("cypress",),
+    ),
 )
 
 
@@ -154,7 +171,9 @@ def read_only(connection: Connection) -> None:
 
 
 async def evaluate(case: Case) -> tuple[dict[str, object], uuid.UUID | None]:
-    state = PipelineState(run_id=uuid.uuid4(), jd_text=case.jd, resume_text=case.resume)
+    state = PipelineState(
+        run_id=uuid.uuid4(), is_guest=True, jd_text=case.jd, resume_text=case.resume
+    )
     for stage in (
         "03_extract_skills",
         "04_gap_analysis",
@@ -163,14 +182,60 @@ async def evaluate(case: Case) -> tuple[dict[str, object], uuid.UUID | None]:
     ):
         state = await importlib.import_module(f"app.pipeline_one.{stage}").run(state)
 
+    context = extract_role_context(case.jd)
+    gaps = state.missing_ids or []
+    query = await embeddings.embed_text(build_query_text(gaps, context))
+    distance = CourseEmbedding.embedding.cosine_distance(query)
+    expected_query = (
+        select(CourseEmbedding.course_id, distance.label("distance"))
+        .where(
+            CourseEmbedding.course_id.in_(
+                select(CourseSkill.course_id).where(CourseSkill.skill_id.in_(gaps))
+            ),
+            distance < float("inf"),
+        )
+        # The expression requires an exact sort and cannot use an approximate HNSW ordering.
+        .order_by(distance + 0.0, CourseEmbedding.course_id)
+        .limit(5)
+    )
+    shortlist = state.retrieved_course_ids or []
     ids = [key for key in (state.course_a_id, state.course_b_id) if key]
     async with get_sessionmaker()() as db:
-        rows = (await db.scalars(select(Course).where(Course.id.in_(ids)))).all()
+        expected = (await db.execute(expected_query)).all()
+        rows = (await db.scalars(select(Course).where(Course.id.in_(shortlist + ids)))).all()
+        mappings = (
+            await db.execute(
+                select(CourseSkill.course_id, CourseSkill.skill_id).where(
+                    CourseSkill.course_id.in_(shortlist + ids), CourseSkill.skill_id.in_(gaps)
+                )
+            )
+        ).all()
+    coverage: dict[uuid.UUID, set[str]] = {}
+    for course_id, skill_id in mappings:
+        coverage.setdefault(course_id, set()).add(skill_id)
     by_id = {row.id: row for row in rows}
-    courses = [by_id[key] for key in ids]
+    courses = [by_id[key] for key in ids if key in by_id]
     errors = []
-    if state.missing_ids != [case.gap]:
-        errors.append(f"expected the single gap {case.gap}, got {state.missing_ids}")
+    if not context.title:
+        errors.append("posting title missing from the role context")
+    if set(shortlist + ids) - by_id.keys():
+        errors.append("retrieval or selection returned an unknown catalog ID")
+    if shortlist != [row.course_id for row in expected]:
+        errors.append("retrieval did not return the exact five nearest eligible courses in order")
+    if len(shortlist) != 5:
+        errors.append(f"expected five mapped candidates for this case, received {len(shortlist)}")
+    if len(set(ids)) != len(ids) or not set(ids).issubset(shortlist):
+        errors.append("picks must be distinct courses from the retrieved shortlist")
+    if state.course_selection_method != "model":
+        errors.append(f"expected a model decision, received {state.course_selection_method}")
+    reasons = state.course_reasons or {}
+    if set(reasons) != {str(course_id) for course_id in ids} or not all(
+        value.strip() for value in reasons.values()
+    ):
+        errors.append("expected a model explanation for each selected course")
+    expected_gaps = {case.gap, *case.additional_gaps}
+    if set(gaps) != expected_gaps:
+        errors.append(f"expected gaps {sorted(expected_gaps)}, received {gaps}")
     if not courses:
         errors.append("no verified course covers the gap")
     else:
@@ -180,23 +245,44 @@ async def evaluate(case: Case) -> tuple[dict[str, object], uuid.UUID | None]:
             errors.append("first recommendation lacks expected task or transferable skill evidence")
         if case.reject_title and any(re.search(case.reject_title, c.title, re.I) for c in courses):
             errors.append("recommendation specializes in an unrelated job family")
-        for coverage in (state.course_a_covered, state.course_b_covered)[: len(courses)]:
-            if set(coverage or []) != {case.gap}:
-                errors.append("selected course lacks a verified mapping to the actual gap")
-    context = extract_role_context(case.jd)
+        reported = (state.course_a_covered, state.course_b_covered)
+        for course, reported_gaps in zip(courses, reported, strict=False):
+            mapped = coverage.get(course.id, set())
+            if not mapped or mapped != set(reported_gaps or []):
+                errors.append("selected course gap coverage disagrees with the catalog mappings")
+        if case.additional_gaps:
+            available = {skill for key in shortlist for skill in coverage.get(key, ())}
+            selected = {skill for key in ids for skill in coverage.get(key, ())}
+            if available != expected_gaps:
+                errors.append("the five closest candidates do not cover both named QA frameworks")
+            if len(ids) != 2 or selected != available:
+                errors.append("expected two QA courses together covering the available frameworks")
+    distances = {row.course_id: round(row.distance, 6) for row in expected}
     result: dict[str, object] = {
         "case": case.name,
         "gaps": state.missing_ids,
+        "job_title": context.title,
         "job_topics": sorted(context.topics),
+        "selector": state.course_selection_method,
+        "candidates": [
+            {
+                "title": by_id[key].title,
+                "provider": by_id[key].platform,
+                "id": by_id[key].external_id,
+                "cosine_distance": distances.get(key),
+                "gap_skills": sorted(coverage.get(key, ())),
+            }
+            for key in shortlist
+            if key in by_id
+        ],
         "picks": [
             {
                 "provider": course.platform,
                 "id": course.external_id,
                 "title": course.title,
-                "role_topics": course_relevance(
-                    context, course.title, course.description, frozenset([case.gap])
-                )
-                or (),
+                "role_topics": (state.course_role_topics or {}).get(str(course.id), []),
+                "reason": reasons.get(str(course.id)),
+                "gap_skills": sorted(coverage.get(course.id, ())),
             }
             for course in courses
         ],

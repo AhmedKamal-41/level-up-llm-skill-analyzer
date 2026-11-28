@@ -47,6 +47,7 @@ class Plan(Base):
     course_a_covered: Mapped[list[str]] = mapped_column(JSONB, nullable=False)
     course_b_covered: Mapped[list[str]] = mapped_column(JSONB, nullable=False)
     course_role_topics: Mapped[dict[str, list[str]] | None] = mapped_column(JSONB, nullable=True)
+    course_reasons: Mapped[dict[str, str] | None] = mapped_column(JSONB, nullable=True)
 
     project_one_md: Mapped[str] = mapped_column(String, nullable=False)
     project_two_md: Mapped[str] = mapped_column(String, nullable=False)

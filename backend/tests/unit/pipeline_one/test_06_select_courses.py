@@ -5,12 +5,21 @@ The selection logic is pure and tested against hand-built candidates
 load-by-ids wiring (skip-if-no-DB).
 """
 
+import asyncio
 import importlib
+import json
 import uuid
+from dataclasses import replace
 from decimal import Decimal
+from unittest.mock import AsyncMock
 
+import pytest
+from openai import OpenAIError
+
+from app.llm.client import ChatResult
 from app.pipeline_one.state import PipelineState
 from app.rag.retriever import CandidateCourse
+from app.rag.role_context import extract_role_context
 
 select_step = importlib.import_module("app.pipeline_one.06_select_courses")
 select_logic = importlib.import_module("app.pipeline_one.06_select_courses.logic")
@@ -100,6 +109,7 @@ async def test_run_over_seeded_db(course_seeder, db_sessionmaker, monkeypatch) -
     course_z = await course_seeder("test-s6-z", {"rag"})  # score 1
 
     monkeypatch.setattr(select_step, "get_sessionmaker", lambda: db_sessionmaker)
+    monkeypatch.setattr(select_logic, "chat", AsyncMock(side_effect=OpenAIError("outage")))
     state = PipelineState(
         run_id=uuid.uuid4(),
         jd_text="jd",
@@ -113,3 +123,138 @@ async def test_run_over_seeded_db(course_seeder, db_sessionmaker, monkeypatch) -
     assert result.course_b_id == course_x
     assert result.course_a_covered == ["docker", "fastapi"]
     assert result.course_b_covered == ["python"]
+
+
+ROLE = extract_role_context(
+    "Test Software Developer\nDevelop Linux diagnostics for manufacturing test stations."
+)
+
+
+def response(selections):
+    return ChatResult(json.dumps({"selections": selections}), "gpt-4o-mini", 10, 10, 0)
+
+
+def model_pick(course, *, skill="bash", course_evidence=None, job_evidence="Linux diagnostics"):
+    return {
+        "course_id": str(course.id),
+        "skill_id": skill,
+        "course_evidence": course_evidence or course.title,
+        "job_evidence": job_evidence,
+    }
+
+
+async def test_reads_five_and_can_choose_fifth_over_nearest(monkeypatch):
+    courses = [candidate(f"ETL pipelines with Bash {i}", {"bash"}) for i in range(4)]
+    focused = replace(
+        candidate("Systems diagnostics", {"bash", "linux"}),
+        description=("Practice Bash when diagnosing Linux boot failures."),
+    )
+    sixth = candidate("Linux hardware", {"bash"})
+    courses.extend([focused, sixth])
+    answer = model_pick(focused, course_evidence="Linux boot failures")
+    call = AsyncMock(return_value=response([answer]))
+    monkeypatch.setattr(select_logic, "chat", call)
+    run_id = uuid.uuid4()
+    result = await select_logic.rerank_candidates(
+        courses, ["bash"], frozenset({"bash"}), role=ROLE, run_id=run_id
+    )
+    assert result.course_selection_method == "model"
+    assert result.course_a_id == focused.id and result.course_b_id is None
+    assert result.course_a_covered == ["bash"]
+    assert result.course_reasons == {
+        str(focused.id): "Practice Bash with material on “Linux boot failures” "
+        "for work involving “Linux diagnostics”."
+    }
+    messages = call.await_args.args[0]
+    prompt = json.loads(messages[1]["content"])
+    assert prompt["job_title"] == "Test Software Developer"
+    assert prompt["job_duties"] == "Develop Linux diagnostics for manufacturing test stations."
+    assert prompt["missing_skills"] == [{"id": "bash", "name": "Bash", "required": True}]
+    assert [c["course_id"] for c in prompt["courses"]] == [str(c.id) for c in courses[:5]]
+    assert prompt["courses"][-1]["description"] == focused.description
+    assert prompt["courses"][-1]["covered_gaps"] == ["bash"]
+    assert not any("resume" in key for key in prompt)
+    assert call.await_args.kwargs["run_id"] == run_id
+    schema = call.await_args.kwargs["response_format"]["json_schema"]
+    assert schema["strict"]
+    allowed = schema["schema"]["$defs"]["CoursePick"]["properties"]["course_id"]["enum"]
+    assert allowed == [str(c.id) for c in courses[:5]]
+
+
+@pytest.mark.parametrize(
+    "failure",
+    [
+        "unknown",
+        "wrong_skill",
+        "duplicate",
+        "too_many",
+        "fake_quote",
+        "fake_job",
+        "bad_json",
+        "model_error",
+        "timeout",
+    ],
+)
+async def test_invalid_model_results_fall_back_to_same_shortlist(monkeypatch, failure):
+    good = candidate("Bash in Linux diagnostics", {"bash"})
+    unrelated = candidate("ETL with Bash", {"bash"})
+    fake = candidate("Unretrieved Bash", {"bash"})
+    pick = model_pick(good, course_evidence="Bash")
+    variations = {
+        "unknown": [model_pick(fake)],
+        "wrong_skill": [dict(pick, skill_id="docker")],
+        "duplicate": [pick, pick],
+        "too_many": [pick] * 3,
+        "fake_quote": [dict(pick, course_evidence="Kubernetes labs")],
+        "fake_job": [dict(pick, job_evidence="gameplay programming")],
+    }
+
+    async def slow(*args, **kwargs):
+        await asyncio.sleep(10)
+
+    if failure == "model_error":
+        call = AsyncMock(side_effect=OpenAIError("Provider unavailable"))
+    elif failure == "timeout":
+        monkeypatch.setattr(select_logic, "TIMEOUT_SECONDS", 0.01)
+        call = slow
+    elif failure == "bad_json":
+        call = AsyncMock(return_value=ChatResult("bad", "gpt-4o-mini", 0, 0, 0))
+    else:
+        call = AsyncMock(return_value=response(variations[failure]))
+    monkeypatch.setattr(select_logic, "chat", call)
+    result = await select_logic.rerank_candidates(
+        [unrelated, good], ["bash"], frozenset(), role=ROLE, run_id=None
+    )
+    assert result.course_selection_method == "fallback"
+    assert result.course_a_id == good.id and result.course_b_id is None
+    assert result.course_reasons == {}
+
+
+async def test_abstention_keeps_empty_selection_and_empty_gap_skips_chat(monkeypatch):
+    course = candidate("Abstract Bash", {"bash"})
+    call = AsyncMock(return_value=response([]))
+    monkeypatch.setattr(select_logic, "chat", call)
+    result = await select_logic.rerank_candidates(
+        [course], ["bash"], frozenset(), role=ROLE, run_id=None
+    )
+    assert result.course_selection_method == "model" and result.course_a_id is None
+    for candidates, gaps in (([], ["bash"]), ([course], []), ([course], ["go"])):
+        empty = await select_logic.rerank_candidates(
+            candidates, gaps, frozenset(), role=ROLE, run_id=None
+        )
+        assert empty.course_selection_method == "empty" and empty.course_a_id is None
+    call.assert_awaited_once()
+
+
+async def test_two_choices_keep_model_order_and_verified_gap_sets(monkeypatch):
+    a = candidate("Linux systems", {"bash", "docker"})
+    b = candidate("Linux testing", {"docker"})
+    picks = [model_pick(b, skill="docker"), model_pick(a)]
+    monkeypatch.setattr(select_logic, "chat", AsyncMock(return_value=response(picks)))
+    result = await select_logic.rerank_candidates(
+        [a, b], ["bash", "docker", "java"], frozenset(), role=ROLE, run_id=None
+    )
+    assert result.course_selection_method == "model"
+    assert (result.course_a_id, result.course_b_id) == (b.id, a.id)
+    assert result.course_a_covered == ["docker"]
+    assert result.course_b_covered == ["bash", "docker"]

@@ -55,14 +55,18 @@ async def generate_projects(state: PipelineState) -> GenerateResult:
     assert state.resume_skill_ids is not None and state.missing_ids is not None
     missing = set(state.missing_ids)
     groups = state.requirement_groups
-    courses = [
-        {"title": title, "covers": _display_names(covered)}
-        for title, covered in (
-            (state.course_a_title, state.course_a_covered),
-            (state.course_b_title, state.course_b_covered),
-        )
-        if title and covered
-    ]
+    courses = []
+    course_gaps: set[str] = set()
+    for title, covered in (
+        (state.course_a_title, state.course_a_covered),
+        (state.course_b_title, state.course_b_covered),
+    ):
+        covered_gaps = [skill for skill in covered or [] if skill in missing]
+        if title and covered_gaps:
+            courses.append({"title": title, "covers": _display_names(covered_gaps)})
+            course_gaps.update(covered_gaps)
+    # Without a suitable course, the learning project uses self-directed practice.
+    practice = course_gaps or missing
     strengths = {
         "resume_skills": _display_names(state.resume_skill_ids),
         "matched_skills": _display_names(state.matched_ids or []),
@@ -75,11 +79,11 @@ async def generate_projects(state: PipelineState) -> GenerateResult:
         {
             **strengths,
             "job_description": state.jd_text,
-            "missing_skills": _display_names(state.missing_ids),
-            "required_missing": _display_names([s for s in groups.required if s in missing])
+            "practice_skills": _display_names([s for s in state.missing_ids if s in practice]),
+            "required_missing": _display_names([s for s in groups.required if s in practice])
             if groups
             else [],
-            "preferred_missing": _display_names([s for s in groups.preferred if s in missing])
+            "preferred_missing": _display_names([s for s in groups.preferred if s in practice])
             if groups
             else [],
             "courses": courses,

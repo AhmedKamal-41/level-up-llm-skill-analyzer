@@ -164,6 +164,7 @@ async def test_get_plan_returns_full_detail_with_skill_objects_and_course(
     assert course["duration_hours"] == 3.0 and course["level"] == "intermediate"
     assert course["access_type"] == "free_audit"
     assert course["role_topics"] == []  # legacy saved report did not record role evidence
+    assert course["selection_reason"] is None
     assert body["score_breakdown"] is None and body["fit_score"] == 50
     assert {s["id"] for s in course["skills_covered"]} == {"docker", "rag"}
     # Projects are Markdown.
@@ -174,13 +175,17 @@ async def test_saved_role_evidence_is_an_immutable_snapshot(sessionmaker_, fake_
     async with sessionmaker_() as session:
         user = await make_user(session, "role-evidence")
         plan = await make_plan(session, user, with_course=True)
+        reason = "Building a retrieval pipeline practices the RAG skill required for this role."
         plan.course_role_topics = {str(plan.course_a_id): ["machine learning"]}
+        plan.course_reasons = {str(plan.course_a_id): reason}
         await session.commit()
 
     async with await signed_in_client(sessionmaker_, fake_redis, user) as client:
         response = await client.get(f"/plans/{plan.id}")
     assert response.status_code == 200
-    assert response.json()["courses"][0]["role_topics"] == ["machine learning"]
+    course = response.json()["courses"][0]
+    assert course["role_topics"] == ["machine learning"]
+    assert course["selection_reason"] == reason
 
 
 async def test_get_plan_is_scoped_to_owner(sessionmaker_, fake_redis) -> None:  # type: ignore[no-untyped-def]

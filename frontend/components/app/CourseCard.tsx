@@ -41,7 +41,7 @@ function courseDuration(hours: number | null | undefined, provider: string) {
 type CourseCardProps = { course: PlanCourseRef; breakdown?: ScoreBreakdown | null };
 
 export default function CourseCard({ course, breakdown }: CourseCardProps) {
-  const reason = coverageReason(course, breakdown);
+  const reason = course.selection_reason?.trim() || coverageReason(course, breakdown);
   const courseUrl = /^https?:\/\//i.test(course.url) ? course.url : null;
   const provider = providerNames[course.provider] ?? course.provider;
   const access = course.access_type === "free_audit" && course.provider === "deeplearning_ai"

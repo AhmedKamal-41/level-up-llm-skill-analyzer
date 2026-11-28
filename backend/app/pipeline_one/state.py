@@ -11,6 +11,7 @@ inputs that step consumes and assert on the copy it returns.
 """
 
 import uuid
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
@@ -56,6 +57,8 @@ class PipelineState(BaseModel):
     course_a_id: uuid.UUID | None = None
     course_b_id: uuid.UUID | None = None
     course_role_topics: dict[str, list[str]] | None = None
+    course_reasons: dict[str, str] | None = None
+    course_selection_method: Literal["model", "fallback", "empty"] | None = None
     course_a_title: str | None = None
     course_b_title: str | None = None
     course_a_covered: list[str] | None = None

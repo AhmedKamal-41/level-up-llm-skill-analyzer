@@ -6,12 +6,12 @@
 
 A career-planning web application that takes a résumé and a target job description, extracts the
 technical skills in both against a single canonical taxonomy, scores the fit, retrieves the courses
-that close the gap through vector search, and generates two portfolio projects that demonstrate the
-missing skills. A background worker also refreshes public Greenhouse job boards and ranks postings
+that teach the missing skills, and uses GPT to select courses for the target role. It generates
+a showcase project for current strengths and a learning project for the gaps. A background worker also refreshes public Greenhouse job boards and ranks postings
 per user by skill overlap.
 
 Next.js 14 frontend · FastAPI backend · Arq worker on Redis · PostgreSQL with pgvector · OpenAI
-embeddings and `gpt-4o` · S3-compatible object storage.
+embeddings, `gpt-4o-mini`, and `gpt-4o` · S3-compatible object storage.
 
 ![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
@@ -64,8 +64,8 @@ A user uploads a PDF or DOCX résumé and pastes a job description. The API vali
 enqueues the work on a Redis-backed Arq worker, and returns a run id immediately. The worker walks
 an eight-step pipeline: stage the file to object storage, extract and clean its text, match both
 documents against the canonical skill taxonomy, diff the two skill sets into *matched* and
-*missing*, embed the gap and retrieve candidate courses from pgvector, rank those candidates by
-priority-weighted gap coverage, generate two portfolio projects with two parallel `gpt-4o` calls,
+*missing*, embed the gaps and job context, retrieve the top five eligible courses by cosine
+similarity, ask GPT to select up to two, generate the showcase and learning projects,
 and persist the result. The frontend polls the run and renders the finished plan.
 
 A second, independent pipeline runs on a six-hour cron in the same worker. It fetches postings from
@@ -83,12 +83,11 @@ coincidental.
 
 - **Skill gap analysis** — matched skills, missing skills ordered by how foundational they are, and
   a fit score expressing the share of the job description's skills the résumé already covers.
-- **Course recommendations by retrieval** — the gap is embedded and matched against an embedded
-  course corpus with pgvector cosine similarity, then re-ranked by how much of *your* gap each
-  course actually teaches.
-- **Two generated portfolio projects** — one buildable with the skills you already have ("fast
-  apply"), one that requires the recommended course's skills as well, so completing the course is
-  provable in a repository.
+- **Role-specific course recommendations.** GPT reads the titles and descriptions of the five
+  closest courses that teach a verified missing skill. The report shows up to two recommendations
+  and explains how each relates to the work.
+- **Two portfolio projects.** The showcase uses existing résumé skills. The learning project
+  builds on those strengths and practices gaps taught by the selected courses.
 - **Saved plans** — every signed-in analysis is stored as an immutable snapshot and can be reopened
   or deleted from the saved-plans list.
 - **Editable skill profile** — a dashboard of the skills extracted from your most recent résumé,
@@ -103,7 +102,7 @@ coincidental.
 
 ## Engineering highlights
 
-- **One canonical skill vocabulary.** `backend/data/taxonomy/skills.json` holds 1,078 skills across
+- **One canonical skill vocabulary.** `backend/data/taxonomy/skills.json` holds 1,091 skills across
   eight categories, each with a slug id, a display name, a category, a priority rank, and aliases.
   `app/nlp/taxonomy.py` loads it once per process, validates every entry against
   `categories.json` at load time (a category that doesn't exist, or a `priority_rank` that
@@ -129,12 +128,10 @@ coincidental.
   either side is treated as a user-facing failure rather than a zero score, since it means a junk
   upload or a posting with no tech stack.
 
-- **Priority-weighted course ranking.** `app/rag/ranker.py` scores each retrieved course as
-  `Σ weight[priority_rank]` over the missing skills it teaches, with `weight = {1: 4, 2: 3, 3: 2,
-  4: 1}` — a language gap is worth the most, because it unblocks the most. Ties break on raw
-  coverage count, then shorter duration, then `external_id`, so the same gap always produces the
-  same two courses. When fewer than two courses cover an exact missing skill, empty slots are
-  filled by taxonomy-category overlap rather than left blank.
+- **Course selection with verified evidence.** PostgreSQL orders courses with a verified gap
+  mapping by exact cosine distance. Step 06 gives the five closest courses, the role, and the
+  missing skills to `gpt-4o-mini`. It checks the response against the supplied choices. A model
+  error falls back to the local coverage and subject ranking within the same shortlist.
 
 - **Asynchronous analysis with observable progress.** `POST /analyze` enqueues an Arq job and
   returns `202` with a run id. The orchestrator in `app/pipeline_one/__init__.py` imports each of
@@ -216,7 +213,7 @@ flowchart TB
     end
 
     subgraph External["External APIs"]
-        OpenAI["OpenAI<br/>text-embedding-3-small · gpt-4o"]
+        OpenAI["OpenAI<br/>text-embedding-3-small · GPT course and project models"]
         GH["Greenhouse public job boards"]
     end
 
@@ -228,7 +225,7 @@ flowchart TB
     Worker -->|"reads and writes"| PG
     Worker -->|"stage updates, guest plan"| Redis
     Worker -->|"stage, extract, delete original"| Store
-    Worker -->|"embeddings + project generation"| OpenAI
+    Worker -->|"embeddings, course selection and project generation"| OpenAI
     Worker -->|"fetch allowlisted boards"| GH
     API -->|"Google OAuth redirect"| Google["Google OAuth 2.0"]
 ```
@@ -251,8 +248,8 @@ flowchart TD
     S1 --> S2["02 Extract text<br/>pypdf / python-docx → normalize<br/>write .txt, delete staged binary"]
     S2 --> S3["03 Extract skills<br/>FlashText matcher over résumé and JD<br/>→ canonical skill ids"]
     S3 --> S4["04 Gap analysis<br/>matched = résumé ∩ JD<br/>missing = JD − résumé, priority-sorted<br/>fit_score"]
-    S4 --> S5["05 Retrieve courses<br/>embed the gap → pgvector cosine<br/>top 50 candidates"]
-    S5 --> S6["06 Select courses<br/>priority-weighted coverage ranking<br/>→ Course A and Course B"]
+    S4 --> S5["05 Retrieve courses<br/>embed gaps and job context → exact cosine<br/>up to five eligible courses"]
+    S5 --> S6["06 Select courses<br/>GPT reads the job and candidate course text<br/>→ up to two verified picks"]
     S6 --> S7["07 Generate projects<br/>two parallel gpt-4o calls<br/>fast-apply + skillbridge project"]
     S7 --> S8["08 Persist"]
 
@@ -271,38 +268,24 @@ tracking; the worker runs with `max_tries=1`, so a failed run is never silently 
 
 ## RAG recommendation pipeline
 
-Retrieval and ranking are deliberately separate concerns. Retrieval decides *what is plausibly
-relevant*; ranking decides *what actually closes this gap*.
+Each verified course has a stored vector for its title and description and separate mappings to
+the skills it teaches. A new analysis takes the following path.
 
 ```mermaid
-flowchart LR
-    subgraph Offline["Offline corpus build — run once, not in the live image"]
-        C1["Saved course HTML"] --> C2["Parser → course JSON"]
-        C2 --> C3["Loader → courses table<br/>upsert on platform + external_id"]
-        C3 --> C4["gpt-4o-mini skill mapper<br/>strict JSON, every id validated<br/>against the taxonomy"]
-        C4 --> C5["course_skills"]
-        C3 --> C6["text-embedding-3-small<br/>1536-d vectors"]
-        C6 --> C7["course_embeddings<br/>HNSW cosine index"]
-    end
-
-    subgraph Online["Online retrieval — pipeline steps 05 and 06"]
-        G1["missing_ids from step 04"] --> G2["Query text =<br/>missing skills' display names"]
-        G2 --> G3["Embed with the same model<br/>the corpus was embedded with"]
-        G3 --> G4["pgvector cosine over HNSW<br/>top 50 candidates"]
-        G4 --> G5["Load each candidate's<br/>mapped skill set"]
-        G5 --> G6["Score = Σ weight by priority rank<br/>over covered missing skills"]
-        G6 --> G7["Course A and Course B<br/>+ the exact skills each covers"]
-    end
-
-    C5 -.-> G5
-    C7 -.-> G4
-    G7 --> P["Step 07: Course A's covered skills<br/>constrain the second project"]
+flowchart TD
+    G["Missing skill IDs"] --> Q["Embed gaps and job context"]
+    J["Job title and duties"] --> Q
+    Q --> V["Find five closest eligible courses"]
+    C["Catalog vectors and skill mappings"] --> V
+    V --> M["GPT reads course text and chooses up to two"]
+    J --> M
+    M --> R["Validate selected IDs, coverage and supporting evidence"]
+    R --> P["Build learning project from selected course coverage"]
 ```
 
-Two details make this work rather than merely run. First, the corpus and the query are embedded
-through the same module with the same model and dimensionality, so cosine distance is meaningful —
-changing either means re-embedding everything. Second, the ranker scores against *mapped skill
-ids*, not embedding distance, so a course only wins on gap coverage it can be shown to teach.
+The embedding model is `text-embedding-3-small` for both courses and live queries. Candidates
+need a mapping to a missing skill. Fewer than five eligible courses produces a shorter list.
+The showcase project gets the candidate’s existing skills and role context separately.
 
 ## Job matching pipeline
 
@@ -362,6 +345,7 @@ AI and data:
 |---|---|---|
 | Embeddings | OpenAI `text-embedding-3-small`, 1536-d | Course corpus and gap queries in one vector space |
 | Generation | OpenAI `gpt-4o` | Two portfolio projects per analysis |
+| Course selection | OpenAI `gpt-4o-mini` | Reads up to five eligible courses and selects up to two |
 | Corpus mapping | OpenAI `gpt-4o-mini` | Offline course-to-skill mapping, validated against the taxonomy |
 | Vector search | PostgreSQL + pgvector, HNSW cosine index | Nearest-course retrieval inside the primary database |
 | Skill matching | FlashText | Rule-based canonical extraction from résumé, JD, and postings |
@@ -385,20 +369,13 @@ Infrastructure, testing, and tooling:
 
 ## AI and data implementation
 
-**Where the model is used, and where it isn't.** Skill extraction is *not* an LLM task in this
-system. It is a FlashText dictionary match against the taxonomy, chosen because extraction has to be
-deterministic and symmetric across two pipelines: the same résumé must always produce the same
-skills, and a job posting must be tagged by exactly the same rules as a job description. The LLM is
-used in three places only — embedding the course corpus, embedding the gap query at analysis time,
-and generating the two portfolio projects.
+**Model inputs.** FlashText matches résumé and job text against the taxonomy. The embedding model
+indexes course text and represents the gaps and target work in each live query. The course selector
+reads up to five provider listings and chooses up to two. The report keeps the resulting explanations.
 
-**Constrained generation.** The two project prompts are Jinja2 templates checked into
-`app/pipeline_one/07_generate_projects/prompts/`. Both are given an explicit list of skill *display
-names* and forbidden from introducing any skill outside that list — that constraint is what stops
-the model recommending, say, a Kubernetes deployment to a candidate with no DevOps skills. The
-second prompt additionally receives the skills Course A covers, so the project it designs is only
-completable once that course has been internalized. Output is bounded by an explicit
-`max_tokens` ceiling.
+**Project generation.** The showcase prompt uses résumé strengths and role responsibilities. The
+learning prompt receives the course titles and the gaps each one covers. When no course qualifies,
+it can produce a self-directed exercise. Both GPT-4o project prompts have an output token limit.
 
 **Validated structured output at corpus build time.** `scripts/map_course_skills.py` asks
 `gpt-4o-mini` at temperature 0 for strict JSON of the form `{"skill_ids": [...]}`, tuned for
@@ -413,12 +390,9 @@ acronyms, tech-shaped suffixes) but that the matcher did not recognize, and repo
 recurring across several files as candidate taxonomy gaps. It is strictly read-only; accepted
 candidates are added by hand.
 
-**Corpus snapshot.** The committed corpus report in
-[`backend/docs/phase-2-course-corpus.md`](backend/docs/phase-2-course-corpus.md) records 112 courses
-from a single source (DeepLearning.AI), 231 `course_skills` rows across 57 distinct taxonomy ids,
-and 112 embeddings. Coverage is weighted toward generative-AI and LLM topics, which is a real
-constraint on recommendation quality outside that domain — see
-[Known limitations](#known-limitations).
+**Corpus snapshot.** The catalog contains 3,098 courses across Coursera, Udemy, and
+DeepLearning.AI. The manifests include 11,812 mappings to 452 distinct skills.
+[Catalog and import procedure](backend/docs/phase-2-course-corpus.md)
 
 ## Security and privacy
 
@@ -697,7 +671,7 @@ defaults for everything except the credentials you must supply yourself. Never c
 | `APP_ENV` | backend | no | `development` or `production`; tags Logfire and Sentry events. Defaults to `development` |
 | `DATABASE_URL` | backend | yes | Postgres URL using the async driver — must be `postgresql+asyncpg://` |
 | `REDIS_URL` | backend | yes | Redis URL for the Arq queue, sessions, guest runs, and rate limits |
-| `OPENAI_API_KEY` | backend | yes | Embeddings, project generation, and the offline course mapper |
+| `OPENAI_API_KEY` | backend | yes | Embeddings, course selection, project generation, and the offline course mapper |
 | `R2_ACCOUNT_ID` | backend | yes | Cloudflare account id; used to derive the storage endpoint when no override is set |
 | `R2_ACCESS_KEY_ID` | backend | yes | Object-storage access key |
 | `R2_SECRET_ACCESS_KEY` | backend | yes | Object-storage secret key |
@@ -768,7 +742,7 @@ level-up-llm-skill-analyzer/
 │   │   ├── nlp/                    Taxonomy loader, FlashText matcher, text cleaning, drift audit CLI
 │   │   ├── pipeline_one/           Analysis pipeline, one directory per step (01_ingest … 08_persist)
 │   │   ├── pipeline_two/           Jobs pipeline (01_fetch_boards … 05_purge_old)
-│   │   ├── rag/                    pgvector retrieval and priority-weighted ranking
+│   │   ├── rag/                    pgvector retrieval and fallback course ranking
 │   │   ├── schemas/                Pydantic request/response DTOs
 │   │   ├── storage/                S3-compatible object storage client
 │   │   ├── workers/                Arq worker settings, tasks, queue helper
@@ -825,12 +799,11 @@ level-up-llm-skill-analyzer/
   write, and there is no way to recover one afterwards.
 - **Job coverage is narrow by construction.** Only 25 allowlisted Greenhouse boards are polled, only
   US and Canada postings are stored, and only the last 21 days are retained.
-- **Course duration is unknown corpus-wide.** `duration_hours` is `NULL` for every course, so that
-  tie-break in the ranker never fires today; ties are resolved by `external_id`.
+- **Course recommendations are limited to the retrieved five.** A specialist course outside
+  that shortlist cannot be selected, even if it would be a useful match for a particular duty.
 - **Analysis latency is dominated by generation.** The two `gpt-4o` calls in step 07 are the slowest
   part of a run, which is why the UI polls a staged progress view rather than blocking on a response.
-- **Embeddings are built once.** There is no refresh job; changing the embedding model or adding
-  courses requires re-running the offline embedder.
+- **Embeddings are built once.** There is no refresh job; the release importer generates vectors for new or changed course text.
 
 ## Future improvements
 
@@ -839,7 +812,7 @@ level-up-llm-skill-analyzer/
 - Add a frontend test suite (component and end-to-end) alongside the existing lint and type-check.
 - Serve the taxonomy from the API so the frontend stops relying on a static skill list for display
   names.
-- Broaden the course corpus beyond a single provider and add a refresh job for embeddings.
+- Extend coverage of rare skills in the course catalog.
 - Add more job sources beyond Greenhouse, and widen the location filter beyond the US and Canada.
 - Distinguish required from preferred skills in the job description and weight the fit score
   accordingly, matching how the landing page frames scoring.

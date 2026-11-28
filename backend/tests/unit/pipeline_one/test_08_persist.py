@@ -2,19 +2,30 @@
 
 import importlib
 import uuid
+from unittest.mock import AsyncMock
 
 import fakeredis.aioredis
 from sqlalchemy import delete, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 from app.guest_runs import create_guest_run, read_guest_run
-from app.models import Plan, Run, Skill, User, UserSkill
+from app.models import Course, Plan, Run, Skill, User, UserSkill
 from app.nlp.requirements import RequirementGroups
 from app.nlp.taxonomy import get_skill_by_id
 from app.pipeline_one.state import PipelineState
 
 persist_step = importlib.import_module("app.pipeline_one.08_persist")
 persist_logic = importlib.import_module("app.pipeline_one.08_persist.logic")
+
+
+def _course(title: str) -> Course:
+    return Course(
+        id=uuid.uuid4(),
+        platform="persist-test",
+        external_id=title,
+        title=title,
+        url="https://example.com/course",
+    )
 
 
 async def _seed_skills(session, skill_ids) -> None:  # type: ignore[no-untyped-def]
@@ -64,11 +75,13 @@ async def test_persist_writes_plan_and_completes_run(db_sessionmaker, monkeypatc
         session.add(user)
         await session.flush()
         run = Run(user_id=user.id, status="running", current_stage=7)
-        session.add(run)
+        course = _course("Containerize a Python service")
+        session.add_all([run, course])
         await session.commit()
-        user_id, run_id = user.id, run.id
+        user_id, run_id, course_id = user.id, run.id, course.id
 
     monkeypatch.setattr(persist_step, "get_sessionmaker", lambda: db_sessionmaker)
+    reason = "This course teaches Docker deployment for the Python services in the posting."
     state = PipelineState(
         run_id=run_id,
         user_id=user_id,
@@ -78,6 +91,8 @@ async def test_persist_writes_plan_and_completes_run(db_sessionmaker, monkeypatc
         missing_ids=["docker"],
         fit_score=67,
         requirement_groups=RequirementGroups(required=["python"], preferred=["docker"]),
+        course_a_id=course_id,
+        course_reasons={str(course_id): reason},
         course_a_covered=["docker"],
         course_b_covered=[],
         project_one_md="project one",
@@ -100,8 +115,10 @@ async def test_persist_writes_plan_and_completes_run(db_sessionmaker, monkeypatc
         assert plan.fit_score == 67
         assert plan.requirement_groups == {"required": ["python"], "preferred": ["docker"]}
         assert plan.project_one_md == "project one"
+        assert plan.course_reasons == {str(course_id): reason}
 
         await session.execute(delete(User).where(User.id == user_id))  # cascades run + plan
+        await session.execute(delete(Course).where(Course.id == course_id))
         await session.commit()
 
 
@@ -201,3 +218,38 @@ async def test_guest_persist_writes_the_plan_to_redis_no_db_rows(monkeypatch) ->
     assert plan["score_breakdown"]["required"]["matched_skills"][0]["id"] == "python"
     assert [s["id"] for s in plan["matched_skills"]] == ["python"]
     assert plan["project_one_md"] == "p1"
+
+
+async def test_guest_reasons_follow_selected_course_ids(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    fake_redis = fakeredis.aioredis.FakeRedis(decode_responses=True)
+    run_id = uuid.uuid4()
+    await create_guest_run(fake_redis, run_id, "qa engineer", owner="test-owner")
+    first = _course("Bash for test automation")
+    second = _course("API testing with pytest")
+    reasons = {
+        str(second.id): "Practice pytest assertions for the API tests in this role.",
+        str(first.id): "Use Bash to automate the test runs described in the job posting.",
+    }
+    monkeypatch.setattr(persist_logic, "get_redis_client", lambda: fake_redis)
+    monkeypatch.setattr(
+        persist_logic, "_load_courses", AsyncMock(return_value={second.id: second, first.id: first})
+    )
+    state = PipelineState(
+        run_id=run_id,
+        is_guest=True,
+        jd_text="qa engineer",
+        course_a_id=first.id,
+        course_b_id=second.id,
+        course_a_covered=["bash"],
+        course_b_covered=["pytest"],
+        course_reasons=reasons,
+    )
+
+    await persist_step.run(state)
+
+    record = await read_guest_run(fake_redis, run_id)
+    assert record is not None
+    assert [(c["course_id"], c["selection_reason"]) for c in record["plan"]["courses"]] == [
+        (str(first.id), reasons[str(first.id)]),
+        (str(second.id), reasons[str(second.id)]),
+    ]

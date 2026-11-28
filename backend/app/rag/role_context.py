@@ -100,6 +100,7 @@ _AD_COPY = re.compile(
     r"without regard to|paid time off)\b",
     re.I,
 )
+_TITLE_LABEL = re.compile(r"^(?:job title|position title|role title|position)\s*:\s*", re.I)
 _TITLE = re.compile(
     r"\b(?:engineer|engineering|developer|architect|analyst|scientist|technician|tester|"
     r"administrator|designer|specialist|manager|programmer|sdet|intern)\b",
@@ -127,6 +128,11 @@ _SENTENCE = re.compile(r"\n+|(?<=[.!?;])\s+")
 class RoleContext:
     text: str
     topics: frozenset[str]
+    title: str = ""
+
+    @property
+    def duties(self) -> str:
+        return self.text.partition("\n")[2] if self.title else self.text
 
 
 def _topics(text: str) -> frozenset[str]:
@@ -152,10 +158,11 @@ def extract_role_context(jd_text: str) -> RoleContext:
             continue
         # Job boards concatenate the employer, location and requisition to a title.
         # A title such as "Test Software Developer" can legitimately begin with a verb.
-        title_part = re.split(r"\s+(?:[|–—-]|at)\s+|\s*\|\s*", line, maxsplit=1)[0].strip()
+        title_line = _TITLE_LABEL.sub("", line)
+        title_part = re.split(r"\s+(?:[|–—-]|at)\s+|\s*\|\s*", title_line, maxsplit=1)[0].strip()
         if (
             not title
-            and section == "intro"
+            and (section == "intro" or title_line != line)
             and len(title_part.split()) <= 12
             and (
                 _TITLE_END.search(title_part)
@@ -170,7 +177,7 @@ def extract_role_context(jd_text: str) -> RoleContext:
         if len(statements) >= 18:
             break
     text = "\n".join(filter(None, [title, *statements]))[:2200]
-    return RoleContext(text=text, topics=_topics(text))
+    return RoleContext(text=text, topics=_topics(text), title=title)
 
 
 def course_relevance(
