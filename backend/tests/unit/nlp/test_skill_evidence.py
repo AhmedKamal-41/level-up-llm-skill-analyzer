@@ -154,11 +154,11 @@ async def test_only_admits_source_work_products_in_legacy_mode(monkeypatch, admi
 
 
 async def test_recovers_unreported_other_side_using_technical_evidence(monkeypatch):
-    stub(monkeypatch, lambda data: [mention("jd", 0, "curl"), mention("jd", 0, "skeincheck")])
-    resume = "I used jq, awk and curl to inspect headers. I ran skeincheck --strict in CI."
-    jd = "Use curl and the skeincheck CLI to validate builds."
+    stub(monkeypatch, lambda data: [mention("jd", 0, "hdrprobe"), mention("jd", 0, "skeincheck")])
+    resume = "I used hdrprobe --headers to inspect redirects. I ran skeincheck --strict in CI."
+    jd = "Use the hdrprobe CLI to inspect redirects and the skeincheck CLI to validate builds."
     r = await evidence.discover_skills(resume, jd, [], [])
-    assert r.resume_ids == r.jd_ids == ["evidence:curl", "evidence:skeincheck"]
+    assert r.resume_ids == r.jd_ids == ["evidence:hdrprobe", "evidence:skeincheck"]
     legacy = await evidence.discover_skills(resume, jd, [], [], admission="literal")
     assert legacy.resume_ids == []
 

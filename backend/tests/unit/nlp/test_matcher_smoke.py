@@ -231,3 +231,22 @@ def test_nosql_and_graph_categories_are_not_neo4j_vendor_evidence() -> None:
     assert extract_skill_ids("Use a NoSQL database such as DynamoDB.") == {"nosql", "dynamodb"}
     assert extract_skill_ids("We need a graph database.") == set()
     assert extract_skill_ids("Use Neo4j as a graph database.") == {"neo4j"}
+
+
+def test_azure_ad_does_not_double_count_a_standalone_domain_directory(monkeypatch) -> None:
+    from flashtext import KeywordProcessor
+
+    from app.nlp import matcher
+
+    # Simulate both a historical taxonomy and the version containing the Entra alias.
+    processor = KeywordProcessor(case_sensitive=False)
+    processor.add_keyword("azure", "microsoft-azure")
+    monkeypatch.setattr(matcher, "_keyword_processor", processor)
+    assert extract_skill_ids("Azure AD") == {"microsoft-azure", "microsoft-active-directory"}
+
+    processor.add_keyword("azure ad", "microsoft-entra-id")
+    assert extract_skill_ids("Used Azure AD.") == {"microsoft-entra-id"}
+    assert extract_skill_ids("AD on premises and Azure AD.") == {
+        "microsoft-active-directory",
+        "microsoft-entra-id",
+    }

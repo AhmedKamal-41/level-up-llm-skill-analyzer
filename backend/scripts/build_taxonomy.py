@@ -24,6 +24,7 @@ from pathlib import Path
 
 TAXONOMY_DIR = Path(__file__).resolve().parent.parent / "data" / "taxonomy"
 RAW_PATH = TAXONOMY_DIR / "skills_raw.json"
+ADDITIONS_PATH = TAXONOMY_DIR / "skill_additions.json"
 SKILLS_PATH = TAXONOMY_DIR / "skills.json"
 CATEGORIES_PATH = TAXONOMY_DIR / "categories.json"
 
@@ -200,6 +201,7 @@ MERGES = [
 # automatically and do not need listing. Extend this if the integrity test
 # surfaces a new cross-entry collision.
 CROSS_ENTRY_ALIAS_DROPS = {
+    "Gherkin": {"cucumber"},  # Cucumber runs tests written in the Gherkin language.
     "JavaScript": {"node"},  # Node.js is its own entry
     "HCL": {"terraform", "opentofu"},  # Terraform and OpenTofu are their own entries
     "Shell": {"bash", "shell-script"},  # Bash and "Shell script" are their own entries
@@ -406,6 +408,18 @@ def build_entries() -> list[dict]:
     recategorize_rag(entries)
     entries += [new_entry(name, "technique", aliases) for name, aliases in TECHNIQUE_ENTRIES]
     entries += [new_entry(name, cat, aliases) for name, cat, aliases in MISSING_CANONICALS]
+    by_name = {entry["canonical_name"]: entry for entry in entries}
+    for item in json.loads(ADDITIONS_PATH.read_text()):
+        name = item["canonical_name"]
+        if name in by_name:
+            entry = by_name[name]
+            if entry["category"] != item["category"]:
+                raise ValueError(f"unexpected category change for existing skill {name}")
+            entry["aliases"].extend(item["aliases"])
+        else:
+            entry = new_entry(name, item["category"], item["aliases"])
+            entries.append(entry)
+            by_name[name] = entry
 
     entries = [entry for entry in entries if entry["canonical_name"] not in DROP_ENTRIES]
 

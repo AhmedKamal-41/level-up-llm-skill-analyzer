@@ -37,8 +37,72 @@ _AWS_LAMBDA_LIST = re.compile(
 )
 # FlashText treats a hyphen as a boundary. Even without bad aliases, the
 # leading "JAX" in JAX-RS or JAX-WS would match the numerical library.
-_JAVA_XML_API = re.compile(r"\bjax[- ](?:rs|ws|rpc)\b", re.I)
+_JAVA_XML_API = re.compile(r"\bjax[-\s](?:rs|ws|rpc)\b", re.I)
 _REQUISITION = re.compile(r"\b(?:req(?:uisition)?(?:\s+id)?[\s:#-]*)?R-\d{3,}\b", re.I)
+
+# Only these exact surfaces need disambiguation. FlashText still accepts a longer
+# qualified spelling (for instance "Android Espresso") as a complete match.
+_DOMAIN_CUES = {
+    name: re.compile(r"\b(?:" + terms + r")\b", re.I)
+    for name, terms in {
+        "packer": r"amis?|machine images?|images?|terraform|ansible|hcl|provisioners?|hashicorp",
+        "curl": r"https?|apis?|endpoints?|requests?|urls?|shell|bash|postman|wget|command.line",
+        "cosign": r"sigstore|oci|containers?|attestations?|signatures?|images?|signing|registry",
+        "celery": r"python|django|rabbitmq|redis|queues?|workers?|tasks?|asynchronous|brokers?",
+        "cucumber": r"gherkin|bdd|test(?:s|ing)?|test automation|feature files?|step definitions?",
+        "oban": r"elixir|phoenix|ecto|background jobs?|job (?:queues?|processing|scheduling)",
+        "rest assured": r"api|http|java|junit|testing framework|test automation",
+        "core data": r"apple|ios|swift|macos|xcode|persistence|nsmanagedobject(?:context)?",
+        "accessibility insights": r"microsoft|browser extension|automated checks|fastpass|axe",
+        "great expectations": r"data (?:quality|validation)|dataframes?|expectation suites?|"
+        r"(?:validate|validated|validating) (?:data|schemas?)|dbt|pandas|spark|etl",
+        "espresso": r"android|kotlin|instrumentation|instrumented tests?|ui tests?|uiautomator",
+        "voiceover": r"apple|ios|macos|screen readers?|accessibility|accessible|wcag|nvda|jaws",
+        "shiny": r"(?-i:R)|posit|rstudio|dashboards?|reactive|interactive apps?",
+        "lighthouse": r"chrome|web vitals|web performance|performance audits?|"
+        r"accessibility audits?|pagespeed",
+        "retrofit": r"android|kotlin|http|api client|okhttp|gson|square",
+    }.items()
+}
+# Reject an ordinary phrase only when it includes the occurrence under review.
+# This still gives credit when the same sentence uses the tool in another clause.
+_ORDINARY_PHRASES = {
+    name: re.compile(r"\b(?:" + terms + r")\b", re.I)
+    for name, terms in {
+        "parquet": r"parquet(?: wood)? (?:floor(?:s|ing)?|tiles?|boards?|patterns?)|"
+        r"(?:hardwood|oak|herringbone|walnut|laid|sanded|refinished) (?:the )?parquet",
+        "packer": r"(?:warehouse|order|meat|picker|produce|package)[ /-]+packer|"
+        r"packer (?:at|in) (?:a |the )?warehouse",
+        "curl": r"(?:bicep[s]?|barbell|dumbbell|leg|hamstring|hair)[ -]curl|"
+        r"curl (?:the |your |my |her |their )?(?:hair|eyelashes|weights)|curl pattern",
+        "cosign": r"cosign (?:\w+ ){0,3}(?:loan|lease|mortgage|agreement|debt|application)s?",
+        "celery": r"(?:diced|chopped|fresh|raw|braised) celery|celery (?:stalks?|seeds?|soup|salt)",
+        "oban": r"oban,? (?:scotland|argyll)|(?:town|port) of oban",
+        "rest assured": r"rest assured that|(?:can|may|please) rest assured",
+        "great expectations": r"dickens(?:'s|')? (?:novel )?great expectations|"
+        r"great expectations by (?:charles )?dickens|(?:had|have) great expectations for",
+        "core data": r"core data (?:assets?|points?|sources?|fields?|sets?|values?)",
+        "accessibility insights": r"(?:share[d]?|gathered|gleaned) (?:their |our )?"
+        r"accessibility insights (?:with|from)",
+        "espresso": r"espresso (?:machines?|shots?|beans?|drinks?)|(?:brewed|iced) espresso",
+        "voiceover": r"voiceover (?:artist|actor|narration|recording)s?|recorded (?:a )?voiceover",
+        "shiny": r"shiny (?:new|metal|surface|objects?|finish|silver)",
+        "lighthouse": r"lighthouse (?:keeper|tower|beacon)s?|(?:coastal|historic) lighthouse",
+        "retrofit": r"retrofit (?:\w+ ){0,2}(?:buildings?|fixtures?|vehicles?|homes?|lighting)",
+    }.items()
+}
+_GUARDED_SURFACES = _DOMAIN_CUES.keys() | _ORDINARY_PHRASES.keys()
+_DISTINCTIVE_CASE = {"REST Assured", "Core Data", "Accessibility Insights"}
+_CLAUSE_BOUNDARY = re.compile(r"[\n;!?•|]|\.(?=\s|$)")
+_TECH_LIST_HEADING = re.compile(r"\b(?:technical skills|tech stack|technologies|tools)\s*:", re.I)
+_LIST_SEPARATOR = re.compile(r" *(?:[,/|]|,? and) *", re.I)
+_COMMAND_ARGUMENT = {
+    "curl": re.compile(r"\s+(?:-{1,2}[a-z0-9]|['\"]?https?://)", re.I),
+    "cosign": re.compile(
+        r"\s+(?:-{1,2}\w|(?:sign|verify|attest|generate-key-pair|download)\b)", re.I
+    ),
+    "packer": re.compile(r"\s+(?:-{1,2}\w|(?:build|validate|init|fmt|inspect|plugins)\b)", re.I),
+}
 
 
 # INCLUSION PRINCIPLE for the case-sensitive set: a surface belongs here iff it is
@@ -145,6 +209,41 @@ def _is_js_file_suffix(cleaned: str, start: int, end: int) -> bool:
     return cleaned[start:end].lower() == "js" and start > 0 and cleaned[start - 1] == "."
 
 
+def _has_tool_context(
+    text: str, matches: list[tuple[str, int, int]], index: int, surface: str
+) -> bool:
+    """Check the nearby clause and immediate neighbors of a bare, ambiguous name."""
+    _, start, end = matches[index]
+    before = _CLAUSE_BOUNDARY.split(text[max(0, start - 80) : start])[-1]
+    after = _CLAUSE_BOUNDARY.split(text[end : end + 80], maxsplit=1)[0]
+    spelling = text[start:end]
+    clause = before + spelling + after
+    ordinary = _ORDINARY_PHRASES.get(surface)
+    if ordinary and any(
+        m.start() <= len(before) and m.end() >= len(before) + len(spelling)
+        for m in ordinary.finditer(clause)
+    ):
+        return False
+    if surface == "parquet" or spelling in _DISTINCTIVE_CASE:
+        return True
+    command = _COMMAND_ARGUMENT.get(surface)
+    if command and command.match(after):
+        return True
+    if _DOMAIN_CUES[surface].search(clause) or _TECH_LIST_HEADING.search(before):
+        return True
+    # A neighboring known technology can establish a list. Two ambiguous
+    # words alone cannot establish one ("cucumber and celery").
+    for adjacent in (index - 1, index + 1):
+        if 0 <= adjacent < len(matches):
+            _, left, right = matches[adjacent]
+            separator = text[right:start] if adjacent < index else text[end:left]
+            if text[left:right].lower() not in _GUARDED_SURFACES and _LIST_SEPARATOR.fullmatch(
+                separator
+            ):
+                return True
+    return False
+
+
 def extract_skill_ids(text: str) -> set[str]:
     """Return the set of canonical skill ids found in the text.
 
@@ -153,13 +252,29 @@ def extract_skill_ids(text: str) -> set[str]:
     their ids are unioned. The result is always canonical ids — never surface forms
     or aliases — and is deduped because it is a set.
     """
-    cleaned = _JAVA_XML_API.sub(" ", _REQUISITION.sub(" ", normalize(text)))
+    # Keep line boundaries for context checks while retaining the ordinary
+    # whitespace folding (including cross-line multiword matches) in FlashText.
+    lines = "\n".join(filter(None, map(normalize, text.splitlines())))
+    lines = _JAVA_XML_API.sub(" ", _REQUISITION.sub(" ", lines))
+    cleaned = lines.replace("\n", " ")
+    matches = _keyword_processor.extract_keywords(cleaned, span_info=True)
     ids = {
         skill_id
-        for skill_id, start, end in _keyword_processor.extract_keywords(cleaned, span_info=True)
+        for i, (skill_id, start, end) in enumerate(matches)
         if not _is_js_file_suffix(cleaned, start, end)
+        and (
+            (surface := cleaned[start:end].lower()) not in _GUARDED_SURFACES
+            or _has_tool_context(lines, matches, i, surface)
+        )
     }
-    ids.update(_case_sensitive_processor.extract_keywords(cleaned))
+    # The case-sensitive pass also knows bare "AD". Mask this specific compound
+    # only once the loaded taxonomy has actually identified its Entra ID owner.
+    case_sensitive_text = (
+        re.sub(r"\bazure ad\b", " ", cleaned, flags=re.I)
+        if "microsoft-entra-id" in ids
+        else cleaned
+    )
+    ids.update(_case_sensitive_processor.extract_keywords(case_sensitive_text))
     if _AWS_LAMBDA_LIST.search(cleaned):
         ids.add("aws-lambda")
     return ids

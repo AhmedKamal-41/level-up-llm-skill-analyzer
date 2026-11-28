@@ -55,6 +55,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "802-1x",
+    "canonical_name": "802.1X",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "ieee 802.1x"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "a-b-testing",
     "canonical_name": "A/B Testing",
     "category": "technique",
@@ -96,6 +107,29 @@
     "bundle_expands_to": null
   },
   {
+    "id": "accessibility-insights",
+    "canonical_name": "Accessibility Insights",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "microsoft accessibility insights"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "accessibility-testing",
+    "canonical_name": "Accessibility Testing",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "a11y testing",
+      "accessibility tests"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "actionscript",
     "canonical_name": "ActionScript",
     "category": "language",
@@ -116,6 +150,17 @@
     "aliases": [
       "ada2005",
       "ada95"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "addresssanitizer",
+    "canonical_name": "AddressSanitizer",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "asan"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -271,6 +316,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "airbyte",
+    "canonical_name": "Airbyte",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "airtable",
     "canonical_name": "Airtable",
     "category": "tool",
@@ -293,6 +347,15 @@
     "canonical_name": "AL",
     "category": "language",
     "priority_rank": 1,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "alamofire",
+    "canonical_name": "Alamofire",
+    "category": "library",
+    "priority_rank": 3,
     "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -337,6 +400,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "alpine-linux",
+    "canonical_name": "Alpine Linux",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "alteryx",
     "canonical_name": "Alteryx",
     "category": "tool",
@@ -345,6 +417,134 @@
       "alteryx designer",
       "alteryx server",
       "alteryx analytics"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "altium-designer",
+    "canonical_name": "Altium Designer",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "amazon-cloudfront",
+    "canonical_name": "Amazon CloudFront",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "aws cloudfront",
+      "cloudfront"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "amazon-cognito",
+    "canonical_name": "Amazon Cognito",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "aws cognito"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "amazon-data-firehose",
+    "canonical_name": "Amazon Data Firehose",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "amazon kinesis data firehose",
+      "aws data firehose"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "amazon-ebs",
+    "canonical_name": "Amazon EBS",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "amazon elastic block store",
+      "aws ebs"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "amazon-ec2",
+    "canonical_name": "Amazon EC2",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "amazon elastic compute cloud",
+      "aws ec2",
+      "ec2"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "amazon-ecr",
+    "canonical_name": "Amazon ECR",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "amazon elastic container registry",
+      "aws ecr"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "amazon-efs",
+    "canonical_name": "Amazon EFS",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "amazon elastic file system",
+      "aws efs"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "amazon-emr",
+    "canonical_name": "Amazon EMR",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "amazon elastic mapreduce",
+      "aws emr"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "amazon-guardduty",
+    "canonical_name": "Amazon GuardDuty",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "aws guardduty",
+      "guardduty"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "amazon-inspector",
+    "canonical_name": "Amazon Inspector",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "aws inspector"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -363,6 +563,31 @@
     "bundle_expands_to": null
   },
   {
+    "id": "amazon-managed-workflows-for-apache-airflow",
+    "canonical_name": "Amazon Managed Workflows for Apache Airflow",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "amazon mwaa",
+      "aws mwaa"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "amazon-quicksight",
+    "canonical_name": "Amazon QuickSight",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "aws quick sight",
+      "aws quicksight",
+      "quicksight"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "amazon-redshift",
     "canonical_name": "Amazon Redshift",
     "category": "database",
@@ -375,12 +600,98 @@
     "bundle_expands_to": null
   },
   {
+    "id": "amazon-route-53",
+    "canonical_name": "Amazon Route 53",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "aws route 53",
+      "route 53",
+      "route53"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "amazon-sagemaker",
+    "canonical_name": "Amazon SageMaker",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "aws sagemaker",
+      "sagemaker",
+      "sagemaker ai"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "amazon-vpc",
+    "canonical_name": "Amazon VPC",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "amazon virtual private cloud",
+      "aws vpc"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "ampl",
     "canonical_name": "AMPL",
     "category": "language",
     "priority_rank": 1,
     "aliases": [
       "ampl language"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "android-datastore",
+    "canonical_name": "Android DataStore",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "androidx.datastore",
+      "jetpack datastore"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "android-debug-bridge",
+    "canonical_name": "Android Debug Bridge",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "adb"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "android-espresso",
+    "canonical_name": "Android Espresso",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "androidx.test.espresso",
+      "espresso",
+      "espresso ui testing",
+      "espresso-core"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "android-ndk",
+    "canonical_name": "Android NDK",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "android native development kit"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -407,6 +718,42 @@
       "android studio ide",
       "android dev",
       "android development"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "android-talkback",
+    "canonical_name": "Android TalkBack",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "google talkback",
+      "talkback screen reader"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "android-ui-automator",
+    "canonical_name": "Android UI Automator",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "ui automator",
+      "uiautomator"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "android-workmanager",
+    "canonical_name": "Android WorkManager",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "androidx.work",
+      "workmanager"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -523,6 +870,18 @@
     "bundle_expands_to": null
   },
   {
+    "id": "apache-arrow",
+    "canonical_name": "Apache Arrow",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [
+      "arrow flight",
+      "arrow ipc"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "apache-avro",
     "canonical_name": "Apache Avro",
     "category": "tool",
@@ -540,6 +899,28 @@
     "priority_rank": 2,
     "aliases": [
       "beam"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "apache-doris",
+    "canonical_name": "Apache Doris",
+    "category": "database",
+    "priority_rank": 3,
+    "aliases": [
+      "doris database"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "apache-druid",
+    "canonical_name": "Apache Druid",
+    "category": "database",
+    "priority_rank": 3,
+    "aliases": [
+      "druid sql"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -612,12 +993,45 @@
     "bundle_expands_to": null
   },
   {
+    "id": "apache-hudi",
+    "canonical_name": "Apache Hudi",
+    "category": "database",
+    "priority_rank": 3,
+    "aliases": [
+      "hudi"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "apache-iceberg",
     "canonical_name": "Apache Iceberg",
     "category": "database",
     "priority_rank": 3,
     "aliases": [
       "iceberg"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "apache-impala",
+    "canonical_name": "Apache Impala",
+    "category": "database",
+    "priority_rank": 3,
+    "aliases": [
+      "impala sql"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "apache-jmeter",
+    "canonical_name": "Apache JMeter",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "jmeter"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -634,6 +1048,52 @@
     "bundle_expands_to": null
   },
   {
+    "id": "apache-kudu",
+    "canonical_name": "Apache Kudu",
+    "category": "database",
+    "priority_rank": 3,
+    "aliases": [
+      "kudu tables"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "apache-nifi",
+    "canonical_name": "Apache NiFi",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "nifi"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "apache-orc",
+    "canonical_name": "Apache ORC",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "optimized row columnar file format",
+      "orc file format",
+      "orc files"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "apache-parquet",
+    "canonical_name": "Apache Parquet",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "parquet"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "apache-pig",
     "canonical_name": "Apache Pig",
     "category": "tool",
@@ -641,6 +1101,15 @@
     "aliases": [
       "pig"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "apache-pinot",
+    "canonical_name": "Apache Pinot",
+    "category": "database",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -663,6 +1132,29 @@
     "aliases": [
       "spark",
       "spark framework"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "apache-spark-mllib",
+    "canonical_name": "Apache Spark MLlib",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [
+      "mllib",
+      "spark mllib"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "apache-spark-structured-streaming",
+    "canonical_name": "Apache Spark Structured Streaming",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "spark structured streaming"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -692,6 +1184,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "apache-superset",
+    "canonical_name": "Apache Superset",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "superset dashboards"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "apache-tomcat",
     "canonical_name": "Apache Tomcat",
     "category": "tool",
@@ -708,7 +1211,8 @@
     "category": "language",
     "priority_rank": 1,
     "aliases": [
-      "apex language"
+      "apex language",
+      "salesforce apex"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -737,6 +1241,47 @@
     "category": "language",
     "priority_rank": 1,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "apparmor",
+    "canonical_name": "AppArmor",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "appium",
+    "canonical_name": "Appium",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "apple-accessibility-inspector",
+    "canonical_name": "Apple Accessibility Inspector",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "xcode accessibility inspector"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "apple-instruments",
+    "canonical_name": "Apple Instruments",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "instruments trace",
+      "xcode instruments"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -774,6 +1319,20 @@
     "bundle_expands_to": null
   },
   {
+    "id": "apple-voiceover",
+    "canonical_name": "Apple VoiceOver",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "voiceover",
+      "voiceover on ios",
+      "voiceover on macos",
+      "voiceover screen reader"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "applescript",
     "canonical_name": "AppleScript",
     "category": "language",
@@ -795,6 +1354,24 @@
     "bundle_expands_to": null
   },
   {
+    "id": "argo-rollouts",
+    "canonical_name": "Argo Rollouts",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "argo-workflows",
+    "canonical_name": "Argo Workflows",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "argocd",
     "canonical_name": "ArgoCD",
     "category": "devops",
@@ -803,6 +1380,15 @@
       "argo cd",
       "argo"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "arize-phoenix",
+    "canonical_name": "Arize Phoenix",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -851,6 +1437,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "asp-net-web-api",
+    "canonical_name": "ASP.NET Web API",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "aspectj",
     "canonical_name": "AspectJ",
     "category": "language",
@@ -893,6 +1488,15 @@
     "aliases": [
       "asymptote language"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "atlan",
+    "canonical_name": "Atlan",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -1032,6 +1636,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "automation-anywhere",
+    "canonical_name": "Automation Anywhere",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "awk",
     "canonical_name": "Awk",
     "category": "language",
@@ -1095,13 +1708,93 @@
     "bundle_expands_to": null
   },
   {
+    "id": "aws-certificate-manager",
+    "canonical_name": "AWS Certificate Manager",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "aws acm"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "aws-cloud-development-kit",
+    "canonical_name": "AWS Cloud Development Kit",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "aws cdk"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "aws-cloudformation",
+    "canonical_name": "AWS CloudFormation",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "amazon cloudformation",
+      "cloudformation"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "aws-cloudtrail",
+    "canonical_name": "AWS CloudTrail",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "amazon cloudtrail",
+      "cloudtrail"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "aws-cloudwatch",
     "canonical_name": "AWS CloudWatch",
     "category": "cloud",
     "priority_rank": 3,
     "aliases": [
-      "cloudwatch"
+      "cloudwatch",
+      "amazon cloudwatch"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "aws-codebuild",
+    "canonical_name": "AWS CodeBuild",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "amazon codebuild",
+      "codebuild"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "aws-codepipeline",
+    "canonical_name": "AWS CodePipeline",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "amazon codepipeline",
+      "codepipeline"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "aws-config",
+    "canonical_name": "AWS Config",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -1111,7 +1804,9 @@
     "category": "cloud",
     "priority_rank": 3,
     "aliases": [
-      "ecs"
+      "ecs",
+      "amazon ecs",
+      "amazon elastic container service"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -1122,7 +1817,9 @@
     "category": "cloud",
     "priority_rank": 3,
     "aliases": [
-      "eks"
+      "eks",
+      "amazon eks",
+      "amazon elastic kubernetes service"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -1170,6 +1867,26 @@
     "bundle_expands_to": null
   },
   {
+    "id": "aws-key-management-service",
+    "canonical_name": "AWS Key Management Service",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "aws kms"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "aws-lake-formation",
+    "canonical_name": "AWS Lake Formation",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "aws-lambda",
     "canonical_name": "AWS Lambda",
     "category": "cloud",
@@ -1197,7 +1914,20 @@
     "category": "cloud",
     "priority_rank": 3,
     "aliases": [
-      "s3"
+      "s3",
+      "amazon s3",
+      "amazon simple storage service"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "aws-secrets-manager",
+    "canonical_name": "AWS Secrets Manager",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "amazon secrets manager"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -1208,7 +1938,10 @@
     "category": "cloud",
     "priority_rank": 3,
     "aliases": [
-      "sns"
+      "sns",
+      "amazon simple notification service",
+      "amazon sns",
+      "aws simple notification service"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -1219,7 +1952,9 @@
     "category": "cloud",
     "priority_rank": 3,
     "aliases": [
-      "sqs"
+      "sqs",
+      "amazon simple queue service",
+      "amazon sqs"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -1236,12 +1971,99 @@
     "bundle_expands_to": null
   },
   {
+    "id": "aws-systems-manager",
+    "canonical_name": "AWS Systems Manager",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "amazon systems manager",
+      "aws ssm"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "axe-core",
+    "canonical_name": "axe-core",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [
+      "axe core"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "azure-application-insights",
+    "canonical_name": "Azure Application Insights",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "azure monitor application insights"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "azure-blob-storage",
+    "canonical_name": "Azure Blob Storage",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "azure blob"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "azure-container-apps",
     "canonical_name": "Azure Container Apps",
     "category": "cloud",
     "priority_rank": 3,
     "aliases": [
       "container apps"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "azure-container-registry",
+    "canonical_name": "Azure Container Registry",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "azure acr"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "azure-data-explorer",
+    "canonical_name": "Azure Data Explorer",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "azure-data-factory",
+    "canonical_name": "Azure Data Factory",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "azure-data-lake-storage",
+    "canonical_name": "Azure Data Lake Storage",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "adls gen2",
+      "azure data lake storage gen2",
+      "azure data lake store"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -1265,11 +2087,52 @@
     "bundle_expands_to": null
   },
   {
+    "id": "azure-key-vault",
+    "canonical_name": "Azure Key Vault",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "azure-kubernetes-service",
+    "canonical_name": "Azure Kubernetes Service",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "aks",
+      "azure aks"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "azure-monitor",
+    "canonical_name": "Azure Monitor",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "azure-openai",
     "canonical_name": "Azure OpenAI",
     "category": "cloud",
     "priority_rank": 3,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "azure-synapse-analytics",
+    "canonical_name": "Azure Synapse Analytics",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "azure synapse"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -1384,11 +2247,41 @@
     "bundle_expands_to": null
   },
   {
+    "id": "benchmarkdotnet",
+    "canonical_name": "BenchmarkDotNet",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "bentoml",
+    "canonical_name": "BentoML",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "berry",
     "canonical_name": "Berry",
     "category": "language",
     "priority_rank": 1,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "bgp",
+    "canonical_name": "BGP",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "bgp-4",
+      "border gateway protocol"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -1557,6 +2450,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "boundary-scan",
+    "canonical_name": "Boundary scan",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "bqn",
     "canonical_name": "BQN",
     "category": "language",
@@ -1593,8 +2495,56 @@
     "bundle_expands_to": null
   },
   {
+    "id": "browserstack",
+    "canonical_name": "BrowserStack",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "bruno",
     "canonical_name": "Bruno",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "btrfs",
+    "canonical_name": "Btrfs",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "buildah",
+    "canonical_name": "Buildah",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "buildkit",
+    "canonical_name": "BuildKit",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [
+      "docker buildkit",
+      "moby buildkit"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "buildroot",
+    "canonical_name": "Buildroot",
     "category": "tool",
     "priority_rank": 3,
     "aliases": [],
@@ -1709,6 +2659,38 @@
     "bundle_expands_to": null
   },
   {
+    "id": "can-bus",
+    "canonical_name": "CAN bus",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "canbus",
+      "controller area network"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "can-fd",
+    "canonical_name": "CAN FD",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "canalyzer",
+    "canonical_name": "CANalyzer",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "vector canalyzer"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "cangjie",
     "canonical_name": "Cangjie",
     "category": "language",
@@ -1794,6 +2776,33 @@
     "bundle_expands_to": null
   },
   {
+    "id": "catch2",
+    "canonical_name": "Catch2",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "celery",
+    "canonical_name": "Celery",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "cert-manager",
+    "canonical_name": "cert-manager",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "ceylon",
     "canonical_name": "Ceylon",
     "category": "language",
@@ -1810,6 +2819,15 @@
     "aliases": [
       "chakra"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "change-data-capture",
+    "canonical_name": "Change data capture",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -1834,6 +2852,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "charles-proxy",
+    "canonical_name": "Charles Proxy",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "charles web debugging proxy"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "chef",
     "canonical_name": "Chef",
     "category": "devops",
@@ -1851,6 +2880,41 @@
     "priority_rank": 3,
     "aliases": [
       "chromadb"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "chromatic-visual-testing",
+    "canonical_name": "Chromatic Visual Testing",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "chromatic cli",
+      "chromatic storybook"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "chrome-devtools",
+    "canonical_name": "Chrome DevTools",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "chromium devtools",
+      "google chrome devtools"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "chrony",
+    "canonical_name": "chrony",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "chronyd"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -2149,6 +3213,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "cmsis",
+    "canonical_name": "CMSIS",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [
+      "cortex microcontroller software interface standard"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "cobol",
     "canonical_name": "Cobol",
     "category": "language",
@@ -2169,6 +3244,24 @@
       "crdb",
       "cockroach db"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "cocoapods",
+    "canonical_name": "CocoaPods",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "cocotb",
+    "canonical_name": "cocotb",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -2217,6 +3310,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "cohort-analysis",
+    "canonical_name": "Cohort analysis",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "cohort analyses"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "coldfusion",
     "canonical_name": "ColdFusion",
     "category": "language",
@@ -2242,6 +3346,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "collibra",
+    "canonical_name": "Collibra",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "comet",
     "canonical_name": "Comet",
     "category": "tool",
@@ -2260,6 +3373,21 @@
     "aliases": [
       "cl",
       "common lisp dialect"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "common-table-expressions",
+    "canonical_name": "Common table expressions",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "common table expression",
+      "recursive cte",
+      "recursive ctes",
+      "sql cte",
+      "sql ctes"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -2329,6 +3457,24 @@
     "bundle_expands_to": null
   },
   {
+    "id": "confluent-schema-registry",
+    "canonical_name": "Confluent Schema Registry",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "containerd",
+    "canonical_name": "containerd",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "containerization",
     "canonical_name": "Containerization",
     "category": "technique",
@@ -2338,10 +3484,42 @@
     "bundle_expands_to": null
   },
   {
+    "id": "contract-testing",
+    "canonical_name": "Contract Testing",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "consumer-driven contract testing",
+      "contract tests"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "cool",
     "canonical_name": "Cool",
     "category": "language",
     "priority_rank": 1,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "core-data",
+    "canonical_name": "Core Data",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "coredata"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "coredns",
+    "canonical_name": "CoreDNS",
+    "category": "tool",
+    "priority_rank": 3,
     "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -2385,6 +3563,26 @@
     "category": "library",
     "priority_rank": 3,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "cri-o",
+    "canonical_name": "CRI-O",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "cron",
+    "canonical_name": "cron",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "crontab"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -2460,6 +3658,21 @@
     "bundle_expands_to": null
   },
   {
+    "id": "cucumber-bdd",
+    "canonical_name": "Cucumber BDD",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "cucumber",
+      "cucumber jvm",
+      "cucumber-js",
+      "cucumber-jvm",
+      "cucumber-ruby"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "cuda",
     "canonical_name": "Cuda",
     "category": "language",
@@ -2477,6 +3690,17 @@
     "category": "language",
     "priority_rank": 1,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "curl",
+    "canonical_name": "curl",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "curl command"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -2569,6 +3793,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "dapper-orm",
+    "canonical_name": "Dapper ORM",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [
+      "dapper.net"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "dart",
     "canonical_name": "Dart",
     "category": "language",
@@ -2576,6 +3811,17 @@
     "aliases": [
       "dartlang",
       "dart programming"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "dask",
+    "canonical_name": "Dask",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [
+      "dask dataframe"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -2660,6 +3906,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "databricks-unity-catalog",
+    "canonical_name": "Databricks Unity Catalog",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "unity catalog"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "datadog",
     "canonical_name": "Datadog",
     "category": "tool",
@@ -2676,6 +3933,18 @@
     "category": "tool",
     "priority_rank": 3,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "datahub-metadata-platform",
+    "canonical_name": "DataHub metadata platform",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "acryl datahub",
+      "datahub metadata"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -2715,6 +3984,26 @@
     "priority_rank": 3,
     "aliases": [
       "data build tool"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "debezium",
+    "canonical_name": "Debezium",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "debian",
+    "canonical_name": "Debian",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "debian gnu/linux"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -2778,6 +4067,29 @@
     "bundle_expands_to": null
   },
   {
+    "id": "detox-testing-framework",
+    "canonical_name": "Detox Testing Framework",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "detox e2e",
+      "wix detox"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "device-tree",
+    "canonical_name": "Device Tree",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "devicetree"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "devops",
     "canonical_name": "DevOps",
     "category": "technique",
@@ -2792,6 +4104,28 @@
     "category": "language",
     "priority_rank": 1,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "dhcp",
+    "canonical_name": "DHCP",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "dynamic host configuration protocol"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "difference-in-differences",
+    "canonical_name": "Difference-in-differences",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "difference in differences"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -2813,6 +4147,17 @@
     "priority_rank": 3,
     "aliases": [
       "docean"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "dimensional-modeling",
+    "canonical_name": "Dimensional modeling",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "dimensional modelling"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -2840,12 +4185,34 @@
     "bundle_expands_to": null
   },
   {
+    "id": "django-rest-framework",
+    "canonical_name": "Django REST framework",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "djangorestframework"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "dm",
     "canonical_name": "DM",
     "category": "language",
     "priority_rank": 1,
     "aliases": [
       "byond"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "dns",
+    "canonical_name": "DNS",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "domain name system"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -2858,6 +4225,37 @@
     "aliases": [
       "dock",
       "dockr"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "docker-buildx",
+    "canonical_name": "Docker Buildx",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [
+      "buildx"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "docker-compose",
+    "canonical_name": "Docker Compose",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "docker-hub",
+    "canonical_name": "Docker Hub",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [
+      "dockerhub"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -2890,6 +4288,24 @@
     "aliases": [
       "ddd"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "dotnet-trace",
+    "canonical_name": "dotnet-trace",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "dplyr",
+    "canonical_name": "dplyr",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -2968,6 +4384,19 @@
     "bundle_expands_to": null
   },
   {
+    "id": "dvc",
+    "canonical_name": "DVC",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [
+      "data version control",
+      "dvc pipelines",
+      "dvc remotes"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "dylan",
     "canonical_name": "Dylan",
     "category": "language",
@@ -2982,7 +4411,9 @@
     "category": "database",
     "priority_rank": 3,
     "aliases": [
-      "dynamo"
+      "dynamo",
+      "amazon dynamodb",
+      "aws dynamodb"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -3084,6 +4515,19 @@
     "priority_rank": 2,
     "aliases": [
       "electron.js"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "elementary-data",
+    "canonical_name": "Elementary Data",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "dbt elementary",
+      "elementary data observability",
+      "elementary dbt package"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -3217,6 +4661,18 @@
     "bundle_expands_to": null
   },
   {
+    "id": "entity-framework-core",
+    "canonical_name": "Entity Framework Core",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "ef core",
+      "efcore"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "epicor-vantage-erp",
     "canonical_name": "Epicor Vantage ERP",
     "category": "tool",
@@ -3255,8 +4711,50 @@
     "bundle_expands_to": null
   },
   {
+    "id": "esp-idf",
+    "canonical_name": "ESP-IDF",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "espressif iot development framework"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "esri-arcgis-online",
+    "canonical_name": "Esri ArcGIS Online",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "arcgis online"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "esri-arcgis-pro",
+    "canonical_name": "Esri ArcGIS Pro",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "arcgis pro"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "estuary",
     "canonical_name": "Estuary",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "ethtool",
+    "canonical_name": "ethtool",
     "category": "tool",
     "priority_rank": 3,
     "aliases": [],
@@ -3311,6 +4809,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "exploratory-testing",
+    "canonical_name": "Exploratory Testing",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "exploratory tests"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "express",
     "canonical_name": "Express",
     "category": "framework",
@@ -3330,6 +4839,26 @@
     "aliases": [
       "extjs"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "external-secrets-operator",
+    "canonical_name": "External Secrets Operator",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [
+      "external-secrets operator"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "exunit",
+    "canonical_name": "ExUnit",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -3416,6 +4945,18 @@
     "bundle_expands_to": null
   },
   {
+    "id": "fastlane-mobile",
+    "canonical_name": "fastlane mobile",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "fastlane for android",
+      "fastlane for ios"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "faust",
     "canonical_name": "Faust",
     "category": "language",
@@ -3484,11 +5025,44 @@
     "bundle_expands_to": null
   },
   {
+    "id": "firebase-cloud-messaging",
+    "canonical_name": "Firebase Cloud Messaging",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "fcm"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "firebase-crashlytics",
+    "canonical_name": "Firebase Crashlytics",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "crashlytics"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "firestore",
     "canonical_name": "Firestore",
     "category": "database",
     "priority_rank": 3,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "firewalld",
+    "canonical_name": "firewalld",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "firewall-cmd"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -3540,6 +5114,35 @@
     "bundle_expands_to": null
   },
   {
+    "id": "fluent-assertions",
+    "canonical_name": "Fluent Assertions",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [
+      "fluentassertions"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "fluent-bit",
+    "canonical_name": "Fluent Bit",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "fluentd",
+    "canonical_name": "Fluentd",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "flutter",
     "canonical_name": "Flutter",
     "category": "framework",
@@ -3557,6 +5160,17 @@
     "priority_rank": 1,
     "aliases": [
       "flux architecture"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "fluxcd",
+    "canonical_name": "FluxCD",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [
+      "flux cd"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -3639,6 +5253,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "freebsd",
+    "canonical_name": "FreeBSD",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "freemarker",
     "canonical_name": "FreeMarker",
     "category": "language",
@@ -3650,10 +5273,30 @@
     "bundle_expands_to": null
   },
   {
+    "id": "freertos",
+    "canonical_name": "FreeRTOS",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "free rtos"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "frege",
     "canonical_name": "Frege",
     "category": "language",
     "priority_rank": 1,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "freshdesk",
+    "canonical_name": "Freshdesk",
+    "category": "tool",
+    "priority_rank": 3,
     "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -3747,6 +5390,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "gatling-load-testing",
+    "canonical_name": "Gatling Load Testing",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "gatling enterprise"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "gatsby",
     "canonical_name": "Gatsby",
     "category": "framework",
@@ -3761,6 +5415,17 @@
     "category": "language",
     "priority_rank": 1,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "gdal",
+    "canonical_name": "GDAL",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [
+      "geospatial data abstraction library"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -3845,6 +5510,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "gensim",
+    "canonical_name": "Gensim",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "gentoo-ebuild",
     "canonical_name": "Gentoo Ebuild",
     "category": "language",
@@ -3863,6 +5537,24 @@
     "bundle_expands_to": null
   },
   {
+    "id": "geopandas",
+    "canonical_name": "GeoPandas",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "geotiff",
+    "canonical_name": "GeoTIFF",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "ggplot2",
     "canonical_name": "ggplot2",
     "category": "library",
@@ -3876,9 +5568,7 @@
     "canonical_name": "Gherkin",
     "category": "language",
     "priority_rank": 1,
-    "aliases": [
-      "cucumber"
-    ],
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -3912,6 +5602,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "github-dependabot",
+    "canonical_name": "GitHub Dependabot",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [
+      "dependabot"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "gitlab",
     "canonical_name": "GitLab",
     "category": "devops",
@@ -3937,6 +5638,15 @@
       "gitlab continuous delivery",
       "gitlab pipelines"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "gitleaks",
+    "canonical_name": "Gitleaks",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -4020,6 +5730,29 @@
       "glyph code",
       "glyph syntax",
       "glyph framework"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "gnu-arm-embedded-toolchain",
+    "canonical_name": "GNU Arm Embedded Toolchain",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "arm-none-eabi",
+      "arm-none-eabi-gcc"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "gnu-compiler-collection",
+    "canonical_name": "GNU Compiler Collection",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "gcc"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -4127,6 +5860,18 @@
     "bundle_expands_to": null
   },
   {
+    "id": "google-artifact-registry",
+    "canonical_name": "Google Artifact Registry",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "gcp artifact registry",
+      "google cloud artifact registry"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "google-classroom",
     "canonical_name": "Google Classroom",
     "category": "tool",
@@ -4152,6 +5897,98 @@
       "google cloud services",
       "google cloud computing",
       "google cloud storage"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "google-cloud-build",
+    "canonical_name": "Google Cloud Build",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "gcp cloud build"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "google-cloud-composer",
+    "canonical_name": "Google Cloud Composer",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "cloud composer"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "google-cloud-dataflow",
+    "canonical_name": "Google Cloud Dataflow",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "cloud dataflow",
+      "google dataflow"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "google-cloud-dataform",
+    "canonical_name": "Google Cloud Dataform",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "cloud dataform",
+      "google dataform"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "google-cloud-dataproc",
+    "canonical_name": "Google Cloud Dataproc",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "dataproc",
+      "google dataproc"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "google-cloud-datastream",
+    "canonical_name": "Google Cloud Datastream",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "cloud datastream",
+      "google datastream"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "google-cloud-logging",
+    "canonical_name": "Google Cloud Logging",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "gcp cloud logging"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "google-compute-engine",
+    "canonical_name": "Google Compute Engine",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "google cloud compute engine"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -4216,6 +6053,31 @@
     "bundle_expands_to": null
   },
   {
+    "id": "google-lighthouse",
+    "canonical_name": "Google Lighthouse",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "chrome lighthouse",
+      "lighthouse",
+      "lighthouse ci",
+      "lighthouse cli"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "google-looker",
+    "canonical_name": "Google Looker",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "looker"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "google-meet",
     "canonical_name": "Google Meet",
     "category": "tool",
@@ -4226,6 +6088,18 @@
       "google meet platform",
       "google meet service",
       "google meet video conferencing"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "google-secret-manager",
+    "canonical_name": "Google Secret Manager",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "gcp secret manager",
+      "google cloud secret manager"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -4286,6 +6160,29 @@
       "google workspace apps",
       "google workspace services",
       "google workspace suite"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "googletest",
+    "canonical_name": "GoogleTest",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "google test",
+      "gtest"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "goreleaser",
+    "canonical_name": "GoReleaser",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [
+      "go releaser"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -4367,6 +6264,33 @@
     "bundle_expands_to": null
   },
   {
+    "id": "grafana-alloy",
+    "canonical_name": "Grafana Alloy",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "grafana-mimir",
+    "canonical_name": "Grafana Mimir",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "grafana-tempo",
+    "canonical_name": "Grafana Tempo",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "grammatical-framework",
     "canonical_name": "Grammatical Framework",
     "category": "language",
@@ -4398,6 +6322,29 @@
     "category": "tool",
     "priority_rank": 3,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "great-expectations",
+    "canonical_name": "Great Expectations",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [
+      "great_expectations",
+      "gx core"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "greenplum-database",
+    "canonical_name": "Greenplum Database",
+    "category": "database",
+    "priority_rank": 3,
+    "aliases": [
+      "greenplum"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -4453,10 +6400,30 @@
     "bundle_expands_to": null
   },
   {
+    "id": "grype",
+    "canonical_name": "Grype",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [
+      "anchore grype"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "gsc",
     "canonical_name": "GSC",
     "category": "language",
     "priority_rank": 1,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "gtkwave",
+    "canonical_name": "GTKWave",
+    "category": "tool",
+    "priority_rank": 3,
     "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -4471,6 +6438,26 @@
     "bundle_expands_to": null
   },
   {
+    "id": "hadoop-distributed-file-system",
+    "canonical_name": "Hadoop Distributed File System",
+    "category": "database",
+    "priority_rank": 3,
+    "aliases": [
+      "hdfs"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "haproxy",
+    "canonical_name": "HAProxy",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "harbour",
     "canonical_name": "Harbour",
     "category": "language",
@@ -4480,11 +6467,68 @@
     "bundle_expands_to": null
   },
   {
+    "id": "hardware-in-the-loop-testing",
+    "canonical_name": "Hardware-in-the-loop testing",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "hardware in the loop testing",
+      "hardware-in-the-loop",
+      "hil testing"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "hare",
     "canonical_name": "Hare",
     "category": "language",
     "priority_rank": 1,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "hashicorp-consul",
+    "canonical_name": "HashiCorp Consul",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [
+      "consul by hashicorp"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "hashicorp-nomad",
+    "canonical_name": "HashiCorp Nomad",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [
+      "nomad by hashicorp"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "hashicorp-packer",
+    "canonical_name": "HashiCorp Packer",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [
+      "packer"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "hashicorp-vault",
+    "canonical_name": "HashiCorp Vault",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [
+      "vault by hashicorp"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -4553,6 +6597,15 @@
       "helm upgrade",
       "helm package"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "helmfile",
+    "canonical_name": "Helmfile",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -4670,6 +6723,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "hubspot",
+    "canonical_name": "HubSpot",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "hubspot crm"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "hugging-face",
     "canonical_name": "Hugging Face",
     "category": "tool",
@@ -4678,6 +6742,24 @@
       "huggingface",
       "hf"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "hugging-face-accelerate",
+    "canonical_name": "Hugging Face Accelerate",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "hugging-face-datasets",
+    "canonical_name": "Hugging Face Datasets",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -4730,6 +6812,18 @@
       "i²c",
       "inter-integrated circuit",
       "inter-integrated circuit bus"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "ibm-cognos-analytics",
+    "canonical_name": "IBM Cognos Analytics",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "cognos analytics",
+      "ibm cognos"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -4911,6 +7005,18 @@
     "bundle_expands_to": null
   },
   {
+    "id": "intel-quartus-prime",
+    "canonical_name": "Intel Quartus Prime",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "altera quartus",
+      "quartus prime"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "intellij-idea",
     "canonical_name": "IntelliJ IDEA",
     "category": "tool",
@@ -4965,6 +7071,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "iperf3",
+    "canonical_name": "iperf3",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "iperf 3"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "ipmi",
     "canonical_name": "IPMI",
     "category": "technique",
@@ -4972,6 +7089,35 @@
     "aliases": [
       "intelligent platform management interface"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "iproute2",
+    "canonical_name": "iproute2",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "ipsec",
+    "canonical_name": "IPsec",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "internet protocol security"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "iptables",
+    "canonical_name": "iptables",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -5016,6 +7162,15 @@
     "canonical_name": "Jac",
     "category": "language",
     "priority_rank": 1,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "jacoco",
+    "canonical_name": "JaCoCo",
+    "category": "tool",
+    "priority_rank": 3,
     "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -5113,6 +7268,17 @@
       "erb",
       "js+erb",
       "js erb template"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "jaws-screen-reader",
+    "canonical_name": "JAWS screen reader",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "job access with speech"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -5223,6 +7389,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "jfrog-artifactory",
+    "canonical_name": "JFrog Artifactory",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [
+      "artifactory"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "jison",
     "canonical_name": "Jison",
     "category": "language",
@@ -5278,6 +7455,15 @@
       "jotai hook",
       "jotai store"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "journalctl",
+    "canonical_name": "journalctl",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -5344,6 +7530,17 @@
       "jsonnet library",
       "jsonnet config",
       "jsonnet format"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "jtag",
+    "canonical_name": "JTAG",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "joint test action group"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -5431,7 +7628,30 @@
       "k6 performance",
       "k6 tool",
       "k6 script",
-      "k6 framework"
+      "k6 framework",
+      "grafana k6"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "kafka-connect",
+    "canonical_name": "Kafka Connect",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "apache kafka connect"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "kafka-streams",
+    "canonical_name": "Kafka Streams",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [
+      "apache kafka streams"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -5469,11 +7689,32 @@
     "bundle_expands_to": null
   },
   {
+    "id": "karpenter",
+    "canonical_name": "Karpenter",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "kcl",
     "canonical_name": "KCL",
     "category": "language",
     "priority_rank": 1,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "keda",
+    "canonical_name": "KEDA",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [
+      "kubernetes event driven autoscaling",
+      "kubernetes event-driven autoscaling"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -5496,6 +7737,27 @@
     "bundle_expands_to": null
   },
   {
+    "id": "keyboard-navigation-testing",
+    "canonical_name": "Keyboard Navigation Testing",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "keyboard navigation",
+      "keyboard-only navigation"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "keycloak",
+    "canonical_name": "Keycloak",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "kframework",
     "canonical_name": "KFramework",
     "category": "language",
@@ -5508,6 +7770,24 @@
     "id": "kibana",
     "canonical_name": "Kibana",
     "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "kicad",
+    "canonical_name": "KiCad",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "knative",
+    "canonical_name": "Knative",
+    "category": "devops",
     "priority_rank": 3,
     "aliases": [],
     "is_bundle": false,
@@ -5564,10 +7844,68 @@
     "bundle_expands_to": null
   },
   {
+    "id": "kotlin-multiplatform",
+    "canonical_name": "Kotlin Multiplatform",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "kotlin multiplatform mobile"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "krl",
     "canonical_name": "KRL",
     "category": "language",
     "priority_rank": 1,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "kserve",
+    "canonical_name": "KServe",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "kubeadm",
+    "canonical_name": "kubeadm",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "kubectl",
+    "canonical_name": "kubectl",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "kubeflow",
+    "canonical_name": "Kubeflow",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "kubeflow pipelines"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "kubelet",
+    "canonical_name": "kubelet",
+    "category": "devops",
+    "priority_rank": 3,
     "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -5584,9 +7922,47 @@
     "bundle_expands_to": null
   },
   {
+    "id": "kusto-query-language",
+    "canonical_name": "Kusto Query Language",
+    "category": "language",
+    "priority_rank": 1,
+    "aliases": [
+      "kusto queries"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "kustomize",
     "canonical_name": "kustomize",
     "category": "devops",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "kyverno",
+    "canonical_name": "Kyverno",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "label-studio",
+    "canonical_name": "Label Studio",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "labelbox",
+    "canonical_name": "Labelbox",
+    "category": "tool",
     "priority_rank": 3,
     "aliases": [],
     "is_bundle": false,
@@ -5614,6 +7990,15 @@
     "id": "langchain",
     "canonical_name": "LangChain",
     "category": "library",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "langfuse",
+    "canonical_name": "Langfuse",
+    "category": "tool",
     "priority_rank": 3,
     "aliases": [],
     "is_bundle": false,
@@ -5675,6 +8060,17 @@
     "priority_rank": 1,
     "aliases": [
       "lassoscript"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "ldap",
+    "canonical_name": "LDAP",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "lightweight directory access protocol"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -5926,12 +8322,35 @@
     "bundle_expands_to": null
   },
   {
+    "id": "lldb",
+    "canonical_name": "LLDB",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "llvm debugger"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "llvm",
     "canonical_name": "LLVM",
     "category": "language",
     "priority_rank": 1,
     "aliases": [
       "low level virtual machine"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "llvm-clang",
+    "canonical_name": "LLVM Clang",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "clang compiler",
+      "clang++"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -5955,6 +8374,18 @@
     "bundle_expands_to": null
   },
   {
+    "id": "locust-load-testing",
+    "canonical_name": "Locust Load Testing",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "locust.io",
+      "locustfile"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "logging",
     "canonical_name": "Logging",
     "category": "technique",
@@ -5964,10 +8395,32 @@
     "bundle_expands_to": null
   },
   {
+    "id": "logic-analyzer",
+    "canonical_name": "Logic Analyzer",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "logic analyser",
+      "logic analysers",
+      "logic analyzers"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "logos",
     "canonical_name": "Logos",
     "category": "language",
     "priority_rank": 1,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "logrotate",
+    "canonical_name": "logrotate",
+    "category": "tool",
+    "priority_rank": 3,
     "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -6011,6 +8464,18 @@
     "bundle_expands_to": null
   },
   {
+    "id": "looker-studio",
+    "canonical_name": "Looker Studio",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "google data studio",
+      "google looker studio"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "lookml",
     "canonical_name": "LookML",
     "category": "language",
@@ -6047,6 +8512,24 @@
     "bundle_expands_to": null
   },
   {
+    "id": "lsof",
+    "canonical_name": "lsof",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "ltspice",
+    "canonical_name": "LTspice",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "lua",
     "canonical_name": "Lua",
     "category": "language",
@@ -6061,6 +8544,17 @@
     "category": "language",
     "priority_rank": 1,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "lvm2",
+    "canonical_name": "LVM2",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "linux logical volume manager"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -6180,6 +8674,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "matillion",
+    "canonical_name": "Matillion",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "matillion etl"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "matlab",
     "canonical_name": "MATLAB",
     "category": "language",
@@ -6222,10 +8727,37 @@
     "bundle_expands_to": null
   },
   {
+    "id": "mdadm",
+    "canonical_name": "mdadm",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "mdx",
     "canonical_name": "MDX",
     "category": "language",
     "priority_rank": 1,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "mean-absolute-error",
+    "canonical_name": "Mean absolute error",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "meltano",
+    "canonical_name": "Meltano",
+    "category": "tool",
+    "priority_rank": 3,
     "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -6260,10 +8792,28 @@
     "bundle_expands_to": null
   },
   {
+    "id": "metabase",
+    "canonical_name": "Metabase",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "metal",
     "canonical_name": "Metal",
     "category": "language",
     "priority_rank": 1,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "metallb",
+    "canonical_name": "MetalLB",
+    "category": "tool",
+    "priority_rank": 3,
     "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -6302,7 +8852,10 @@
     "canonical_name": "Microsoft Active Directory",
     "category": "tool",
     "priority_rank": 3,
-    "aliases": [],
+    "aliases": [
+      "active directory",
+      "active directory domain services"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -6330,12 +8883,57 @@
     "bundle_expands_to": null
   },
   {
+    "id": "microsoft-dataverse",
+    "canonical_name": "Microsoft Dataverse",
+    "category": "database",
+    "priority_rank": 3,
+    "aliases": [
+      "dataverse"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "microsoft-defender-for-cloud",
+    "canonical_name": "Microsoft Defender for Cloud",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "azure security center"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "microsoft-dynamics",
     "canonical_name": "Microsoft Dynamics",
     "category": "tool",
     "priority_rank": 3,
     "aliases": [
       "dynamics"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "microsoft-dynamics-365",
+    "canonical_name": "Microsoft Dynamics 365",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "dynamics 365"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "microsoft-entra-id",
+    "canonical_name": "Microsoft Entra ID",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "azure active directory",
+      "azure ad"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -6361,12 +8959,35 @@
     "bundle_expands_to": null
   },
   {
+    "id": "microsoft-fabric",
+    "canonical_name": "Microsoft Fabric",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "fabric data factory",
+      "fabric lakehouse"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "microsoft-internet-information-services-iis",
     "canonical_name": "Microsoft Internet Information Services (IIS)",
     "category": "tool",
     "priority_rank": 3,
     "aliases": [
       "iis"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "microsoft-intune",
+    "canonical_name": "Microsoft Intune",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "intune"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -6486,6 +9107,28 @@
     "bundle_expands_to": null
   },
   {
+    "id": "microsoft-purview",
+    "canonical_name": "Microsoft Purview",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "azure purview"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "microsoft-sentinel",
+    "canonical_name": "Microsoft Sentinel",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "azure sentinel"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "microsoft-sharepoint",
     "canonical_name": "Microsoft SharePoint",
     "category": "tool",
@@ -6511,6 +9154,18 @@
     "bundle_expands_to": null
   },
   {
+    "id": "microsoft-sql-server-analysis-services",
+    "canonical_name": "Microsoft SQL Server Analysis Services",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "sql server analysis services",
+      "ssas"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "microsoft-sql-server-integration-services-ssis",
     "canonical_name": "Microsoft SQL Server Integration Services SSIS",
     "category": "tool",
@@ -6530,6 +9185,18 @@
     "aliases": [
       "ssrs",
       "sql server reporting services"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "microsoft-sysmon",
+    "canonical_name": "Microsoft Sysmon",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "sysinternals sysmon",
+      "sysmon"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -6740,6 +9407,64 @@
     "bundle_expands_to": null
   },
   {
+    "id": "mock-service-worker",
+    "canonical_name": "Mock Service Worker",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [
+      "mswjs"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "mockito",
+    "canonical_name": "Mockito",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "modbus",
+    "canonical_name": "Modbus",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "modbus-rtu",
+    "canonical_name": "Modbus RTU",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "modbus-tcp",
+    "canonical_name": "Modbus TCP",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "modbus tcp/ip"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "mode-analytics",
+    "canonical_name": "Mode Analytics",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "model-context-protocol",
     "canonical_name": "Model Context Protocol",
     "category": "tool",
@@ -6759,6 +9484,15 @@
     "aliases": [
       "model ica"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "modelsim",
+    "canonical_name": "ModelSim",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -6875,6 +9609,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "moq",
+    "canonical_name": "Moq",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "motoko",
     "canonical_name": "Motoko",
     "category": "language",
@@ -6957,6 +9700,17 @@
     "category": "language",
     "priority_rank": 1,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "mutation-testing",
+    "canonical_name": "Mutation Testing",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "mutation tests"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -7156,6 +9910,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "networkmanager",
+    "canonical_name": "NetworkManager",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "networkmanager daemon"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "new-relic",
     "canonical_name": "New Relic",
     "category": "tool",
@@ -7197,6 +9962,24 @@
     "bundle_expands_to": null
   },
   {
+    "id": "nftables",
+    "canonical_name": "nftables",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "nginx",
+    "canonical_name": "NGINX",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "nickel",
     "canonical_name": "Nickel",
     "category": "language",
@@ -7211,6 +9994,17 @@
     "category": "language",
     "priority_rank": 1,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "ninja-build",
+    "canonical_name": "Ninja Build",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "build.ninja"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -7243,6 +10037,15 @@
       "nltk library",
       "natural language toolkit"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "nmcli",
+    "canonical_name": "nmcli",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -7330,6 +10133,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "ntp",
+    "canonical_name": "NTP",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "network time protocol"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "nu",
     "canonical_name": "Nu",
     "category": "language",
@@ -7341,6 +10155,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "numba",
+    "canonical_name": "Numba",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "numpy",
     "canonical_name": "NumPy",
     "category": "library",
@@ -7348,6 +10171,15 @@
     "aliases": [
       "numpy library"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "nunit",
+    "canonical_name": "NUnit",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -7371,6 +10203,50 @@
     "aliases": [
       "nuxtjs",
       "nuxt js"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "nvda",
+    "canonical_name": "NVDA",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "nonvisual desktop access"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "nvidia-nsight-systems",
+    "canonical_name": "NVIDIA Nsight Systems",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "nsight systems"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "nvidia-tensorrt",
+    "canonical_name": "NVIDIA TensorRT",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [
+      "tensorrt"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "nvidia-triton-inference-server",
+    "canonical_name": "NVIDIA Triton Inference Server",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "triton inference server"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -7407,6 +10283,15 @@
       "oauth",
       "oauth2"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "oban",
+    "canonical_name": "Oban",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -7536,6 +10421,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "okhttp",
+    "canonical_name": "OkHttp",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [
+      "okhttp3"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "okta",
     "canonical_name": "Okta",
     "category": "tool",
@@ -7611,6 +10507,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "onnx",
+    "canonical_name": "ONNX",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "open neural network exchange"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "onnx-runtime",
     "canonical_name": "ONNX Runtime",
     "category": "library",
@@ -7635,6 +10542,15 @@
     "canonical_name": "Opa",
     "category": "language",
     "priority_rank": 1,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "opa-gatekeeper",
+    "canonical_name": "OPA Gatekeeper",
+    "category": "devops",
+    "priority_rank": 3,
     "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -7688,6 +10604,18 @@
       "gpt-3",
       "gpt model",
       "openai chatbot"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "openapi",
+    "canonical_name": "OpenAPI",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "openapi spec",
+      "openapi specification"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -7749,6 +10677,35 @@
     "bundle_expands_to": null
   },
   {
+    "id": "openlineage",
+    "canonical_name": "OpenLineage",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "openmetadata",
+    "canonical_name": "OpenMetadata",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "openocd",
+    "canonical_name": "OpenOCD",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "open on-chip debugger"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "openqasm",
     "canonical_name": "OpenQASM",
     "category": "language",
@@ -7794,6 +10751,44 @@
     "bundle_expands_to": null
   },
   {
+    "id": "openscap",
+    "canonical_name": "OpenSCAP",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "oscap"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "openssf-scorecard",
+    "canonical_name": "OpenSSF Scorecard",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "openssh",
+    "canonical_name": "OpenSSH",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "openssl",
+    "canonical_name": "OpenSSL",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "opentelemetry",
     "canonical_name": "OpenTelemetry",
     "category": "tool",
@@ -7808,6 +10803,24 @@
     "id": "opentofu",
     "canonical_name": "OpenTofu",
     "category": "devops",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "openvpn",
+    "canonical_name": "OpenVPN",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "optuna",
+    "canonical_name": "Optuna",
+    "category": "library",
     "priority_rank": 3,
     "aliases": [],
     "is_bundle": false,
@@ -7858,6 +10871,28 @@
     "bundle_expands_to": null
   },
   {
+    "id": "oracle-e-business-suite",
+    "canonical_name": "Oracle E-Business Suite",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "oracle ebs"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "oracle-fusion-cloud-erp",
+    "canonical_name": "Oracle Fusion Cloud ERP",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "oracle fusion erp"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "oracle-jdbc",
     "canonical_name": "Oracle JDBC",
     "category": "tool",
@@ -7868,6 +10903,17 @@
       "oracle jdbc connection",
       "oracle jdbc api",
       "oracle jdbc library"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "oracle-netsuite",
+    "canonical_name": "Oracle NetSuite",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "netsuite"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -7903,6 +10949,41 @@
     "bundle_expands_to": null
   },
   {
+    "id": "oscilloscope",
+    "canonical_name": "Oscilloscope",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "oscilloscopes"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "ospf",
+    "canonical_name": "OSPF",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "open shortest path first",
+      "ospfv3"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "osquery",
+    "canonical_name": "osquery",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "osqueryd",
+      "osqueryi"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "overpassql",
     "canonical_name": "OverpassQL",
     "category": "language",
@@ -7913,6 +10994,28 @@
       "overpass api",
       "overpass queries",
       "overpass data"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "owasp-dependency-check",
+    "canonical_name": "OWASP Dependency-Check",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "dependency-check"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "owasp-dependency-track",
+    "canonical_name": "OWASP Dependency-Track",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "dependency-track"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -8099,6 +11202,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "pentaho-data-integration",
+    "canonical_name": "Pentaho Data Integration",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "pentaho kettle"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "pep8",
     "canonical_name": "Pep8",
     "category": "language",
@@ -8178,6 +11292,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "phpunit",
+    "canonical_name": "PHPUnit",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "picolisp",
     "canonical_name": "PicoLisp",
     "category": "language",
@@ -8234,6 +11357,19 @@
     "bundle_expands_to": null
   },
   {
+    "id": "pivottables",
+    "canonical_name": "PivotTables",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "pivot table",
+      "pivot tables",
+      "pivottable"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "pkl",
     "canonical_name": "Pkl",
     "category": "language",
@@ -8246,6 +11382,15 @@
     "id": "planetscale",
     "canonical_name": "PlanetScale",
     "category": "database",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "platformio",
+    "canonical_name": "PlatformIO",
+    "category": "tool",
     "priority_rank": 3,
     "aliases": [],
     "is_bundle": false,
@@ -8301,6 +11446,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "podman",
+    "canonical_name": "Podman",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "pogoscript",
     "canonical_name": "PogoScript",
     "category": "language",
@@ -8348,6 +11502,32 @@
     "bundle_expands_to": null
   },
   {
+    "id": "posit-shiny",
+    "canonical_name": "Posit Shiny",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "r shiny",
+      "shiny",
+      "shiny app",
+      "shiny apps",
+      "shiny dashboard",
+      "shiny for python",
+      "shiny for r"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "postgis",
+    "canonical_name": "PostGIS",
+    "category": "database",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "postgresql",
     "canonical_name": "PostgreSQL",
     "category": "database",
@@ -8382,12 +11562,25 @@
     "bundle_expands_to": null
   },
   {
+    "id": "power-pivot",
+    "canonical_name": "Power Pivot",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "excel power pivot",
+      "powerpivot"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "power-query",
     "canonical_name": "Power Query",
     "category": "tool",
     "priority_rank": 3,
     "aliases": [
-      "microsoft power query"
+      "microsoft power query",
+      "excel power query"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -8443,6 +11636,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "prestodb",
+    "canonical_name": "PrestoDB",
+    "category": "database",
+    "priority_rank": 3,
+    "aliases": [
+      "presto sql engine"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "prisma",
     "canonical_name": "Prisma",
     "category": "tool",
@@ -8490,6 +11694,28 @@
     "bundle_expands_to": null
   },
   {
+    "id": "prometheus-alertmanager",
+    "canonical_name": "Prometheus Alertmanager",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "alertmanager"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "prometheus-node-exporter",
+    "canonical_name": "Prometheus Node Exporter",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "node_exporter"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "prompt-engineering",
     "canonical_name": "Prompt Engineering",
     "category": "technique",
@@ -8504,6 +11730,41 @@
     "category": "language",
     "priority_rank": 1,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "propensity-score-matching",
+    "canonical_name": "Propensity score matching",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "property-based-testing",
+    "canonical_name": "Property-Based Testing",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "property based testing",
+      "property-based tests"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "prophet-forecasting",
+    "canonical_name": "Prophet forecasting",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [
+      "facebook prophet",
+      "fbprophet",
+      "meta prophet",
+      "prophet forecasting model"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -8577,6 +11838,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "pyarrow",
+    "canonical_name": "PyArrow",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "pycharm",
     "canonical_name": "PyCharm",
     "category": "tool",
@@ -8610,10 +11880,39 @@
     "bundle_expands_to": null
   },
   {
+    "id": "pymc",
+    "canonical_name": "PyMC",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [
+      "pymc3"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "pyret",
     "canonical_name": "Pyret",
     "category": "language",
     "priority_rank": 1,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "pyserial",
+    "canonical_name": "pyserial",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "pyspark",
+    "canonical_name": "PySpark",
+    "category": "library",
+    "priority_rank": 3,
     "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -8670,6 +11969,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "pytorch-lightning",
+    "canonical_name": "PyTorch Lightning",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "lightningmodule"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "qsharp",
     "canonical_name": "Q#",
     "category": "language",
@@ -8682,6 +11992,35 @@
     "id": "qdrant",
     "canonical_name": "Qdrant",
     "category": "database",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "qemu",
+    "canonical_name": "QEMU",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "qgis",
+    "canonical_name": "QGIS",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "quantum gis"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "qlik-sense",
+    "canonical_name": "Qlik Sense",
+    "category": "tool",
     "priority_rank": 3,
     "aliases": [],
     "is_bundle": false,
@@ -8755,6 +12094,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "quarto",
+    "canonical_name": "Quarto",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "quarto cli"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "quest-erwin-data-modeler",
     "canonical_name": "Quest Erwin Data Modeler",
     "category": "tool",
@@ -8763,6 +12113,15 @@
       "erwin",
       "quest erwin"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "questpdf",
+    "canonical_name": "QuestPDF",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -8799,6 +12158,26 @@
       "rlang",
       "r-lang"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "r-markdown",
+    "canonical_name": "R Markdown",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "rmarkdown"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "rabbitmq",
+    "canonical_name": "RabbitMQ",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -8939,6 +12318,19 @@
     "priority_rank": 1,
     "aliases": [
       "real basic"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "realm-database",
+    "canonical_name": "Realm Database",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "realm java",
+      "realm mobile database",
+      "realm swift"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -9157,6 +12549,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "rest-assured",
+    "canonical_name": "REST Assured",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "restassured"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "restful-api",
     "canonical_name": "RESTful API",
     "category": "tool",
@@ -9166,6 +12569,19 @@
       "rest apis",
       "restful",
       "restful apis"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "retrofit-for-android",
+    "canonical_name": "Retrofit for Android",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [
+      "retrofit",
+      "retrofit2",
+      "square retrofit"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -9200,6 +12616,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "robolectric",
+    "canonical_name": "Robolectric",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "robotframework",
     "canonical_name": "RobotFramework",
     "category": "language",
@@ -9223,6 +12648,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "rocky-linux",
+    "canonical_name": "Rocky Linux",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "rocq-prover",
     "canonical_name": "Rocq Prover",
     "category": "language",
@@ -9240,6 +12674,18 @@
     "category": "devops",
     "priority_rank": 3,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "root-mean-squared-error",
+    "canonical_name": "Root mean squared error",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "rmse",
+      "root mean square error"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -9287,6 +12733,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "rspec",
+    "canonical_name": "RSpec",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "rstudio",
     "canonical_name": "RStudio",
     "category": "tool",
@@ -9304,6 +12759,17 @@
     "category": "tool",
     "priority_rank": 3,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "rsyslog",
+    "canonical_name": "rsyslog",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "rsyslogd"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -9368,6 +12834,56 @@
     "bundle_expands_to": null
   },
   {
+    "id": "salesforce-lightning-web-components",
+    "canonical_name": "Salesforce Lightning Web Components",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "lightning web components"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "salesforce-marketing-cloud",
+    "canonical_name": "Salesforce Marketing Cloud",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "salesforce-sales-cloud",
+    "canonical_name": "Salesforce Sales Cloud",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "salesforce-service-cloud",
+    "canonical_name": "Salesforce Service Cloud",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "salesforce-soql",
+    "canonical_name": "Salesforce SOQL",
+    "category": "language",
+    "priority_rank": 1,
+    "aliases": [
+      "salesforce object query language",
+      "soql"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "saltstack",
     "canonical_name": "SaltStack",
     "category": "language",
@@ -9375,6 +12891,59 @@
     "aliases": [
       "salt",
       "saltstate"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "sap-analytics-cloud",
+    "canonical_name": "SAP Analytics Cloud",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "sap-businessobjects",
+    "canonical_name": "SAP BusinessObjects",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "businessobjects",
+      "sap business objects"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "sap-crystal-reports",
+    "canonical_name": "SAP Crystal Reports",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "crystal reports"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "sap-hana",
+    "canonical_name": "SAP HANA",
+    "category": "database",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "sap-s-4hana",
+    "canonical_name": "SAP S/4HANA",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "s/4hana",
+      "sap s4hana"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -9404,6 +12973,17 @@
     "priority_rank": 1,
     "aliases": [
       "sassy css"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "sauce-labs",
+    "canonical_name": "Sauce Labs",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "saucelabs"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -9522,12 +13102,36 @@
     "bundle_expands_to": null
   },
   {
+    "id": "segger-j-link",
+    "canonical_name": "SEGGER J-Link",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "j-link",
+      "jlink"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "selenium",
     "canonical_name": "Selenium",
     "category": "library",
     "priority_rank": 3,
     "aliases": [
       "selenium webdriver"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "selinux",
+    "canonical_name": "SELinux",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "security enhanced linux",
+      "security-enhanced linux"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -9557,6 +13161,17 @@
     "priority_rank": 3,
     "aliases": [
       "send grid"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "sentence-transformers",
+    "canonical_name": "Sentence Transformers",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [
+      "sentencetransformers"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -9618,6 +13233,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "sftp",
+    "canonical_name": "SFTP",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "ssh file transfer protocol"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "shadcn-ui",
     "canonical_name": "shadcn/ui",
     "category": "library",
@@ -9636,6 +13262,18 @@
     "priority_rank": 1,
     "aliases": [
       "shader lab"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "shap",
+    "canonical_name": "SHAP",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [
+      "shap values",
+      "shapley additive explanations"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -9696,6 +13334,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "sigstore-cosign",
+    "canonical_name": "Sigstore Cosign",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [
+      "cosign"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "simulation-program-with-integrated-circuit-emphasis-spice",
     "canonical_name": "Simulation program with integrated circuit emphasis SPICE",
     "category": "tool",
@@ -9747,6 +13396,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "skopeo",
+    "canonical_name": "Skopeo",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "slack",
     "canonical_name": "Slack",
     "category": "tool",
@@ -9786,6 +13444,18 @@
     "bundle_expands_to": null
   },
   {
+    "id": "slowly-changing-dimensions",
+    "canonical_name": "Slowly changing dimensions",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "scd type 2",
+      "slowly changing dimension"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "smali",
     "canonical_name": "Smali",
     "category": "language",
@@ -9806,6 +13476,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "smartctl",
+    "canonical_name": "smartctl",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "smarty",
     "canonical_name": "Smarty",
     "category": "language",
@@ -9813,6 +13492,17 @@
     "aliases": [
       "smarty template",
       "smarty engine"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "smbus",
+    "canonical_name": "SMBus",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "system management bus"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -9858,6 +13548,29 @@
     "bundle_expands_to": null
   },
   {
+    "id": "snapshot-testing",
+    "canonical_name": "Snapshot Testing",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "snapshot tests"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "snmp",
+    "canonical_name": "SNMP",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "simple network management protocol",
+      "snmpv3"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "snort",
     "canonical_name": "Snort",
     "category": "tool",
@@ -9879,11 +13592,66 @@
     "bundle_expands_to": null
   },
   {
+    "id": "snowflake-snowpipe",
+    "canonical_name": "Snowflake Snowpipe",
+    "category": "cloud",
+    "priority_rank": 3,
+    "aliases": [
+      "snowpipe"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "snowpark",
+    "canonical_name": "Snowpark",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [
+      "snowpark for python",
+      "snowpark python"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "socketcan",
+    "canonical_name": "SocketCAN",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "soda-core",
+    "canonical_name": "Soda Core",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "sodacl"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "software-testing",
     "canonical_name": "Software Testing",
     "category": "technique",
     "priority_rank": 4,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "software-in-the-loop-testing",
+    "canonical_name": "Software-in-the-loop testing",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "sil testing",
+      "software in the loop testing"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -9922,6 +13690,27 @@
     "category": "framework",
     "priority_rank": 2,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "sonarqube",
+    "canonical_name": "SonarQube",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "sonatype-nexus-repository",
+    "canonical_name": "Sonatype Nexus Repository",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [
+      "nexus repository",
+      "nexus repository manager"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -10010,6 +13799,38 @@
     "bundle_expands_to": null
   },
   {
+    "id": "sql-joins",
+    "canonical_name": "SQL joins",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "cross join",
+      "full outer join",
+      "inner join",
+      "inner joins",
+      "left join",
+      "left joins",
+      "right join",
+      "right joins",
+      "sql join",
+      "sql join operations"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "sql-window-functions",
+    "canonical_name": "SQL window functions",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "window function",
+      "window functions"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "sqlalchemy",
     "canonical_name": "SQLAlchemy",
     "category": "library",
@@ -10034,6 +13855,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "sqlmesh",
+    "canonical_name": "SQLMesh",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "sqlpl",
     "canonical_name": "SQLPL",
     "category": "language",
@@ -10048,6 +13878,17 @@
     "category": "language",
     "priority_rank": 1,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "ssh",
+    "canonical_name": "SSH",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "secure shell"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -10072,6 +13913,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "star-schema",
+    "canonical_name": "Star schema",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "star schemas"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "starlark",
     "canonical_name": "Starlark",
     "category": "language",
@@ -10080,6 +13932,15 @@
       "bazel",
       "bzl"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "starrocks",
+    "canonical_name": "StarRocks",
+    "category": "database",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -10140,8 +14001,61 @@
     "bundle_expands_to": null
   },
   {
+    "id": "stm32",
+    "canonical_name": "STM32",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "stm32 mcu"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "stm32cubeide",
+    "canonical_name": "STM32CubeIDE",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "stm32 cube ide"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "stm32cubemx",
+    "canonical_name": "STM32CubeMX",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "stm32 cubemx"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "stored-procedures",
+    "canonical_name": "Stored procedures",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "stored procedure"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "storybook",
     "canonical_name": "Storybook",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "strace",
+    "canonical_name": "strace",
     "category": "tool",
     "priority_rank": 3,
     "aliases": [],
@@ -10223,6 +14137,20 @@
     "bundle_expands_to": null
   },
   {
+    "id": "survey-raking",
+    "canonical_name": "Survey raking",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "iterative proportional fitting",
+      "raking adjustment",
+      "raking weights",
+      "survey raking weights"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "svelte",
     "canonical_name": "Svelte",
     "category": "framework",
@@ -10236,6 +14164,15 @@
     "canonical_name": "SvelteKit",
     "category": "framework",
     "priority_rank": 2,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "swagger-ui",
+    "canonical_name": "Swagger UI",
+    "category": "tool",
+    "priority_rank": 3,
     "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -10268,6 +14205,35 @@
     "bundle_expands_to": null
   },
   {
+    "id": "swift-package-manager",
+    "canonical_name": "Swift Package Manager",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "swiftpm"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "swift-snapshot-testing",
+    "canonical_name": "Swift Snapshot Testing",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "swiftdata",
+    "canonical_name": "SwiftData",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "swiftui",
     "canonical_name": "SwiftUI",
     "category": "framework",
@@ -10288,6 +14254,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "syft",
+    "canonical_name": "Syft",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [
+      "anchore syft"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "symfony",
     "canonical_name": "Symfony",
     "category": "framework",
@@ -10301,6 +14278,15 @@
     "canonical_name": "System Design",
     "category": "technique",
     "priority_rank": 4,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "systemctl",
+    "canonical_name": "systemctl",
+    "category": "tool",
+    "priority_rank": 3,
     "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -10324,8 +14310,39 @@
     "bundle_expands_to": null
   },
   {
+    "id": "systemverilog-assertions",
+    "canonical_name": "SystemVerilog Assertions",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "sva assertions"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "tableau",
     "canonical_name": "Tableau",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "tableau-prep",
+    "canonical_name": "Tableau Prep",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "tableau prep builder"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "tableau-server",
+    "canonical_name": "Tableau Server",
     "category": "tool",
     "priority_rank": 3,
     "aliases": [],
@@ -10349,6 +14366,17 @@
     "aliases": [
       "tailwind",
       "tailwindcss"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "talend",
+    "canonical_name": "Talend",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "talend open studio"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -10439,6 +14467,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "tcpdump",
+    "canonical_name": "tcpdump",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "tcsh",
     "canonical_name": "Tcsh",
     "category": "language",
@@ -10479,6 +14516,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "tensorflow-lite",
+    "canonical_name": "TensorFlow Lite",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "tflite"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "teradata-database",
     "canonical_name": "Teradata Database",
     "category": "database",
@@ -10508,6 +14556,33 @@
     "bundle_expands_to": null
   },
   {
+    "id": "terragrunt",
+    "canonical_name": "Terragrunt",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "terratest",
+    "canonical_name": "Terratest",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "tesseract-ocr",
+    "canonical_name": "Tesseract OCR",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "test-automation",
     "canonical_name": "Test Automation",
     "category": "technique",
@@ -10531,6 +14606,27 @@
     "bundle_expands_to": null
   },
   {
+    "id": "testcontainers",
+    "canonical_name": "Testcontainers",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "testcontainers for .net",
+      "testcontainers for java"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "testflight",
+    "canonical_name": "TestFlight",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "testing-library",
     "canonical_name": "Testing Library",
     "category": "library",
@@ -10539,6 +14635,24 @@
       "react testing library",
       "rtl"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "testng",
+    "canonical_name": "TestNG",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "testrail",
+    "canonical_name": "TestRail",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -10581,6 +14695,24 @@
     "bundle_expands_to": null
   },
   {
+    "id": "tidyr",
+    "canonical_name": "tidyr",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "tidyverse",
+    "canonical_name": "tidyverse",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "time-series-analysis",
     "canonical_name": "Time Series Analysis",
     "category": "technique",
@@ -10588,6 +14720,18 @@
     "aliases": [
       "time series",
       "time-series"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "time-series-cross-validation",
+    "canonical_name": "Time series cross-validation",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "rolling-origin cross-validation",
+      "time-series cross-validation"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -10609,6 +14753,17 @@
     "category": "language",
     "priority_rank": 1,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "tls",
+    "canonical_name": "TLS",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "transport layer security"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -10642,11 +14797,22 @@
     "bundle_expands_to": null
   },
   {
+    "id": "torchvision",
+    "canonical_name": "TorchVision",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "transact-sql",
     "canonical_name": "Transact-SQL",
     "category": "tool",
     "priority_rank": 3,
-    "aliases": [],
+    "aliases": [
+      "t-sql"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -10681,6 +14847,28 @@
     "bundle_expands_to": null
   },
   {
+    "id": "trino",
+    "canonical_name": "Trino",
+    "category": "database",
+    "priority_rank": 3,
+    "aliases": [
+      "prestosql"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "trivy",
+    "canonical_name": "Trivy",
+    "category": "devops",
+    "priority_rank": 3,
+    "aliases": [
+      "aquasec trivy"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "trpc",
     "canonical_name": "tRPC",
     "category": "library",
@@ -10688,6 +14876,15 @@
     "aliases": [
       "t rpc"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "tshark",
+    "canonical_name": "TShark",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -10850,6 +15047,26 @@
     "bundle_expands_to": null
   },
   {
+    "id": "uikit",
+    "canonical_name": "UIKit",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "uipath",
+    "canonical_name": "UiPath",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "uipath studio"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "unified-modeling-language-uml",
     "canonical_name": "Unified modeling language UML",
     "category": "language",
@@ -10878,6 +15095,17 @@
     "category": "technique",
     "priority_rank": 4,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "universal-verification-methodology",
+    "canonical_name": "Universal Verification Methodology",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "uvm"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -10992,6 +15220,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "valgrind",
+    "canonical_name": "Valgrind",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "vba",
     "canonical_name": "VBA",
     "category": "language",
@@ -11045,6 +15282,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "verilator",
+    "canonical_name": "Verilator",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "verilog",
     "canonical_name": "Verilog",
     "category": "language",
@@ -11076,6 +15322,15 @@
     "aliases": [
       "vhsic hardware description language"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "victoriametrics",
+    "canonical_name": "VictoriaMetrics",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -11170,6 +15425,18 @@
     "category": "library",
     "priority_rank": 3,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "vivado",
+    "canonical_name": "Vivado",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "amd vivado",
+      "xilinx vivado"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -11269,6 +15536,18 @@
     "bundle_expands_to": null
   },
   {
+    "id": "vxlan",
+    "canonical_name": "VXLAN",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "virtual extensible lan",
+      "virtual extensible local area network"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "vyper",
     "canonical_name": "Vyper",
     "category": "language",
@@ -11279,6 +15558,40 @@
       "vyper language",
       "vyper smart contracts",
       "vyper contract"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "wai-aria",
+    "canonical_name": "WAI-ARIA",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "accessible rich internet applications",
+      "aria attributes"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "wazuh",
+    "canonical_name": "Wazuh",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "wcag",
+    "canonical_name": "WCAG",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "wcag 2.1",
+      "wcag 2.2",
+      "web content accessibility guidelines"
     ],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -11344,6 +15657,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "webdriverio",
+    "canonical_name": "WebdriverIO",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "wdio"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "webidl",
     "canonical_name": "WebIDL",
     "category": "language",
@@ -11370,6 +15694,15 @@
       "webpack dev server",
       "webpack plugin"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "webpagetest",
+    "canonical_name": "WebPageTest",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -11443,6 +15776,35 @@
       "whiley compiler",
       "whiley code"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "windows-presentation-foundation",
+    "canonical_name": "Windows Presentation Foundation",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "wpf"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "wireguard",
+    "canonical_name": "WireGuard",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "wiremock",
+    "canonical_name": "WireMock",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -11604,6 +15966,15 @@
     "bundle_expands_to": null
   },
   {
+    "id": "xarray",
+    "canonical_name": "Xarray",
+    "category": "library",
+    "priority_rank": 3,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "xbase",
     "canonical_name": "xBase",
     "category": "language",
@@ -11646,6 +16017,18 @@
     "category": "framework",
     "priority_rank": 2,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "xcuitest",
+    "canonical_name": "XCUITest",
+    "category": "framework",
+    "priority_rank": 2,
+    "aliases": [
+      "xcuiautomation",
+      "xcuitests"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -11815,10 +16198,30 @@
     "bundle_expands_to": null
   },
   {
+    "id": "yocto-project",
+    "canonical_name": "Yocto Project",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "yocto"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "yul",
     "canonical_name": "Yul",
     "category": "language",
     "priority_rank": 1,
+    "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "zabbix",
+    "canonical_name": "Zabbix",
+    "category": "tool",
+    "priority_rank": 3,
     "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
@@ -11853,6 +16256,17 @@
     "bundle_expands_to": null
   },
   {
+    "id": "zendesk",
+    "canonical_name": "Zendesk",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "zendesk support"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "zenscript",
     "canonical_name": "ZenScript",
     "category": "language",
@@ -11867,6 +16281,28 @@
     "category": "language",
     "priority_rank": 1,
     "aliases": [],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "zephyr-rtos",
+    "canonical_name": "Zephyr RTOS",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "zephyr project rtos"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "zfs",
+    "canonical_name": "ZFS",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [
+      "openzfs"
+    ],
     "is_bundle": false,
     "bundle_expands_to": null
   },
@@ -11915,6 +16351,15 @@
       "zoom video conferencing",
       "zoom.us"
     ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
+    "id": "zpool",
+    "canonical_name": "zpool",
+    "category": "tool",
+    "priority_rank": 3,
+    "aliases": [],
     "is_bundle": false,
     "bundle_expands_to": null
   },
