@@ -4,6 +4,6 @@ The showcase project uses the extracted résumé skills to demonstrate work from
 
 The showcase prompt receives the candidate’s skills and role context filtered for missing technologies. The learning prompt also receives the job description, extracted title and duties, and course coverage. Both prompts ask for a small work sample tied to a duty in the posting. Five phases follow one example from a first working version through a failure case and an interview demo. Each phase gives two actions and an expected result the candidate can check.
 
-The worker checks showcase drafts for identified gaps and validates named stack technologies against the résumé. A rejected draft gets one correction attempt, followed by a five-phase work sample if needed.
+The worker checks showcase drafts for identified gaps and checks the named stack and tools called for in the build steps against the résumé. A rejected draft gets one correction attempt, followed by a five-phase work sample if needed.
 
 The two calls run concurrently. A complete match needs only the showcase call. A single failed call in a two-project run leaves an unavailable message, and a run with no successful generation fails. Output is bounded by the model token limit.

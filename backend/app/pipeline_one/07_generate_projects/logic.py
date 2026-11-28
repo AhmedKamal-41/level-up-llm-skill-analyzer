@@ -77,7 +77,10 @@ async def generate_projects(state: PipelineState, *, record_ledger: bool = True)
     # Without a suitable course, the learning project uses self-directed practice.
     practice = course_gaps or missing
     strengths = {
-        "resume_skills": _display_names(state.resume_skill_ids),
+        "resume_skills": [
+            *_display_names(state.resume_skill_ids),
+            *showcase.additional_resume_tools(state.resume_text or ""),
+        ],
         "matched_skills": _display_names(state.matched_ids or []),
     }
     role = extract_role_context(state.jd_text)
@@ -122,7 +125,7 @@ async def _showcase(
     ledger_run_id: uuid.UUID | None,
 ) -> str:
     resume_ids = state.resume_skill_ids or []
-    resume = set(resume_ids)
+    resume = set(resume_ids) | set(showcase.additional_resume_tools(state.resume_text or ""))
     evidence = {
         **strengths,
         "role_context": showcase.role_context(role.text or state.jd_text, missing),

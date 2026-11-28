@@ -12,6 +12,8 @@ from app.pipeline_one.state import PipelineState
 class ProjectCheck(TypedDict):
     showcase_title: str | None
     learning_title: str | None
+    showcase_phases: list[str]
+    learning_phases: list[str]
     cited_course: str | None
     checks: dict[str, bool]
     passed: bool
@@ -78,6 +80,8 @@ def check_project_output(state: PipelineState, showcase: str, learning: str) -> 
     return {
         "showcase_title": showcase_title,
         "learning_title": learning_title,
+        "showcase_phases": re.findall(r"^#{1,4}[ \t]+(Phase \d+[^\n]*)", showcase, re.I | re.M),
+        "learning_phases": re.findall(r"^#{1,4}[ \t]+(Phase \d+[^\n]*)", learning, re.I | re.M),
         "cited_course": cited,
         "checks": checks,
         "passed": all(checks.values()),
