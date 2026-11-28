@@ -127,3 +127,64 @@ async def test_empty_sources_skip_model_entirely(monkeypatch):
     assert await evidence.discover_skills("", "", [], []) == evidence.EvidenceResult(
         [], [], "skipped"
     )
+
+
+@pytest.mark.parametrize("admission", ["conservative", "literal"])
+async def test_only_admits_source_work_products_in_legacy_mode(monkeypatch, admission):
+    product = "GlassFin"
+    labels = ["release dashboard", "summary", "Service Review", "Marta", "ProcessDraft", product]
+    jd = (
+        "We used the release dashboard to check a summary in Service Review with Marta. "
+        "We created a function called ProcessDraft. We used GlassFin to monitor uptime."
+    )
+
+    def answer(data):
+        return [
+            mention("jd", index, label)
+            for index, excerpt in enumerate(data["excerpts"]["jd"])
+            for label in labels
+            if label in excerpt
+        ]
+
+    stub(monkeypatch, answer)
+    r = await evidence.discover_skills("", jd, [], [], admission=admission)
+    assert r.status == "ok"
+    expected = [product] if admission == "conservative" else labels
+    assert set(r.jd_ids) == {"evidence:" + name for name in expected}
+
+
+async def test_recovers_unreported_other_side_using_technical_evidence(monkeypatch):
+    stub(monkeypatch, lambda data: [mention("jd", 0, "curl"), mention("jd", 0, "skeincheck")])
+    resume = "I used jq, awk and curl to inspect headers. I ran skeincheck --strict in CI."
+    jd = "Use curl and the skeincheck CLI to validate builds."
+    r = await evidence.discover_skills(resume, jd, [], [])
+    assert r.resume_ids == r.jd_ids == ["evidence:curl", "evidence:skeincheck"]
+    legacy = await evidence.discover_skills(resume, jd, [], [], admission="literal")
+    assert legacy.resume_ids == []
+
+
+async def test_peer_side_requires_local_technical_use(monkeypatch):
+    stub(monkeypatch, lambda data: [mention("jd", 0, "GlassFin")])
+    jd = "Use GlassFin to inspect worker metrics."
+    for resume in (
+        "I built an adapter for the customer GlassFin.",
+        "I used GlassFinPlus. I have never used GlassFin.",
+        "I used Python. Another team maintained GlassFin.",
+    ):
+        r = await evidence.discover_skills(resume, jd, [], [])
+        assert r.jd_ids == ["evidence:GlassFin"]
+        assert r.resume_ids == []
+
+
+async def test_named_method_and_product_with_explicit_platform(monkeypatch):
+    jd = "We use equivalence partitioning and Apache Storm to check event processing."
+    stub(
+        monkeypatch,
+        lambda data: [
+            mention("jd", 0, "equivalence partitioning"),
+            mention("jd", 0, "Apache Storm"),
+            mention("jd", 0, "event processing"),
+        ],
+    )
+    r = await evidence.discover_skills("", jd, [], [])
+    assert r.jd_ids == ["evidence:Apache Storm", "evidence:equivalence partitioning"]
