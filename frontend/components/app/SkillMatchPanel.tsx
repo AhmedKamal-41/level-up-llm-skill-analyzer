@@ -1,4 +1,4 @@
-import { Check, ChevronDown, X } from "lucide-react";
+import { Check, X } from "lucide-react";
 
 import { Card, Chip } from "@/components/ui";
 import type { PlanDetail, SkillCoverage } from "@/lib/api/plans";
@@ -77,11 +77,10 @@ export default function SkillMatchPanel({ plan }: { plan: PlanDetail }) {
           );
         })}
       </dl>
-      <details className="group mt-2 rounded-card border border-border bg-bg-secondary">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-card px-4 py-2 text-sm focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
-          <span className="font-semibold">Skill coverage <span className="font-normal text-text-muted">· {matched} matched · {plan.missing_skills.length} missing</span></span>
-          <ChevronDown aria-hidden className="size-4 shrink-0 text-text-muted transition-transform group-open:rotate-180 motion-reduce:transition-none" />
-        </summary>
+      <section className="mt-2 rounded-card border border-border bg-bg-secondary">
+        <h2 className="px-4 py-3 text-sm font-semibold">
+          Skill coverage <span className="font-normal text-text-muted">· {matched} matched · {plan.missing_skills.length} missing</span>
+        </h2>
         <div className="space-y-5 border-t border-border p-4">
           {breakdown ? groups.map(({ label, ...skills }) => (
             <div key={label}>
@@ -90,7 +89,7 @@ export default function SkillMatchPanel({ plan }: { plan: PlanDetail }) {
             </div>
           )) : <SkillLists matched_skills={plan.matched_skills} missing_skills={plan.missing_skills} />}
         </div>
-      </details>
+      </section>
     </>
   );
 }
