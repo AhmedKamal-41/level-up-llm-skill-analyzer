@@ -13,6 +13,14 @@ sys.path.insert(0, str(BACKEND_ROOT))
 import pytest  # noqa: E402
 
 
+def pytest_addoption(parser: pytest.Parser) -> None:
+    parser.addoption(
+        "--live-rag",
+        action="store_true",
+        help="Run the RAG scenarios against the configured course corpus and OpenAI embeddings.",
+    )
+
+
 @pytest.fixture(scope="session", autouse=True)
 def _configure_observability() -> None:
     """Configure Logfire/Sentry once (a no-op without secrets), like app/worker startup.

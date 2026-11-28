@@ -503,6 +503,8 @@ fixtures are present.
 
 **Continuous integration.** On pull requests and pushes to `main`, GitHub Actions runs the backend and frontend jobs in parallel. The backend uses PostgreSQL 16 with pgvector and Redis 7, applies the database migrations, and seeds the skills taxonomy. Ruff checks formatting and linting, mypy checks types, and pytest exercises the application. An unexpected test skip fails the job. [CI workflow](.github/workflows/ci.yml)
 
+The course retrieval tests use a small catalog with known vectors and a fixed query embedding to exercise pgvector and course selection. From `backend/`, run `uv run --locked pytest` for the full suite with a migrated local database and Redis. To test the configured OpenAI service against a seeded course catalog, run `uv run --locked pytest tests/integration/test_rag_e2e.py --live-rag`.
+
 To reproduce the frontend checks from `frontend/`, use Node.js 24 and run the following commands.
 
 ```sh
