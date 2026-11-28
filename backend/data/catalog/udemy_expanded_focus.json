@@ -1,0 +1,242 @@
+[
+  {
+    "platform": "udemy",
+    "external_id": "arduino-i2c-itwoc-communication-with-i2c-protocol",
+    "title": "Arduino Communication with I2C Protocol",
+    "url": "https://www.udemy.com/course/arduino-i2c-itwoc-communication-with-i2c-protocol/",
+    "description": "Connect Arduino devices over an I²C bus. Compare protocol behavior and limitations, then use the bus library to communicate between devices.",
+    "skill_tags": [
+      "i2c",
+      "embedded-systems"
+    ],
+    "source_url": "https://www.udemy.com/course/arduino-i2c-itwoc-communication-with-i2c-protocol/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/arduino-i2c-itwoc-communication-with-i2c-protocol/",
+    "duration_hours": 2.68
+  },
+  {
+    "platform": "udemy",
+    "external_id": "automated-software-testing-with-python",
+    "title": "Automated Software Testing with Python",
+    "url": "https://www.udemy.com/course/automated-software-testing-with-python/",
+    "description": "Build automated checks for a Python application. Use Postman for API and system testing, Selenium for browser behavior, and a Travis CI pipeline to run the checks after changes.",
+    "skill_tags": [
+      "python",
+      "test-automation",
+      "software-testing",
+      "postman",
+      "selenium",
+      "behavior-driven-development",
+      "ci-cd",
+      "travis-ci",
+      "restful-api"
+    ],
+    "source_url": "https://www.udemy.com/course/automated-software-testing-with-python/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/automated-software-testing-with-python/",
+    "level": "intermediate",
+    "duration_hours": 13.52
+  },
+  {
+    "platform": "udemy",
+    "external_id": "bash-scripting",
+    "title": "Bash Scripting and Shell Programming (Linux Command Line)",
+    "url": "https://www.udemy.com/course/bash-scripting/",
+    "description": "Automate Linux and Unix command-line work with Bash. The exercises use shell functions, exit codes, script arguments and branching to make repeatable administrative tools.",
+    "skill_tags": [
+      "bash",
+      "linux",
+      "shell-script",
+      "unix"
+    ],
+    "source_url": "https://www.udemy.com/course/bash-scripting/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/bash-scripting/",
+    "duration_hours": 2.55
+  },
+  {
+    "platform": "udemy",
+    "external_id": "build-a-gpu-cluster-for-ai-bare-metal-to-training",
+    "title": "Build a GPU Cluster for AI: Bare Metal to Training",
+    "url": "https://www.udemy.com/course/build-a-gpu-cluster-for-ai-bare-metal-to-training/",
+    "description": "Plan the hardware, network and operating-system rollout of a GPU training cluster. Simulated management tasks include verifying controller access through the Redfish API, installing Linux and monitoring nodes with Prometheus and Grafana.",
+    "skill_tags": [
+      "monitoring",
+      "linux",
+      "ansible",
+      "grafana",
+      "prometheus",
+      "redfish"
+    ],
+    "source_url": "https://www.udemy.com/course/build-a-gpu-cluster-for-ai-bare-metal-to-training/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/build-a-gpu-cluster-for-ai-bare-metal-to-training/",
+    "level": "intermediate",
+    "duration_hours": 7.12
+  },
+  {
+    "platform": "udemy",
+    "external_id": "comptia-server-sk0-005-certification-full-course",
+    "title": "CompTIA Server+ Course & Lab for Exam SK0-005 - Complete",
+    "url": "https://www.udemy.com/course/comptia-server-sk0-005-certification-full-course/",
+    "description": "Maintain and diagnose server hardware in lab exercises. Install PCIe cards, configure out-of-band management using IPMI and Redfish, and verify firmware, storage and operating-system settings.",
+    "skill_tags": [
+      "ipmi",
+      "pcie",
+      "redfish"
+    ],
+    "source_url": "https://www.udemy.com/course/comptia-server-sk0-005-certification-full-course/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/comptia-server-sk0-005-certification-full-course/",
+    "level": "beginner",
+    "duration_hours": 29.48
+  },
+  {
+    "platform": "udemy",
+    "external_id": "embedded-system-programming-on-arm-cortex-m3m4",
+    "title": "Embedded Systems Programming on ARM Cortex-M3/M4 Processor",
+    "url": "https://www.udemy.com/course/embedded-system-programming-on-arm-cortex-m3m4/",
+    "description": "Program an ARM Cortex-M3/M4 processor using C and assembly. Inspect the memory map, configure interrupts and build a task scheduler to understand context switching.",
+    "skill_tags": [
+      "embedded-systems",
+      "assembly",
+      "c",
+      "computer-architecture"
+    ],
+    "source_url": "https://www.udemy.com/course/embedded-system-programming-on-arm-cortex-m3m4/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/embedded-system-programming-on-arm-cortex-m3m4/",
+    "duration_hours": 15.17
+  },
+  {
+    "platform": "udemy",
+    "external_id": "fun-easy-embedded-microcontroller-communication-protocols",
+    "title": "Fun & Easy Embedded Microcontroller Communication Protocols",
+    "url": "https://www.udemy.com/course/fun-easy-embedded-microcontroller-communication-protocols/",
+    "description": "Compare serial communication protocols for microcontrollers and choose one for a device connection. The course includes individual lessons on I²C and PCIe.",
+    "skill_tags": [
+      "fpga",
+      "i2c",
+      "pcie",
+      "embedded-systems"
+    ],
+    "source_url": "https://www.udemy.com/course/fun-easy-embedded-microcontroller-communication-protocols/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/fun-easy-embedded-microcontroller-communication-protocols/",
+    "level": "beginner",
+    "duration_hours": 1.3
+  },
+  {
+    "platform": "udemy",
+    "external_id": "learn-fpga-design-with-vhdl-simulation",
+    "title": "Learn FPGA Design with VHDL: Digital Logic & Simulation",
+    "url": "https://www.udemy.com/course/learn-fpga-design-with-vhdl-simulation/",
+    "description": "Simulate VHDL designs and implement finite-state machines on FPGAs. The lessons connect digital logic and timing with hardware interfaces, including I²C and PCIe.",
+    "skill_tags": [
+      "fpga",
+      "vhdl",
+      "i2c",
+      "pcie"
+    ],
+    "source_url": "https://www.udemy.com/course/learn-fpga-design-with-vhdl-simulation/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/learn-fpga-design-with-vhdl-simulation/",
+    "duration_hours": 2.0
+  },
+  {
+    "platform": "udemy",
+    "external_id": "linux-internals-architecture-the-complete-kernal-guide",
+    "title": "Linux Internals & Architecture: The Complete Kernal Guide",
+    "url": "https://www.udemy.com/course/linux-internals-architecture-the-complete-kernal-guide/",
+    "description": "Trace how Linux schedules processes, separates user and kernel memory, and binds device drivers. The PCIe material covers enumeration, configuration space and hardware resources.",
+    "skill_tags": [
+      "linux",
+      "unix",
+      "pcie"
+    ],
+    "source_url": "https://www.udemy.com/course/linux-internals-architecture-the-complete-kernal-guide/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/linux-internals-architecture-the-complete-kernal-guide/",
+    "duration_hours": 7.48
+  },
+  {
+    "platform": "udemy",
+    "external_id": "linux-pcie-device-driver",
+    "title": "Deep Dive into Linux PCIe Device Driver Development",
+    "url": "https://www.udemy.com/course/linux-pcie-device-driver/",
+    "description": "Implement PCIe watchdog and SMBus drivers in the Linux driver framework. The course connects device registration, hardware access and the architecture of Linux I²C drivers.",
+    "skill_tags": [
+      "pcie",
+      "linux",
+      "i2c"
+    ],
+    "source_url": "https://www.udemy.com/course/linux-pcie-device-driver/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/linux-pcie-device-driver/",
+    "duration_hours": 14.15
+  },
+  {
+    "platform": "udemy",
+    "external_id": "linux-shell-scripting-projects",
+    "title": "Linux Shell Scripting: A Project-Based Approach to Learning",
+    "url": "https://www.udemy.com/course/linux-shell-scripting-projects/",
+    "description": "Write Bash utilities for Linux account creation, password generation and network automation. The projects also practice parsing command-line options and transforming text with Sed and Awk.",
+    "skill_tags": [
+      "shell-script",
+      "linux",
+      "awk",
+      "bash",
+      "sed"
+    ],
+    "source_url": "https://www.udemy.com/course/linux-shell-scripting-projects/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/linux-shell-scripting-projects/",
+    "duration_hours": 12.28
+  },
+  {
+    "platform": "udemy",
+    "external_id": "mastering-microcontroller-with-peripheral-driver-development",
+    "title": "Mastering Microcontroller and Embedded Driver Development",
+    "url": "https://www.udemy.com/course/mastering-microcontroller-with-peripheral-driver-development/",
+    "description": "Develop peripheral drivers for an STM32 microcontroller in C. The exercises implement GPIO, SPI, I²C and USART operations and define the corresponding driver APIs.",
+    "skill_tags": [
+      "i2c",
+      "c",
+      "embedded-systems"
+    ],
+    "source_url": "https://www.udemy.com/course/mastering-microcontroller-with-peripheral-driver-development/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/mastering-microcontroller-with-peripheral-driver-development/",
+    "duration_hours": 28.57
+  },
+  {
+    "platform": "udemy",
+    "external_id": "practical-embedded-linux-uart-spi-i2c-gpio-pcie",
+    "title": "Practical Embedded Linux: UART, SPI, I2C, GPIO & PCIe",
+    "url": "https://www.udemy.com/course/practical-embedded-linux-uart-spi-i2c-gpio-pcie/",
+    "description": "Test hardware interfaces on a Raspberry Pi running embedded Linux. Write loopback checks against UART, SPI, I²C, GPIO and PCIe interfaces and inspect device nodes to verify communication.",
+    "skill_tags": [
+      "i2c",
+      "linux",
+      "pcie",
+      "embedded-systems"
+    ],
+    "source_url": "https://www.udemy.com/course/practical-embedded-linux-uart-spi-i2c-gpio-pcie/",
+    "verified_at": "2026-11-28",
+    "access_type": "paid",
+    "access_source_url": "https://www.udemy.com/course/practical-embedded-linux-uart-spi-i2c-gpio-pcie/",
+    "duration_hours": 1.53
+  }
+]

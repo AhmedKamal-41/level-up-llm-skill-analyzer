@@ -1,0 +1,1637 @@
+[
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "a2a-the-agent2agent-protocol",
+    "title": "A2A: The Agent2Agent Protocol",
+    "url": "https://www.deeplearning.ai/courses/a2a-the-agent2agent-protocol",
+    "description": "Wrap agents from different frameworks in Agent2Agent servers. Implement clients that discover their peers and coordinate specialist agents in sequential and hierarchical workflows.",
+    "skill_tags": [
+      "agentic-ai",
+      "distributed-systems"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-a2a-the-agent2agent-protocol/888762",
+    "verified_at": "2026-11-28",
+    "announced_at": "2026-02-12",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.45,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "advanced-retrieval-for-ai",
+    "title": "Advanced Retrieval for AI with Chroma",
+    "url": "https://www.deeplearning.ai/courses/advanced-retrieval-for-ai",
+    "description": "Improve retrieval when semantically similar documents fail to answer the question. Explore ways to increase the relevance of the evidence supplied to a language model.",
+    "skill_tags": [
+      "semantic-search",
+      "rag",
+      "chroma",
+      "embeddings"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-advanced-retrieval-for-ai-with-chroma/534379",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-01-03",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 0.87,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "agent-memory-building-memory-aware-agents",
+    "title": "Agent Memory: Building Memory-Aware Agents",
+    "url": "https://www.deeplearning.ai/courses/agent-memory-building-memory-aware-agents",
+    "description": "Build persistent agent memory in Oracle AI Database. Use semantic search to retrieve tools and prior context, then write updated memories back after a task.",
+    "skill_tags": [
+      "oracle-database",
+      "langchain",
+      "semantic-search",
+      "agentic-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-agent-memory-building-memory-aware-agents/890523",
+    "verified_at": "2026-11-28",
+    "announced_at": "2026-03-18",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.95,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "agent-skills-with-anthropic",
+    "title": "Agent Skills with Anthropic",
+    "url": "https://www.deeplearning.ai/courses/agent-skills-with-anthropic",
+    "description": "Package instructions as reusable agent skills for Claude. Combine these skills with subagents and MCP tools to execute a workflow across compatible applications.",
+    "skill_tags": [
+      "anthropic",
+      "agentic-ai",
+      "model-context-protocol",
+      "claude"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-agent-skills-with-anthropic/887920",
+    "verified_at": "2026-11-28",
+    "announced_at": "2026-01-28",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 2.32,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "agentic-ai",
+    "title": "Agentic AI",
+    "url": "https://www.deeplearning.ai/courses/agentic-ai",
+    "description": "Implement agent workflow patterns in Python, translate a business process into an iterative workflow and use error analysis to identify improvements.",
+    "skill_tags": [
+      "python",
+      "agentic-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-agentic-ai-with-andrew-ng/880949",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-10-07",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 7.75,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "agentic-knowledge-graph-construction",
+    "title": "Agentic Knowledge Graph Construction",
+    "url": "https://www.deeplearning.ai/courses/agentic-knowledge-graph-construction",
+    "description": "Build a knowledge graph from source documents and structured product data using collaborative agents. Use graph relationships to investigate the cause of product issues.",
+    "skill_tags": [
+      "neo4j",
+      "agentic-ai",
+      "rag"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-agentic-knowledge-graph-construction/877852",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-08-27",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 3.13,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "ai-agentic-design-patterns-with-autogen",
+    "title": "AI Agentic Design Patterns with AutoGen",
+    "url": "https://www.deeplearning.ai/courses/ai-agentic-design-patterns-with-autogen",
+    "description": "Assign different roles to AutoGen agents and customize their interactions so they can cooperate on a multi-step task.",
+    "skill_tags": [
+      "agentic-ai",
+      "autogen"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-ai-agentic-design-patterns-with-autogen/637121",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-05-29",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.42,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "ai-agents-in-langgraph",
+    "title": "AI Agents in LangGraph",
+    "url": "https://www.deeplearning.ai/courses/ai-agents-in-langgraph",
+    "description": "Implement an agent in Python and rebuild it as a LangGraph workflow. Add a search tool that returns evidence in a format the agent can use.",
+    "skill_tags": [
+      "langgraph",
+      "langchain",
+      "python",
+      "agentic-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-ai-agents-in-langgraph/641656",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-06-05",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.53,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "attention-in-transformers-concepts-and-code-in-pytorch",
+    "title": "Attention in Transformers: Concepts and Code in PyTorch",
+    "url": "https://www.deeplearning.ai/courses/attention-in-transformers-concepts-and-code-in-pytorch",
+    "description": "Work through the attention algorithm and implement it in PyTorch to see how transformers use relationships between tokens.",
+    "skill_tags": [
+      "pytorch",
+      "deep-learning",
+      "large-language-models"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-attention-in-transformers-concepts-and-code-in-pytorch/768886",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-02-12",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.1,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "build-ai-apps-with-mcp-server-working-with-box-files",
+    "title": "Build AI Apps with MCP Server: Working with Box Files",
+    "url": "https://www.deeplearning.ai/courses/build-ai-apps-with-mcp-server-working-with-box-files",
+    "description": "Adapt a local document-processing app to use the Box MCP server. Coordinate agents using the Agent2Agent protocol to process files where they are stored.",
+    "skill_tags": [
+      "model-context-protocol",
+      "agentic-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-build-ai-apps-with-mcp-servers-working-with-box-files/879533",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-09-17",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 0.6,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "build-and-train-an-llm-with-jax",
+    "title": "Build and Train an LLM with JAX",
+    "url": "https://www.deeplearning.ai/courses/build-and-train-an-llm-with-jax",
+    "description": "Implement a small GPT-style language model in JAX. Apply automatic differentiation and JIT compilation during training, save checkpoints and run inference through a chat interface.",
+    "skill_tags": [
+      "jax",
+      "deep-learning",
+      "large-language-models"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-build-and-train-an-llm-with-jax/889853",
+    "verified_at": "2026-11-28",
+    "announced_at": "2026-03-04",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 0.82,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "build-apps-with-windsurfs-ai-coding-agents",
+    "title": "Build Apps with Windsurf’s AI Coding Agents",
+    "url": "https://www.deeplearning.ai/courses/build-apps-with-windsurfs-ai-coding-agents",
+    "description": "Use Windsurf's coding agent inside an integrated development environment to work on an application and iterate on its implementation.",
+    "skill_tags": [
+      "agentic-ai",
+      "web-development"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-build-apps-with-windsurf-s-ai-coding-agent/778021",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-02-28",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.17,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "build-long-context-ai-apps-with-jamba",
+    "title": "Build Long-Context AI Apps with Jamba",
+    "url": "https://www.deeplearning.ai/courses/build-long-context-ai-apps-with-jamba",
+    "description": "Use AI21's hybrid transformer and Mamba architecture to build an application that can work with long input contexts.",
+    "skill_tags": [
+      "large-language-models",
+      "generative-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-build-long-context-ai-apps-with-jamba/749056",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-01-09",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.07,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "building-ai-applications-with-haystack",
+    "title": "Building AI Applications With Haystack",
+    "url": "https://www.deeplearning.ai/courses/building-ai-applications-with-haystack",
+    "description": "Use Haystack components to assemble a retrieval app, a news summarizer and a tool-calling chat agent. Add a self-reflection step to an agent workflow.",
+    "skill_tags": [
+      "rag",
+      "agentic-ai",
+      "large-language-models",
+      "haystack"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-building-ai-applications-with-haystack/681232",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-08-21",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.42,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "building-ai-browser-agents",
+    "title": "Building AI Browser Agents",
+    "url": "https://www.deeplearning.ai/courses/building-ai-browser-agents",
+    "description": "Combine screenshots and page structure to help an agent act on web pages. Study how a browser agent can recover when it selects an incorrect action.",
+    "skill_tags": [
+      "agentic-ai",
+      "web-development"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-building-ai-browser-agents/801938",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-04-17",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 0.92,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "building-ai-voice-agents-for-production",
+    "title": "Building AI Voice Agents for Production",
+    "url": "https://www.deeplearning.ai/courses/building-ai-voice-agents-for-production",
+    "description": "Explore the production voice-agent stack with LiveKit, RealAvatar and ElevenLabs, combining real-time voice infrastructure with a conversational agent.",
+    "skill_tags": [
+      "agentic-ai",
+      "generative-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-building-ai-voice-agents-for-production/812176",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-05-08",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 0.83,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "building-an-ai-powered-game",
+    "title": "Building an AI-Powered Game",
+    "url": "https://www.deeplearning.ai/courses/building-an-ai-powered-game",
+    "description": "Create a text adventure with a language model, build its interface in Gradio and use Llama Guard to add safeguards to player interactions.",
+    "skill_tags": [
+      "gradio",
+      "together-ai",
+      "large-language-models"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-building-an-ai-powered-game/725552",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-11-20",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 0.93,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "building-and-evaluating-data-agents",
+    "title": "Building and Evaluating Data Agents",
+    "url": "https://www.deeplearning.ai/courses/building-and-evaluating-data-agents",
+    "description": "Develop a planner that routes questions to specialist agents working with databases, files and web results. Assemble their output into summaries and visualizations.",
+    "skill_tags": [
+      "agentic-ai",
+      "data-analysis",
+      "data-visualization"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-building-and-evaluating-data-agents/880033",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-09-24",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.98,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "building-code-agents-with-hugging-face-smolagents",
+    "title": "Building Code Agents with Hugging Face smolagents",
+    "url": "https://www.deeplearning.ai/courses/building-code-agents-with-hugging-face-smolagents",
+    "description": "Build a code-writing agent with Hugging Face smolagents, execute its generated programs safely and evaluate how reliably the agent completes tasks.",
+    "skill_tags": [
+      "agentic-ai",
+      "python",
+      "hugging-face"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-building-code-agents-with-hugging-face-smolagents/804915",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-04-23",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 0.73,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "building-coding-agents-with-tool-execution",
+    "title": "Building Coding Agents with Tool Execution",
+    "url": "https://www.deeplearning.ai/courses/building-coding-agents-with-tool-execution",
+    "description": "Build a coding agent that assembles and executes Python programs for multi-step tasks. Run generated code in an isolated environment.",
+    "skill_tags": [
+      "python",
+      "agentic-ai",
+      "large-language-models"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-building-coding-agents-with-tool-execution/884418",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-12-03",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.35,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "building-live-voice-agents-with-googles-adk",
+    "title": "Building Live Voice Agents with Google’s ADK",
+    "url": "https://www.deeplearning.ai/courses/building-live-voice-agents-with-googles-adk",
+    "description": "Build a voice agent using Google's Agent Development Kit. Add tools, sessions and persistent state so the agent can carry context into later actions.",
+    "skill_tags": [
+      "agentic-ai",
+      "large-language-models"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-building-live-voice-agents-with-google-s-adk/881518",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-10-15",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.42,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "building-toward-computer-use-with-anthropic",
+    "title": "Building toward Computer Use with Anthropic",
+    "url": "https://www.deeplearning.ai/courses/building-toward-computer-use-with-anthropic",
+    "description": "Combine prompt caching, multimodal inputs and tool use to build a Claude assistant that navigates a computer interface.",
+    "skill_tags": [
+      "anthropic",
+      "prompt-engineering",
+      "caching",
+      "agentic-ai",
+      "claude"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-building-towards-computer-use-with-anthropic/756464",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-01-22",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "building-with-llama-4",
+    "title": "Building with Llama 4",
+    "url": "https://www.deeplearning.ai/courses/building-with-llama-4",
+    "description": "Build applications with the Scout and Maverick models in the Llama 4 family. Explore long-context analysis and use image grounding to reason about specific regions of pictures.",
+    "skill_tags": [
+      "large-language-models",
+      "computer-vision",
+      "generative-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-building-with-llama-4/836325",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-06-19",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.0,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "building-your-own-database-agent",
+    "title": "Building Your Own Database Agent",
+    "url": "https://www.deeplearning.ai/courses/building-your-own-database-agent",
+    "description": "Build a database assistant that translates a natural-language question into a query and returns information that a business user can interpret.",
+    "skill_tags": [
+      "sql",
+      "agentic-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-building-your-own-database-agent/646681",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-06-13",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 0.97,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "carbon-aware-computing-for-genai-developers",
+    "title": "Carbon Aware Computing for GenAI developers",
+    "url": "https://www.deeplearning.ai/courses/carbon-aware-computing-for-genai-developers",
+    "description": "Measure the environmental impact of model training and inference in the cloud. Choose when to run those jobs based on the availability of lower-carbon electricity.",
+    "skill_tags": [
+      "cloud-computing",
+      "machine-learning"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-carbon-aware-computing-for-genai-developers/654608",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-06-27",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.62,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "chatgpt-prompt-eng",
+    "title": "ChatGPT Prompt Engineering for Developers",
+    "url": "https://www.deeplearning.ai/courses/chatgpt-prompt-eng",
+    "description": "Use the OpenAI API to write and test prompts for an application. Iterate on instructions and assemble a custom chatbot.",
+    "skill_tags": [
+      "openai",
+      "prompt-engineering"
+    ],
+    "source_url": "https://www.deeplearning.ai/courses/chatgpt-prompt-eng",
+    "verified_at": "2026-11-28",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "level": "beginner",
+    "duration_hours": 1.5
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "claude-code-a-highly-agentic-coding-assistant",
+    "title": "Claude Code: A Highly Agentic Coding Assistant",
+    "url": "https://www.deeplearning.ai/courses/claude-code-a-highly-agentic-coding-assistant",
+    "description": "Use Claude Code to plan and implement changes, then coordinate multiple sessions to work on different parts of a codebase.",
+    "skill_tags": [
+      "anthropic",
+      "agentic-ai",
+      "claude"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-claude-code-a-highly-agentic-coding-assistant/868227",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-08-06",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.83,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "collaborative-writing-and-coding-with-openai-canvas",
+    "title": "Collaborative Writing and Coding with OpenAI Canvas",
+    "url": "https://www.deeplearning.ai/courses/collaborative-writing-and-coding-with-openai-canvas",
+    "description": "Collaboratively revise writing and code in Canvas. Use its editing and debugging tools to inspect changes and refine drafts.",
+    "skill_tags": [
+      "openai-chatgpt",
+      "generative-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-collaborative-writing-and-coding-with-openai-canvas/734167",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-12-11",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 0.62,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "design-develop-and-deploy-multi-agent-systems-with-crewai",
+    "title": "Design, Develop, and Deploy Multi-Agent Systems with CrewAI",
+    "url": "https://www.deeplearning.ai/courses/design-develop-and-deploy-multi-agent-systems-with-crewai",
+    "description": "Coordinate CrewAI agents with shared tools and memory, then add safeguards. Apply the patterns to code review, meeting assistance and research workflows.",
+    "skill_tags": [
+      "crewai",
+      "agentic-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-design-develop-and-deploy-multi-agent-systems-with-crewai/883172",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-11-11",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "diffusion-models",
+    "title": "How Diffusion Models Work",
+    "url": "https://www.deeplearning.ai/courses/diffusion-models",
+    "description": "Build and train a diffusion model from scratch, then implement a faster sampling algorithm for generating outputs.",
+    "skill_tags": [
+      "deep-learning",
+      "generative-ai"
+    ],
+    "source_url": "https://www.deeplearning.ai/courses/diffusion-models",
+    "verified_at": "2026-11-28",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "level": "intermediate",
+    "duration_hours": 0.6
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "document-ai-from-ocr-to-agentic-doc-extraction",
+    "title": "Document AI: From OCR to Agentic Doc Extraction",
+    "url": "https://www.deeplearning.ai/courses/document-ai-from-ocr-to-agentic-doc-extraction",
+    "description": "Compare basic OCR with a document extraction agent that identifies layout, reading order and relationships between tables, figures and text.",
+    "skill_tags": [
+      "computer-vision",
+      "agentic-ai",
+      "data-analysis"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-document-ai-from-ocr-to-agentic-doc-extraction/886876",
+    "verified_at": "2026-11-28",
+    "announced_at": "2026-01-14",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 3.02,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "dspy-build-optimize-agentic-apps",
+    "title": "DSPy: Build and Optimize Agentic Apps",
+    "url": "https://www.deeplearning.ai/courses/dspy-build-optimize-agentic-apps",
+    "description": "Implement a DSPy application from modular components, trace its behavior and optimize it against examples of the outputs you want.",
+    "skill_tags": [
+      "dspy",
+      "agentic-ai",
+      "prompt-engineering"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-dspy-build-and-optimize-agentic-apps/827481",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-06-04",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 0.82,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "efficient-inference-with-sglang-text-and-image-generation",
+    "title": "Efficient Inference with SGLang: Text and Image Generation",
+    "url": "https://www.deeplearning.ai/courses/efficient-inference-with-sglang-text-and-image-generation",
+    "description": "Implement a key-value cache for transformer inference. Examine how SGLang reuses prompt prefixes across requests and apply similar efficiency techniques to diffusion-based image generation.",
+    "skill_tags": [
+      "caching",
+      "large-language-models",
+      "generative-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-efficient-inference-with-sglang-text-and-image-generation/891356",
+    "verified_at": "2026-11-28",
+    "announced_at": "2026-04-09",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.32,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "efficiently-serving-llms",
+    "title": "Efficiently Serving LLMs",
+    "url": "https://www.deeplearning.ai/courses/efficiently-serving-llms",
+    "description": "Study the trade-offs involved in serving language models to many users and relate model behavior to the performance of the deployed application.",
+    "skill_tags": [
+      "large-language-models",
+      "performance-optimization"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-efficiently-serving-llms/593554",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-03-18",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 2.5,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "embedding-models-from-architecture-to-implementation",
+    "title": "Embedding Models: from Architecture to Implementation",
+    "url": "https://www.deeplearning.ai/courses/embedding-models-from-architecture-to-implementation",
+    "description": "Trace the transition from word to sentence embeddings and train a dual encoder to compare the meanings of queries and candidate texts.",
+    "skill_tags": [
+      "semantic-search",
+      "natural-language-processing",
+      "deep-learning",
+      "embeddings"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-embedding-models-from-architecture-to-implementation/671430",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-07-31",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 0.83,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "evaluating-ai-agents",
+    "title": "Evaluating AI Agents",
+    "url": "https://www.deeplearning.ai/courses/evaluating-ai-agents",
+    "description": "Assess an AI agent's behavior systematically and use the results to identify improvements to its performance.",
+    "skill_tags": [
+      "agentic-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-evaluating-ai-agents/773080",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-02-19",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 2.27,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "fast-prototyping-of-genai-apps-with-streamlit",
+    "title": "Fast Prototyping of GenAI Apps with Streamlit",
+    "url": "https://www.deeplearning.ai/courses/fast-prototyping-of-genai-apps-with-streamlit",
+    "description": "Turn a product idea into an interactive Streamlit prototype and iterate on the working application with generative AI.",
+    "skill_tags": [
+      "streamlit",
+      "generative-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-fast-prototyping-of-genai-apps-with-streamlit/871819",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-08-12",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 9.35,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "function-calling-and-data-extraction-with-llms",
+    "title": "Function-calling and data extraction with LLMs",
+    "url": "https://www.deeplearning.ai/courses/function-calling-and-data-extraction-with-llms",
+    "description": "Use NexusRaven to translate user requests into function calls and extract structured fields from free-form text.",
+    "skill_tags": [
+      "large-language-models",
+      "natural-language-processing"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-function-calling-and-data-extraction-with-llms/650758",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-06-20",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 0.98,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "gemini-cli-code-and-create-with-an-open-source-agent",
+    "title": "Gemini CLI: Code & Create with an Open-Source Agent",
+    "url": "https://www.deeplearning.ai/courses/gemini-cli-code-and-create-with-an-open-source-agent",
+    "description": "Use Gemini CLI to develop a website feature and a dashboard that combines local and cloud data. Provide context through MCP servers and extensions.",
+    "skill_tags": [
+      "agentic-ai",
+      "model-context-protocol",
+      "web-development",
+      "data-visualization",
+      "gemini"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-gemini-cli-code-create-with-an-open-source-agent/887567",
+    "verified_at": "2026-11-28",
+    "announced_at": "2026-01-21",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.38,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "generative-ai-for-everyone",
+    "title": "Generative AI for Everyoneㅤ",
+    "url": "https://www.deeplearning.ai/courses/generative-ai-for-everyone",
+    "description": "Assess which tasks generative AI can support, examine examples from everyday work and practice writing prompts for those tasks.",
+    "skill_tags": [
+      "generative-ai",
+      "prompt-engineering"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/it-s-here-andrew-ng-s-new-course-generative-ai-for-everyone/482765",
+    "verified_at": "2026-11-28",
+    "announced_at": "2023-11-01",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 5.0,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "getting-started-with-mistral",
+    "title": "Getting Started with Mistral",
+    "url": "https://www.deeplearning.ai/courses/getting-started-with-mistral",
+    "description": "Select Mistral models for tasks of different complexity. Use function calling, JSON output and retrieval to extend their capabilities.",
+    "skill_tags": [
+      "prompt-engineering",
+      "rag",
+      "large-language-models",
+      "mistral",
+      "json"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-getting-started-with-mistral/614591",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-04-22",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 0.87,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "getting-structured-llm-output",
+    "title": "Getting Structured LLM Output",
+    "url": "https://www.deeplearning.ai/courses/getting-structured-llm-output",
+    "description": "Compare structured-output APIs, retry-based generation and constrained decoding. Produce records that conform to a specified schema for a social-media analysis agent.",
+    "skill_tags": [
+      "large-language-models",
+      "generative-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-getting-structured-llm-output/795012",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-04-02",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.18,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "google-cloud-vertex-ai",
+    "title": "Understanding and Applying Text Embeddings",
+    "url": "https://www.deeplearning.ai/courses/google-cloud-vertex-ai",
+    "description": "Visualize text embeddings and use them to retrieve relevant passages for a question-answering application on Vertex AI.",
+    "skill_tags": [
+      "vertex-ai",
+      "semantic-search",
+      "natural-language-processing",
+      "embeddings"
+    ],
+    "source_url": "https://www.deeplearning.ai/courses/google-cloud-vertex-ai",
+    "verified_at": "2026-11-28",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "level": "beginner",
+    "duration_hours": 1.4
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "governing-ai-agents",
+    "title": "Governing AI Agents",
+    "url": "https://www.deeplearning.ai/courses/governing-ai-agents",
+    "description": "Set access controls for data agents and monitor their behavior at runtime. Apply governance throughout the agent lifecycle to limit which records it can read or change.",
+    "skill_tags": [
+      "agentic-ai",
+      "observability",
+      "monitoring",
+      "authorization"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-governing-data-agents/882097",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-10-24",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "how-transformer-llms-work",
+    "title": "How Transformer LLMs Work",
+    "url": "https://www.deeplearning.ai/courses/how-transformer-llms-work",
+    "description": "Follow the main components of a transformer language model and examine how they work together when the model generates text.",
+    "skill_tags": [
+      "deep-learning",
+      "large-language-models",
+      "natural-language-processing"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-how-transformer-llms-work/764679",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-02-05",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.57,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "huggingface-gradio",
+    "title": "Building Generative AI Applications with Gradio",
+    "url": "https://www.deeplearning.ai/courses/huggingface-gradio",
+    "description": "Build a user interface for a generative model with Gradio and publish it on Hugging Face Spaces to collect feedback from people trying the demo.",
+    "skill_tags": [
+      "gradio",
+      "hugging-face",
+      "generative-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/building-generative-ai-applications-with-gradio-our-new-short-course-is-live/399064",
+    "verified_at": "2026-11-28",
+    "announced_at": "2023-07-27",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "improving-accuracy-of-llm-applications",
+    "title": "Improving Accuracy of LLM Applications",
+    "url": "https://www.deeplearning.ai/courses/improving-accuracy-of-llm-applications",
+    "description": "Build and evaluate an SQL agent, then compare prompt changes, self-reflection and LoRA fine-tuning as ways to improve answer accuracy.",
+    "skill_tags": [
+      "sql",
+      "fine-tuning",
+      "prompt-engineering",
+      "large-language-models",
+      "agentic-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-improving-accuracy-of-llm-applications/677842",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-08-14",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.68,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "intro-to-federated-learning",
+    "title": "Intro to Federated Learning",
+    "url": "https://www.deeplearning.ai/courses/intro-to-federated-learning",
+    "description": "Build a federated learning workflow with Flower. Tune the training process and examine how privacy and bandwidth constraints affect model updates across participants.",
+    "skill_tags": [
+      "machine-learning",
+      "distributed-systems"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-federated-learning/668109",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-07-24",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.13,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "introducing-multimodal-llama-3-2",
+    "title": "Introducing Multimodal Llama 3.2",
+    "url": "https://www.deeplearning.ai/courses/introducing-multimodal-llama-3-2",
+    "description": "Use Llama 3.2 to reason about images and text, and add custom tool calls to an application built with Meta's open models.",
+    "skill_tags": [
+      "large-language-models",
+      "computer-vision",
+      "generative-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-introducing-multimodal-llama-3-2/705827",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-10-09",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "introduction-to-on-device-ai",
+    "title": "Introduction to on-device AI",
+    "url": "https://www.deeplearning.ai/courses/introduction-to-on-device-ai",
+    "description": "Convert a pretrained model for on-device inference. Deploy an image segmentation model and check its numerical accuracy and performance on device.",
+    "skill_tags": [
+      "pytorch",
+      "tensorflow",
+      "computer-vision"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-introduction-to-on-device-ai/631998",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-05-21",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 0.98,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "javascript-rag-web-apps-with-llamaindex",
+    "title": "JavaScript RAG Web Apps with LlamaIndex",
+    "url": "https://www.deeplearning.ai/courses/javascript-rag-web-apps-with-llamaindex",
+    "description": "Build a full-stack JavaScript application with LlamaIndex, an API server and a React interface that streams answers grounded in retrieved information.",
+    "skill_tags": [
+      "javascript",
+      "react",
+      "llamaindex",
+      "rag"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-javascript-rag-web-apps-with-llamaindex/599516",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-03-27",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 0.63,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "jupyter-ai-coding-in-notebooks",
+    "title": "Jupyter AI: AI Coding in Notebooks",
+    "url": "https://www.deeplearning.ai/courses/jupyter-ai-coding-in-notebooks",
+    "description": "Use Jupyter AI to generate and debug notebook cells. Provide API documentation as context while building a book lookup assistant and a stock-data analysis workflow.",
+    "skill_tags": [
+      "jupyter-notebook",
+      "data-analysis",
+      "generative-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-jupyter-ai-ai-coding-in-notebooks/882862",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-11-06",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 0.73,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "knowledge-graphs-for-ai-agent-api-discovery",
+    "title": "Knowledge Graphs for AI Agent API Discovery",
+    "url": "https://www.deeplearning.ai/courses/knowledge-graphs-for-ai-agent-api-discovery",
+    "description": "Use a knowledge graph to represent API relationships so an agent can discover and invoke the interfaces needed to complete a task in order.",
+    "skill_tags": [
+      "agentic-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-knowledge-graphs-for-ai-agent-api-discovery/879040",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-09-10",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.23,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "langchain",
+    "title": "LangChain for LLM Application Development",
+    "url": "https://www.deeplearning.ai/courses/langchain",
+    "description": "Develop a language-model application with LangChain, connecting model calls in chains and adding memory for follow-up interactions.",
+    "skill_tags": [
+      "langchain",
+      "large-language-models"
+    ],
+    "source_url": "https://www.deeplearning.ai/courses/langchain",
+    "verified_at": "2026-11-28",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "langchain-chat-with-your-data",
+    "title": "LangChain Chat with Your Data",
+    "url": "https://www.deeplearning.ai/courses/langchain-chat-with-your-data",
+    "description": "Use LangChain's document loaders to bring in your own materials and build a chatbot that retrieves the relevant passages when answering questions.",
+    "skill_tags": [
+      "langchain",
+      "rag"
+    ],
+    "source_url": "https://www.deeplearning.ai/courses/langchain-chat-with-your-data",
+    "verified_at": "2026-11-28",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "level": "beginner",
+    "duration_hours": 1.13
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "large-language-models-semantic-search",
+    "title": "Large Language Models with Semantic Search",
+    "url": "https://www.deeplearning.ai/courses/large-language-models-semantic-search",
+    "description": "Compare keyword and embedding-based retrieval and use a reranker to improve the order of search results.",
+    "skill_tags": [
+      "semantic-search",
+      "vector-search",
+      "natural-language-processing",
+      "large-language-models",
+      "embeddings",
+      "cohere"
+    ],
+    "source_url": "https://www.deeplearning.ai/courses/large-language-models-semantic-search",
+    "verified_at": "2026-11-28",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "level": "beginner",
+    "duration_hours": 1.2
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "large-multimodal-model-prompting-with-gemini",
+    "title": "Large Multimodal Model Prompting with Gemini",
+    "url": "https://www.deeplearning.ai/courses/large-multimodal-model-prompting-with-gemini",
+    "description": "Prompt Gemini across images, text and video. Use multimodal inputs for tasks such as extracting structured information from a PDF.",
+    "skill_tags": [
+      "prompt-engineering",
+      "computer-vision",
+      "generative-ai",
+      "gemini"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-large-multimodal-model-prompting-with-gemini/684454",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-08-28",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.97,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "llms-as-operating-systems-agent-memory",
+    "title": "LLMs as Operating Systems: Agent Memory",
+    "url": "https://www.deeplearning.ai/courses/llms-as-operating-systems-agent-memory",
+    "description": "Develop an agent that manages its context window and stores durable memories, applying the memory-management ideas behind MemGPT.",
+    "skill_tags": [
+      "agentic-ai",
+      "large-language-models"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-llms-as-operating-systems-agent-memory/719862",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-11-07",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.37,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "long-term-agentic-memory-with-langgraph",
+    "title": "Long-Term Agentic Memory With LangGraph",
+    "url": "https://www.deeplearning.ai/courses/long-term-agentic-memory-with-langgraph",
+    "description": "Build a personal email assistant in LangGraph that remembers facts, adapts to user preferences and updates its instructions using previous interactions.",
+    "skill_tags": [
+      "langgraph",
+      "agentic-ai",
+      "prompt-engineering"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-long-term-agentic-memory-with-langgraph/786723",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-03-17",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "machine-learning-in-production",
+    "title": "Machine Learning in Production",
+    "url": "https://www.deeplearning.ai/courses/machine-learning-in-production",
+    "description": "Scope a production machine-learning system, establish a baseline and investigate concept drift as data changes after deployment.",
+    "skill_tags": [
+      "mlops",
+      "machine-learning",
+      "monitoring"
+    ],
+    "source_url": "https://www.deeplearning.ai/courses/machine-learning-in-production",
+    "verified_at": "2026-11-28",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "level": "intermediate",
+    "duration_hours": 10.98
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "mcp-build-rich-context-ai-apps-with-anthropic",
+    "title": "MCP: Build Rich-Context AI Apps with Anthropic",
+    "url": "https://www.deeplearning.ai/courses/mcp-build-rich-context-ai-apps-with-anthropic",
+    "description": "Make a chatbot an MCP client and deploy a server that exposes tools and resources. Connect the two so the chatbot can use external context.",
+    "skill_tags": [
+      "model-context-protocol",
+      "anthropic",
+      "agentic-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-mcp-build-rich-context-ai-apps-with-anthropic/817997",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-05-19",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.63,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "microsoft-semantic-kernel",
+    "title": "How Business Thinkers Can Start Building AI Plugins With Semantic Kernel",
+    "url": "https://www.deeplearning.ai/courses/microsoft-semantic-kernel",
+    "description": "Create a business-planning application with Semantic Kernel. Combine model prompts, connectors and memory in a multi-step workflow.",
+    "skill_tags": [
+      "semantic-kernel",
+      "large-language-models"
+    ],
+    "source_url": "https://www.deeplearning.ai/courses/microsoft-semantic-kernel",
+    "verified_at": "2026-11-28",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "level": "beginner",
+    "duration_hours": 1.27
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "multi-ai-agent-systems-with-crewai",
+    "title": "Multi AI Agent Systems with crewAI",
+    "url": "https://www.deeplearning.ai/courses/multi-ai-agent-systems-with-crewai",
+    "description": "Design a CrewAI team with distinct roles, memory and tools. Compare sequential, parallel and hierarchical collaboration on business workflows.",
+    "skill_tags": [
+      "crewai",
+      "agentic-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-multi-ai-agent-systems-with-crewai/628066",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-05-15",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 2.68,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "nvidia-nat-making-agents-reliable",
+    "title": "Nvidia’s NeMo Agent Toolkit: Making Agents Reliable",
+    "url": "https://www.deeplearning.ai/courses/nvidia-nat-making-agents-reliable",
+    "description": "Instrument a climate data agent with OpenTelemetry, evaluate changes and deploy it with the NeMo Agent Toolkit. Extend the workflow to coordinate agents built in different frameworks.",
+    "skill_tags": [
+      "agentic-ai",
+      "observability",
+      "monitoring",
+      "opentelemetry"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-nvidias-nemo-agent-toolkit-making-agents-reliable/885253",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-12-17",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "open-source-models-hugging-face",
+    "title": "Open Source Models with Hugging Face",
+    "url": "https://www.deeplearning.ai/courses/open-source-models-hugging-face",
+    "description": "Select public Hugging Face models for text, audio and visual tasks. Package a model in a Gradio demo and share it on Hugging Face Spaces.",
+    "skill_tags": [
+      "hugging-face-transformers",
+      "gradio",
+      "natural-language-processing",
+      "hugging-face"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-open-source-models-with-hugging-face/585776",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-03-07",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 2.05,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "pair-programming-llm",
+    "title": "Pair Programming with a Large Language Model",
+    "url": "https://www.deeplearning.ai/courses/pair-programming-llm",
+    "description": "Use a language model as a programming partner to explain an unfamiliar codebase, simplify existing code and draft documentation.",
+    "skill_tags": [
+      "large-language-models",
+      "generative-ai"
+    ],
+    "source_url": "https://www.deeplearning.ai/courses/pair-programming-llm",
+    "verified_at": "2026-11-28",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "level": "beginner",
+    "duration_hours": 1.07
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "post-training-of-llms",
+    "title": "Post-training of LLMs",
+    "url": "https://www.deeplearning.ai/courses/post-training-of-llms",
+    "description": "Study how post-training changes a pretrained language model from predicting text to following instructions, using tools and reasoning about tasks.",
+    "skill_tags": [
+      "fine-tuning",
+      "large-language-models"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-post-training-of-llms/848544",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-07-09",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.27,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "practical-multi-ai-agents-and-advanced-use-cases-with-crewai",
+    "title": "Practical Multi AI Agents and Advanced Use Cases with crewAI",
+    "url": "https://www.deeplearning.ai/courses/practical-multi-ai-agents-and-advanced-use-cases-with-crewai",
+    "description": "Build and deploy collaborating agents for project planning, lead qualification, support analysis and content creation with CrewAI.",
+    "skill_tags": [
+      "crewai",
+      "agentic-ai",
+      "data-analysis"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-practical-multi-ai-agents-and-advanced-use-cases-with-crewai/713470",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-10-24",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 2.65,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "pretraining-llms",
+    "title": "Pretraining LLMs",
+    "url": "https://www.deeplearning.ai/courses/pretraining-llms",
+    "description": "Train a language model to predict the next token from scratch, then continue pretraining an existing model on a new dataset and compare the cost implications.",
+    "skill_tags": [
+      "large-language-models",
+      "deep-learning"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-pretraining-llms/664686",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-07-17",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.32,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "prompt-compression-and-query-optimization",
+    "title": "Prompt Compression and Query Optimization",
+    "url": "https://www.deeplearning.ai/courses/prompt-compression-and-query-optimization",
+    "description": "Combine database operations with vector retrieval and prompt compression to reduce the cost of a retrieval-augmented application.",
+    "skill_tags": [
+      "vector-search",
+      "rag"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-prompt-compression-and-query-optimization/661162",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-07-10",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "prompt-engineering-for-vision-models",
+    "title": "Prompt Engineering for Vision Models",
+    "url": "https://www.deeplearning.ai/courses/prompt-engineering-for-vision-models",
+    "description": "Guide image segmentation, object detection and image generation with different prompt types. Use DreamBooth to associate a custom object with a text label.",
+    "skill_tags": [
+      "prompt-engineering",
+      "computer-vision",
+      "fine-tuning"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-prompt-engineering-for-vision-models/618702",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-04-29",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.37,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "prompt-engineering-with-llama-2",
+    "title": "Prompt Engineering with Llama 2&3",
+    "url": "https://www.deeplearning.ai/courses/prompt-engineering-with-llama-2",
+    "description": "Compare Llama 2 models through an API, use examples to guide sentiment classification and apply Code Llama to programming tasks.",
+    "skill_tags": [
+      "prompt-engineering",
+      "large-language-models"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-prompt-engineering-with-llama-2/580147",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-02-28",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.88,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "quantization-fundamentals",
+    "title": "Quantization Fundamentals with Hugging Face",
+    "url": "https://www.deeplearning.ai/courses/quantization-fundamentals",
+    "description": "Compress a language or multimodal model with linear quantization using Transformers and Quanto. Examine how reduced weight precision affects resource use.",
+    "skill_tags": [
+      "hugging-face-transformers",
+      "deep-learning",
+      "hugging-face"
+    ],
+    "source_url": "https://www.deeplearning.ai/courses/quantization-fundamentals",
+    "verified_at": "2026-11-28",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "level": "beginner",
+    "duration_hours": 1.07
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "quantization-in-depth",
+    "title": "Quantization in Depth",
+    "url": "https://www.deeplearning.ai/courses/quantization-in-depth",
+    "description": "Implement linear quantization and build a PyTorch quantizer. Compare bit widths and quantization granularity to see how model size and performance change.",
+    "skill_tags": [
+      "pytorch",
+      "deep-learning"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-quantization-in-depth/622608",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-05-06",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 2.17,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "reasoning-with-o1",
+    "title": "Reasoning with o1",
+    "url": "https://www.deeplearning.ai/courses/reasoning-with-o1",
+    "description": "Prompt OpenAI's o1 model for reasoning tasks and study how additional inference-time computation can improve the result.",
+    "skill_tags": [
+      "openai",
+      "prompt-engineering",
+      "large-language-models"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-reasoning-with-o1/737223",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-12-18",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.4,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "reinforcement-fine-tuning-llms-grpo",
+    "title": "Reinforcement Fine-Tuning LLMs With GRPO",
+    "url": "https://www.deeplearning.ai/courses/reinforcement-fine-tuning-llms-grpo",
+    "description": "Define reward functions for tasks with verifiable answers. Apply group relative policy optimization to fine-tune a small language model on multi-step reasoning.",
+    "skill_tags": [
+      "reinforcement-learning",
+      "fine-tuning",
+      "large-language-models"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-reinforcement-fine-tuning-llms-with-grpo/819256",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-05-21",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "reinforcement-learning-from-human-feedback",
+    "title": "Reinforcement Learning From Human Feedback",
+    "url": "https://www.deeplearning.ai/courses/reinforcement-learning-from-human-feedback",
+    "description": "Prepare preference data, fine-tune Llama 2 with reinforcement learning from human feedback and compare the tuned model with its original version.",
+    "skill_tags": [
+      "reinforcement-learning",
+      "fine-tuning",
+      "google-cloud"
+    ],
+    "source_url": "https://www.deeplearning.ai/courses/reinforcement-learning-from-human-feedback",
+    "verified_at": "2026-11-28",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "level": "intermediate",
+    "duration_hours": 1.2
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "retrieval-optimization-from-tokenization-to-vector-quantization",
+    "title": "Retrieval Optimization: Tokenization to Vector Quantization",
+    "url": "https://www.deeplearning.ai/courses/retrieval-optimization-from-tokenization-to-vector-quantization",
+    "description": "Compare how tokenization choices affect retrieval, then apply vector quantization to optimize a large search index for a RAG application.",
+    "skill_tags": [
+      "vector-search",
+      "rag",
+      "natural-language-processing"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-retrieval-optimization-from-tokenization-to-vector-quantization/702150",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-10-02",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.55,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "safe-and-reliable-ai-via-guardrails",
+    "title": "Safe and reliable AI via guardrails",
+    "url": "https://www.deeplearning.ai/courses/safe-and-reliable-ai-via-guardrails",
+    "description": "Add input and output checks to a retrieval-based support chatbot to help detect unsupported replies and sensitive information.",
+    "skill_tags": [
+      "rag",
+      "large-language-models"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-safe-and-reliable-ai-via-guardrails/722990",
+    "verified_at": "2026-11-28",
+    "announced_at": "2024-11-14",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.53,
+    "level": "beginner"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "semantic-caching-for-ai-agents",
+    "title": "Semantic Caching for AI Agents",
+    "url": "https://www.deeplearning.ai/courses/semantic-caching-for-ai-agents",
+    "description": "Build an agent cache that recognizes equivalent requests by meaning and reuses prior answers to reduce repeated model calls.",
+    "skill_tags": [
+      "redis",
+      "caching",
+      "semantic-search",
+      "agentic-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-semantic-caching-for-ai-agents/883637",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-11-19",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.23,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "spec-driven-development-with-coding-agents",
+    "title": "Spec-Driven Development with Coding Agents",
+    "url": "https://www.deeplearning.ai/courses/spec-driven-development-with-coding-agents",
+    "description": "Write specifications that give a coding agent clear requirements, then implement and verify changes and package the workflow as a reusable skill.",
+    "skill_tags": [
+      "agentic-ai",
+      "software-testing"
+    ],
+    "source_url": "https://www.deeplearning.ai/courses/spec-driven-development-with-coding-agents",
+    "verified_at": "2026-11-28",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "transformers-in-practice",
+    "title": "Transformers in Practice",
+    "url": "https://www.deeplearning.ai/courses/transformers-in-practice",
+    "description": "Trace how attention heads and positional encoding support next-token prediction, then compare quantization, KV caching and speculative decoding for faster inference.",
+    "skill_tags": [
+      "large-language-models",
+      "deep-learning",
+      "caching"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-transformers-in-practice/892164",
+    "verified_at": "2026-11-28",
+    "announced_at": "2026-05-12",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 3.18,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "vector-databases-embeddings-applications",
+    "title": "Vector Databases: from Embeddings to Applications",
+    "url": "https://www.deeplearning.ai/courses/vector-databases-embeddings-applications",
+    "description": "Construct embeddings, explore methods for finding their nearest neighbors and apply vector retrieval to question answering and multilingual search.",
+    "skill_tags": [
+      "vector-search",
+      "semantic-search",
+      "rag",
+      "embeddings"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-vector-databases-from-embeddings-to-applications/489685",
+    "verified_at": "2026-11-28",
+    "announced_at": "2023-11-08",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 0.92,
+    "level": "intermediate"
+  },
+  {
+    "platform": "deeplearning_ai",
+    "external_id": "vibe-coding-101-with-replit",
+    "title": "Vibe Coding 101 with Replit",
+    "url": "https://www.deeplearning.ai/courses/vibe-coding-101-with-replit",
+    "description": "Build and deploy two web applications in Replit. Break work into smaller changes and refine instructions to steer an AI coding assistant.",
+    "skill_tags": [
+      "web-development",
+      "prompt-engineering",
+      "agentic-ai"
+    ],
+    "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-vibe-coding-101-with-replit/791459",
+    "verified_at": "2026-11-28",
+    "announced_at": "2025-03-26",
+    "access_note": "Video lessons are available on the free plan. Interactive labs, graded assessments and certificates require a paid membership.",
+    "access_source_url": "https://info.deeplearning.ai/knowledge-base/what-do-i-get-with-the-deeplearning.ai-pro-membership-that-i-dont-get-for-free",
+    "access_type": "free_audit",
+    "duration_hours": 1.57,
+    "level": "beginner"
+  }
+]

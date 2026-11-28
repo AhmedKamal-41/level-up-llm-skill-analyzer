@@ -184,3 +184,50 @@ def test_bulk_generated_aliases() -> None:
     assert extract_skill_ids("built with fast api") == {"fastapi"}
     assert extract_skill_ids("postgres and NextJS") == {"postgresql", "next-js"}
     assert extract_skill_ids("React, Vue, Angular.") == {"react", "vue-js", "angular"}
+
+
+def test_hardware_and_network_protocols_are_distinct_skills() -> None:
+    text = "Test I²C, PCI Express, IPMI, DMTF Redfish and TCP/IP with UDP."
+    assert extract_skill_ids(text) == {"i2c", "pcie", "ipmi", "redfish", "tcp-ip", "udp"}
+    assert extract_skill_ids("TCP and User Datagram Protocol") == {"tcp", "udp"}
+
+
+def test_requisition_id_does_not_count_as_r_programming() -> None:
+    assert extract_skill_ids("Req R-105519. Go engineer.") == {"go"}
+    assert extract_skill_ids("Req R-105519 requires R programming and Go.") == {"r", "go"}
+
+
+def test_systems_and_testing_taxonomy_names() -> None:
+    assert extract_skill_ids(
+        "Software Testing, Automated Testing, Computer Networks, Embedded Systems, "
+        "Computer Architecture and field-programmable gate array"
+    ) == {
+        "software-testing",
+        "test-automation",
+        "computer-networking",
+        "embedded-systems",
+        "computer-architecture",
+        "fpga",
+    }
+
+
+def test_provider_names_do_not_match_ordinary_collaboration_or_java_lambda_syntax() -> None:
+    prose = (
+        "Work together on AWS deployments; use Java Stream lambda expressions to filter records."
+    )
+    assert {"aws-lambda", "together-ai"}.isdisjoint(extract_skill_ids(prose))
+    for phrase in ("Together AI", "Together.ai"):
+        assert extract_skill_ids(phrase) == {"together-ai"}
+    for phrase in ("AWS Lambda", "Amazon Lambda", "AWS (S3, Lambda, EC2)"):
+        assert "aws-lambda" in extract_skill_ids(phrase)
+
+
+def test_java_web_service_standards_do_not_count_as_jax_numerical_computing() -> None:
+    assert extract_skill_ids("Java with JAXB, JAX-RS and JAX–WS.") == {"java"}
+    assert extract_skill_ids("JAX with NumPy, plus Java and JAX-WS.") == {"jax", "numpy", "java"}
+
+
+def test_nosql_and_graph_categories_are_not_neo4j_vendor_evidence() -> None:
+    assert extract_skill_ids("Use a NoSQL database such as DynamoDB.") == {"nosql", "dynamodb"}
+    assert extract_skill_ids("We need a graph database.") == set()
+    assert extract_skill_ids("Use Neo4j as a graph database.") == {"neo4j"}

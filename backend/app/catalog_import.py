@@ -5,8 +5,10 @@ From backend/ (or /app in the production image):
     python -m app.catalog_import
     python -m app.catalog_import --verify-only --search docker kubernetes
 
-Each course, its mappings and its vector are updated together. Courses outside the
-manifest are preserved. Repeating an unchanged import makes no OpenAI calls.
+Each batch commits complete courses (metadata, skill mappings and vectors). After
+an interrupted run, repeat the same command to resume from committed batches.
+The release completes only after every manifest record passes a database readback.
+Courses outside the manifests are preserved. An unchanged import makes no OpenAI calls.
 """
 
 import argparse
@@ -15,9 +17,10 @@ import json
 import math
 import uuid
 from collections import Counter
-from collections.abc import Awaitable, Callable, Sequence
+from collections.abc import Awaitable, Callable, Iterable, Sequence
 from datetime import UTC, date, datetime
 from decimal import Decimal
+from itertools import batched
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
@@ -25,7 +28,7 @@ from urllib.parse import urlsplit
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, TypeAdapter
 from sqlalchemy import delete, exists, func, select, text
 from sqlalchemy.dialects.postgresql import insert
-from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.db.engine import get_engine, get_sessionmaker
 from app.llm.embeddings import EMBEDDING_DIMENSIONS, EMBEDDING_MODEL, embed_texts
@@ -40,6 +43,13 @@ PROVIDER_HOSTS = {
     "deeplearning_ai": {"deeplearning.ai", "www.deeplearning.ai", "learn.deeplearning.ai"},
     "udemy": {"udemy.com", "www.udemy.com"},
 }
+# An interrupted import repeats at most one provider request. A pgvector value is
+# one SQL bind parameter; its 1,536 floats aren't individual SQL arguments.
+BATCH_SIZE = 32
+EMBEDDING_TIMEOUT_SECONDS = 120
+MAX_EMBEDDING_BYTES = 8_000
+CATALOG_LOCK = text("SELECT pg_advisory_xact_lock(140018577, 1)")
+Match = tuple["CatalogItem", Course | None, bool]
 EmbedBatch = Callable[[list[str]], Awaitable[list[list[float]]]]
 
 
@@ -51,7 +61,10 @@ class CatalogItem(BaseModel):
     title: str = Field(min_length=1)
     description: str = Field(min_length=1)
     url: str
-    skill_tags: list[str] = Field(validation_alias=AliasChoices("skill_tags", "skills"))
+    skill_tags: list[str] = Field(
+        validation_alias=AliasChoices("skill_tags", "skills", "skill_ids")
+    )
+    skill_ids: list[str] | None = None
     source_url: str
     verified_at: date
     access_type: Literal["free", "paid", "free_audit"] | None = None
@@ -77,8 +90,9 @@ def read_catalog(paths: Sequence[Path]) -> list[CatalogItem]:
     rows: list[CatalogItem] = []
     seen_ids: set[tuple[str, str]] = set()
     seen_urls: set[str] = set()
+    adapter = TypeAdapter(list[CatalogItem])
     for path in paths:
-        for entry in TypeAdapter(list[CatalogItem]).validate_json(path.read_bytes()):
+        for entry in adapter.validate_json(path.read_bytes()):
             key = (entry.platform, entry.external_id)
             url = canonical_url(entry.url)
             hosts = PROVIDER_HOSTS[entry.platform]
@@ -109,7 +123,10 @@ def read_catalog(paths: Sequence[Path]) -> list[CatalogItem]:
                     raise ValueError(f"{key}: expected an official HTTPS access_source_url")
             if key in seen_ids or url in seen_urls:
                 raise ValueError(f"Duplicate catalog identity: {key}, {entry.url}")
-            if not resolve_skills(entry.skill_tags):
+            skills = resolve_skills(entry.skill_tags)
+            if entry.skill_ids is not None and set(entry.skill_ids) != skills:
+                raise ValueError(f"{key}: declared skill_ids disagree with resolved skill tags")
+            if not skills:
                 raise ValueError(f"{key}: at least one taxonomy skill is required")
             seen_ids.add(key)
             seen_urls.add(url)
@@ -119,9 +136,7 @@ def read_catalog(paths: Sequence[Path]) -> list[CatalogItem]:
     return rows
 
 
-async def match_existing(
-    session: AsyncSession, entries: Sequence[CatalogItem]
-) -> list[tuple[CatalogItem, Course | None, bool]]:
+async def match_existing(session: AsyncSession, entries: Sequence[CatalogItem]) -> list[Match]:
     """Keep original UUIDs for saved plans, even when the provider changed its identifier."""
     platforms = {entry.platform for entry in entries}
     has_vector = exists().where(CourseEmbedding.course_id == Course.id)
@@ -155,25 +170,51 @@ async def match_existing(
     return result
 
 
-async def import_catalog(
-    session: AsyncSession, entries: Sequence[CatalogItem], embed: EmbedBatch = embed_texts
-) -> int:
-    """Caller owns the transaction. Serializing imports avoids duplicate embeddings in races."""
-    await session.execute(text("SELECT pg_advisory_xact_lock(140018577, 1)"))
-    matches = await match_existing(session, entries)
-    ids = [course.id for _, course, _ in matches if course is not None]
+async def load_mappings(
+    session: AsyncSession, course_ids: Iterable[uuid.UUID]
+) -> dict[uuid.UUID, set[str]]:
     mappings: dict[uuid.UUID, set[str]] = {}
-    for cid, skill in await session.execute(
-        select(CourseSkill.course_id, CourseSkill.skill_id).where(CourseSkill.course_id.in_(ids))
-    ):
-        mappings.setdefault(cid, set()).add(skill)
+    # asyncpg's per-statement bind limit applies to an expanded IN clause.
+    for ids in batched(course_ids, 1000):
+        rows = await session.execute(
+            select(CourseSkill.course_id, CourseSkill.skill_id).where(
+                CourseSkill.course_id.in_(ids)
+            )
+        )
+        for course_id, skill in rows:
+            mappings.setdefault(course_id, set()).add(skill)
+    return mappings
 
+
+def metadata_matches(entry: CatalogItem, course: Course) -> bool:
+    return (
+        (course.title, course.description, course.url)
+        == (entry.title, entry.description, entry.url)
+        and (entry.level is None or course.level == entry.level)
+        and (entry.duration_hours is None or course.duration_hours == entry.duration_hours)
+        and course.scraped_at.astimezone(UTC).date() == entry.verified_at
+    )
+
+
+def embedding_input(course: Course | CatalogItem) -> str:
+    # For UTF-8/BPE, the byte count bounds the token count, including non-ASCII
+    # provider text. Keep full descriptions in Postgres for the report/ranker.
+    value = f"{course.title}\n\n{course.description}"
+    return value.encode("utf-8")[:MAX_EMBEDDING_BYTES].decode("utf-8", errors="ignore")
+
+
+async def write_courses(
+    session: AsyncSession,
+    matches: Sequence[Match],
+    mappings: dict[uuid.UUID, set[str]],
+    embed: EmbedBatch,
+) -> int:
     to_embed: list[Course] = []
     for entry, course, has_vector in matches:
         if course is None:
             course = Course(id=uuid.uuid4(), platform=entry.platform, external_id=entry.external_id)
             session.add(course)
-        if not has_vector or (course.title, course.description) != (entry.title, entry.description):
+        if not has_vector or embedding_input(course) != embedding_input(entry):
             to_embed.append(course)
         course.title, course.description, course.url = entry.title, entry.description, entry.url
         # Unknown level or duration must not erase previous known metadata.
@@ -198,9 +239,9 @@ async def import_catalog(
             session.add(CourseSkill(course_id=course.id, skill_id=skill))
 
     await session.flush()
-    for offset in range(0, len(to_embed), 32):
-        batch = to_embed[offset : offset + 32]
-        vectors = await embed([f"{c.title}\n\n{c.description}" for c in batch])
+    for batch in batched(to_embed, BATCH_SIZE):
+        async with asyncio.timeout(EMBEDDING_TIMEOUT_SECONDS):
+            vectors = await embed([embedding_input(course) for course in batch])
         records = []
         for course, vector in zip(batch, vectors, strict=True):
             if (
@@ -220,49 +261,116 @@ async def import_catalog(
     return len(to_embed)
 
 
+async def import_catalog(
+    session: AsyncSession, entries: Sequence[CatalogItem], embed: EmbedBatch = embed_texts
+) -> int:
+    """Apply entries inside the caller's transaction (used for small in-process imports)."""
+    await session.execute(CATALOG_LOCK)
+    matches = await match_existing(session, entries)
+    mappings = await load_mappings(session, (c.id for _, c, _ in matches if c is not None))
+    return await write_courses(session, matches, mappings, embed)
+
+
+async def import_in_batches(
+    sessions: async_sessionmaker[AsyncSession],
+    entries: Sequence[CatalogItem],
+    embed: EmbedBatch = embed_texts,
+) -> tuple[int, dict[str, dict[str, int]]]:
+    """Commit complete courses per provider batch; verify all entries before release."""
+    embedded = 0
+    # A coordinator transaction holds only the advisory lock, never catalog row locks.
+    # The separate write session commits course/skills/vector together, so a timeout
+    # keeps the prior complete batches usable and a retry skips their provider calls.
+    async with sessions.begin() as coordinator, sessions(expire_on_commit=False) as session:
+        await coordinator.execute(CATALOG_LOCK)
+        async with session.begin():
+            # Preflight ALL identities before writing to catch conflicts across batches.
+            matches = await match_existing(session, entries)
+            mappings = await load_mappings(session, (c.id for _, c, _ in matches if c is not None))
+            pending = [
+                (entry, course, has_vector)
+                for entry, course, has_vector in matches
+                if course is None
+                or not has_vector
+                or not metadata_matches(entry, course)
+                or course.access_type != entry.access_type
+                or mappings.get(course.id) != resolve_skills(entry.skill_tags)
+            ]
+        processed = 0
+        for batch in batched(pending, BATCH_SIZE):
+            async with session.begin():
+                count = await write_courses(session, batch, mappings, embed)
+            embedded += count
+            processed += len(batch)
+            print(
+                json.dumps(
+                    {
+                        "catalog_rows_committed": processed,
+                        "catalog_rows_pending_at_start": len(pending),
+                        "new_or_updated_embeddings": embedded,
+                    }
+                ),
+                flush=True,
+            )
+        # Use the coordinator's READ COMMITTED snapshot and independent identity map.
+        result = await verified_counts(coordinator, entries)
+    return embedded, result
+
+
 async def verify_catalog(
     session: AsyncSession, entries: Sequence[CatalogItem]
 ) -> dict[str, dict[str, int]]:
     matches = await match_existing(session, entries)
     expected = Counter(entry.platform for entry in entries)
     result: dict[str, dict[str, int]] = {
-        p: {"expected": count, "courses": 0, "embedded": 0, "mapped": 0, "access_matches": 0}
+        p: {
+            "expected": count,
+            "courses": 0,
+            "embedded": 0,
+            "mapped": 0,
+            "access_matches": 0,
+            "metadata_matches": 0,
+        }
         for p, count in sorted(expected.items())
     }
-    course_ids = [course.id for _, course, _ in matches if course is not None]
-    mappings: dict[uuid.UUID, set[str]] = {}
-    for course_id, skill_id in await session.execute(
-        select(CourseSkill.course_id, CourseSkill.skill_id).where(
-            CourseSkill.course_id.in_(course_ids)
-        )
-    ):
-        mappings.setdefault(course_id, set()).add(skill_id)
+    mappings = await load_mappings(session, (c.id for _, c, _ in matches if c is not None))
     for entry, course, has_vector in matches:
         counts = result[entry.platform]
         if course is not None:
             counts["courses"] += 1
             counts["access_matches"] += int(course.access_type == entry.access_type)
+            counts["metadata_matches"] += int(metadata_matches(entry, course))
             counts["embedded"] += int(has_vector)
             counts["mapped"] += int(mappings.get(course.id) == resolve_skills(entry.skill_tags))
     return result
 
 
+async def verified_counts(
+    session: AsyncSession, entries: Sequence[CatalogItem]
+) -> dict[str, dict[str, int]]:
+    result = await verify_catalog(session, entries)
+    if any(len(set(counts.values())) != 1 for counts in result.values()):
+        raise RuntimeError(f"Catalog verification failed: {result}")
+    return result
+
+
 async def run(args: argparse.Namespace) -> None:
     entries = read_catalog(args.manifests or sorted(CATALOG_DIR.glob("*.json")))
-    print(
-        json.dumps({"manifest_courses": dict(Counter(row.platform for row in entries))}), flush=True
-    )
+    provider_counts = Counter(row.platform for row in entries)
+    if not args.manifests:
+        missing = PROVIDER_HOSTS.keys() - provider_counts.keys()
+        if missing:
+            raise ValueError(f"The packaged catalog is missing providers: {sorted(missing)}")
+    print(json.dumps({"manifest_courses": dict(provider_counts)}), flush=True)
     if args.validate_only:
         return
     try:
-        count = None
-        async with get_sessionmaker()() as session, session.begin():
-            if not args.verify_only:
-                count = await import_catalog(session, entries)
-            result = await verify_catalog(session, entries)
-            if any(len(set(counts.values())) != 1 for counts in result.values()):
-                raise RuntimeError(f"Catalog verification failed: {result}")
-        if count is not None:
+        sessions = get_sessionmaker()
+        if args.verify_only:
+            async with sessions() as session:
+                result = await verified_counts(session, entries)
+        else:
+            count, result = await import_in_batches(sessions, entries)
             print(
                 json.dumps({"model": EMBEDDING_MODEL, "new_or_updated_embeddings": count}),
                 flush=True,

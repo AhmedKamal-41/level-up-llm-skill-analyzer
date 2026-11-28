@@ -16,6 +16,7 @@ extract_skill_ids runs both and unions the result.
 """
 
 import logging
+import re
 import time
 
 from flashtext import KeywordProcessor
@@ -24,6 +25,20 @@ from app.nlp.taxonomy import get_surface_to_id_map
 from app.nlp.text_clean import normalize
 
 logger = logging.getLogger(__name__)
+
+# A requisition number such as "Req R-105519" is unrelated to R programming.
+# AWS: S3, Lambda, EC2 is a common cloud-services list. Do not promote generic
+# lambda expressions merely because AWS is mentioned elsewhere in the paragraph.
+_AWS_LAMBDA_LIST = re.compile(
+    r"\b(?:aws|amazon web services)(?:\s+services)?\s*[(:—-]\s*"
+    r"(?:(?:s3|ec2|sqs|sns|iam|dynamodb|cloudwatch|api gateway)\s*[,/]\s*)*"
+    r"lambda(?=\s*[,/).;]|\s*$)",
+    re.I,
+)
+# FlashText treats a hyphen as a boundary. Even without bad aliases, the
+# leading "JAX" in JAX-RS or JAX-WS would match the numerical library.
+_JAVA_XML_API = re.compile(r"\bjax[- ](?:rs|ws|rpc)\b", re.I)
+_REQUISITION = re.compile(r"\b(?:req(?:uisition)?(?:\s+id)?[\s:#-]*)?R-\d{3,}\b", re.I)
 
 
 # INCLUSION PRINCIPLE for the case-sensitive set: a surface belongs here iff it is
@@ -138,11 +153,13 @@ def extract_skill_ids(text: str) -> set[str]:
     their ids are unioned. The result is always canonical ids — never surface forms
     or aliases — and is deduped because it is a set.
     """
-    cleaned = normalize(text)
+    cleaned = _JAVA_XML_API.sub(" ", _REQUISITION.sub(" ", normalize(text)))
     ids = {
         skill_id
         for skill_id, start, end in _keyword_processor.extract_keywords(cleaned, span_info=True)
         if not _is_js_file_suffix(cleaned, start, end)
     }
     ids.update(_case_sensitive_processor.extract_keywords(cleaned))
+    if _AWS_LAMBDA_LIST.search(cleaned):
+        ids.add("aws-lambda")
     return ids

@@ -25,7 +25,8 @@
     "description": "Convert agent failure cases into tests; compare revisions using code-based evaluators and calibrated model judges.",
     "skill_tags": [
       "agentic-ai",
-      "large-language-models"
+      "large-language-models",
+      "test-automation"
     ],
     "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-evaluating-and-improving-agentic-applications/896149",
     "verified_at": "2026-11-28",
@@ -178,7 +179,9 @@
     "skill_tags": [
       "large-language-models",
       "caching",
-      "load-testing"
+      "load-testing",
+      "vllm",
+      "performance-optimization"
     ],
     "source_url": "https://community.deeplearning.ai/t/new-course-enroll-in-fast-efficient-llm-inference-with-vllm/892601",
     "verified_at": "2026-11-28",
@@ -361,7 +364,8 @@
     "skill_tags": [
       "neo4j",
       "langchain",
-      "rag"
+      "rag",
+      "cypher"
     ],
     "source_url": "https://www.deeplearning.ai/courses/knowledge-graphs-rag",
     "verified_at": "2026-11-28",
@@ -493,7 +497,8 @@
     "skill_tags": [
       "rag",
       "data-engineering",
-      "computer-vision"
+      "computer-vision",
+      "large-language-models"
     ],
     "source_url": "https://www.deeplearning.ai/courses/preprocessing-unstructured-data-for-llm-applications",
     "verified_at": "2026-11-28",
@@ -531,7 +536,8 @@
     "skill_tags": [
       "agentic-ai",
       "rag",
-      "llamaindex"
+      "llamaindex",
+      "event-driven-architecture"
     ],
     "source_url": "https://www.deeplearning.ai/courses/event-driven-agentic-document-workflows",
     "verified_at": "2026-11-28",
@@ -550,7 +556,9 @@
     "skill_tags": [
       "circleci",
       "ci-cd",
-      "large-language-models"
+      "large-language-models",
+      "test-automation",
+      "mlops"
     ],
     "source_url": "https://www.deeplearning.ai/courses/automated-testing-llmops",
     "verified_at": "2026-11-28",

@@ -28,6 +28,9 @@ _CHARACTER_REPLACEMENTS = {
 
 def normalize(text: str) -> str:
     """Fold non-ASCII punctuation to ASCII and collapse runs of whitespace."""
+    # Hardware postings use I²C and I2C interchangeably. Normalize the complete
+    # identifier before the separate case-sensitive C-language pass.
+    text = text.replace("I²C", "I2C").replace("i²c", "i2c")
     for original, replacement in _CHARACTER_REPLACEMENTS.items():
         text = text.replace(original, replacement)
     # split() on no args splits on any whitespace run and drops empty pieces, so
