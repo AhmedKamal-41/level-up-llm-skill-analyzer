@@ -82,6 +82,13 @@ async def test_report_retrieves_exactly_five_by_cosine_before_selecting_courses(
     text = embed.await_args.args[0]
     assert all(term in text for term in ("Bash", "Linux", "Test Software Developer", "hardware"))
 
+    # The release evaluator compares the same query vector against an independent
+    # SQL calculation. Reusing it must preserve tied ordering and avoid a second API call.
+    embed.reset_mock()
+    same = await retrieve_step.run(state, query_vector=query)
+    assert same.retrieved_course_ids == result.retrieved_course_ids
+    embed.assert_not_awaited()
+
 
 async def test_no_gaps_skips_embedding_and_missing_vectors_are_excluded(
     course_seeder, db_sessionmaker, monkeypatch

@@ -12,6 +12,8 @@ import type { PlanDetail } from "@/lib/api/plans";
 import { formatDate } from "@/lib/format";
 import { ease } from "@/lib/motion";
 
+const skillList = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
+
 const sectionStaggerVariants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.08 } },
@@ -31,6 +33,8 @@ export default function PlanView({ plan }: { plan: PlanDetail }) {
   };
 
   const projects = [plan.project_one_md, plan.project_two_md];
+  const coveredIds = new Set(plan.courses.flatMap((course) => course.skills_covered.map((skill) => skill.id)));
+  const uncovered = plan.missing_skills.filter((skill) => !coveredIds.has(skill.id));
 
   return (
     <motion.div
@@ -61,6 +65,11 @@ export default function PlanView({ plan }: { plan: PlanDetail }) {
               {plan.missing_skills.length
                 ? "The course catalog has no recommendations for the gaps in this report."
                 : "No missing skills were identified for a course recommendation."}
+            </p>
+          )}
+          {plan.courses.length > 0 && uncovered.length > 0 && (
+            <p className="text-sm text-text-muted">
+              Study {skillList.format(uncovered.map((skill) => skill.display_name))} separately.
             </p>
           )}
         </div>
