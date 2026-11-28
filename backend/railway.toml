@@ -15,7 +15,6 @@ dockerfilePath = "Dockerfile"
 startCommand = "uvicorn app.main:app --host 0.0.0.0 --port 8080"
 healthcheckPath = "/healthz"
 healthcheckTimeout = 30
-# Runs once before the new release goes live — the WEB service owns migrations so they
-# run exactly once per deploy (the worker does not repeat them).
-preDeployCommand = "alembic upgrade head"
+# The web release owns schema and catalog updates. Unchanged course text reuses its vector.
+preDeployCommand = "sh -c 'alembic upgrade head && python -m app.catalog_import --search docker kubernetes'"
 restartPolicyType = "ON_FAILURE"

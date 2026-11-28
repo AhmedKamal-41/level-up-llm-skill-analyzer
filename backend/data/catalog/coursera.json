@@ -1,0 +1,368 @@
+[
+  {
+    "platform": "coursera",
+    "external_id": "ibm-containers-docker-kubernetes-openshift",
+    "title": "Introduction to Containers w/ Docker, Kubernetes & OpenShift",
+    "url": "https://www.coursera.org/learn/ibm-containers-docker-kubernetes-openshift",
+    "description": "Package an application into a Docker image and configure pods, services and replicas using Kubernetes manifests. The final exercises extend the deployment on OpenShift.",
+    "skill_tags": [
+      "docker",
+      "kubernetes",
+      "yaml",
+      "istio"
+    ],
+    "source_url": "https://www.coursera.org/learn/ibm-containers-docker-kubernetes-openshift",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 20
+  },
+  {
+    "platform": "coursera",
+    "external_id": "introduction-git-github",
+    "title": "Introduction to Git and GitHub",
+    "url": "https://www.coursera.org/learn/introduction-git-github",
+    "description": "Track changes to a codebase with Git, merge branches and share updates through a remote GitHub repository.",
+    "skill_tags": [
+      "git",
+      "github"
+    ],
+    "source_url": "https://www.coursera.org/learn/introduction-git-github",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 20
+  },
+  {
+    "platform": "coursera",
+    "external_id": "sql-data-science",
+    "title": "Databases and SQL for Data Science with Python",
+    "url": "https://www.coursera.org/learn/sql-data-science",
+    "description": "Write SQL joins and aggregations, then connect Python to a relational database to analyze the query results.",
+    "skill_tags": [
+      "sql",
+      "python"
+    ],
+    "source_url": "https://www.coursera.org/learn/sql-data-science",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 20
+  },
+  {
+    "platform": "coursera",
+    "external_id": "python-project-for-ai-application-development",
+    "title": "Build & Deploy AI Applications with Python & Flask",
+    "url": "https://www.coursera.org/learn/python-project-for-ai-application-development",
+    "description": "Build a Python application using Flask routes, handle errors, and verify the application with unit tests before deploying it.",
+    "skill_tags": [
+      "python",
+      "flask",
+      "unit-testing"
+    ],
+    "source_url": "https://www.coursera.org/learn/python-project-for-ai-application-development",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 10
+  },
+  {
+    "platform": "coursera",
+    "external_id": "apis",
+    "title": "APIs",
+    "url": "https://www.coursera.org/learn/apis",
+    "description": "Use Django REST Framework to build endpoints, serialize data and handle authenticated requests in a backend API.",
+    "skill_tags": [
+      "django",
+      "python",
+      "restful-api"
+    ],
+    "source_url": "https://www.coursera.org/learn/apis",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 20
+  },
+  {
+    "platform": "coursera",
+    "external_id": "aws-cloud-technical-essentials",
+    "title": "AWS Cloud Technical Essentials",
+    "url": "https://www.coursera.org/learn/aws-cloud-technical-essentials",
+    "description": "Compare AWS compute options and use IAM, S3 and relational data services to reason about a cloud application's deployment.",
+    "skill_tags": [
+      "aws",
+      "aws-iam",
+      "aws-s3",
+      "aws-lambda",
+      "aws-rds",
+      "aws-ecs"
+    ],
+    "source_url": "https://www.coursera.org/learn/aws-cloud-technical-essentials",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 20
+  },
+  {
+    "platform": "coursera",
+    "external_id": "machine-learning-with-python",
+    "title": "Machine Learning with Python: Build Real-World ML Models",
+    "url": "https://www.coursera.org/learn/machine-learning-with-python",
+    "description": "Build and evaluate predictive models in Python with scikit-learn. Compare regression, classification and clustering methods.",
+    "skill_tags": [
+      "python",
+      "scikit-learn",
+      "regression",
+      "classification",
+      "clustering"
+    ],
+    "source_url": "https://www.coursera.org/learn/machine-learning-with-python",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 20
+  },
+  {
+    "platform": "coursera",
+    "external_id": "continuous-integration-and-continuous-delivery-ci-cd",
+    "title": "Continuous Integration and Continuous Delivery (CI/CD)",
+    "url": "https://www.coursera.org/learn/continuous-integration-and-continuous-delivery-ci-cd",
+    "description": "Automate tests and builds using GitHub Actions and Jenkins; study how infrastructure scripts and deployment pipelines fit together.",
+    "skill_tags": [
+      "ci-cd",
+      "github-actions",
+      "jenkins",
+      "terraform"
+    ],
+    "source_url": "https://www.coursera.org/learn/continuous-integration-and-continuous-delivery-ci-cd",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 20
+  },
+  {
+    "platform": "coursera",
+    "external_id": "python",
+    "title": "Programming for Everybody (Getting Started with Python)",
+    "url": "https://www.coursera.org/learn/python",
+    "description": "Write Python programs that branch on conditions, repeat work in loops and organize reusable steps into functions.",
+    "skill_tags": [
+      "python"
+    ],
+    "source_url": "https://www.coursera.org/learn/python",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 20
+  },
+  {
+    "platform": "coursera",
+    "external_id": "database-design-postgresql",
+    "title": "Database Design and Basic SQL in PostgreSQL",
+    "url": "https://www.coursera.org/learn/database-design-postgresql",
+    "description": "Design related PostgreSQL tables, choose keys, and use SQL to create and query relationships between records.",
+    "skill_tags": [
+      "postgresql",
+      "sql"
+    ],
+    "source_url": "https://www.coursera.org/learn/database-design-postgresql",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 10
+  },
+  {
+    "platform": "coursera",
+    "external_id": "etl-and-data-pipelines-shell-airflow-kafka",
+    "title": "ETL and Data Pipelines with Shell, Airflow and Kafka",
+    "url": "https://www.coursera.org/learn/etl-and-data-pipelines-shell-airflow-kafka",
+    "description": "Use Bash and Python for ETL, schedule batch tasks in Apache Airflow, and work with streams using Apache Kafka.",
+    "skill_tags": [
+      "etl",
+      "bash",
+      "python",
+      "apache-airflow",
+      "apache-kafka"
+    ],
+    "source_url": "https://www.coursera.org/learn/etl-and-data-pipelines-shell-airflow-kafka",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 20
+  },
+  {
+    "platform": "coursera",
+    "external_id": "test-and-behavior-driven-development-tdd-bdd",
+    "title": "Introduction to Test and Behavior Driven Development",
+    "url": "https://www.coursera.org/learn/test-and-behavior-driven-development-tdd-bdd",
+    "description": "Design tests before implementing behavior, write assertions and fixtures, and isolate dependencies with mocks.",
+    "skill_tags": [
+      "test-driven-development",
+      "behavior-driven-development",
+      "unit-testing"
+    ],
+    "source_url": "https://www.coursera.org/learn/test-and-behavior-driven-development-tdd-bdd",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 20
+  },
+  {
+    "platform": "coursera",
+    "external_id": "project-generative-ai-applications-with-rag-and-langchain",
+    "title": "Project: Generative AI Applications with RAG and LangChain",
+    "url": "https://www.coursera.org/learn/project-generative-ai-applications-with-rag-and-langchain",
+    "description": "Build a question-answering app that retrieves document chunks from a vector database, passes them through LangChain and presents results in Gradio.",
+    "skill_tags": [
+      "rag",
+      "langchain",
+      "gradio"
+    ],
+    "source_url": "https://www.coursera.org/learn/project-generative-ai-applications-with-rag-and-langchain",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 9
+  },
+  {
+    "platform": "coursera",
+    "external_id": "claude-platform-101",
+    "title": "Claude Platform 101",
+    "url": "https://www.coursera.org/learn/claude-platform-101",
+    "description": "Build a product with the Claude API and work through the interaction loop that lets a model use tools.",
+    "skill_tags": [
+      "claude",
+      "anthropic",
+      "agentic-ai"
+    ],
+    "source_url": "https://www.coursera.org/learn/claude-platform-101",
+    "verified_at": "2026-11-28",
+    "release_date": "2026-10-05",
+    "release_source_url": "https://blog.coursera.org/10-free-anthropic-ai-courses-launch-today-on-coursera-with-more-coming-each-month-to-help-learners-stay-current/",
+    "access_note": "Coursera announced free availability at launch.",
+    "level": "beginner",
+    "duration_hours": 2,
+    "access_type": "free",
+    "access_source_url": "https://blog.coursera.org/10-free-anthropic-ai-courses-launch-today-on-coursera-with-more-coming-each-month-to-help-learners-stay-current/"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "claude-code-101",
+    "title": "Claude Code 101",
+    "url": "https://www.coursera.org/learn/claude-code-101",
+    "description": "Configure Claude Code for a project and use specialized subagents to delegate programming tasks.",
+    "skill_tags": [
+      "claude",
+      "anthropic",
+      "agentic-ai"
+    ],
+    "source_url": "https://www.coursera.org/learn/claude-code-101",
+    "verified_at": "2026-11-28",
+    "release_date": "2026-10-05",
+    "release_source_url": "https://blog.coursera.org/10-free-anthropic-ai-courses-launch-today-on-coursera-with-more-coming-each-month-to-help-learners-stay-current/",
+    "access_note": "Coursera announced free availability at launch.",
+    "level": "beginner",
+    "duration_hours": 2,
+    "access_type": "free",
+    "access_source_url": "https://blog.coursera.org/10-free-anthropic-ai-courses-launch-today-on-coursera-with-more-coming-each-month-to-help-learners-stay-current/"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "introduction-to-subagents",
+    "title": "Introduction to subagents",
+    "url": "https://www.coursera.org/learn/introduction-to-subagents",
+    "description": "Design subagents for well-defined pieces of development work and decide which tasks to delegate in a Claude Code workflow.",
+    "skill_tags": [
+      "claude",
+      "agentic-ai"
+    ],
+    "source_url": "https://www.coursera.org/learn/introduction-to-subagents",
+    "verified_at": "2026-11-28",
+    "release_date": "2026-10-05",
+    "release_source_url": "https://blog.coursera.org/10-free-anthropic-ai-courses-launch-today-on-coursera-with-more-coming-each-month-to-help-learners-stay-current/",
+    "access_note": "Coursera announced free availability at launch.",
+    "level": "beginner",
+    "duration_hours": 1,
+    "access_type": "free",
+    "access_source_url": "https://blog.coursera.org/10-free-anthropic-ai-courses-launch-today-on-coursera-with-more-coming-each-month-to-help-learners-stay-current/"
+  },
+  {
+    "platform": "coursera",
+    "external_id": "back-end-development-with-dotnet",
+    "title": "Back-End Development with .NET",
+    "description": "Build an HTTP API with C# and ASP.NET Core, configure routes and middleware, and supply application dependencies through dependency injection.",
+    "url": "https://www.coursera.org/learn/back-end-development-with-dotnet",
+    "skill_tags": [
+      "dotnet",
+      "csharp",
+      "asp-net-core"
+    ],
+    "source_url": "https://www.coursera.org/learn/back-end-development-with-dotnet",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 40
+  },
+  {
+    "platform": "coursera",
+    "external_id": "database-integration-and-management",
+    "title": "Database Integration and Management",
+    "description": "Map relational data with Entity Framework Core and examine how query structure affects SQL performance in a .NET application.",
+    "url": "https://www.coursera.org/learn/database-integration-and-management",
+    "skill_tags": [
+      "dotnet",
+      "sql"
+    ],
+    "source_url": "https://www.coursera.org/learn/database-integration-and-management",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 30
+  },
+  {
+    "platform": "coursera",
+    "external_id": "react-basics",
+    "title": "React Basics",
+    "description": "Build dynamic pages with reusable React components, pass data through props, and collect input with forms.",
+    "url": "https://www.coursera.org/learn/react-basics",
+    "skill_tags": [
+      "react",
+      "javascript"
+    ],
+    "source_url": "https://www.coursera.org/learn/react-basics",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 30
+  },
+  {
+    "platform": "coursera",
+    "external_id": "java-spring",
+    "title": "Building HTTP APIs with Spring",
+    "description": "Write Java REST services with Spring Boot, connect endpoints to persistent data, and configure authentication.",
+    "url": "https://www.coursera.org/learn/java-spring",
+    "skill_tags": [
+      "java",
+      "spring-boot",
+      "spring-framework",
+      "restful-api"
+    ],
+    "source_url": "https://www.coursera.org/learn/java-spring",
+    "verified_at": "2026-11-28",
+    "level": "beginner",
+    "duration_hours": 10
+  },
+  {
+    "platform": "coursera",
+    "external_id": "building-deep-learning-models-with-tensorflow",
+    "title": "Deep Learning with Keras and Tensorflow",
+    "description": "Practice Keras model construction on TensorFlow, including custom layers, convolutional networks and transfer learning.",
+    "url": "https://www.coursera.org/learn/building-deep-learning-models-with-tensorflow",
+    "skill_tags": [
+      "keras",
+      "tensorflow"
+    ],
+    "source_url": "https://www.coursera.org/learn/building-deep-learning-models-with-tensorflow",
+    "verified_at": "2026-11-28",
+    "level": "intermediate",
+    "duration_hours": 20
+  },
+  {
+    "platform": "coursera",
+    "external_id": "web-browser-test-automation-java",
+    "title": "Web Browser Test Automation with Java",
+    "description": "Automate browser tests in Java using Selenium WebDriver, locate interactive elements and apply waits to asynchronous pages.",
+    "url": "https://www.coursera.org/learn/web-browser-test-automation-java",
+    "skill_tags": [
+      "java",
+      "selenium"
+    ],
+    "source_url": "https://www.coursera.org/learn/web-browser-test-automation-java",
+    "verified_at": "2026-11-28",
+    "duration_hours": 20
+  }
+]
