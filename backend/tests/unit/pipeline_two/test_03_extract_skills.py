@@ -27,3 +27,15 @@ def test_posting_with_no_known_skills_gets_empty_list(make_posting) -> None:  # 
 
     # Not an error — the posting is still stored, just with no skills.
     assert result.skills_by_job["test-acme/2"] == []
+
+
+def test_generic_terms_are_not_stored_as_job_skill_matches(make_posting) -> None:  # type: ignore[no-untyped-def]
+    posting = make_posting(
+        company="test-acme",
+        gh_job_id="3",
+        content="<p>Backend engineer: object-oriented programming, FP, C#, and unit testing.</p>",
+    )
+    assert extract_logic.extract([posting]).skills_by_job["test-acme/3"] == [
+        "csharp",
+        "unit-testing",
+    ]

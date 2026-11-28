@@ -20,6 +20,23 @@ DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "taxonomy"
 SKILLS_PATH = DATA_DIR / "skills.json"
 CATEGORIES_PATH = DATA_DIR / "categories.json"
 
+# These subjects describe the kind of work. A job title or a programming paradigm
+# alone is insufficient evidence to give or withhold credit for a résumé skill.
+# Keep their canonical IDs for course metadata and existing report snapshots.
+CONTEXT_ONLY_SKILL_IDS = frozenset(
+    {
+        "backend-development",
+        "cloud-computing",
+        "frontend-development",
+        "full-stack-development",
+        "functional-programming",
+        "mobile-development",
+        "object-oriented-programming",
+        "system-design",
+        "web-development",
+    }
+)
+
 
 @dataclass(frozen=True)
 class Skill:

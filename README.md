@@ -116,6 +116,11 @@ coincidental.
   pipelines call the same function, which is what makes a job posting's score comparable to a job
   description's.
 
+- **What counts as a skill gap.** Programming paradigms such as OOP and functional programming,
+  system design, broad development roles, and generic cloud computing provide context for the job.
+  Fit scores and gap recommendations use specific skills such as C#, API design, Bash, and AWS.
+  Courses retain their subject tags when the report uses another skill they teach.
+
 - **Precision guards inside the matcher.** A second, case-*sensitive* trie rescues short surfaces
   whose lowercase forms are ordinary English (`R`, `Go`, `C`, `AD`), with `#`, `+`, and `&`
   registered as non-word-boundaries so `C#`, `C++`, and `R&D` do not yield `C` or `R`. A separate

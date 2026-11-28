@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.common.csrf import require_csrf
 from app.deps import get_current_user, get_db
 from app.models import Resume, Skill, User, UserSkill
+from app.nlp.taxonomy import CONTEXT_ONLY_SKILL_IDS
 from app.schemas.dashboard import DashboardPatchRequest, DashboardResponse
 
 router = APIRouter(tags=["dashboard"])
@@ -46,7 +47,7 @@ async def build_dashboard(user: User, db: AsyncSession) -> DashboardResponse:
         await db.execute(
             select(Skill.id, Skill.category, UserSkill.added_at)
             .join(UserSkill, UserSkill.skill_id == Skill.id)
-            .where(UserSkill.user_id == user.id)
+            .where(UserSkill.user_id == user.id, Skill.id.not_in(CONTEXT_ONLY_SKILL_IDS))
         )
     ).all()
 
@@ -78,6 +79,12 @@ async def add_manual_skills(db: AsyncSession, user: User, skill_ids: list[str]) 
     """Insert each id as a manual skill, rejecting any id not in the taxonomy."""
     if not skill_ids:
         return
+    context_only = CONTEXT_ONLY_SKILL_IDS.intersection(skill_ids)
+    if context_only:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail=f"Choose a specific skill in place of {', '.join(sorted(context_only))}.",
+        )
 
     known = set((await db.scalars(select(Skill.id).where(Skill.id.in_(skill_ids)))).all())
     unknown = [skill_id for skill_id in skill_ids if skill_id not in known]

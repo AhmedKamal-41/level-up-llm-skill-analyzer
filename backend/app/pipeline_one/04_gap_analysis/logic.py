@@ -16,7 +16,7 @@ from .schemas import GapResult
 # JD set would also divide by zero below.
 NO_SKILLS = (
     "we couldn't find technical skills — make sure the resume and the job "
-    "description list the actual tech stack."
+    "description name specific tools, languages, or practices such as SQL or unit testing."
 )
 
 
