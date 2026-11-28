@@ -92,6 +92,16 @@ function headingText(node: ElementContent): string {
   return node.type === "element" ? node.children.map(headingText).join("") : "";
 }
 
+function firstAction(list: Element): string {
+  const item = list.children.find((child) => child.type === "element" && child.tagName === "li");
+  if (item?.type !== "element") return "";
+  const paragraph = item.children.find((child) => child.type === "element" && child.tagName === "p");
+  const content = paragraph?.type === "element" ? paragraph.children : item.children;
+  return content
+    .filter((child) => child.type !== "element" || !["ul", "ol", "pre"].includes(child.tagName))
+    .map(headingText).join("").replace(/\s+/g, " ").trim();
+}
+
 // Work on parsed Markdown so headings inside code blocks stay literal and inline
 // formatting, ordered lists, and reference definitions keep their normal behavior.
 function foldProjectPhases() {
@@ -109,6 +119,7 @@ function foldProjectPhases() {
     let firstPhase = true;
     let phase: Element | null = null;
     let phaseDepth = 0;
+    let summaryForPreview: Element | null = null;
     for (const node of tree.children) {
       if (node.type === "element" && /^h[1-6]$/.test(node.tagName)) {
         const depth = Number(node.tagName[1]);
@@ -116,17 +127,30 @@ function foldProjectPhases() {
         const label = headingText(node).trim();
         if (numberedStep.test(label) || (!hasNumberedSteps && /^implementation (?:steps|phases)\s*:?$/i.test(label))) {
           phaseDepth = depth;
+          summaryForPreview = { type: "element", tagName: "summary", properties: {}, children: [...node.children] };
           phase = {
             type: "element", tagName: "details", properties: { open: firstPhase },
-            children: [{ type: "element", tagName: "summary", properties: {}, children: node.children }],
+            children: [summaryForPreview],
           };
           children.push(phase);
           firstPhase = false;
           continue;
         }
       }
-      if (phase && node.type !== "doctype") phase.children.push(node);
-      else children.push(node);
+      if (phase && node.type !== "doctype") {
+        phase.children.push(node);
+        if (summaryForPreview && node.type === "element" && node.tagName === "ol") {
+          const action = firstAction(node);
+          if (action) {
+            summaryForPreview.children.push({
+              type: "element", tagName: "span",
+              properties: { ariaHidden: true, className: "mt-1 line-clamp-2 text-xs font-normal leading-relaxed text-text-muted group-open:hidden" },
+              children: [{ type: "text", value: action }],
+            });
+            summaryForPreview = null;
+          }
+        }
+      } else children.push(node);
     }
     tree.children = children;
   };
