@@ -1,8 +1,9 @@
 """Exercise production retrieval and ranking with fictional résumés and realistic job text.
 
 Each case runs the normal extraction, retrieval and model selection stages on synthetic text.
-An exhaustive cosine-distance sort independently checks the shortlist using the same
-query vector that retrieval received. All PostgreSQL transactions are read-only.
+An exhaustive sort independently checks skill coverage and the skill-only cosine tie-break
+against every eligible course using the query vector that retrieval received.
+All database transactions are read-only.
 The manufacturing case also generates both project briefs. No résumé, guest claim or plan is saved.
 Run `python -m app.catalog_evaluation` after importing the production catalog.
 """
@@ -10,6 +11,7 @@ Run `python -m app.catalog_evaluation` after importing the production catalog.
 import asyncio
 import importlib
 import json
+import math
 import re
 import uuid
 from dataclasses import dataclass
@@ -20,9 +22,9 @@ from app.catalog_project_evaluation import evaluate_manufacturing_projects
 from app.common.errors import PipelineStepError
 from app.db.engine import get_engine, get_sessionmaker
 from app.llm import embeddings
-from app.models import Course, CourseEmbedding, CourseSkill
+from app.models import Course, CourseSkill, CourseSkillEmbedding
+from app.nlp.skill_identity import is_evidence_skill
 from app.pipeline_one.state import PipelineState
-from app.rag.retriever import build_query_text
 from app.rag.role_context import extract_role_context
 
 
@@ -35,7 +37,13 @@ class Case:
     top_evidence: str
     reject_title: str = ""
     additional_gaps: tuple[str, ...] = ()
-    require_all_gaps_in_shortlist: bool = False
+
+    def matches_job(self, course: Course) -> bool:
+        if self.reject_title and re.search(self.reject_title, course.title, re.I):
+            return False
+        return bool(
+            re.search(self.top_evidence, f"{course.title} {course.description or ''}", re.I)
+        )
 
 
 DATA_PIPELINES = r"\betl\b|data pipelines?|data engineering|\bairflow\b|\bkafka\b|data warehouse"
@@ -68,6 +76,29 @@ reliability and maintainability."""
 
 CASES = (
     Case("manufacturing_test", ZT_JD, ZT_RESUME, "bash", SYSTEMS, DATA_PIPELINES),
+    Case(
+        "manufacturing_eleven_gaps",
+        ZT_JD.replace(
+            "Work with Linux", "Use containerization for test environments. Work with Linux"
+        ),
+        """Built manufacturing test software using Python, C#, Java and JavaScript.
+Developed cross-platform applications on Linux and Microsoft Windows.""",
+        "bash",
+        rf"{TESTING}|{SYSTEMS}|network|software develop",
+        DATA_PIPELINES,
+        additional_gaps=(
+            "c",
+            "cpp",
+            "shell",
+            "containerization",
+            "i2c",
+            "ipmi",
+            "pcie",
+            "redfish",
+            "tcp-ip",
+            "udp",
+        ),
+    ),
     Case(
         "data_pipelines",
         """Analytics Engineer
@@ -178,7 +209,6 @@ and maintained user accounts.""",
         SYSTEMS,
         DATA_PIPELINES,
         additional_gaps=("bash",),
-        require_all_gaps_in_shortlist=True,
     ),
 )
 
@@ -187,7 +217,22 @@ def read_only(connection: Connection) -> None:
     connection.exec_driver_sql("SET TRANSACTION READ ONLY")
 
 
-async def evaluate(case: Case) -> tuple[dict[str, object], uuid.UUID | None]:
+@dataclass(frozen=True)
+class CatalogScore:
+    course_id: uuid.UUID
+    coverage: int
+    distance: float
+
+
+def reference_shortlist(scores: list[CatalogScore]) -> list[uuid.UUID]:
+    """Independently order every eligible candidate in Python for the five production slots."""
+    ordered = sorted(scores, key=lambda s: (-s.coverage, s.distance, s.course_id))
+    return [score.course_id for score in ordered[:5]]
+
+
+async def evaluate(
+    case: Case, query_cache: dict[str, list[float]]
+) -> tuple[dict[str, object], list[uuid.UUID]]:
     state = PipelineState(
         run_id=uuid.uuid4(), is_guest=True, jd_text=case.jd, resume_text=case.resume
     )
@@ -196,90 +241,103 @@ async def evaluate(case: Case) -> tuple[dict[str, object], uuid.UUID | None]:
 
     context = extract_role_context(case.jd)
     gaps = state.missing_ids or []
-    # Comparing ranks from two separately generated embeddings makes near-ties flaky.
-    query = await embeddings.embed_text(build_query_text(gaps, context))
+    catalog_gaps = [gap for gap in gaps if not is_evidence_skill(gap)]
+    if not catalog_gaps:
+        raise PipelineStepError("This evaluation case produced no catalog-backed skill gaps.")
+    # Equal gap sets get the exact same vector, including when the job title changes.
+    query_text = embeddings.skill_list_text(catalog_gaps)
+    if query_text not in query_cache:
+        query_cache[query_text] = await embeddings.embed_text(query_text)
+    query = query_cache[query_text]
     retrieval = importlib.import_module("app.pipeline_one.05_retrieve_courses")
     state = await retrieval.run(state, query_vector=query)
     state = await importlib.import_module("app.pipeline_one.06_select_courses").run(state)
 
-    distance = CourseEmbedding.embedding.cosine_distance(query)
-    expected_query = (
-        select(CourseEmbedding.course_id, distance.label("distance"))
+    distance = CourseSkillEmbedding.embedding.cosine_distance(query)
+    all_eligible = (
+        select(Course, distance.label("distance"))
+        .join(CourseSkillEmbedding, CourseSkillEmbedding.course_id == Course.id)
         .where(
-            CourseEmbedding.course_id.in_(
-                select(CourseSkill.course_id).where(CourseSkill.skill_id.in_(gaps))
-            ),
-            distance < float("inf"),
+            Course.id.in_(
+                select(CourseSkill.course_id).where(CourseSkill.skill_id.in_(catalog_gaps))
+            )
         )
-        # The expression requires an exact sort and cannot use an approximate HNSW ordering.
-        .order_by(distance + 0.0, CourseEmbedding.course_id)
-        .limit(5)
     )
     shortlist = state.retrieved_course_ids or []
     ids = [key for key in (state.course_a_id, state.course_b_id) if key]
     async with get_sessionmaker()() as db:
-        expected = (await db.execute(expected_query)).all()
-        rows = (await db.scalars(select(Course).where(Course.id.in_(shortlist + ids)))).all()
+        rows = (await db.execute(all_eligible)).all()
         mappings = (
             await db.execute(
                 select(CourseSkill.course_id, CourseSkill.skill_id).where(
-                    CourseSkill.course_id.in_(shortlist + ids), CourseSkill.skill_id.in_(gaps)
+                    CourseSkill.skill_id.in_(catalog_gaps)
                 )
             )
         ).all()
     coverage: dict[uuid.UUID, set[str]] = {}
     for course_id, skill_id in mappings:
         coverage.setdefault(course_id, set()).add(skill_id)
-    by_id = {row.id: row for row in rows}
+    scores = [
+        CatalogScore(course.id, len(coverage[course.id]), cosine)
+        for course, cosine in rows
+        if cosine is not None and math.isfinite(cosine)
+    ]
+    expected = reference_shortlist(scores)
+    global_max = max((s.coverage for s in scores), default=0)
+    by_id = {course.id: course for course, _ in rows}
     courses = [by_id[key] for key in ids if key in by_id]
     errors = []
     if not context.title:
         errors.append("posting title missing from the role context")
     if set(shortlist + ids) - by_id.keys():
         errors.append("retrieval or selection returned an unknown catalog ID")
-    order_mismatch = shortlist != [row.course_id for row in expected]
-    if order_mismatch:
-        errors.append("retrieval did not return the exact five nearest eligible courses in order")
-    if len(shortlist) != 5:
-        errors.append(f"expected five mapped candidates for this case, received {len(shortlist)}")
+    if shortlist != expected:
+        errors.append("retrieval disagrees with the exhaustive coverage and skill cosine order")
+    if len(ids) != min(2, len(expected)):
+        errors.append(f"expected {min(2, len(expected))} distinct courses, received {len(ids)}")
     if len(set(ids)) != len(ids) or not set(ids).issubset(shortlist):
         errors.append("picks must be distinct courses from the retrieved shortlist")
-    if state.course_selection_method != "model":
-        errors.append(f"expected a model decision, received {state.course_selection_method}")
+    expected_method = {0: "empty", 1: "coverage"}.get(len(expected), "model")
+    if state.course_selection_method != expected_method:
+        errors.append(f"expected {expected_method} selection, got {state.course_selection_method}")
     reasons = state.course_reasons or {}
     if set(reasons) != {str(course_id) for course_id in ids} or not all(
         value.strip() for value in reasons.values()
     ):
-        errors.append("expected a model explanation for each selected course")
+        errors.append("expected an explanation for each selected course")
     expected_gaps = {case.gap, *case.additional_gaps}
     if set(gaps) != expected_gaps:
         errors.append(f"expected gaps {sorted(expected_gaps)}, received {gaps}")
     available = {skill for key in shortlist for skill in coverage.get(key, ())}
     selected = {skill for key in ids for skill in coverage.get(key, ())}
-    if case.require_all_gaps_in_shortlist and not expected_gaps.issubset(available):
-        errors.append("expected both Linux and Bash to be present in this role's five candidates")
-    if case.additional_gaps and selected != available:
-        errors.append(f"picks miss available gaps {sorted(available - selected)}")
     if not courses:
         errors.append("no verified course covers the gap")
     else:
         primary = courses[0]
-        content = f"{primary.title} {primary.description or ''}"
-        if not re.search(case.top_evidence, content, re.I):
-            errors.append("first recommendation lacks expected task or transferable skill evidence")
-        if case.reject_title and any(re.search(case.reject_title, c.title, re.I) for c in courses):
-            errors.append("recommendation specializes in an unrelated job family")
+        if len(coverage.get(primary.id, ())) != global_max:
+            errors.append("first recommendation does not cover the catalog maximum number of gaps")
+
+        # Job fit only governs pick two. If no role-specific alternative exists in
+        # the skill shortlist, a transferable second course remains a valid choice.
+        alternatives = [by_id[key] for key in shortlist if key != primary.id and key in by_id]
+        if (
+            len(courses) == 2
+            and any(case.matches_job(course) for course in alternatives)
+            and not case.matches_job(courses[1])
+        ):
+            errors.append("second recommendation missed a job-specific option in the shortlist")
         reported = (state.course_a_covered, state.course_b_covered)
         for course, reported_gaps in zip(courses, reported, strict=False):
             mapped = coverage.get(course.id, set())
             if not mapped or mapped != set(reported_gaps or []):
                 errors.append("selected course gap coverage disagrees with the catalog mappings")
-    distances = {row.course_id: round(row.distance, 6) for row in expected}
+    by_score = {s.course_id: s for s in scores}
     result: dict[str, object] = {
         "case": case.name,
         "gaps": state.missing_ids,
         "gap_coverage": {
             "status": "full" if selected == expected_gaps else "partial" if selected else "none",
+            "catalog_max_single_course": global_max,
             "covered_by_picks": sorted(selected),
             "missing_from_picks": sorted(expected_gaps - selected),
             "missing_from_shortlist": sorted(expected_gaps - available),
@@ -292,11 +350,11 @@ async def evaluate(case: Case) -> tuple[dict[str, object], uuid.UUID | None]:
                 "title": by_id[key].title,
                 "provider": by_id[key].platform,
                 "id": by_id[key].external_id,
-                "cosine_distance": distances.get(key),
+                "cosine_distance": round(by_score[key].distance, 6),
                 "gap_skills": sorted(coverage.get(key, ())),
             }
             for key in shortlist
-            if key in by_id
+            if key in by_score
         ],
         "picks": [
             {
@@ -311,20 +369,17 @@ async def evaluate(case: Case) -> tuple[dict[str, object], uuid.UUID | None]:
         ],
         "errors": errors,
     }
-    if order_mismatch:
-        result["cosine_mismatch"] = {
+    if shortlist != expected:
+        result["shortlist_mismatch"] = {
             "retrieved_ids": [str(key) for key in shortlist],
-            "expected": [
-                {"course_id": str(row.course_id), "cosine_distance": row.distance}
-                for row in expected
-            ],
+            "expected_ids": [str(key) for key in expected],
         }
     if case.name == "manufacturing_test" and not errors:
         projects = await evaluate_manufacturing_projects(state)
         result["projects"] = projects
         if not projects["passed"]:
             errors.append("projects did not preserve résumé strengths and course evidence")
-    return result, state.course_a_id
+    return result, shortlist
 
 
 async def main() -> int:
@@ -332,24 +387,21 @@ async def main() -> int:
     # PostgreSQL read-only mode on every transaction this CLI opens.
     engine = get_engine()
     event.listen(engine.sync_engine, "begin", read_only)
-    first: dict[str, uuid.UUID | None] = {}
+    query_cache: dict[str, list[float]] = {}
+    shortlists: dict[frozenset[str], list[uuid.UUID]] = {}
     passed = True
     try:
         for case in CASES:
             try:
-                result, first[case.name] = await evaluate(case)
+                result, shortlist = await evaluate(case, query_cache)
+                gaps = frozenset((case.gap, *case.additional_gaps))
+                if shortlists.setdefault(gaps, shortlist) != shortlist:
+                    print(f"CATALOG_ROLE_FAILURE inconsistent same-gap shortlist in {case.name}")
+                    passed = False
             except PipelineStepError as err:
                 result = {"case": case.name, "picks": [], "errors": [err.message]}
-                first[case.name] = None
             passed = passed and not result["errors"]
             print("CATALOG_ROLE_CASE", json.dumps(result), flush=True)
-        for left, right in (
-            ("manufacturing_test", "data_pipelines"),
-            ("dotnet_api", "unity_gameplay"),
-        ):
-            if not first[left] or first[left] == first[right]:
-                print(f"CATALOG_ROLE_FAILURE identical or absent first pick for {left} vs {right}")
-                passed = False
     finally:
         event.remove(engine.sync_engine, "begin", read_only)
         await engine.dispose()

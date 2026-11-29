@@ -1,5 +1,5 @@
 # Step 05 — Retrieve courses
 
-A search embeds the missing skill names together with the job title and work described in the posting. When the posting supplies no useful role context, the query uses the skill names. A report with no gaps skips the embedding call.
+The query is one embedding of the distinct catalog-backed missing skills. Each candidate course has an embedding of its mapped skills built with the same formatter and model. A report with no catalog-backed gaps skips the embedding call.
 
-PostgreSQL computes cosine distance for every course with an embedding and a verified mapping to at least one missing skill. It returns the five closest IDs, or fewer if the catalog has fewer eligible courses. Equal distances are ordered by course ID. Step 06 reads the shortlisted courses and chooses up to two for the report.
+PostgreSQL counts the distinct missing skills each eligible course teaches, sorts by that count descending, and uses exact cosine distance to order courses with the same count. Course ID breaks any remaining ties. The first five distinct course IDs go to selection. Fewer are returned when fewer eligible courses have a verified gap and a usable skill vector. Changing the job description while keeping the same gaps yields the same shortlist.

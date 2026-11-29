@@ -74,38 +74,27 @@ so they must be present at **build time**; change either → redeploy (rebuild) 
 
 Both point at this repo with **root directory = `backend/`** and build the `Dockerfile`.
 
-- **web** — uses `railway.toml`: start `uvicorn app.main:app --host 0.0.0.0 --port $PORT`,
-  healthcheck `/healthz`, and a **pre-deploy hook `alembic upgrade head`** (migrations
-  run here, once per deploy).
-- **worker** — set its config path to `railway.worker.toml`: start
-  `arq app.workers.settings.WorkerSettings`. No healthcheck, no pre-deploy (it does not
-  repeat migrations).
+- **Web.** `railway.toml` configures the API health check at `/healthz`. Its pre-deploy
+  command migrates the database, syncs the taxonomy and imports the course catalog.
+- **Worker.** Set its config path to `railway.worker.toml`. Its pre-deploy command
+  checks the catalog every 15 seconds with `python -m app.catalog_import --verify-only`.
+  When the skill mappings and course vectors are ready, Railway starts
+  `arq app.workers.settings.WorkerSettings`. If the check times out after 30 minutes,
+  inspect the web import logs, finish the import and redeploy the worker.
 
 Set the env-var contract (section 1) on both services.
 
 ---
 
-## 4. First-boot seeding (one-time, from a laptop)
+## 4. Verify the initial course import
 
-Migrations run automatically (the web service's pre-deploy hook). Seeding the
-**taxonomy** and the **course corpus** is a one-time step run from a laptop clone
-against the prod DB — the scrapers and seed scripts are offline-only and are **not in
-the image** (§7). With the prod `DATABASE_URL` (async) exported locally:
+The web release loads the packaged manifests on first boot and fills the stored
+skill-list vectors. Each committed batch survives an interrupted import. Once the
+release completes, check the catalog against the same database from `backend/`:
 
 ```bash
-cd backend
-export DATABASE_URL='postgresql+asyncpg://…prod…'
-export OPENAI_API_KEY='sk-…'         # needed for the course embed step
-
-uv run python scripts/sync_taxonomy_to_db.py     # skills.json → skills + skill_aliases
-# Course corpus (see backend/docs/phase-2-course-corpus.md for the full pipeline):
-uv run python scrapers/deeplearning_ai.py        # parse saved HTML → JSON
-uv run python scrapers/load_courses.py           # JSON → courses
-uv run python scripts/map_course_skills.py       # courses → course_skills (LLM, validated)
-uv run python scripts/embed_courses.py           # courses → course_embeddings
+uv run python -m app.catalog_import --verify-only
 ```
-
-All seeders are idempotent, so re-running is safe.
 
 ---
 
@@ -144,7 +133,7 @@ All seeders are idempotent, so re-running is safe.
 - [ ] Web deploy ran `alembic upgrade head` (check the deploy logs); `alembic current`
       is at head.
 - [ ] Taxonomy synced (`skills` populated) and course corpus seeded (`courses` /
-      `course_embeddings` populated).
+      `course_skill_embeddings` populated).
 - [ ] Google OAuth redirect URI + JS origin allowlisted; `OAUTH_REDIRECT_URI` matches.
 - [ ] `FRONTEND_ORIGIN=https://skillbridge.cv`; `COOKIE_SECURE=true`; `COOKIE_SAMESITE=lax`.
 - [ ] Frontend built with `NEXT_PUBLIC_API_URL=/api` and `API_PROXY_TARGET` set.

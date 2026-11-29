@@ -3,18 +3,29 @@
 Both the offline course seeder and the online RAG retriever embed through here, so
 courses and gap queries land in the same vector space and cosine distance is
 meaningful. The model and dimensions are fixed: they must match the
-course_embeddings column (vector 1536), and changing either means re-embedding the
+course_skill_embeddings column (vector 1536), and changing either means re-embedding the
 whole corpus.
 """
 
+from collections.abc import Iterable
 from functools import lru_cache
 
 from openai import AsyncOpenAI
 
 from app.config import get_settings
+from app.nlp.taxonomy import get_skill_by_id
 
 EMBEDDING_MODEL = "text-embedding-3-small"
 EMBEDDING_DIMENSIONS = 1536
+
+
+def skill_list_text(skill_ids: Iterable[str]) -> str:
+    """Use the same ordered, canonical skill names for courses and live gap queries."""
+    names = []
+    for skill_id in sorted(set(skill_ids)):
+        skill = get_skill_by_id(skill_id)
+        names.append(skill.canonical_name if skill else skill_id)
+    return ", ".join(names)
 
 
 @lru_cache(maxsize=1)

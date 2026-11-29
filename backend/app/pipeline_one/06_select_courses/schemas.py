@@ -21,7 +21,7 @@ class CourseDecision(BaseModel):
     selections: list[CoursePick]
 
 
-SelectionMethod = Literal["model", "fallback", "empty"]
+SelectionMethod = Literal["model", "coverage", "fallback", "empty"]
 
 
 class SelectResult(BaseModel):

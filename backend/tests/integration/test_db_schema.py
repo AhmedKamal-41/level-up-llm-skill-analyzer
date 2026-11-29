@@ -39,6 +39,7 @@ async def test_core_tables_exist(db_engine: AsyncEngine) -> None:
         "courses",
         "course_skills",
         "course_embeddings",
+        "course_skill_embeddings",
         "users",
         "skills",
         "skill_aliases",

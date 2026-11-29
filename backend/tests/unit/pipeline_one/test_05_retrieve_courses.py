@@ -9,6 +9,7 @@ import importlib
 import uuid
 from unittest.mock import AsyncMock
 
+from app.models import CourseEmbedding
 from app.pipeline_one.state import PipelineState
 from app.rag import retriever
 
@@ -50,7 +51,7 @@ async def test_sparse_gap_is_found_outside_the_nearest_untagged_courses(
     assert [candidate.id for candidate in candidates] == [rare]
 
 
-async def test_report_retrieves_exactly_five_by_cosine_before_selecting_courses(
+async def test_equal_gap_counts_use_skill_vector_distance_and_id_regardless_of_job(
     course_seeder, db_sessionmaker, monkeypatch
 ) -> None:  # type: ignore[no-untyped-def]
     query = [1.0, 0.0] + [0.0] * 1534
@@ -78,12 +79,20 @@ async def test_report_retrieves_exactly_five_by_cosine_before_selecting_courses(
     result = await retrieve_step.run(state)
 
     assert result.retrieved_course_ids == [course_id for _, course_id in sorted(ranked)[:5]]
-    embed.assert_awaited_once()
-    text = embed.await_args.args[0]
-    assert all(term in text for term in ("Bash", "Linux", "Test Software Developer", "hardware"))
+    embed.assert_awaited_once_with("Bash, Linux")
 
-    # The release evaluator compares the same query vector against an independent
-    # SQL calculation. Reusing it must preserve tied ordering and avoid a second API call.
+    # Occupation, gap order and duplicate mentions cannot change the query.
+    embed.reset_mock()
+    different_job = state.model_copy(
+        update={
+            "jd_text": "Data Scientist. Model customer churn.",
+            "missing_ids": ["linux", "bash", "bash"],
+        }
+    )
+    second = await retrieve_step.run(different_job)
+    assert second.retrieved_course_ids == result.retrieved_course_ids
+    embed.assert_awaited_once_with("Bash, Linux")
+
     embed.reset_mock()
     same = await retrieve_step.run(state, query_vector=query)
     assert same.retrieved_course_ids == result.retrieved_course_ids
@@ -102,9 +111,12 @@ async def test_no_gaps_skips_embedding_and_missing_vectors_are_excluded(
     embed.assert_not_awaited()
 
     await course_seeder("untagged", {"python"}, embedding=QUERY_VECTOR)
-    await course_seeder("no-vector", {"bash"})
+    legacy = await course_seeder("legacy-text-vector-only", {"bash"})
     await course_seeder("legacy-zero", {"bash"}, embedding=[0.0] * 1536)
     async with db_sessionmaker() as session:
+        # A description embedding cannot stand in for a skill-list embedding.
+        session.add(CourseEmbedding(course_id=legacy, embedding=QUERY_VECTOR))
+        await session.flush()
         assert await retriever.retrieve_course_ids(session, ["bash"], top_k=5) == []
 
 
@@ -121,3 +133,29 @@ async def test_report_only_gaps_do_not_query_course_embeddings(
             session, ["evidence:TraceLens", "python"], 5
         )
         embed.assert_awaited_once_with("Python")
+
+
+async def test_lower_coverage_never_outranks_higher_coverage_even_with_perfect_cosine(
+    course_seeder, db_sessionmaker
+) -> None:  # type: ignore[no-untyped-def]
+    query = [1.0, 0.0] + [0.0] * 1534
+    opposite = [-1.0, 0.0] + [0.0] * 1534
+    missing = ["bash", "i2c", "cpp", "udp", "java", "pcie", "tcp-ip", "redfish"]
+    # Twenty eligible candidates, including many perfect cosine matches.
+    eight = await course_seeder("eight gaps", set(missing), embedding=opposite)
+    seven = await course_seeder("seven gaps", set(missing[:7]), embedding=opposite)
+    six = []
+    for index in range(4):
+        offset = float(index + 1)
+        key = await course_seeder(
+            f"six gaps {index}", set(missing[:6]), embedding=[1.0, offset] + [0.0] * 1534
+        )
+        six.append(key)
+    for index in range(14):
+        await course_seeder(f"three gaps {index}", set(missing[:3]), embedding=query)
+
+    async with db_sessionmaker() as session:
+        result = await retriever.retrieve_course_ids(
+            session, [*missing, "bash", "cpp"], top_k=5, query_vector=query
+        )
+    assert result == [eight, seven, *six[:3]]

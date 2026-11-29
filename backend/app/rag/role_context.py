@@ -12,6 +12,11 @@ from app.nlp.matcher import extract_skill_ids
 
 # Unambiguous activity phrases and specialist terms, rather than employer/title exclusions.
 _SUBJECTS = {
+    "software engineering": (
+        r"software (?:engineer(?:ing)?|developer|development)|software (?:design|architecture)|"
+        r"application development|code reviews?|refactoring"
+    ),
+    "data science": r"data scien(?:ce|tist[s]?)|predictive model(?:ing|ling)",
     "software testing": (
         r"(?:software|hardware|firmware|manufacturing|integration|system|unit|functional|"
         r"end.to.end|automated|performance|regression) test(?:ing|s)?|test (?:automation|software|"
@@ -139,7 +144,8 @@ def _topics(text: str) -> frozenset[str]:
     return frozenset(topic for topic, pattern in _PATTERNS.items() if pattern.search(text))
 
 
-def extract_role_context(jd_text: str) -> RoleContext:
+def extract_role_context(jd_text: str, *, full_duties: bool = False) -> RoleContext:
+    """Extract working context, compact for embeddings or complete for verifying job quotes."""
     title = ""
     statements: list[str] = []
     section = "intro"
@@ -173,10 +179,12 @@ def extract_role_context(jd_text: str) -> RoleContext:
         elif len(line.split()) >= 3 and (
             section == "work" or _ACTION.search(line) or _topics(line)
         ):
-            statements.append(line[:350])
-        if len(statements) >= 18:
+            statements.append(line if full_duties else line[:350])
+        if not full_duties and len(statements) >= 18:
             break
-    text = "\n".join(filter(None, [title, *statements]))[:2200]
+    text = "\n".join(filter(None, [title, *statements]))
+    if not full_duties:
+        text = text[:2200]
     return RoleContext(text=text, topics=_topics(text), title=title)
 
 

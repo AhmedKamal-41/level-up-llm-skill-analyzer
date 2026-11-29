@@ -59,7 +59,7 @@ class PipelineState(BaseModel):
     course_b_id: uuid.UUID | None = None
     course_role_topics: dict[str, list[str]] | None = None
     course_reasons: dict[str, str] | None = None
-    course_selection_method: Literal["model", "fallback", "empty"] | None = None
+    course_selection_method: Literal["model", "coverage", "fallback", "empty"] | None = None
     course_a_title: str | None = None
     course_b_title: str | None = None
     course_a_covered: list[str] | None = None

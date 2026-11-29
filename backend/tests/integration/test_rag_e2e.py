@@ -13,8 +13,8 @@ from sqlalchemy import NullPool, text
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 
 from app.config import get_settings
-from app.llm.embeddings import EMBEDDING_DIMENSIONS
-from app.models import Course, CourseEmbedding, CourseSkill
+from app.llm.embeddings import EMBEDDING_DIMENSIONS, skill_list_text
+from app.models import Course, CourseSkill, CourseSkillEmbedding
 from app.rag.ranker import select_courses
 from app.rag.retriever import retrieve_candidates
 
@@ -25,11 +25,11 @@ OUT_OF_CORPUS_GAP = ["unknown-skill-not-in-the-catalog"]
 async def seed_test_corpus(session: AsyncSession) -> None:
     # Session-local tables copy the migrated schema, including the vector column and index.
     # This keeps the test independent of any courses already present in a developer's database.
-    for table in ("courses", "course_skills", "course_embeddings"):
+    for table in ("courses", "course_skills", "course_skill_embeddings"):
         await session.execute(text(f"CREATE TEMP TABLE {table} (LIKE {table} INCLUDING ALL)"))
 
     # Closest to the query is a single-skill course. A farther course covers two skills
-    # and must win the final ranking. UUID order deliberately differs from cosine order.
+    # and must lead retrieval and final selection. UUID order differs from cosine order.
     courses = [
         (1, "llm-basics", ["large-language-models"], [-1.0, 0.0]),
         (2, "llm-search", ["large-language-models", "vector-search"], [0.0, 1.0]),
@@ -42,7 +42,11 @@ async def seed_test_corpus(session: AsyncSession) -> None:
         for skill in skills:
             session.add(CourseSkill(course_id=course_id, skill_id=skill))
         vector = axes + [0.0] * (EMBEDDING_DIMENSIONS - len(axes))
-        session.add(CourseEmbedding(course_id=course_id, embedding=vector))
+        session.add(
+            CourseSkillEmbedding(
+                course_id=course_id, embedding=vector, input_text=skill_list_text(skills)
+            )
+        )
     await session.flush()
 
 
@@ -77,11 +81,11 @@ async def test_in_corpus_gap_returns_two_sensible_courses(
     for pick in (course_a, course_b):
         assert pick.covered, "a selected course must cover at least one gap skill"
         assert pick.covered <= gap, "covered skills must be a subset of the gap"
-    assert course_a.score >= course_b.score, "Course A must rank at least as high as B"
+    assert len(course_a.covered) >= len(course_b.covered), "Course A must maximize gap coverage"
     if not pytestconfig.getoption("--live-rag"):
         assert [course.external_id for course in candidates] == [
-            "rag-practice",
             "llm-search",
+            "rag-practice",
             "llm-basics",
         ]
         assert (course_a.course.external_id, course_b.course.external_id) == (

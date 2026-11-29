@@ -30,9 +30,10 @@ from tenacity import retry, stop_after_attempt, wait_exponential
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from app.catalog_import import CATALOG_LOCK  # noqa: E402
 from app.config import get_settings  # noqa: E402
 from app.db.engine import get_sessionmaker  # noqa: E402
-from app.models import Course, CourseSkill  # noqa: E402
+from app.models import Course, CourseSkill, CourseSkillEmbedding  # noqa: E402
 from app.nlp.taxonomy import get_all_skills, get_surface_to_id_map  # noqa: E402
 
 # The model sometimes echoes the allowed-list format "id (Canonical Name)"; strip
@@ -202,6 +203,15 @@ async def map_course(client: AsyncOpenAI, system_prompt: str, course: CourseRow)
 
 async def replace_course_skills(session, course_id: uuid.UUID, skill_ids: list[str]) -> None:  # type: ignore[no-untyped-def]
     """Replace a course's skill rows (delete then insert) so re-runs are idempotent."""
+    await session.execute(CATALOG_LOCK)
+    previous = await session.scalars(
+        select(CourseSkill.skill_id).where(CourseSkill.course_id == course_id)
+    )
+    if set(previous) == set(skill_ids):
+        return
+    await session.execute(
+        delete(CourseSkillEmbedding).where(CourseSkillEmbedding.course_id == course_id)
+    )
     await session.execute(delete(CourseSkill).where(CourseSkill.course_id == course_id))
     for skill_id in skill_ids:
         session.add(CourseSkill(course_id=course_id, skill_id=skill_id))

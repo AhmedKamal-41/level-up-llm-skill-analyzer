@@ -6,21 +6,44 @@ from argparse import Namespace
 import pytest
 from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
+from sqlalchemy.schema import CreateSchema, DropSchema
 
 from app.catalog_import import (
     BATCH_SIZE,
-    MAX_EMBEDDING_BYTES,
+    CATALOG_DIR,
     CatalogItem,
-    embedding_input,
     import_catalog,
     import_in_batches,
     read_catalog,
     run,
+    sync_skill_vectors,
     verify_catalog,
 )
-from app.llm.embeddings import EMBEDDING_DIMENSIONS
-from app.models import Course, CourseEmbedding, CourseSkill
+from app.llm.embeddings import EMBEDDING_DIMENSIONS, skill_list_text
+from app.models import Base, Course, CourseEmbedding, CourseSkill, CourseSkillEmbedding
+from app.rag.retriever import retrieve_course_ids
+from scrapers.udemy_catalog import skill_ids
 from tests.integration.test_taxonomy_sync import db_engine  # noqa: F401
+
+
+@pytest.fixture
+async def catalog_engine(db_engine):  # noqa: F811
+    # Both release sessions see the same private tables. A full backfill in this test
+    # must never replace vectors in the database a developer is using locally.
+    schema = f"catalog_test_{uuid.uuid4().hex}"
+    engine = db_engine.execution_options(schema_translate_map={None: schema})
+    async with engine.begin() as conn:
+        await conn.execute(CreateSchema(schema))
+        tables = [
+            model.__table__
+            for model in (Course, CourseSkill, CourseEmbedding, CourseSkillEmbedding)
+        ]
+        await conn.run_sync(lambda sync: Base.metadata.create_all(sync, tables=tables))
+    try:
+        yield engine
+    finally:
+        async with engine.begin() as conn:
+            await conn.execute(DropSchema(schema, cascade=True))
 
 
 def row(slug="catalog-test"):
@@ -70,7 +93,7 @@ def test_access_claim_requires_provider_evidence(tmp_path):
             read_catalog([path])
 
 
-async def test_import_preserves_ids_updates_skills_and_reuses_embeddings(db_engine):  # noqa: F811
+async def test_import_preserves_ids_updates_skills_and_reuses_embeddings(catalog_engine):
     entry = CatalogItem.model_validate(row("catalog-test-" + uuid.uuid4().hex))
     entries = [entry]
     calls = []
@@ -82,13 +105,16 @@ async def test_import_preserves_ids_updates_skills_and_reuses_embeddings(db_engi
     async def fail_embed(texts):
         raise RuntimeError("simulated provider interruption")
 
-    async with AsyncSession(db_engine, expire_on_commit=False) as session, session.begin() as scope:
+    async with (
+        AsyncSession(catalog_engine, expire_on_commit=False) as session,
+        session.begin() as scope,
+    ):
         assert await import_catalog(session, entries, fake_embed) == 1
         assert await import_catalog(session, entries, fake_embed) == 0
         course = (await session.scalars(select(Course).where(Course.url == entry.url))).one()
         course_id = course.id
         assert course.access_type == "free_audit"
-        assert len(calls) == 1
+        assert calls == ["Docker, Kubernetes"]
         assert await verify_catalog(session, entries) == {
             "coursera": {
                 "expected": 1,
@@ -103,7 +129,13 @@ async def test_import_preserves_ids_updates_skills_and_reuses_embeddings(db_engi
         new_id = entry.model_copy(
             update={"external_id": "replacement", "skill_tags": ["Docker"], "access_type": None}
         )
-        assert await import_catalog(session, [new_id], fake_embed) == 0
+        with pytest.raises(RuntimeError, match="provider interruption"):
+            async with session.begin_nested():
+                await import_catalog(session, [new_id], fail_embed)
+        await session.refresh(course)
+        assert course.access_type == "free_audit"
+        assert (await verify_catalog(session, entries))["coursera"]["mapped"] == 1
+        assert await import_catalog(session, [new_id], fake_embed) == 1
         assert course.access_type is None
         assert (
             await session.scalar(
@@ -118,15 +150,11 @@ async def test_import_preserves_ids_updates_skills_and_reuses_embeddings(db_engi
         ).all() == ["docker"]
 
         changed = new_id.model_copy(update={"description": "Practice Docker builds."})
-        with pytest.raises(RuntimeError, match="provider interruption"):
-            async with session.begin_nested():
-                await import_catalog(session, [changed], fail_embed)
-        await session.refresh(course)
-        assert course.description == entry.description
-        assert await import_catalog(session, [changed], fake_embed) == 1
+        assert await import_catalog(session, [changed], fail_embed) == 0
+        assert course.description == changed.description
         assert course.id == course_id
-        assert await session.get(CourseEmbedding, course_id) is not None
-        assert len(calls) == 2
+        assert (await session.get(CourseSkillEmbedding, course_id)).input_text == "Docker"
+        assert calls == ["Docker, Kubernetes", "Docker"]
         await scope.rollback()
 
 
@@ -140,18 +168,89 @@ def test_declared_canonical_ids_agree_with_skill_names(tmp_path):
         read_catalog([path])
 
 
-def test_embedding_input_preserves_short_text_and_bounds_long_unicode():
-    course = Course(title="Containers", description="Practice Kubernetes")
-    assert embedding_input(course) == "Containers\n\nPractice Kubernetes"
-    course.description = "🥇" * MAX_EMBEDDING_BYTES
-    bounded = embedding_input(course)
-    assert len(bounded.encode()) <= MAX_EMBEDDING_BYTES and "�" not in bounded
+def test_skill_vector_input_is_independent_of_order_and_duplicate_ids():
+    assert (
+        skill_list_text(["tcp-ip", "bash", "bash"])
+        == skill_list_text(["bash", "tcp-ip"])
+        == "Bash, TCP/IP"
+    )
 
 
-async def test_interrupted_large_import_reuses_complete_batches(db_engine):  # noqa: F811
+async def test_corrected_blog_workshop_is_retrievable_for_seo_only(catalog_engine):
+    assert skill_ids("3-Part Blog Bash: blogging and SEO") == {"search-engine-optimization"}
+    assert "bash" in skill_ids("Use Bash to automate a weekly report.")
+    entry = next(
+        item
+        for item in read_catalog([CATALOG_DIR / "udemy_expanded_07.json"])
+        if item.external_id == "blogging-for-beginners-blog-bash"
+    )
+    old = entry.model_copy(update={"skill_tags": ["bash"]})
+    vector = [1.0] + [0.0] * (EMBEDDING_DIMENSIONS - 1)
+
+    async def embed(texts):
+        return [vector for _ in texts]
+
+    async with AsyncSession(catalog_engine) as session:
+        await import_catalog(session, [old], embed)
+        (course_id,) = await retrieve_course_ids(session, ["bash"], 5, query_vector=vector)
+        await import_catalog(session, [entry], embed)
+        assert await retrieve_course_ids(session, ["bash"], 5, query_vector=vector) == []
+        assert await retrieve_course_ids(
+            session, ["search-engine-optimization"], 5, query_vector=vector
+        ) == [course_id]
+        assert (await session.get(CourseSkillEmbedding, course_id)).input_text == (
+            "Search Engine Optimization"
+        )
+
+
+async def test_backfill_separates_legacy_vectors_and_reuses_identical_course_skills(catalog_engine):
+    sessions = async_sessionmaker(catalog_engine, expire_on_commit=False)
+    keys = [uuid.uuid4(), uuid.uuid4()]
+    texts_requested = []
+    old = [1.0] + [0.0] * (EMBEDDING_DIMENSIONS - 1)
+    current = [0.0, 1.0] + [0.0] * (EMBEDDING_DIMENSIONS - 2)
+
+    async def embed(texts):
+        texts_requested.extend(texts)
+        return [current for _ in texts]
+
+    try:
+        async with sessions.begin() as db:
+            for key in keys:
+                db.add(
+                    Course(
+                        id=key,
+                        platform="legacy",
+                        external_id=str(key),
+                        title="Legacy course",
+                        url=str(key),
+                    )
+                )
+                await db.flush()
+                db.add(CourseSkill(course_id=key, skill_id="redfish"))
+                db.add(CourseEmbedding(course_id=key, embedding=old))
+        assert await sync_skill_vectors(sessions, embed) == 2
+        assert await sync_skill_vectors(sessions, embed) == 0
+        assert texts_requested == ["Redfish"]
+        async with sessions() as db:
+            for key in keys:
+                assert (await db.get(CourseEmbedding, key)).embedding[0] == 1.0
+                new = await db.get(CourseSkillEmbedding, key)
+                assert new.embedding[1] == 1.0 and new.input_text == "Redfish"
+    finally:
+        async with sessions.begin() as db:
+            await db.execute(delete(Course).where(Course.id.in_(keys)))
+
+
+async def test_interrupted_large_import_reuses_complete_batches(catalog_engine):
     prefix = "resume-import-" + uuid.uuid4().hex
-    entries = [CatalogItem.model_validate(row(f"{prefix}-{i}")) for i in range(BATCH_SIZE + 3)]
-    sessions = async_sessionmaker(db_engine, expire_on_commit=False)
+    entries = [
+        CatalogItem.model_validate(
+            {**row(f"{prefix}-{i}"), "skill_tags": ["docker"] if i < BATCH_SIZE else ["kubernetes"]}
+        )
+        for i in range(BATCH_SIZE + 3)
+    ]
+    sessions = async_sessionmaker(catalog_engine, expire_on_commit=False)
     requested = []
 
     async def embed(texts):
@@ -176,7 +275,7 @@ async def test_interrupted_large_import_reuses_complete_batches(db_engine):  # n
         assert sorted(count for count, _ in results) == [0, 3]
         assert all(set(result["coursera"].values()) == {len(entries)} for _, result in results)
         assert (await import_in_batches(sessions, entries, embed))[0] == 0
-        assert requested == [BATCH_SIZE, 3, 3]
+        assert requested == [1, 1, 1]
     finally:
         async with sessions.begin() as session:
             await session.execute(delete(Course).where(Course.external_id.startswith(prefix)))

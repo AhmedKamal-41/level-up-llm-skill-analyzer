@@ -4,7 +4,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from app.rag.ranker import select_courses
-from app.rag.retriever import CandidateCourse, build_query_text
+from app.rag.retriever import CandidateCourse
 from app.rag.role_context import extract_role_context
 
 ZT = """Test Software Developer — ZT Systems, Secaucus, NJ | Req R-105519
@@ -42,18 +42,16 @@ def real_etl_course() -> CandidateCourse:
     return candidate(item["title"], item["description"], set(item["skill_tags"]))
 
 
-def test_zt_query_uses_job_title_and_work_instead_of_corporate_boilerplate() -> None:
+def test_zt_role_context_uses_job_title_and_work_instead_of_corporate_boilerplate() -> None:
     role = extract_role_context(ZT)
     assert {"software testing", "hardware systems", "network protocols"} <= role.topics
     assert role.topics.isdisjoint({"data engineering", "cloud infrastructure", "machine learning"})
-    query = build_query_text(["bash"], role)
     assert role.title == "Test Software Developer"
     assert "Test Software Developer" not in role.duties
     assert "manufacturing test" in role.duties
     assert role.text.startswith("Test Software Developer\n")
     assert "Bachelor" not in role.text and "ZT Systems" not in role.text
-    assert "Test Software Developer" in query and "manufacturing test" in query
-    assert "Bash" in query and "parent" not in query and "85,000" not in query
+    assert "Bash" in role.text and "parent" not in role.text and "85,000" not in role.text
 
 
 def test_course_selector_gets_a_title_when_present_and_duties_without_one() -> None:
@@ -68,22 +66,22 @@ def test_course_selector_gets_a_title_when_present_and_duties_without_one() -> N
     assert unlabeled.duties == duties
 
 
-def test_same_bash_gap_different_jobs_and_empty_result() -> None:
+def test_same_bash_gap_different_jobs_keep_the_breadth_pick_and_change_the_second() -> None:
     etl = real_etl_course()
     shell = candidate("Bash scripting essentials", "Write shell scripts with Bash.", {"bash"})
     test = candidate("Bash for hardware test automation", "Validate hardware using Bash.", {"bash"})
     data = extract_role_context(DATA_JOB)
     zt = extract_role_context(ZT)
+    shell = replace(shell, retrieval_rank=0)
+    etl = replace(etl, retrieval_rank=1)
+    test = replace(test, retrieval_rank=2)
     zt_first, zt_second = select_courses([etl, shell, test], ["bash"], role=zt)
     data_first, data_second = select_courses([etl, shell, test], ["bash"], role=data)
-    assert zt_first.course == test and zt_second.course == shell
-    assert "software testing" in zt_first.role_topics and zt_second.role_topics == ()
-    assert data_first.course == etl and data_second.course == shell
-    assert data_first.role_topics == ("data engineering",)
-    assert select_courses([etl], ["bash"], role=zt) == (None, None)
-    linux = candidate("Linux system administration", "Automate diagnostics with Bash.", {"bash"})
-    primary, _ = select_courses([linux, shell], ["bash"], role=zt)
-    assert primary.course == linux and primary.role_topics == ("systems administration",)
+    assert zt_first.course == data_first.course == shell
+    assert zt_second.course == test and "software testing" in zt_second.role_topics
+    assert data_second.course == etl and data_second.role_topics == ("data engineering",)
+    only, other = select_courses([etl], ["bash"], role=zt)
+    assert only.course == etl and only.role_topics is None and other is None
 
 
 def test_generic_role_gets_foundation_and_specialist_request_crosses_job_families() -> None:
@@ -93,7 +91,8 @@ def test_generic_role_gets_foundation_and_specialist_request_crosses_job_familie
     shell = candidate("Bash fundamentals", "Use data pipelines as sample inputs.", {"bash"})
     etl = real_etl_course()
     first, second = select_courses([etl, shell], ["bash"], role=generic)
-    assert first.course == shell and second is None and first.role_topics == ()
+    assert first.course == shell and first.role_topics == ()
+    assert second.course == etl and second.role_topics is None
     # A test engineer who explicitly builds ETL fixtures needs data engineering too.
     mixed = extract_role_context(ZT.replace("Benefits", "Build ETL fixtures in Airflow.\nBenefits"))
     first, _ = select_courses([etl], ["bash"], role=mixed)
@@ -112,14 +111,19 @@ def test_general_role_missing_subject_specific_tech_gets_a_direct_subject_course
     assert first is None
 
 
-def test_duplicate_provider_titles_do_not_fill_two_report_slots() -> None:
+def test_distinct_catalog_ids_with_same_title_are_used_only_when_needed() -> None:
     first = candidate("Bash: A practical guide", "Write Bash scripts.", {"bash"})
     dup = candidate("BASH — A Practical Guide", "Scripting with Bash", {"bash"})
     options = select_courses([first, dup], ["bash"])
-    assert options[0] and options[1] is None
+    assert options[0].course.id != options[1].course.id
+    alternative = candidate("Applied Bash", "", {"bash"})
+    leader = replace(first, retrieval_rank=0)
+    courses = [leader, replace(dup, retrieval_rank=1), replace(alternative, retrieval_rank=2)]
+    primary, second = select_courses(courses, ["bash"])
+    assert primary.course == leader and second.course.id == alternative.id
     complementary = candidate("BASH: A practical guide", "Bash on Linux.", {"bash", "linux"})
     primary, second = select_courses([first, complementary], ["bash", "linux"])
-    assert primary.course == complementary and second is None
+    assert primary.course == complementary and second.course == first
     distinct = candidate("BASH — A practical guide", "Bash with Docker.", {"bash", "docker"})
     primary, second = select_courses([complementary, distinct], ["bash", "linux", "docker"])
     assert second and primary.covered != second.covered
@@ -135,9 +139,10 @@ def test_semantic_order_differentiates_otherwise_equal_role_matches() -> None:
     assert first.course == top
 
 
-def test_specialist_bash_course_without_transferable_role_evidence_is_excluded() -> None:
+def test_specialist_bash_course_can_fill_coverage_slot_without_role_evidence() -> None:
     marketing = candidate("Bash for digital marketing", "Analyse campaign outcomes.", {"bash"})
-    assert select_courses([marketing], ["bash"], role=extract_role_context(ZT)) == (None, None)
+    first, second = select_courses([marketing], ["bash"], role=extract_role_context(ZT))
+    assert first.course == marketing and first.role_topics is None and second is None
 
 
 def test_finance_use_case_matches_finance_work_while_generic_python_transfers() -> None:
@@ -146,20 +151,25 @@ def test_finance_use_case_matches_finance_work_while_generic_python_transfers() 
     role = extract_role_context(
         "Financial Analyst\nBuild financial models and perform financial analysis."
     )
-    primary, secondary = select_courses([finance, basics], ["python"], role=role)
-    assert primary.course == finance and primary.role_topics == ("financial analysis",)
-    assert secondary.course == basics
-    primary, secondary = select_courses(
-        [finance, basics], ["python"], role=extract_role_context(ZT)
+    finance = replace(finance, retrieval_rank=1)
+    linux = replace(
+        candidate("Python for hardware test automation", "", {"python"}), retrieval_rank=2
     )
-    assert primary.course == basics and secondary is None
+    primary, secondary = select_courses([finance, basics, linux], ["python"], role=role)
+    assert primary.course == basics and secondary.course == finance
+    assert secondary.role_topics == ("financial analysis",)
+    primary, secondary = select_courses(
+        [finance, basics, linux], ["python"], role=extract_role_context(ZT)
+    )
+    assert primary.course == basics and secondary.course == linux
 
 
-def test_unclassified_application_must_also_match_the_job() -> None:
+def test_unclassified_application_can_cover_a_gap_without_passing_as_a_job_match() -> None:
     course = candidate(
         "Python for Clinical Pharmacokinetics", "Read laboratory concentration curves.", {"python"}
     )
-    assert select_courses([course], ["python"], role=extract_role_context(ZT)) == (None, None)
+    first, second = select_courses([course], ["python"], role=extract_role_context(ZT))
+    assert first.course == course and first.role_topics is None and second is None
     applicable = extract_role_context(
         "Research Scientist\nBuild tools for clinical pharmacokinetics."
     )
@@ -171,8 +181,10 @@ def test_general_developer_keeps_linux_as_a_shell_teaching_environment() -> None
     course = candidate(
         "Linux Shell Scripting: A Project-Based Approach to Learning", "", {"bash", "linux"}
     )
-    first, second = select_courses([real_etl_course(), course], ["bash"], role=role)
-    assert first.course == course and first.role_topics == () and second is None
+    etl = replace(real_etl_course(), retrieval_rank=1)
+    first, second = select_courses([etl, course], ["bash"], role=role)
+    assert first.course == course and first.role_topics == ()
+    assert second.course == etl
 
 
 def test_linux_environment_in_etl_title_is_not_the_primary_subject() -> None:
@@ -180,7 +192,7 @@ def test_linux_environment_in_etl_title_is_not_the_primary_subject() -> None:
         "ETL on Linux with Bash", "Use Bash to build batch data pipelines.", {"bash", "linux"}
     )
     first, second = select_courses([etl], ["bash", "linux"], role=extract_role_context(ZT))
-    assert first is None and second is None
+    assert first.course == etl and first.role_topics is None and second is None
 
 
 def test_shared_csharp_gap_game_and_backend_roles_select_different_subjects() -> None:
@@ -201,10 +213,11 @@ def test_shared_csharp_gap_game_and_backend_roles_select_different_subjects() ->
     unity = extract_role_context(
         "Unity Game Developer\nBuild player movement and 3D game mechanics using C#."
     )
+    game, web = replace(game, retrieval_rank=1), replace(web, retrieval_rank=2)
     first, second = select_courses([basics, game, web], ["csharp"], role=backend)
-    assert first.course == web and second.course == basics
+    assert first.course == basics and second.course == web
     first, second = select_courses([basics, web, game], ["csharp"], role=unity)
-    assert first.course == game and second.course == basics
+    assert first.course == basics and second.course == game
 
 
 def test_equal_gap_coverage_favors_training_in_more_of_the_actual_job() -> None:
@@ -214,7 +227,9 @@ def test_equal_gap_coverage_favors_training_in_more_of_the_actual_job() -> None:
         "Use Bash on Linux to diagnose hardware failures.",
         {"bash"},
     )
-    first, second = select_courses([linux, diagnostics], ["bash"], role=extract_role_context(ZT))
-    assert first.course == diagnostics
-    assert set(first.role_topics) == {"systems administration", "hardware systems"}
-    assert second.course == linux
+    first = candidate("Shell basics", "", {"bash", "python"})
+    lead, second = select_courses(
+        [linux, diagnostics, first], ["bash", "python"], role=extract_role_context(ZT)
+    )
+    assert lead.course == first and second.course == diagnostics
+    assert set(second.role_topics) == {"systems administration", "hardware systems"}

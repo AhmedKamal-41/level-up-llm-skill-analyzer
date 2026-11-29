@@ -6,6 +6,12 @@ workflow.
 
 ---
 
+## 2026-11-28 — Search Engine Optimization
+
+Added Search Engine Optimization and its SEO alias. The Udemy blogging workshop uses
+search keywords to help readers find posts. Its “Blog Bash” section name previously
+produced a shell programming tag.
+
 ## 2026-11-28 — Expanded tools and aliases for job matching
 
 Added 418 skills and 422 alternative names across software testing, mobile and embedded development, data and analytics, business software, cloud services and operations. For example, Parquet now matches Apache Parquet and WPF matches Windows Presentation Foundation. Existing skill IDs are preserved. The alias “Cucumber” now identifies the testing tool. “Gherkin” still identifies the language used to write its scenarios.
