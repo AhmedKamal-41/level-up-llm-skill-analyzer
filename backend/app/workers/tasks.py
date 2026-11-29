@@ -1,17 +1,8 @@
-"""Arq task entry points.
-
-run_pipeline_one is enqueued by POST /analyze. It carries the inputs the pipeline
-needs — the uploaded bytes and the JD text — because they aren't persisted anywhere
-the worker could otherwise read by run_id alone (the raw upload is never stored; the
-JD lives only in the eventual Plan). The task loads the run for its user_id, builds
-the initial PipelineState, and hands off to the orchestrator.
-"""
+"""Arq task entry points for analysis submissions and the scheduled jobs refresh."""
 
 import uuid
 
-from app.db.engine import get_sessionmaker
 from app.greenhouse.client import load_allowlist
-from app.models import Run
 from app.pipeline_one import run_pipeline
 from app.pipeline_one.state import PipelineState
 from app.pipeline_two import run_refresh
@@ -26,26 +17,16 @@ async def run_pipeline_one(
     filename: str | None = None,
     is_guest: bool = False,
 ) -> None:
-    run_uuid = uuid.UUID(run_id)
-
-    user_id = None
-    if not is_guest:
-        # Signed-in runs have a Run row that carries the user_id. Guests have none.
-        async with get_sessionmaker()() as session:
-            run = await session.get(Run, run_uuid)
-            if run is None:
-                return  # run was deleted before the worker picked it up
-            user_id = run.user_id
-
     state = PipelineState(
-        run_id=run_uuid,
-        user_id=user_id,
+        run_id=uuid.UUID(run_id),
         is_guest=is_guest,
         jd_text=jd_text,
         filename=filename,
         file_bytes=file_bytes,
     )
-    await run_pipeline(state)
+    attempt = ctx.get("job_try", 1)
+    assert isinstance(attempt, int)  # supplied by Arq on each delivery
+    await run_pipeline(state, attempt=attempt)
 
 
 async def refresh_jobs(ctx: dict[str, object]) -> None:

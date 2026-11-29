@@ -9,6 +9,7 @@ retained (§11).
 import asyncio
 import io
 
+from botocore.exceptions import ClientError
 from docx import Document
 
 from app.common.errors import PipelineStepError
@@ -23,13 +24,22 @@ UNREADABLE = "we couldn't read this file — try re-saving as PDF"
 
 
 async def extract_text(staging_key: str, file_hash: str, storage: R2Storage) -> ExtractTextResult:
-    data = await storage.get(staging_key)
+    text_key = f"resumes/{file_hash}.txt"
+    try:
+        data = await storage.get(staging_key)
+    except ClientError as exc:
+        if exc.response["Error"]["Code"] != "NoSuchKey":
+            raise
+        # The previous attempt may have deleted the upload before its checkpoint
+        # was saved. Deletion only happens after the complete text is written.
+        stored = await storage.get(text_key)
+        return ExtractTextResult(resume_text=stored.decode("utf-8"), r2_text_key=text_key)
+
     text = normalize(await asyncio.to_thread(_parse, data))
     if not text:
         # Neither the document reader nor the PDF OCR fallback found usable text.
         raise PipelineStepError(UNREADABLE)
 
-    text_key = f"resumes/{file_hash}.txt"
     await storage.put(text_key, text.encode("utf-8"), content_type="text/plain; charset=utf-8")
     await storage.delete(staging_key)
     return ExtractTextResult(resume_text=text, r2_text_key=text_key)

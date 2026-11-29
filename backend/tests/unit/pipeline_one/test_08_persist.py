@@ -1,5 +1,6 @@
 """Step 08 (persist) — writes the Plan (signed-in) or the Redis record (guest)."""
 
+import asyncio
 import importlib
 import uuid
 from unittest.mock import AsyncMock
@@ -8,7 +9,14 @@ import fakeredis.aioredis
 from sqlalchemy import delete, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
-from app.guest_runs import create_guest_run, read_guest_run
+from app.auth.guest import claim_trial, trial_run_id
+from app.guest_runs import (
+    create_guest_run,
+    mark_guest_failed,
+    read_guest_run,
+    save_guest_plan,
+    set_guest_stage,
+)
 from app.models import Course, Plan, Run, Skill, User, UserSkill
 from app.nlp.requirements import RequirementGroups
 from app.nlp.taxonomy import get_skill_by_id
@@ -101,7 +109,9 @@ async def test_persist_writes_plan_and_completes_run(db_sessionmaker, monkeypatc
         project_two_md="project two",
     )
 
-    await persist_step.run(state)
+    # A second worker receiving the same job cannot create a second plan.
+    await asyncio.gather(persist_step.run(state), persist_step.run(state))
+    await persist_step.run(state.model_copy(update={"project_one_md": "stale delivery"}))
 
     async with db_sessionmaker() as session:
         run_after = await session.get(Run, run_id)
@@ -110,8 +120,7 @@ async def test_persist_writes_plan_and_completes_run(db_sessionmaker, monkeypatc
         assert run_after.current_stage == 8
         assert run_after.completed_at is not None
 
-        plan = (await session.scalars(select(Plan).where(Plan.run_id == run_id))).first()
-        assert plan is not None
+        plan = (await session.scalars(select(Plan).where(Plan.run_id == run_id))).one()
         assert plan.matched_skill_ids == ["python", "evidence:FluxProbe"]
         assert plan.missing_skill_ids == ["docker", "evidence:TraceLens"]
         report = PlanDetail.from_plan(plan, {course_id: course})
@@ -261,3 +270,45 @@ async def test_guest_reasons_follow_selected_course_ids(monkeypatch) -> None:  #
         (str(first.id), reasons[str(first.id)]),
         (str(second.id), reasons[str(second.id)]),
     ]
+
+
+async def test_late_delivery_cannot_overwrite_guest_report_or_release_its_trial() -> None:
+    redis = fakeredis.aioredis.FakeRedis(decode_responses=True)
+    owner, run_id = "guest-owner", uuid.uuid4()
+    await create_guest_run(redis, run_id, "jd", owner=owner)
+    await claim_trial(redis, owner, str(run_id))
+    await save_guest_plan(redis, run_id, {"report": "first result"})
+    # Redelivery does not extend the one-hour report's remaining lifetime.
+    key = f"guest_run:{run_id}"
+    await redis.expire(key, 30)
+
+    await asyncio.gather(
+        set_guest_stage(redis, run_id, 5),
+        save_guest_plan(redis, run_id, {"report": "stale result"}),
+        mark_guest_failed(redis, run_id, "late error"),
+    )
+
+    record = await read_guest_run(redis, run_id)
+    assert record is not None
+    assert record["status"] == "completed" and record["current_stage"] == 8
+    assert record["plan"] == {"report": "first result"}
+    assert await trial_run_id(redis, owner) == str(run_id)
+    assert 0 < await redis.ttl(key) <= 30
+
+
+async def test_stale_guest_failure_cannot_release_replacement_run_claim() -> None:
+    redis = fakeredis.aioredis.FakeRedis(decode_responses=True)
+    owner, run_id, next_id = "guest-owner", uuid.uuid4(), uuid.uuid4()
+    await create_guest_run(redis, run_id, "jd", owner=owner)
+    await claim_trial(redis, owner, str(run_id))
+
+    await mark_guest_failed(redis, run_id, "both attempts failed")
+    assert await claim_trial(redis, owner, str(next_id)) is None
+    await mark_guest_failed(redis, run_id, "late error")
+    await save_guest_plan(redis, run_id, {"report": "stale result"})
+
+    record = await read_guest_run(redis, run_id)
+    assert record is not None
+    assert record["status"] == "failed" and record["plan"] is None
+    assert record["error_message"] == "both attempts failed"
+    assert await trial_run_id(redis, owner) == str(next_id)

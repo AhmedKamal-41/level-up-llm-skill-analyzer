@@ -9,6 +9,7 @@ real bug and should surface as an ordinary exception, not this.
 
 
 class PipelineStepError(Exception):
-    def __init__(self, message: str) -> None:
+    def __init__(self, message: str, *, retryable: bool = False) -> None:
         super().__init__(message)
         self.message = message
+        self.retryable = retryable

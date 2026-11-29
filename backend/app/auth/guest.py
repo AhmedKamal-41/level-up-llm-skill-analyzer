@@ -42,6 +42,10 @@ _ID_PREFIX = "guest:id:"
 _TRIAL_PREFIX = "guest:trial:"
 
 
+def trial_key(guest_key: str) -> str:
+    return _TRIAL_PREFIX + guest_key
+
+
 def guest_key_for(token: str) -> str:
     """The Redis-side id for a cookie value (sha256 — the raw token is never stored)."""
     return hashlib.sha256(token.encode()).hexdigest()
@@ -73,17 +77,17 @@ async def claim_trial(client: redis.Redis, guest_key: str, run_id: str) -> str |
     """
     won = await cast(
         "Awaitable[bool | None]",
-        client.set(_TRIAL_PREFIX + guest_key, run_id, nx=True, ex=GUEST_IDENTITY_TTL_SECONDS),
+        client.set(trial_key(guest_key), run_id, nx=True, ex=GUEST_IDENTITY_TTL_SECONDS),
     )
     if won:
         return None
-    existing = await cast("Awaitable[str | None]", client.get(_TRIAL_PREFIX + guest_key))
+    existing = await cast("Awaitable[str | None]", client.get(trial_key(guest_key)))
     return existing or ""  # "" if it vanished between the two calls — still not ours
 
 
 async def trial_run_id(client: redis.Redis, guest_key: str) -> str | None:
     """The run_id that used this guest's trial, or None if it's still available."""
-    return await cast("Awaitable[str | None]", client.get(_TRIAL_PREFIX + guest_key))
+    return await cast("Awaitable[str | None]", client.get(trial_key(guest_key)))
 
 
 async def release_trial(client: redis.Redis, guest_key: str, run_id: str) -> None:
@@ -92,7 +96,7 @@ async def release_trial(client: redis.Redis, guest_key: str, run_id: str) -> Non
     Compare-and-delete under WATCH, so a stale release can never free a claim that a
     different run now holds.
     """
-    key = _TRIAL_PREFIX + guest_key
+    key = trial_key(guest_key)
     async with client.pipeline(transaction=True) as pipe:
         try:
             await pipe.watch(key)

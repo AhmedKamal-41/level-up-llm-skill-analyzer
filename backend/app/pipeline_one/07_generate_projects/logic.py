@@ -108,7 +108,7 @@ async def generate_projects(state: PipelineState, *, record_ledger: bool = True)
     first = _project_text(outcomes[0])
     second = _project_text(outcomes[1]) if missing else NO_GAPS_MD
     if not first and (not missing or not second):
-        raise PipelineStepError(BOTH_FAILED)
+        raise PipelineStepError(BOTH_FAILED, retryable=True)
     if missing and second:
         second = resolve_references(second, courses)
     return GenerateResult(
