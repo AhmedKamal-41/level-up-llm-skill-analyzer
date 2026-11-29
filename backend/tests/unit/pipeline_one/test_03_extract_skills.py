@@ -5,6 +5,7 @@ import uuid
 
 import pytest
 
+from app.catalog_evaluation import CASES, Case
 from app.common.errors import PipelineStepError
 from app.nlp.matcher import extract_skill_ids
 from app.pipeline_one.state import PipelineState
@@ -12,6 +13,17 @@ from app.rag.role_context import extract_role_context
 
 skills_step = importlib.import_module("app.pipeline_one.03_extract_skills")
 gap_step = importlib.import_module("app.pipeline_one.04_gap_analysis")
+
+
+@pytest.mark.parametrize("case", CASES, ids=[case.name for case in CASES])
+async def test_catalog_evaluation_cases_have_their_declared_gaps(case: Case) -> None:
+    state = PipelineState(
+        run_id=uuid.uuid4(), is_guest=True, jd_text=case.jd, resume_text=case.resume
+    )
+    extracted = await skills_step.run(state, use_evidence=False)
+    assessed = await gap_step.run(extracted)
+
+    assert set(assessed.missing_ids or []) == {case.gap, *case.additional_gaps}
 
 
 async def test_extracts_ids_from_both_texts() -> None:

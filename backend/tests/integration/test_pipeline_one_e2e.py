@@ -250,8 +250,7 @@ def _mock_openai_and_r2(monkeypatch, moto_r2, course_ids) -> dict:  # type: igno
         index = 1 if job_fit else 3
         picks = [
             {
-                "course_id": str(course_ids[index]),
-                "skill_id": COURSES[index][2],
+                str(course_ids[index]): COURSES[index][2],
                 "course_evidence": COURSES[index][1].rstrip("."),
                 "job_evidence": "Build reliable services" if job_fit else "",
             }
@@ -287,7 +286,10 @@ def _check_learning_references(markdown: str) -> None:
 def _check_model_inputs(prompts: dict, course_ids: list[uuid.UUID]) -> None:
     assert prompts["embedding"] == skill_list_text(["docker", "rag"])
     assert "job_description" not in prompts["coverage"]
-    assert prompts["coverage"]["courses"] == prompts["role"]["courses"]
+    assert prompts["coverage"]["courses"] == [
+        {key: value for key, value in course.items() if key != "direct_job_evidence_allowed"}
+        for course in prompts["role"]["courses"]
+    ]
     selection = prompts["role"]
     assert selection["job_description"] == JD_TEXT
     assert selection["job_title"] == "Platform Engineer"
