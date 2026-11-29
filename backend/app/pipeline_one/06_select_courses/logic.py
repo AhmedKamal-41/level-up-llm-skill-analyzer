@@ -4,6 +4,7 @@ import asyncio
 import json
 import logging
 import re
+import textwrap
 import uuid
 from dataclasses import dataclass
 from pathlib import Path
@@ -11,6 +12,7 @@ from pathlib import Path
 from openai import OpenAIError
 from openai.types.chat import ChatCompletionMessageParam
 from openai.types.chat.completion_create_params import ResponseFormat
+from pydantic import ValidationError
 
 from app.llm.client import chat
 from app.nlp.skill_identity import is_evidence_skill
@@ -19,7 +21,7 @@ from app.rag.ranker import RankedCourse, rank_courses, secondary_options
 from app.rag.retriever import CandidateCourse
 from app.rag.role_context import RoleContext, extract_role_context
 
-from .schemas import CourseDecision, SelectionMethod, SelectResult
+from .schemas import CourseDecision, CoursePick, SelectionMethod, SelectResult
 
 MODEL = "gpt-4o-mini"
 TIMEOUT_SECONDS = 12
@@ -33,16 +35,36 @@ def _skill_name(skill_id: str) -> str:
     return skill.canonical_name if skill else skill_id
 
 
+class InvalidChoice(ValueError):
+    """Only fixed validation codes may appear in logs."""
+
+
+def _excerpts(source: str, *, limit: int) -> list[str]:
+    """Offer short, verbatim excerpts. Split long sentences only at word boundaries."""
+    result: dict[str, None] = {}
+    for sentence in re.split(r"\n+|(?<=[.!?;])\s+", source):
+        normalized = " ".join(sentence.split())
+        for part in textwrap.wrap(
+            normalized, width=115, break_long_words=False, break_on_hyphens=False
+        ):
+            excerpt = part.strip(' "“”').rstrip(" .,;:")
+            if 1 <= len(excerpt) <= 130 and not re.search(r"https?://|[<>]", excerpt, re.I):
+                result[excerpt] = None
+                if len(result) == limit:
+                    return list(result)
+    return list(result)
+
+
 def _evidence(excerpt: str, source: str) -> str:
     """Return the original wording from the evidence supplied to the model."""
-    quote = " ".join(excerpt.strip(' "“”').split()).rstrip(".,;:")
+    quote = " ".join(excerpt.strip(' "“”').split()).rstrip(" .,;:")
     if not 1 <= len(quote) <= 130 or re.search(r"https?://|[<>]", quote, re.I):
-        raise ValueError("Invalid evidence length or content")
+        raise InvalidChoice("invalid_excerpt")
     # Preserve source casing in the report. Require complete tokens, not a match
     # on an arbitrary substring such as "Java" inside "JavaScript".
     match = re.search(r"(?<!\w)" + re.escape(quote) + r"(?!\w)", " ".join(source.split()), re.I)
     if match is None:
-        raise ValueError("Missing source evidence")
+        raise InvalidChoice("excerpt_not_in_source")
     return match.group()
 
 
@@ -119,31 +141,87 @@ async def _model_choices(
         return {}
     by_id = {str(entry.course.id): entry for entry in entries}
     skills = [{"id": key, "name": _skill_name(key)} for key in missing_skill_ids]
-    context: dict[str, object] = {
-        "missing_skills": skills,
-        "courses": [
+    courses = []
+    skill_names = {skill["name"].casefold() for skill in skills}
+    job_options = [""]
+    if role is not None:
+        job_options.extend(
+            q for q in _excerpts(role.text, limit=32) if q.casefold() not in skill_names
+        )
+    variants = []
+    for entry in entries:
+        course = entry.course
+        description = (course.description or "")[:2000]
+        excerpts = _excerpts(f"{course.title}\n{description}", limit=10)
+        if not excerpts:
+            continue
+        detailed = [q for q in excerpts if q.casefold() not in skill_names]
+        direct = bool(
+            role
+            and len(job_options) > 1
+            and detailed
+            and (entry.role_topics is not None or not role.topics)
+        )
+        if direct:
+            excerpts = detailed
+        course_id = str(course.id)
+        # Distinct first keys discriminate anyOf variants in OpenAI strict output.
+        # The value of that key is a verified missing skill taught by THIS course.
+        fields = {
+            course_id: {"type": "string", "enum": sorted(entry.covered)},
+            "course_evidence": {"type": "string", "enum": excerpts},
+            "job_evidence": {"$ref": "#/$defs/job_evidence"}
+            if direct
+            else {"type": "string", "enum": [""]},
+        }
+        variants.append(
             {
-                "course_id": str(e.course.id),
-                "title": e.course.title,
-                "description": (e.course.description or "")[:2000],
-                "covered_gaps": sorted(e.covered),
+                "type": "object",
+                "properties": fields,
+                "required": list(fields),
+                "additionalProperties": False,
             }
-            for e in entries
-        ],
-    }
+        )
+        courses.append(
+            {
+                "course_id": str(course.id),
+                "title": course.title,
+                "description": description,
+                "covered_gaps": sorted(entry.covered),
+                "course_evidence_options": excerpts,
+                **({"direct_job_evidence_allowed": direct} if role is not None else {}),
+            }
+        )
+    if not courses:
+        return {}
+    context: dict[str, object] = {"missing_skills": skills, "courses": courses}
     if role is not None:
         context.update(
             job_title=role.title,
             job_duties=role.duties[:2200],
             job_description=job_description,
+            job_evidence_options=job_options,
             missing_skills=[{**skill, "required": skill["id"] in required} for skill in skills],
         )
     messages: list[ChatCompletionMessageParam] = [
         {"role": "system", "content": COVERAGE_INSTRUCTIONS if role is None else ROLE_INSTRUCTIONS},
         {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
     ]
-    schema = CourseDecision.model_json_schema()
-    schema["$defs"]["CoursePick"]["properties"]["course_id"]["enum"] = list(by_id)
+    pick_count = min(len(courses), 1 if role is None else 2)
+    schema = {
+        "type": "object",
+        "properties": {
+            "selections": {
+                "type": "array",
+                "minItems": pick_count,
+                "maxItems": pick_count,
+                "items": {"anyOf": variants},
+            }
+        },
+        "required": ["selections"],
+        "additionalProperties": False,
+        "$defs": {"job_evidence": {"type": "string", "enum": job_options}},
+    }
     response_format: ResponseFormat = {
         "type": "json_schema",
         "json_schema": {"name": "rank_course_candidates", "strict": True, "schema": schema},
@@ -160,40 +238,71 @@ async def _model_choices(
             )
         choices = CourseDecision.model_validate_json(answer.text).selections
         if not 1 <= len(choices) <= (1 if role is None else 2):
-            raise ValueError("Invalid choice count")
-        reasons = {}
-        skill_names = {skill["name"].casefold() for skill in skills}
-        for choice in choices:
-            entry = by_id.get(choice.course_id)
-            if entry is None or choice.course_id in reasons or choice.skill_id not in entry.covered:
-                raise ValueError("Unknown choice, duplicate or unverified gap")
-            quote = _evidence(
-                choice.course_evidence,
-                f"{entry.course.title}\n{(entry.course.description or '')[:2000]}",
-            )
-            if role is None:
-                if choice.job_evidence:
-                    raise ValueError("Unexpected job evidence in coverage decision")
-                reason = f"{_breadth_reason(entry)} Its material includes “{quote}”."
-            elif choice.job_evidence:
-                job_quote = _evidence(choice.job_evidence, role.text)
-                if (entry.role_topics is None and role.topics) or skill_names.intersection(
-                    {quote.casefold(), job_quote.casefold()}
-                ):
-                    raise ValueError("Insufficient evidence for direct job fit")
-                reason = (
-                    f"Job fit. Practice {_skill_name(choice.skill_id)} with “{quote}” "
-                    f"for work involving “{job_quote}”."
-                )
-            else:
-                reason = f"Practice {_skill_name(choice.skill_id)} with material on “{quote}”."
-            reasons[choice.course_id] = VerifiedChoice(reason, bool(choice.job_evidence))
-        return reasons
+            raise InvalidChoice("choice_count")
     except (OpenAIError, TimeoutError, ValueError) as exc:
         logger.warning(
-            "Course %s choice fallback (%s)", "job" if role else "coverage", type(exc).__name__
+            "Course %s choice fallback (%s)",
+            "job" if role else "coverage",
+            str(exc) if isinstance(exc, InvalidChoice) else type(exc).__name__,
         )
         return {}
+
+    reasons: dict[str, VerifiedChoice] = {}
+    for index, raw in enumerate(choices, 1):
+        try:
+            if not isinstance(raw, dict):
+                raise InvalidChoice("invalid_choice_shape")
+            keys = raw.keys() - {"course_evidence", "job_evidence"}
+            if len(keys) != 1:
+                raise InvalidChoice("invalid_choice_shape")
+            course_id = next(iter(keys))
+            try:
+                choice = CoursePick.model_validate(
+                    {
+                        "course_id": course_id,
+                        "skill_id": raw[course_id],
+                        "course_evidence": raw.get("course_evidence"),
+                        "job_evidence": raw.get("job_evidence"),
+                    }
+                )
+            except ValidationError:
+                raise InvalidChoice("invalid_choice_shape") from None
+            entry = by_id.get(choice.course_id)
+            if entry is None or choice.skill_id not in entry.covered:
+                raise InvalidChoice("course_or_gap_mismatch")
+            if choice.course_id in reasons:
+                raise InvalidChoice("duplicate_course")
+            reasons[choice.course_id] = _verify_choice(choice, entry, role, skill_names)
+        except InvalidChoice as exc:
+            logger.warning(
+                "Course %s choice %d rejected (%s)", "job" if role else "coverage", index, exc
+            )
+    return reasons
+
+
+def _verify_choice(
+    choice: CoursePick, entry: RankedCourse, role: RoleContext | None, skill_names: set[str]
+) -> VerifiedChoice:
+    quote = _evidence(
+        choice.course_evidence, f"{entry.course.title}\n{(entry.course.description or '')[:2000]}"
+    )
+    if role is None:
+        if choice.job_evidence:
+            raise InvalidChoice("unexpected_job_evidence")
+        reason = f"{_breadth_reason(entry)} Its material includes “{quote}”."
+    elif choice.job_evidence:
+        job_quote = _evidence(choice.job_evidence, role.text)
+        if (entry.role_topics is None and role.topics) or skill_names.intersection(
+            {quote.casefold(), job_quote.casefold()}
+        ):
+            raise InvalidChoice("unsubstantiated_direct_fit")
+        reason = (
+            f"Job fit. Practice {_skill_name(choice.skill_id)} with “{quote}” "
+            f"for work involving “{job_quote}”."
+        )
+    else:
+        reason = f"Practice {_skill_name(choice.skill_id)} with material on “{quote}”."
+    return VerifiedChoice(reason, bool(choice.job_evidence))
 
 
 async def rerank_candidates(

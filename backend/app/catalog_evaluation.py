@@ -106,7 +106,8 @@ Build ETL data pipelines for a warehouse. Schedule batch ingestion with Apache A
 transform SQL data, and monitor Apache Kafka streams. Write Bash scripts for repeatable loads.
 Required skills: SQL, Python, ETL, Apache Airflow, Apache Kafka, Bash.""",
         """Fictional analytics engineer. Built ETL data pipelines for a warehouse, transformed SQL
-data with Python, managed Apache Airflow schedules and processed Apache Kafka streams.""",
+data with Python and managed Apache Airflow schedules. Published events to Apache Kafka and
+processed them with Kafka Streams.""",
         "bash",
         DATA_PIPELINES,
     ),

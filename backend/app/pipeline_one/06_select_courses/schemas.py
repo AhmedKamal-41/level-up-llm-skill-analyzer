@@ -18,7 +18,8 @@ class CoursePick(BaseModel):
 class CourseDecision(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    selections: list[CoursePick]
+    # Candidate-specific field names come from the shortlist. Validate each choice separately.
+    selections: list[object]
 
 
 SelectionMethod = Literal["model", "coverage", "fallback", "empty"]

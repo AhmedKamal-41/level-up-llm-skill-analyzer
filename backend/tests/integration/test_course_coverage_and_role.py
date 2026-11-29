@@ -111,8 +111,7 @@ async def test_same_gaps_same_shortlist_and_primary_different_job_picks(catalog,
             job_evidence = ""
         title, skills = COURSES[index]
         pick = {
-            "course_id": str(ids[index]),
-            "skill_id": skills[0],
+            str(ids[index]): skills[0],
             "course_evidence": title,
             "job_evidence": job_evidence,
         }

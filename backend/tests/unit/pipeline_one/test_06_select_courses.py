@@ -131,7 +131,15 @@ ROLE = extract_role_context(
 
 
 def response(selections):
-    return ChatResult(json.dumps({"selections": selections}), "gpt-4o-mini", 10, 10, 0)
+    picks = [
+        {
+            s["course_id"]: s["skill_id"],
+            "course_evidence": s["course_evidence"],
+            "job_evidence": s["job_evidence"],
+        }
+        for s in selections
+    ]
+    return ChatResult(json.dumps({"selections": picks}), "gpt-4o-mini", 10, 10, 0)
 
 
 def model_pick(course, *, skill="bash", course_evidence=None, job_evidence="Linux diagnostics"):
@@ -245,7 +253,7 @@ async def test_invalid_job_choices_preserve_both_verified_courses(monkeypatch, f
     result = await select_logic.rerank_candidates(
         [generic, primary, focused], ["bash", "docker"], frozenset(), role=ROLE, run_id=None
     )
-    assert result.course_selection_method == "fallback"
+    assert result.course_selection_method == ("model" if failure == "duplicate" else "fallback")
     assert (result.course_a_id, result.course_b_id) == (primary.id, focused.id)
     assert result.course_a_covered == ["bash", "docker"] and result.course_b_covered == ["bash"]
 
@@ -369,3 +377,71 @@ async def test_direct_role_training_beats_an_earlier_transferable_choice(
     assert result.course_a_id == broad.id and result.course_b_id == direct.id
     expected_method = "model" if supply_direct_evidence else "fallback"
     assert result.course_selection_method == expected_method
+
+
+@pytest.mark.parametrize("invalid_first", [False, True])
+async def test_rejects_only_the_unverified_suggestion(monkeypatch, caplog, invalid_first):
+    leader = candidate("Docker and Bash", {"docker", "bash"})
+    chosen = candidate("Build Linux diagnostics with Bash", {"bash"})
+    unrelated = candidate("Use Bash for marketing analytics", {"bash"})
+    valid = model_pick(chosen)
+    invalid = model_pick(unrelated, course_evidence="private invented text")
+    monkeypatch.setattr(
+        select_logic,
+        "chat",
+        AsyncMock(return_value=response([invalid, valid] if invalid_first else [valid, invalid])),
+    )
+    result = await select_logic.rerank_candidates(
+        [leader, chosen, unrelated], ["docker", "bash"], frozenset(), role=ROLE, run_id=None
+    )
+    assert result.course_selection_method == "model"
+    assert (result.course_a_id, result.course_b_id) == (leader.id, chosen.id)
+    assert f"job choice {1 if invalid_first else 2} rejected (excerpt_not_in_source)" in caplog.text
+    assert "private invented text" not in caplog.text
+
+
+async def test_strict_schema_binds_skills_and_evidence_to_each_candidate(monkeypatch):
+    broad = candidate("Container testing with Bash and Docker", {"bash", "docker"})
+    direct = candidate("Build Linux diagnostics with Bash", {"bash"})
+    other = candidate("ETL pipelines for digital marketing using Docker", {"docker"})
+    posting = ROLE.text + "\nBenefits\nPaid vacation."
+    call = AsyncMock(return_value=response([model_pick(direct)]))
+    monkeypatch.setattr(select_logic, "chat", call)
+    result = await select_logic.rerank_candidates(
+        [broad, direct, other],
+        ["docker", "bash", "csharp"],
+        frozenset(),
+        role=ROLE,
+        job_description=posting,
+        run_id=None,
+    )
+    assert result.course_selection_method == "model"
+    request = call.await_args
+    context = json.loads(request.args[0][1]["content"])
+    schema = request.kwargs["response_format"]["json_schema"]["schema"]
+    items = schema["properties"]["selections"]
+    assert items["minItems"] == items["maxItems"] == 2
+    fields = {next(iter(v["properties"])): v["properties"] for v in items["items"]["anyOf"]}
+    assert set(fields) == {str(direct.id), str(other.id)}
+    for course in context["courses"]:
+        key = course["course_id"]
+        assert fields[key][key]["enum"] == course["covered_gaps"]
+        assert (
+            fields[key]["course_evidence"]["enum"]
+            == course["course_evidence_options"]
+            == [course["title"]]
+        )
+    allowed_job = schema["$defs"]["job_evidence"]["enum"]
+    assert "Develop Linux diagnostics for manufacturing test stations" in allowed_job
+    assert "Paid vacation" not in allowed_job
+    assert fields[str(direct.id)]["job_evidence"] == {"$ref": "#/$defs/job_evidence"}
+    assert fields[str(other.id)]["job_evidence"]["enum"] == [""]
+
+
+def test_long_evidence_options_are_short_verbatim_excerpts():
+    source = (
+        "Use Linux diagnostics " + "to test networked systems under load " * 10 + ".\nMore labs."
+    )
+    excerpts = select_logic._excerpts(source, limit=10)
+    assert len(excerpts) >= 3
+    assert all(select_logic._evidence(e, source) == e and len(e) <= 130 for e in excerpts)
