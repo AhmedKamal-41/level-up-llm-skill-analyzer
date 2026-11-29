@@ -11,10 +11,12 @@ import io
 import json
 import uuid
 from collections.abc import AsyncIterator, Iterator
+from unittest.mock import AsyncMock
 
 import boto3
 import fakeredis.aioredis
 import pytest
+from arq import Retry
 from docx import Document
 from sqlalchemy import NullPool, delete, select, text
 from sqlalchemy.dialects.postgresql import insert as pg_insert
@@ -89,13 +91,16 @@ def make_docx(text_content: str) -> bytes:
     return buffer.getvalue()
 
 
-def use_test_db(monkeypatch, maker) -> None:  # type: ignore[no-untyped-def]
-    """Point the orchestrator, DB-backed steps, and the task at the test sessionmaker."""
-    for module in (orchestrator, tasks):
+def use_test_db(monkeypatch, maker) -> fakeredis.aioredis.FakeRedis:  # type: ignore[no-untyped-def]
+    """Use a test-scoped sessionmaker and Redis for both run records and checkpoints."""
+    fake_redis = fakeredis.aioredis.FakeRedis(decode_responses=True)
+    for module in (orchestrator, step08_logic):
         monkeypatch.setattr(module, "get_sessionmaker", lambda: maker)
+        monkeypatch.setattr(module, "get_redis_client", lambda: fake_redis)
     for name in ("05_retrieve_courses", "06_select_courses", "08_persist"):
         step = importlib.import_module(f"app.pipeline_one.{name}")
         monkeypatch.setattr(step, "get_sessionmaker", lambda: maker)
+    return fake_redis
 
 
 async def _make_user_and_run(maker) -> tuple[uuid.UUID, uuid.UUID]:  # type: ignore[no-untyped-def]
@@ -213,6 +218,55 @@ async def test_full_run_completes_and_writes_a_plan(
         await _delete_user(sessionmaker_, user_id)
 
 
+async def test_signed_in_retry_saves_one_plan_without_repeating_completed_steps(
+    sessionmaker_, moto_r2, monkeypatch, course_ids
+) -> None:  # type: ignore[no-untyped-def]
+    use_test_db(monkeypatch, sessionmaker_)
+    _mock_openai_and_r2(monkeypatch, moto_r2, course_ids)
+    await _seed_skill(sessionmaker_, "python")
+    await _seed_skill(sessionmaker_, "fastapi")
+
+    completed_steps = []
+    for step_name in orchestrator.STEP_MODULES[:-1]:
+        step = importlib.import_module(step_name)
+        run = AsyncMock(wraps=step.run)
+        monkeypatch.setattr(step, "run", run)
+        completed_steps.append(run)
+
+    user_id, run_id = await _make_user_and_run(sessionmaker_)
+    args = (str(run_id), make_docx(RESUME_TEXT), JD_TEXT, "resume.docx")
+    plans = select(Plan).where(Plan.run_id == run_id)
+
+    async def fail_before_commit(session: AsyncSession, *_args: object) -> None:
+        await session.flush()
+        assert (await session.scalars(plans)).one().user_id == user_id
+        raise ConnectionError("simulated transient failure before commit")
+
+    try:
+        with monkeypatch.context() as first:
+            first.setattr(step08_logic, "_merge_extracted_skills", fail_before_commit)
+            with pytest.raises(Retry):
+                await tasks.run_pipeline_one({"job_try": 1}, *args)
+        async with sessionmaker_() as session:
+            run_record = await session.get(Run, run_id)
+            assert run_record.status == "running"
+            assert run_record.current_stage == 8
+            assert (await session.scalars(plans)).all() == []
+
+        await tasks.run_pipeline_one({"job_try": 2}, *args)
+        async with sessionmaker_() as session:
+            plan = (await session.scalars(plans)).one()
+            assert plan.user_id == user_id
+            assert (plan.course_a_id, plan.course_b_id) == (course_ids[3], course_ids[1])
+            assert plan.project_one_md == "fast-apply"
+            _check_learning_references(plan.project_two_md)
+            assert (await session.get(Run, run_id)).status == "completed"
+        for step_run in completed_steps:
+            step_run.assert_awaited_once()
+    finally:
+        await _delete_user(sessionmaker_, user_id)
+
+
 async def test_failing_step_marks_the_run_failed(sessionmaker_, monkeypatch) -> None:  # type: ignore[no-untyped-def]
     user_id, run_id = await _make_user_and_run(sessionmaker_)
     use_test_db(monkeypatch, sessionmaker_)
@@ -315,14 +369,8 @@ async def test_guest_run_completes_in_redis_with_zero_db_writes(
 ) -> None:  # type: ignore[no-untyped-def]
     course_a, course_b = course_ids[3], course_ids[1]
 
-    use_test_db(monkeypatch, sessionmaker_)  # reads (retrieve/select/course lookup)
+    fake_redis = use_test_db(monkeypatch, sessionmaker_)
     prompts = _mock_openai_and_r2(monkeypatch, moto_r2, course_ids)
-
-    # A guest has no DB rows — just a Redis record. The pipeline reaches Redis via
-    # get_redis_client() in the orchestrator (stage bumps) and step 08 (the plan).
-    fake_redis = fakeredis.aioredis.FakeRedis(decode_responses=True)
-    monkeypatch.setattr(orchestrator, "get_redis_client", lambda: fake_redis)
-    monkeypatch.setattr(step08_logic, "get_redis_client", lambda: fake_redis)
 
     run_id = uuid.uuid4()
     await create_guest_run(fake_redis, run_id, JD_TEXT, owner="test-owner")

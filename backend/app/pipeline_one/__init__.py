@@ -1,29 +1,20 @@
-"""Pipeline 1 orchestrator (design §7, §8).
+"""Run the eight analysis stages, restoring intermediate data after a worker retry."""
 
-Tiny by design: an ordered list of the 8 step modules and a loop that imports each,
-calls its run(state), and threads the returned state forward. Step directories start
-with digits, so they're loaded by string name via importlib rather than a plain
-import.
-
-Between steps it bumps runs.current_stage so the polling UI advances. If a step
-raises PipelineStepError (a user-facing §15 failure) the run is marked failed with
-that message and the pipeline stops. An unexpected error also marks the run failed,
-then re-raises so it surfaces (Sentry, Phase 6) — the worker runs with max_tries=1,
-so a marked-failed run is not retried.
-
-Authenticated path only. Guests carry is_guest but have no Postgres run row, so the
-run-bookkeeping is skipped for them — the guest flow is Phase 6.
-"""
-
+import asyncio
 import importlib
+import logging
 
 import logfire
+from arq import Retry
+from redis.exceptions import RedisError
+from sqlalchemy import update
 
 from app.common.errors import PipelineStepError
 from app.db.engine import get_sessionmaker
 from app.db.redis import get_redis_client
-from app.guest_runs import mark_guest_failed, set_guest_stage
+from app.guest_runs import mark_guest_failed, read_guest_run, set_guest_stage
 from app.models import Run
+from app.pipeline_one.checkpoints import delete_checkpoint, load_checkpoint, save_checkpoint
 from app.pipeline_one.state import PipelineState
 
 STEP_MODULES = [
@@ -37,33 +28,89 @@ STEP_MODULES = [
     "app.pipeline_one.08_persist",
 ]
 
+ANALYSIS_ATTEMPTS = 2
+ACTIVE = ("queued", "running")
 GENERIC_FAILURE = "Something went wrong while building your plan. Please try again."
+logger = logging.getLogger(__name__)
 
 
-async def run_pipeline(state: PipelineState) -> PipelineState:
-    """Run all 8 steps in order, updating the run as it goes."""
-    try:
-        for stage_number, module_name in enumerate(STEP_MODULES, start=1):
-            await _advance_stage(state, stage_number)
-            step = importlib.import_module(module_name)
-            # A span per step boundary: run_id / user_id / step, with latency from the
-            # span's own timing (§12). No-op when Logfire has no token.
-            with logfire.span(
-                "pipeline_one.step {step}",
-                step=module_name,
-                stage=stage_number,
-                run_id=str(state.run_id),
-                user_id=str(state.user_id) if state.user_id else None,
-            ):
-                state = await step.run(state)
-        return state
-    except PipelineStepError as exc:
-        # Expected, user-facing failure — the run row records it; no need to re-raise.
-        await _mark_failed(state, exc.message)
-        return state
-    except Exception:
+async def run_pipeline(state: PipelineState, *, attempt: int) -> None:
+    """Retry transient errors once, keeping the run and guest trial active in between."""
+    if attempt > ANALYSIS_ATTEMPTS:
+        # A killed worker can leave a run active. This delivery only finalizes it.
         await _mark_failed(state, GENERIC_FAILURE)
-        raise  # unexpected — surface it; max_tries=1 keeps it from retrying
+        await _discard_checkpoint(state)
+        return
+
+    try:
+        pending = await _pending_state(state)
+        if pending is not None:
+            await _run_stages(pending)
+    except asyncio.CancelledError as exc:
+        # Shutdown or Arq's execution timeout. The next delivery gets the checkpoint,
+        # or only finalizes the run if the second execution was interrupted.
+        raise Retry() from exc
+    except PipelineStepError as exc:
+        if exc.retryable and attempt < ANALYSIS_ATTEMPTS:
+            raise Retry(defer=1) from exc
+        await _record_failure(state, exc.message)
+    except Exception as exc:
+        if attempt < ANALYSIS_ATTEMPTS:
+            raise Retry(defer=1) from exc
+        await _record_failure(state, GENERIC_FAILURE)
+        raise
+    else:
+        await _discard_checkpoint(state)
+
+
+async def _record_failure(state: PipelineState, message: str) -> None:
+    try:
+        await _mark_failed(state, message)
+    except Exception as exc:
+        # If the status store was down too, leave the checkpoint intact for redelivery.
+        raise Retry(defer=1) from exc
+    await _discard_checkpoint(state)
+
+
+async def _pending_state(state: PipelineState) -> PipelineState | None:
+    if state.is_guest:
+        record = await read_guest_run(get_redis_client(), state.run_id)
+        return state if record and record["status"] in ACTIVE else None
+
+    async with get_sessionmaker()() as session:
+        run = await session.get(Run, state.run_id)
+        if run is None or run.status not in ACTIVE:
+            return None
+        return state.model_copy(update={"user_id": run.user_id})
+
+
+async def _run_stages(initial_state: PipelineState) -> None:
+    client = get_redis_client()
+    last_completed, state = await load_checkpoint(client, initial_state)
+    for index in range(last_completed, len(STEP_MODULES)):
+        stage_number = index + 1
+        module_name = STEP_MODULES[index]
+        await _advance_stage(state, stage_number)
+        step = importlib.import_module(module_name)
+        with logfire.span(
+            "pipeline_one.step {step}",
+            step=module_name,
+            stage=stage_number,
+            run_id=str(state.run_id),
+            user_id=str(state.user_id) if state.user_id else None,
+        ):
+            state = await step.run(state)
+        # The last stage commits the finished report and its terminal status together.
+        if stage_number < len(STEP_MODULES):
+            await save_checkpoint(client, state, stage_number)
+
+
+async def _discard_checkpoint(state: PipelineState) -> None:
+    try:
+        await delete_checkpoint(get_redis_client(), state.run_id)
+    except RedisError:
+        # The terminal status is authoritative. The checkpoint also has an expiry.
+        logger.warning("Could not clear checkpoint for run %s", state.run_id, exc_info=True)
 
 
 async def _advance_stage(state: PipelineState, stage_number: int) -> None:
@@ -71,11 +118,11 @@ async def _advance_stage(state: PipelineState, stage_number: int) -> None:
         await set_guest_stage(get_redis_client(), state.run_id, stage_number)
         return
     async with get_sessionmaker()() as session:
-        run = await session.get(Run, state.run_id)
-        if run is None:
-            return
-        run.status = "running"
-        run.current_stage = stage_number
+        await session.execute(
+            update(Run)
+            .where(Run.id == state.run_id, Run.status.in_(ACTIVE))
+            .values(status="running", current_stage=stage_number)
+        )
         await session.commit()
 
 
@@ -84,9 +131,9 @@ async def _mark_failed(state: PipelineState, message: str) -> None:
         await mark_guest_failed(get_redis_client(), state.run_id, message)
         return
     async with get_sessionmaker()() as session:
-        run = await session.get(Run, state.run_id)
-        if run is None:
-            return
-        run.status = "failed"
-        run.error_message = message
+        await session.execute(
+            update(Run)
+            .where(Run.id == state.run_id, Run.status.in_(ACTIVE))
+            .values(status="failed", error_message=message)
+        )
         await session.commit()

@@ -157,7 +157,7 @@ coincidental.
   logs it structurally, and appends an `llm_calls` row attributed to the run. The ledger then sums
   the run owner's spend for the day and emits a warning past a configured daily budget.
 
-- **Guest runs without database rows.** A guest analysis lives entirely in one Redis key with a
+- **Guest runs without database rows.** The guest-facing run record lives in Redis with a
   one-hour TTL. The pipeline writes stage transitions into that record instead of a `runs` row, and
   the final step writes the whole plan payload into it, which `GET /runs/{run_id}` returns inline —
   but only to the browser holding the matching guest cookie. When the TTL lapses the run is gone.
@@ -269,11 +269,19 @@ flowchart TD
     P2 --> R2["GET /runs/:id polled every 1s<br/>→ plan rendered inline"]
 ```
 
-Failures are typed. A step that hits a user-fixable problem — file over 5 MB, not really a PDF or
-DOCX, a scanned PDF with no text layer, no technical skills found on either side — raises a
-`PipelineStepError` carrying a message written for the user, and the run is marked `failed` with
-that message. Anything unexpected marks the run failed and re-raises so it surfaces in error
-tracking; the worker runs with `max_tries=1`, so a failed run is never silently retried.
+After each of stages 1 through 7, the worker saves the stage output and number in a private
+Redis checkpoint under the run ID. If the worker is interrupted or a service fails, Arq gives
+the same analysis one more attempt. For example, a failure during course selection (stage 6)
+resumes with the shortlist from stage 5. Both signed-in and guest runs use this path. The guest
+keeps the same trial claim throughout recovery.
+
+A checkpoint includes intermediate text, skill IDs, course choices and generated projects as
+they become available. The raw upload stays out of the checkpoint. Each save refreshes its
+one-hour expiry, and the worker removes it after completion or terminal failure. If a checkpoint
+is unavailable or incompatible, an active run restarts from its original queued inputs.
+User-fixable errors such as an unreadable document or missing technical skills end the run
+immediately. A second interrupted execution can trigger a bookkeeping delivery that marks the
+run failed and releases the guest's trial without executing the analysis again.
 
 ## RAG recommendation pipeline
 

@@ -25,8 +25,13 @@ from .schemas import PersistResult
 FINAL_STAGE = 8
 
 
-async def persist(session: AsyncSession, state: PipelineState) -> PersistResult:
+async def persist(session: AsyncSession, state: PipelineState) -> PersistResult | None:
     assert state.user_id is not None  # authenticated path only
+    # The run and its immutable plan are committed together. A redelivery that
+    # races another writer waits for the row lock and sees its completed status.
+    run = await session.get(Run, state.run_id, with_for_update=True)
+    if run is None or run.status in {"completed", "failed"}:
+        return None
 
     plan = Plan(
         user_id=state.user_id,
@@ -50,11 +55,9 @@ async def persist(session: AsyncSession, state: PipelineState) -> PersistResult:
     )
     session.add(plan)
 
-    run = await session.get(Run, state.run_id)
-    if run is not None:
-        run.status = "completed"
-        run.current_stage = FINAL_STAGE
-        run.completed_at = datetime.now(UTC)
+    run.status = "completed"
+    run.current_stage = FINAL_STAGE
+    run.completed_at = datetime.now(UTC)
 
     await _merge_extracted_skills(session, state.user_id, state.resume_skill_ids or [])
 

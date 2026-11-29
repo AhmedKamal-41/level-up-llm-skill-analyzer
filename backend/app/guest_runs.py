@@ -1,6 +1,6 @@
 """Guest run records in Redis (design §10, requirement F3).
 
-Guests have no Postgres rows. A guest analysis lives entirely in one Redis key,
+Guests have no Postgres rows. The public guest run status and plan live in one Redis key,
 `guest_run:{run_id}`, with a 1-hour TTL: the pipeline bumps its status/current_stage
 as it runs, and step 8 writes the finished plan payload into it instead of a Plan row.
 `GET /runs/{id}` reads it back. When the TTL lapses the run is gone.
@@ -21,8 +21,9 @@ from collections.abc import Awaitable
 from typing import Any, cast
 
 import redis.asyncio as redis
+from redis.exceptions import WatchError
 
-from app.auth.guest import release_trial
+from app.auth.guest import trial_key
 
 GUEST_TTL_SECONDS = 3600  # 1 hour
 _KEY_PREFIX = "guest_run:"
@@ -78,10 +79,6 @@ async def set_guest_stage(client: redis.Redis, run_id: uuid.UUID, stage: int) ->
 
 async def mark_guest_failed(client: redis.Redis, run_id: uuid.UUID, message: str) -> None:
     await _update(client, run_id, {"status": "failed", "error_message": message})
-    # A run that produced no report shouldn't cost the guest their one free analysis.
-    record = await read_guest_run(client, run_id)
-    if record is not None and record.get("owner"):
-        await release_trial(client, record["owner"], str(run_id))
 
 
 async def save_guest_plan(client: redis.Redis, run_id: uuid.UUID, plan: dict[str, Any]) -> None:
@@ -89,11 +86,36 @@ async def save_guest_plan(client: redis.Redis, run_id: uuid.UUID, plan: dict[str
 
 
 async def _update(client: redis.Redis, run_id: uuid.UUID, changes: dict[str, Any]) -> None:
-    record = await read_guest_run(client, run_id)
-    if record is None:
-        return  # expired mid-run — nothing to update
-    record.update(changes)
-    await _write(client, run_id, record)
+    key = _key(run_id)
+    while True:
+        async with client.pipeline(transaction=True) as pipe:
+            try:
+                await pipe.watch(key)
+                raw = await pipe.get(key)
+                if raw is None:
+                    return  # expired mid-run
+                record = json.loads(raw)
+                if record["status"] in {"failed", "completed"}:
+                    return  # late deliveries cannot reopen or replace a terminal report
+
+                # Commit failure and return this run's trial in one transaction.
+                # A crashed or stale worker cannot lose or release a different claim.
+                claim = None
+                if changes["status"] == "failed" and record.get("owner"):
+                    candidate = trial_key(record["owner"])
+                    await pipe.watch(candidate)
+                    if await pipe.get(candidate) == str(run_id):
+                        claim = candidate
+
+                record.update(changes)
+                pipe.multi()  # type: ignore[no-untyped-call]
+                pipe.set(key, json.dumps(record), ex=GUEST_TTL_SECONDS)
+                if claim is not None:
+                    pipe.delete(claim)
+                await pipe.execute()
+                return
+            except WatchError:
+                continue  # reevaluate against the winning write
 
 
 async def _write(client: redis.Redis, run_id: uuid.UUID, record: dict[str, Any]) -> None:
