@@ -1,10 +1,11 @@
-"""Let GPT choose up to two courses from the cosine shortlist, with verified evidence."""
+"""Choose a role-blind coverage leader and a job-focused course from one shortlist."""
 
 import asyncio
 import json
 import logging
 import re
 import uuid
+from dataclasses import dataclass
 from pathlib import Path
 
 from openai import OpenAIError
@@ -14,15 +15,16 @@ from openai.types.chat.completion_create_params import ResponseFormat
 from app.llm.client import chat
 from app.nlp.skill_identity import is_evidence_skill
 from app.nlp.taxonomy import get_skill_by_id
-from app.rag.ranker import select_courses
+from app.rag.ranker import RankedCourse, rank_courses, secondary_options
 from app.rag.retriever import CandidateCourse
-from app.rag.role_context import RoleContext, course_relevance
+from app.rag.role_context import RoleContext, extract_role_context
 
 from .schemas import CourseDecision, SelectionMethod, SelectResult
 
 MODEL = "gpt-4o-mini"
 TIMEOUT_SECONDS = 12
-INSTRUCTIONS = Path(__file__).with_name("instructions.txt").read_text()
+ROLE_INSTRUCTIONS = Path(__file__).with_name("instructions.txt").read_text()
+COVERAGE_INSTRUCTIONS = Path(__file__).with_name("coverage_instructions.txt").read_text()
 logger = logging.getLogger(__name__)
 
 
@@ -45,31 +47,37 @@ def _evidence(excerpt: str, source: str) -> str:
 
 
 def _format_result(
-    picks: list[CandidateCourse],
-    missing: set[str],
-    role: RoleContext | None,
+    first: RankedCourse | None,
+    second: RankedCourse | None,
     method: SelectionMethod,
     reasons: dict[str, str],
 ) -> SelectResult:
-    topics = {}
-    for course in picks:
-        covered = frozenset(missing.intersection(course.skill_ids))
-        matched = course_relevance(role, course.title, course.description, covered)
-        if matched:
-            topics[str(course.id)] = list(matched)
-    first = picks[0] if picks else None
-    second = picks[1] if len(picks) == 2 else None
     return SelectResult(
         course_selection_method=method,
         course_reasons=reasons,
-        course_role_topics=topics,
-        course_a_id=first.id if first else None,
-        course_b_id=second.id if second else None,
-        course_a_title=first.title if first else None,
-        course_b_title=second.title if second else None,
-        course_a_covered=sorted(missing.intersection(first.skill_ids)) if first else [],
-        course_b_covered=sorted(missing.intersection(second.skill_ids)) if second else [],
+        course_role_topics={str(second.course.id): list(second.role_topics)}
+        if second and second.role_topics
+        else {},
+        course_a_id=first.course.id if first else None,
+        course_b_id=second.course.id if second else None,
+        course_a_title=first.course.title if first else None,
+        course_b_title=second.course.title if second else None,
+        course_a_covered=sorted(first.covered) if first else [],
+        course_b_covered=sorted(second.covered) if second else [],
     )
+
+
+def _breadth_reason(entry: RankedCourse) -> str:
+    count = len(entry.covered)
+    noun = "skill" if count == 1 else "skills"
+    return f"Covers {count} missing {noun}, the most available in one course."
+
+
+def _secondary_reason(entry: RankedCourse) -> str:
+    if entry.role_topics:
+        return f"Job fit. The course and the posting both cover {', '.join(entry.role_topics)}."
+    skills = ", ".join(_skill_name(skill) for skill in sorted(entry.covered))
+    return f"This course offers practice in {skills} from your missing skills list."
 
 
 def select_from_candidates(
@@ -79,53 +87,63 @@ def select_from_candidates(
     *,
     role: RoleContext | None = None,
 ) -> SelectResult:
-    entries = select_courses(candidates, missing_skill_ids, required_skill_ids, role=role)
-    picks = [entry.course for entry in entries if entry is not None]
-    return _format_result(picks, set(missing_skill_ids), role, "fallback", {})
+    ranked = rank_courses(candidates, missing_skill_ids, required_skill_ids, role=role)
+    if not ranked:
+        return _format_result(None, None, "empty", {})
+    first = ranked[0]
+    others = secondary_options(ranked, first, required_skill_ids)
+    reasons = {str(first.course.id): _breadth_reason(first)}
+    second = others[0] if others else None
+    if second:
+        reasons[str(second.course.id)] = _secondary_reason(second)
+    return _format_result(first, second, "fallback", reasons)
 
 
-async def rerank_candidates(
-    candidates: list[CandidateCourse],
+@dataclass(frozen=True)
+class VerifiedChoice:
+    reason: str
+    direct_job_fit: bool
+
+
+async def _model_choices(
+    entries: list[RankedCourse],
     missing_skill_ids: list[str],
-    required_skill_ids: frozenset[str],
     *,
-    role: RoleContext,
     run_id: uuid.UUID | None,
-) -> SelectResult:
-    missing_skill_ids = [key for key in missing_skill_ids if not is_evidence_skill(key)]
-    missing = set(missing_skill_ids)
-    shortlist = {
-        str(course.id): course
-        for course in candidates[:5]
-        if missing.intersection(course.skill_ids)
-    }
-    if not shortlist:
-        return _format_result([], missing, role, "empty", {})
-
-    courses = [
-        {
-            "course_id": course_id,
-            "title": course.title,
-            "description": (course.description or "")[:2000],
-            "covered_gaps": sorted(missing.intersection(course.skill_ids)),
-        }
-        for course_id, course in shortlist.items()
-    ]
-    context = {
-        "job_title": role.title,
-        "job_duties": role.duties,
-        "missing_skills": [
-            {"id": skill, "name": _skill_name(skill), "required": skill in required_skill_ids}
-            for skill in missing_skill_ids
+    role: RoleContext | None = None,
+    job_description: str = "",
+    required: frozenset[str] = frozenset(),
+) -> dict[str, VerifiedChoice]:
+    """Validated IDs and explanations, ordered best first. A failed slot falls back locally."""
+    if not entries:
+        return {}
+    by_id = {str(entry.course.id): entry for entry in entries}
+    skills = [{"id": key, "name": _skill_name(key)} for key in missing_skill_ids]
+    context: dict[str, object] = {
+        "missing_skills": skills,
+        "courses": [
+            {
+                "course_id": str(e.course.id),
+                "title": e.course.title,
+                "description": (e.course.description or "")[:2000],
+                "covered_gaps": sorted(e.covered),
+            }
+            for e in entries
         ],
-        "courses": courses,
     }
+    if role is not None:
+        context.update(
+            job_title=role.title,
+            job_duties=role.duties[:2200],
+            job_description=job_description,
+            missing_skills=[{**skill, "required": skill["id"] in required} for skill in skills],
+        )
     messages: list[ChatCompletionMessageParam] = [
-        {"role": "system", "content": INSTRUCTIONS},
+        {"role": "system", "content": COVERAGE_INSTRUCTIONS if role is None else ROLE_INSTRUCTIONS},
         {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
     ]
     schema = CourseDecision.model_json_schema()
-    schema["$defs"]["CoursePick"]["properties"]["course_id"]["enum"] = list(shortlist)
+    schema["$defs"]["CoursePick"]["properties"]["course_id"]["enum"] = list(by_id)
     response_format: ResponseFormat = {
         "type": "json_schema",
         "json_schema": {"name": "rank_course_candidates", "strict": True, "schema": schema},
@@ -140,42 +158,106 @@ async def rerank_candidates(
                 response_format=response_format,
                 run_id=run_id,
             )
-        decisions = CourseDecision.model_validate_json(answer.text).selections
-        if len(decisions) > 2:
-            raise ValueError("Too many selections")
-        picks: list[CandidateCourse] = []
-        reasons: dict[str, str] = {}
-        for choice in decisions:
-            course = shortlist.get(choice.course_id)
-            if course is None or choice.course_id in reasons:
-                raise ValueError("Unknown or repeated course")
-            if choice.skill_id not in missing.intersection(course.skill_ids):
-                raise ValueError("Unverified course skill")
-            if (
-                picks
-                and course.title.casefold().strip() == picks[0].title.casefold().strip()
-                and not missing.intersection(course.skill_ids).difference(picks[0].skill_ids)
-            ):
-                raise ValueError("Duplicate listing with identical gap coverage")
-            course_quote = _evidence(
-                choice.course_evidence, f"{course.title}\n{(course.description or '')[:2000]}"
+        choices = CourseDecision.model_validate_json(answer.text).selections
+        if not 1 <= len(choices) <= (1 if role is None else 2):
+            raise ValueError("Invalid choice count")
+        reasons = {}
+        skill_names = {skill["name"].casefold() for skill in skills}
+        for choice in choices:
+            entry = by_id.get(choice.course_id)
+            if entry is None or choice.course_id in reasons or choice.skill_id not in entry.covered:
+                raise ValueError("Unknown choice, duplicate or unverified gap")
+            quote = _evidence(
+                choice.course_evidence,
+                f"{entry.course.title}\n{(entry.course.description or '')[:2000]}",
             )
-            reason = f"Practice {_skill_name(choice.skill_id)} with material on “{course_quote}”"
-            if role.text:
-                job_quote = _evidence(choice.job_evidence, role.text)
-                reason += f" for work involving “{job_quote}”"
+            if role is None:
+                if choice.job_evidence:
+                    raise ValueError("Unexpected job evidence in coverage decision")
+                reason = f"{_breadth_reason(entry)} Its material includes “{quote}”."
             elif choice.job_evidence:
-                raise ValueError("Unexpected job evidence")
-            reasons[choice.course_id] = reason + "."
-            picks.append(course)
-        return _format_result(picks, missing, role, "model", reasons)
+                job_quote = _evidence(choice.job_evidence, role.text)
+                if (entry.role_topics is None and role.topics) or skill_names.intersection(
+                    {quote.casefold(), job_quote.casefold()}
+                ):
+                    raise ValueError("Insufficient evidence for direct job fit")
+                reason = (
+                    f"Job fit. Practice {_skill_name(choice.skill_id)} with “{quote}” "
+                    f"for work involving “{job_quote}”."
+                )
+            else:
+                reason = f"Practice {_skill_name(choice.skill_id)} with material on “{quote}”."
+            reasons[choice.course_id] = VerifiedChoice(reason, bool(choice.job_evidence))
+        return reasons
     except (OpenAIError, TimeoutError, ValueError) as exc:
-        # Use independent, role-aware scoring only on provider/contract failures.
-        # A valid empty selection is meaningful and must not be padded.
-        # Plain ValueErrors here carry only our fixed validation messages. SDK
-        # and Pydantic exception text can include request data, so omit it.
-        failure = str(exc) if type(exc) is ValueError else type(exc).__name__
-        logger.warning("Course selection fallback (%s)", failure)
-        return select_from_candidates(
-            list(shortlist.values()), missing_skill_ids, required_skill_ids, role=role
+        logger.warning(
+            "Course %s choice fallback (%s)", "job" if role else "coverage", type(exc).__name__
         )
+        return {}
+
+
+async def rerank_candidates(
+    candidates: list[CandidateCourse],
+    missing_skill_ids: list[str],
+    required_skill_ids: frozenset[str],
+    *,
+    role: RoleContext,
+    run_id: uuid.UUID | None,
+    job_description: str = "",
+) -> SelectResult:
+    gap_ids = sorted({key for key in missing_skill_ids if not is_evidence_skill(key)})
+    job_description = job_description[:40_000]
+    job = extract_role_context(job_description, full_duties=True) if job_description else role
+    distinct = {c.id: c for c in candidates[:5]}
+    ranked = rank_courses(list(distinct.values()), gap_ids, required_skill_ids, role=job)
+    if not ranked:
+        return _format_result(None, None, "empty", {})
+
+    first = ranked[0]
+    leaders = [e for e in ranked if len(e.covered) == len(first.covered)]
+    reason = _breadth_reason(first)
+    if len(ranked) == 1:
+        return _format_result(first, None, "coverage", {str(first.course.id): reason})
+
+    # A unique leader is forced by the verified tags. For ties, ask both questions
+    # concurrently and request a runner-up in case the job winner also wins coverage.
+    tied = len(leaders) > 1
+    job_candidates = ranked if tied else ranked[1:]
+    coverage_picks, role_picks = await asyncio.gather(
+        _model_choices(leaders if tied else [], gap_ids, run_id=run_id),
+        _model_choices(
+            job_candidates if job.text else [],
+            gap_ids,
+            run_id=run_id,
+            role=job,
+            job_description=job_description,
+            required=required_skill_ids,
+        ),
+    )
+    if coverage_picks:
+        chosen = next(iter(coverage_picks))
+        first = next(e for e in leaders if str(e.course.id) == chosen)
+        reason = coverage_picks[chosen].reason
+
+    options = secondary_options(ranked, first, required_skill_ids)
+    by_id = {str(e.course.id): e for e in options}
+    # Direct quoted evidence beats a transferable suggestion. If the model supplies
+    # only transferable choices, retain a verified subject match from the local ranker.
+    selected = next(
+        (key for key, pick in role_picks.items() if key in by_id and pick.direct_job_fit), None
+    )
+    if selected is None:
+        selected = next(
+            (
+                key
+                for key in role_picks
+                if key in by_id and (by_id[key].role_topics or not options[0].role_topics)
+            ),
+            None,
+        )
+    second = by_id[selected] if selected else options[0]
+    second_reason = role_picks[selected].reason if selected else _secondary_reason(second)
+    method: SelectionMethod = "model" if (not tied or coverage_picks) and selected else "fallback"
+    return _format_result(
+        first, second, method, {str(first.course.id): reason, str(second.course.id): second_reason}
+    )

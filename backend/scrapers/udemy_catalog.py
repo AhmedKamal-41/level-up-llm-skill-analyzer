@@ -71,6 +71,11 @@ ALIASES = {
     "r": ["R programming", "R language"],
     "c": ["Embedded C", "C programming", "C language", "C code", "C and C++"],
     "bash": ["Bash"],
+    "search-engine-optimization": [
+        "SEO",
+        "search engine optimization",
+        "search engine optimisation",
+    ],
     "shell-script": ["shell scripting", "shell scripts", "shell script"],
     "tcp-ip": ["TCP/IP", "TCP-IP"],
     "tcp": ["TCP"],
@@ -349,6 +354,8 @@ def keyword_processor():
 def skill_ids(text):
     # A comparison or an explicit exclusion is not a skill the lesson teaches.
     text = re.sub(r"\b(?:without|instead of|rather than)\b[^.;!?]*", " ", text, flags=re.I)
+    # “Blog Bash” is a blogging workshop name. Keep independent mentions of the shell.
+    text = re.sub(r"\bblog bash\b", " ", text, flags=re.I)
     result = set(keyword_processor().extract_keywords(text))
     if re.search(r"(?<![\w+#])C(?:\s*/\s*C\+\+|\s+and\s+assembly)\b", text):
         result.add("c")

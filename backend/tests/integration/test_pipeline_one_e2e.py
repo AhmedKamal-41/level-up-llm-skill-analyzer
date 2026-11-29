@@ -25,7 +25,8 @@ from app.common.errors import PipelineStepError
 from app.config import get_settings
 from app.guest_runs import create_guest_run, read_guest_run
 from app.llm.client import ChatResult
-from app.models import Course, CourseEmbedding, CourseSkill, Plan, Run, Skill, User, UserSkill
+from app.llm.embeddings import skill_list_text
+from app.models import Course, CourseSkill, CourseSkillEmbedding, Plan, Run, Skill, User, UserSkill
 from app.nlp.taxonomy import get_skill_by_id
 from app.rag import retriever
 from app.storage.r2 import R2Storage
@@ -48,8 +49,8 @@ JD_TEXT = """Platform Engineer
 Build reliable services for customer requests.
 We need Python, FastAPI, Docker, and RAG experience."""
 
-# Ordered by increasing cosine distance. The mocked model will select the fourth
-# and second courses, so returning the first two by distance fails this test.
+# All six cover one gap. The unrelated skills make their skill-list inputs distinct.
+# The fixture vectors put them in the order below, independent of the job title.
 COURSES = [
     ("Managing Docker Images", "Inspect and maintain Docker image layers.", "docker"),
     ("Building Retrieval Services", "Build RAG services for customer requests.", "rag"),
@@ -123,8 +124,13 @@ async def course_ids(sessionmaker_) -> AsyncIterator[list[uuid.UUID]]:  # type: 
             session.add(course)
             await session.flush()
             vector = [1.0, position / 10] + [0.0] * 1534
-            session.add(CourseSkill(course_id=course.id, skill_id=skill_id))
-            session.add(CourseEmbedding(course_id=course.id, embedding=vector))
+            tags = [skill_id, ("aws", "python", "linux", "git", "sql", "bash")[position]]
+            session.add_all(CourseSkill(course_id=course.id, skill_id=tag) for tag in tags)
+            session.add(
+                CourseSkillEmbedding(
+                    course_id=course.id, embedding=vector, input_text=skill_list_text(tags)
+                )
+            )
             ids.append(course.id)
         await session.commit()
     try:
@@ -238,15 +244,17 @@ def _mock_openai_and_r2(monkeypatch, moto_r2, course_ids) -> dict:  # type: igno
         return QUERY_VECTOR
 
     async def fake_selector(messages, *, model, **kwargs):  # type: ignore[no-untyped-def]
-        prompts["selection"] = json.loads(messages[1]["content"])
+        context = json.loads(messages[1]["content"])
+        job_fit = "job_description" in context
+        prompts["role" if job_fit else "coverage"] = context
+        index = 1 if job_fit else 3
         picks = [
             {
                 "course_id": str(course_ids[index]),
                 "skill_id": COURSES[index][2],
                 "course_evidence": COURSES[index][1].rstrip("."),
-                "job_evidence": "Build reliable services",
+                "job_evidence": "Build reliable services" if job_fit else "",
             }
-            for index in (3, 1)
         ]
         return ChatResult(json.dumps({"selections": picks}), model, 10, 20, 0.0)
 
@@ -277,8 +285,11 @@ def _check_learning_references(markdown: str) -> None:
 
 
 def _check_model_inputs(prompts: dict, course_ids: list[uuid.UUID]) -> None:
-    assert all(term in prompts["embedding"] for term in ("Docker", "RAG", "Platform Engineer"))
-    selection = prompts["selection"]
+    assert prompts["embedding"] == skill_list_text(["docker", "rag"])
+    assert "job_description" not in prompts["coverage"]
+    assert prompts["coverage"]["courses"] == prompts["role"]["courses"]
+    selection = prompts["role"]
+    assert selection["job_description"] == JD_TEXT
     assert selection["job_title"] == "Platform Engineer"
     assert "Build reliable services" in selection["job_duties"]
     assert {skill["id"] for skill in selection["missing_skills"]} == {"docker", "rag"}

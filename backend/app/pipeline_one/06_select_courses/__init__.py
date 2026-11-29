@@ -20,6 +20,7 @@ async def run(state: PipelineState) -> PipelineState:
         state.missing_ids,
         required,
         role=extract_role_context(state.jd_text),
+        job_description=state.jd_text,
         run_id=state.run_id if state.user_id and not state.is_guest else None,
     )
     return state.model_copy(update=result.model_dump())

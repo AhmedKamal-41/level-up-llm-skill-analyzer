@@ -31,8 +31,8 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.db.engine import get_engine, get_sessionmaker
-from app.llm.embeddings import EMBEDDING_DIMENSIONS, EMBEDDING_MODEL, embed_texts
-from app.models import Course, CourseEmbedding, CourseSkill
+from app.llm.embeddings import EMBEDDING_DIMENSIONS, EMBEDDING_MODEL, embed_texts, skill_list_text
+from app.models import Course, CourseSkill, CourseSkillEmbedding
 from app.nlp.taxonomy import get_surface_to_id_map
 from app.rag.ranker import rank_courses
 from app.rag.retriever import retrieve_candidates
@@ -47,9 +47,8 @@ PROVIDER_HOSTS = {
 # one SQL bind parameter; its 1,536 floats aren't individual SQL arguments.
 BATCH_SIZE = 32
 EMBEDDING_TIMEOUT_SECONDS = 120
-MAX_EMBEDDING_BYTES = 8_000
 CATALOG_LOCK = text("SELECT pg_advisory_xact_lock(140018577, 1)")
-Match = tuple["CatalogItem", Course | None, bool]
+Match = tuple["CatalogItem", Course | None, str | None]
 EmbedBatch = Callable[[list[str]], Awaitable[list[list[float]]]]
 
 
@@ -139,17 +138,19 @@ def read_catalog(paths: Sequence[Path]) -> list[CatalogItem]:
 async def match_existing(session: AsyncSession, entries: Sequence[CatalogItem]) -> list[Match]:
     """Keep original UUIDs for saved plans, even when the provider changed its identifier."""
     platforms = {entry.platform for entry in entries}
-    has_vector = exists().where(CourseEmbedding.course_id == Course.id)
     rows = (
-        await session.execute(select(Course, has_vector).where(Course.platform.in_(platforms)))
+        await session.execute(
+            select(Course, CourseSkillEmbedding.input_text)
+            .outerjoin(CourseSkillEmbedding, CourseSkillEmbedding.course_id == Course.id)
+            .where(Course.platform.in_(platforms))
+        )
     ).all()
     by_id = {(course.platform, course.external_id): course for course, _ in rows}
     by_url: dict[tuple[str, str], list[Course]] = {}
-    embedded = set()
-    for course, has_embedding in rows:
+    inputs = {}
+    for course, input_text in rows:
         by_url.setdefault((course.platform, canonical_url(course.url)), []).append(course)
-        if has_embedding:
-            embedded.add(course.id)
+        inputs[course.id] = input_text
 
     result = []
     used = set()
@@ -166,7 +167,7 @@ async def match_existing(session: AsyncSession, entries: Sequence[CatalogItem]) 
             if match.id in used:
                 raise ValueError(f"{key}: two inputs refer to one existing course.")
             used.add(match.id)
-        result.append((entry, match, match is not None and match.id in embedded))
+        result.append((entry, match, inputs[match.id] if match is not None else None))
     return result
 
 
@@ -196,11 +197,52 @@ def metadata_matches(entry: CatalogItem, course: Course) -> bool:
     )
 
 
-def embedding_input(course: Course | CatalogItem) -> str:
-    # For UTF-8/BPE, the byte count bounds the token count, including non-ASCII
-    # provider text. Keep full descriptions in Postgres for the report/ranker.
-    value = f"{course.title}\n\n{course.description}"
-    return value.encode("utf-8")[:MAX_EMBEDDING_BYTES].decode("utf-8", errors="ignore")
+async def write_skill_vectors(
+    session: AsyncSession,
+    inputs: dict[uuid.UUID, str],
+    embed: EmbedBatch,
+    *,
+    refresh: bool = False,
+) -> int:
+    """Store one skill vector per course, reusing vectors for identical skill lists."""
+    for batch in batched(inputs.items(), BATCH_SIZE):
+        texts = list(dict.fromkeys(value for _, value in batch))
+        vectors: dict[str, list[float]] = {}
+        if not refresh:
+            existing = await session.execute(
+                select(CourseSkillEmbedding.input_text, CourseSkillEmbedding.embedding)
+                .where(CourseSkillEmbedding.input_text.in_(texts))
+                .distinct(CourseSkillEmbedding.input_text)
+            )
+            vectors.update({row.input_text: row.embedding for row in existing})
+        missing = [value for value in texts if value not in vectors]
+        if missing:
+            async with asyncio.timeout(EMBEDDING_TIMEOUT_SECONDS):
+                fresh = await embed(missing)
+            for value, vector in zip(missing, fresh, strict=True):
+                if (
+                    len(vector) != EMBEDDING_DIMENSIONS
+                    or not all(map(math.isfinite, vector))
+                    or not any(vector)
+                ):
+                    raise ValueError(f"Invalid {EMBEDDING_MODEL} embedding for skills {value!r}")
+                vectors[value] = vector
+        statement = insert(CourseSkillEmbedding).values(
+            [
+                {"course_id": key, "input_text": value, "embedding": vectors[value]}
+                for key, value in batch
+            ]
+        )
+        await session.execute(
+            statement.on_conflict_do_update(
+                index_elements=[CourseSkillEmbedding.course_id],
+                set_={
+                    "input_text": statement.excluded.input_text,
+                    "embedding": statement.excluded.embedding,
+                },
+            )
+        )
+    return len(inputs)
 
 
 async def write_courses(
@@ -209,13 +251,11 @@ async def write_courses(
     mappings: dict[uuid.UUID, set[str]],
     embed: EmbedBatch,
 ) -> int:
-    to_embed: list[Course] = []
-    for entry, course, has_vector in matches:
+    to_embed: dict[uuid.UUID, str] = {}
+    for entry, course, stored_text in matches:
         if course is None:
             course = Course(id=uuid.uuid4(), platform=entry.platform, external_id=entry.external_id)
             session.add(course)
-        if not has_vector or embedding_input(course) != embedding_input(entry):
-            to_embed.append(course)
         course.title, course.description, course.url = entry.title, entry.description, entry.url
         # Unknown level or duration must not erase previous known metadata.
         if entry.level is not None:
@@ -227,6 +267,9 @@ async def write_courses(
         course.scraped_at = datetime.combine(entry.verified_at, datetime.min.time(), UTC)
 
         wanted = resolve_skills(entry.skill_tags)
+        wanted_text = skill_list_text(wanted)
+        if wanted_text != stored_text:
+            to_embed[course.id] = wanted_text
         previous = mappings.get(course.id, set())
         removed = previous - wanted
         if removed:
@@ -239,26 +282,7 @@ async def write_courses(
             session.add(CourseSkill(course_id=course.id, skill_id=skill))
 
     await session.flush()
-    for batch in batched(to_embed, BATCH_SIZE):
-        async with asyncio.timeout(EMBEDDING_TIMEOUT_SECONDS):
-            vectors = await embed([embedding_input(course) for course in batch])
-        records = []
-        for course, vector in zip(batch, vectors, strict=True):
-            if (
-                len(vector) != EMBEDDING_DIMENSIONS
-                or not all(map(math.isfinite, vector))
-                or not any(vector)
-            ):
-                raise ValueError(f"Invalid {EMBEDDING_MODEL} embedding for {course.external_id}")
-            records.append({"course_id": course.id, "embedding": vector})
-        stmt = insert(CourseEmbedding).values(records)
-        await session.execute(
-            stmt.on_conflict_do_update(
-                index_elements=[CourseEmbedding.course_id],
-                set_={"embedding": stmt.excluded.embedding, "embedded_at": func.now()},
-            )
-        )
-    return len(to_embed)
+    return await write_skill_vectors(session, to_embed, embed)
 
 
 async def import_catalog(
@@ -288,10 +312,10 @@ async def import_in_batches(
             matches = await match_existing(session, entries)
             mappings = await load_mappings(session, (c.id for _, c, _ in matches if c is not None))
             pending = [
-                (entry, course, has_vector)
-                for entry, course, has_vector in matches
+                (entry, course, stored_text)
+                for entry, course, stored_text in matches
                 if course is None
-                or not has_vector
+                or stored_text != skill_list_text(resolve_skills(entry.skill_tags))
                 or not metadata_matches(entry, course)
                 or course.access_type != entry.access_type
                 or mappings.get(course.id) != resolve_skills(entry.skill_tags)
@@ -317,6 +341,47 @@ async def import_in_batches(
     return embedded, result
 
 
+async def pending_skill_vectors(
+    session: AsyncSession, *, refresh: bool = False
+) -> list[tuple[uuid.UUID, str]]:
+    """Compare saved inputs with current mappings, including courses outside provider manifests."""
+    rows = await session.execute(
+        select(
+            CourseSkill.course_id,
+            func.array_agg(CourseSkill.skill_id),
+            CourseSkillEmbedding.input_text,
+        )
+        .outerjoin(CourseSkillEmbedding, CourseSkillEmbedding.course_id == CourseSkill.course_id)
+        .group_by(CourseSkill.course_id, CourseSkillEmbedding.input_text)
+        .order_by(CourseSkill.course_id)
+    )
+    pending = []
+    for key, skill_ids, stored_text in rows:
+        value = skill_list_text(skill_ids)
+        if refresh or value != stored_text:
+            pending.append((key, value))
+    return pending
+
+
+async def sync_skill_vectors(
+    sessions: async_sessionmaker[AsyncSession],
+    embed: EmbedBatch = embed_texts,
+    *,
+    refresh: bool = False,
+    limit: int | None = None,
+) -> int:
+    """Backfill mapped courses outside the manifests and support the offline embedding CLI."""
+    async with sessions.begin() as coordinator:
+        await coordinator.execute(CATALOG_LOCK)
+        pending = await pending_skill_vectors(coordinator, refresh=refresh)
+        if limit is not None:
+            pending = pending[: max(0, limit)]
+        for batch in batched(pending, BATCH_SIZE):
+            async with sessions.begin() as session:
+                await write_skill_vectors(session, dict(batch), embed, refresh=refresh)
+        return len(pending)
+
+
 async def verify_catalog(
     session: AsyncSession, entries: Sequence[CatalogItem]
 ) -> dict[str, dict[str, int]]:
@@ -334,13 +399,15 @@ async def verify_catalog(
         for p, count in sorted(expected.items())
     }
     mappings = await load_mappings(session, (c.id for _, c, _ in matches if c is not None))
-    for entry, course, has_vector in matches:
+    for entry, course, stored_text in matches:
         counts = result[entry.platform]
         if course is not None:
             counts["courses"] += 1
             counts["access_matches"] += int(course.access_type == entry.access_type)
             counts["metadata_matches"] += int(metadata_matches(entry, course))
-            counts["embedded"] += int(has_vector)
+            counts["embedded"] += int(
+                stored_text == skill_list_text(resolve_skills(entry.skill_tags))
+            )
             counts["mapped"] += int(mappings.get(course.id) == resolve_skills(entry.skill_tags))
     return result
 
@@ -369,8 +436,14 @@ async def run(args: argparse.Namespace) -> None:
         if args.verify_only:
             async with sessions() as session:
                 result = await verified_counts(session, entries)
+                if not args.manifests and (pending := await pending_skill_vectors(session)):
+                    raise RuntimeError(
+                        f"Skill vectors still need updating for {len(pending)} mapped courses."
+                    )
         else:
             count, result = await import_in_batches(sessions, entries)
+            if not args.manifests:
+                count += await sync_skill_vectors(sessions)
             print(
                 json.dumps({"model": EMBEDDING_MODEL, "new_or_updated_embeddings": count}),
                 flush=True,
@@ -382,7 +455,9 @@ async def run(args: argparse.Namespace) -> None:
                 select(
                     Course.platform,
                     func.count(),
-                    func.count().filter(exists().where(CourseEmbedding.course_id == Course.id)),
+                    func.count().filter(
+                        exists().where(CourseSkillEmbedding.course_id == Course.id)
+                    ),
                     func.count().filter(exists().where(CourseSkill.course_id == Course.id)),
                 ).group_by(Course.platform)
             )

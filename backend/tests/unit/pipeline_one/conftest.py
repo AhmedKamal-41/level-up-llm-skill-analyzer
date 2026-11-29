@@ -17,7 +17,8 @@ from sqlalchemy import NullPool, delete, text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from app.config import get_settings
-from app.models import Course, CourseEmbedding, CourseSkill
+from app.llm.embeddings import skill_list_text
+from app.models import Course, CourseSkill, CourseSkillEmbedding
 
 pytest.importorskip("moto")
 from moto import mock_aws  # noqa: E402
@@ -121,7 +122,13 @@ async def course_seeder(
             for skill_id in skill_ids:
                 session.add(CourseSkill(course_id=course.id, skill_id=skill_id))
             if embedding is not None:
-                session.add(CourseEmbedding(course_id=course.id, embedding=embedding))
+                session.add(
+                    CourseSkillEmbedding(
+                        course_id=course.id,
+                        embedding=embedding,
+                        input_text=skill_list_text(skill_ids),
+                    )
+                )
             await session.commit()
             created.append(course.id)
             return course.id

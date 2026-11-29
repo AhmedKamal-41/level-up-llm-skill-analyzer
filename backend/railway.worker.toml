@@ -1,12 +1,12 @@
 # Railway config for the WORKER service (the Arq worker: Pipeline 1 jobs + the 6-hour
-# jobs cron). Same repo + Dockerfile as the web service; only the start command differs.
-# No healthcheck (not an HTTP server) and no preDeployCommand (the web service runs the
-# migrations, once). See docs/deploy.md.
+# jobs cron). The web service migrates and fills the catalog in committed batches.
+# Verify its readback before the new worker starts claiming jobs. See docs/deploy.md.
 
 [build]
 builder = "DOCKERFILE"
 dockerfilePath = "Dockerfile"
 
 [deploy]
+preDeployCommand = "timeout 30m sh -c 'until python -m app.catalog_import --verify-only; do echo Waiting for the web release to finish preparing course skill vectors; sleep 15; done'"
 startCommand = "arq app.workers.settings.WorkerSettings"
 restartPolicyType = "ON_FAILURE"

@@ -13084,6 +13084,18 @@
     "bundle_expands_to": null
   },
   {
+    "id": "search-engine-optimization",
+    "canonical_name": "Search Engine Optimization",
+    "category": "technique",
+    "priority_rank": 4,
+    "aliases": [
+      "seo",
+      "search engine optimisation"
+    ],
+    "is_bundle": false,
+    "bundle_expands_to": null
+  },
+  {
     "id": "security-testing",
     "canonical_name": "Security Testing",
     "category": "technique",

@@ -2303,6 +2303,14 @@
     ]
   },
   {
+    "canonical_name": "Search Engine Optimization",
+    "category": "technique",
+    "aliases": [
+      "seo",
+      "search engine optimisation"
+    ]
+  },
+  {
     "canonical_name": "SEGGER J-Link",
     "category": "tool",
     "aliases": [

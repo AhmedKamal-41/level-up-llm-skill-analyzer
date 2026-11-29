@@ -3,7 +3,7 @@
 A FastAPI service on Railway with one async Arq worker, one Postgres (with
 `pgvector`), one Redis, and one R2 bucket — wrapping two cleanly separated
 pipelines: **Analysis** (resume + JD → skill diff → RAG-retrieved courses →
-priority-weighted top-2 selection → two LLM-generated portfolio projects → saved
+first course for maximum skill coverage, second for job fit → two LLM-generated portfolio projects → saved
 plan) and **Jobs** (Greenhouse boards refreshed every 6 hours, ranked per-user
 by skill overlap). Every skill enters through one canonical-skill matcher backed
 by a single source of truth, `data/taxonomy/skills.json`.

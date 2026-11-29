@@ -6,4 +6,4 @@ from pydantic import BaseModel
 
 
 class RetrieveResult(BaseModel):
-    retrieved_course_ids: list[uuid.UUID]  # ordered from closest to farthest
+    retrieved_course_ids: list[uuid.UUID]
