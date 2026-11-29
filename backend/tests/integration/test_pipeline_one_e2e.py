@@ -252,7 +252,7 @@ def _mock_openai_and_r2(monkeypatch, moto_r2, course_ids) -> dict:  # type: igno
             {
                 str(course_ids[index]): COURSES[index][2],
                 "course_evidence": COURSES[index][1].rstrip("."),
-                "job_evidence": "Build reliable services" if job_fit else "",
+                "job_evidence": "",
             }
         ]
         return ChatResult(json.dumps({"selections": picks}), model, 10, 20, 0.0)
@@ -286,16 +286,15 @@ def _check_learning_references(markdown: str) -> None:
 def _check_model_inputs(prompts: dict, course_ids: list[uuid.UUID]) -> None:
     assert prompts["embedding"] == skill_list_text(["docker", "rag"])
     assert "job_description" not in prompts["coverage"]
-    assert prompts["coverage"]["courses"] == [
-        {key: value for key, value in course.items() if key != "direct_job_evidence_allowed"}
-        for course in prompts["role"]["courses"]
-    ]
+    assert {c["course_id"] for c in prompts["role"]["courses"]} == {
+        str(key) for i, key in enumerate(course_ids[:5]) if i != 3
+    }
     selection = prompts["role"]
     assert selection["job_description"] == JD_TEXT
     assert selection["job_title"] == "Platform Engineer"
     assert "Build reliable services" in selection["job_duties"]
     assert {skill["id"] for skill in selection["missing_skills"]} == {"docker", "rag"}
-    candidates = selection["courses"]
+    candidates = prompts["coverage"]["courses"]
     assert [course["course_id"] for course in candidates] == [str(key) for key in course_ids[:5]]
     for course, (title, description, skill_id) in zip(candidates, COURSES[:5], strict=True):
         assert course["title"] == title

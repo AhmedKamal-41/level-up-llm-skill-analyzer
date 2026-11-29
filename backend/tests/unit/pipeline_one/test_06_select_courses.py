@@ -9,6 +9,7 @@ import asyncio
 import importlib
 import json
 import uuid
+from dataclasses import replace
 from decimal import Decimal
 from unittest.mock import AsyncMock
 
@@ -171,9 +172,7 @@ async def test_coverage_tie_uses_identical_model_input_across_jobs_and_job_can_c
         job_messages.append(payload)
         if payload["job_title"] == "Data Engineer":
             return response([model_pick(analytics, job_evidence="Build ETL pipelines")])
-        return response(
-            [model_pick(generic, job_evidence="Linux diagnostics"), model_pick(testing)]
-        )
+        return response([model_pick(testing, job_evidence="manufacturing test stations")])
 
     monkeypatch.setattr(select_logic, "chat", decide)
     first = await select_logic.rerank_candidates(
@@ -191,7 +190,7 @@ async def test_coverage_tie_uses_identical_model_input_across_jobs_and_job_can_c
     assert first.course_b_id == testing.id and second.course_b_id == analytics.id
     assert first.course_a_covered == ["bash", "python"]
     assert first.course_reasons[str(generic.id)].startswith("Covers 2 missing skills")
-    assert "Linux diagnostics" in first.course_reasons[str(testing.id)]
+    assert "manufacturing test stations" in first.course_reasons[str(testing.id)]
     assert coverage_messages[0] == coverage_messages[1]
     payload = json.loads(coverage_messages[0][1]["content"])
     assert set(payload) == {"missing_skills", "courses"}
@@ -200,10 +199,10 @@ async def test_coverage_tie_uses_identical_model_input_across_jobs_and_job_can_c
         {"id": "python", "name": "Python"},
     ]
     assert {c["course_id"] for c in payload["courses"]} == {str(generic.id), str(testing.id)}
-    assert all(
-        {c["course_id"] for c in prompt["courses"]} == {str(c.id) for c in courses[:5]}
-        for prompt in job_messages
-    )
+    assert [[c["course_id"] for c in p["courses"]] for p in job_messages] == [
+        [str(testing.id)],
+        [str(analytics.id)],
+    ]
 
 
 @pytest.mark.parametrize(
@@ -277,11 +276,15 @@ async def test_small_catalog_uses_verified_data_and_skips_unnecessary_chat(monke
 
 async def test_full_posting_reaches_only_the_job_choice_and_can_ground_a_late_duty(monkeypatch):
     broad = candidate("Data science with Python, Bash and Docker", {"bash", "python", "docker"})
-    focused = candidate("Software engineering with Docker", {"docker"})
-    posting = "Software Engineer\nBuild reliable release pipelines and automate deployment."
+    focused = candidate("Build and automate software deployment with Docker", {"docker"})
+    posting = "Software Engineer\nPlan releases. Build and automate software deployment."
     call = AsyncMock(
         return_value=response(
-            [model_pick(focused, skill="docker", job_evidence="automate deployment")]
+            [
+                model_pick(
+                    focused, skill="docker", job_evidence="Build and automate software deployment"
+                )
+            ]
         )
     )
     monkeypatch.setattr(select_logic, "chat", call)
@@ -383,7 +386,7 @@ async def test_direct_role_training_beats_an_earlier_transferable_choice(
 async def test_rejects_only_the_unverified_suggestion(monkeypatch, caplog, invalid_first):
     leader = candidate("Docker and Bash", {"docker", "bash"})
     chosen = candidate("Build Linux diagnostics with Bash", {"bash"})
-    unrelated = candidate("Use Bash for marketing analytics", {"bash"})
+    unrelated = candidate("Use Bash for Linux diagnostics", {"bash"})
     valid = model_pick(chosen)
     invalid = model_pick(unrelated, course_evidence="private invented text")
     monkeypatch.setattr(
@@ -420,9 +423,9 @@ async def test_strict_schema_binds_skills_and_evidence_to_each_candidate(monkeyp
     context = json.loads(request.args[0][1]["content"])
     schema = request.kwargs["response_format"]["json_schema"]["schema"]
     items = schema["properties"]["selections"]
-    assert items["minItems"] == items["maxItems"] == 2
+    assert items["minItems"] == items["maxItems"] == 1
     fields = {next(iter(v["properties"])): v["properties"] for v in items["items"]["anyOf"]}
-    assert set(fields) == {str(direct.id), str(other.id)}
+    assert set(fields) == {str(direct.id)}
     for course in context["courses"]:
         key = course["course_id"]
         assert fields[key][key]["enum"] == course["covered_gaps"]
@@ -431,11 +434,10 @@ async def test_strict_schema_binds_skills_and_evidence_to_each_candidate(monkeyp
             == course["course_evidence_options"]
             == [course["title"]]
         )
-    allowed_job = schema["$defs"]["job_evidence"]["enum"]
+    allowed_job = fields[str(direct.id)]["job_evidence"]["enum"]
     assert "Develop Linux diagnostics for manufacturing test stations" in allowed_job
     assert "Paid vacation" not in allowed_job
-    assert fields[str(direct.id)]["job_evidence"] == {"$ref": "#/$defs/job_evidence"}
-    assert fields[str(other.id)]["job_evidence"]["enum"] == [""]
+    assert str(other.id) not in fields
 
 
 def test_long_evidence_options_are_short_verbatim_excerpts():
@@ -445,3 +447,88 @@ def test_long_evidence_options_are_short_verbatim_excerpts():
     excerpts = select_logic._excerpts(source, limit=10)
     assert len(excerpts) >= 3
     assert all(select_logic._evidence(e, source) == e and len(e) <= 130 for e in excerpts)
+
+
+async def test_browser_qa_uses_testing_evidence_after_the_coverage_winner(monkeypatch):
+    gap = {"playwright"}
+    winner = replace(
+        candidate("Python Automation with Playwright: Automate Your Work", gap),
+        description="Topics include browser testing and file and directory handling.",
+    )
+    generic = replace(
+        candidate("Playwright with TypeScript - Complete Beginner to Advanced", gap),
+        description="The curriculum covers TypeScript and Playwright.",
+    )
+    specialist = replace(
+        candidate("Playwright Power Techniques: Fast and Reliable Web Testing", gap),
+        description="The curriculum covers Test Automation and Scenario Testing.",
+    )
+    browser = replace(
+        candidate("Playwright: Web Automation Testing From Zero to Hero", gap),
+        description=(
+            "Automate interactions with Playwright in JavaScript, organize page objects "
+            "and mock API requests to test browser workflows."
+        ),
+    )
+    jd = "QA Automation Engineer\nBuild browser end-to-end regression tests with Playwright."
+    calls = []
+
+    async def choose(messages, **kwargs):
+        request = json.loads(messages[1]["content"])
+        calls.append(request)
+        if "job_title" not in request:
+            return response([model_pick(winner, skill="playwright", job_evidence="")])
+        fields = kwargs["response_format"]["json_schema"]["schema"]["properties"]["selections"]
+        options = request["courses"]
+        assert {c["course_id"] for c in options} == {str(specialist.id), str(browser.id)}
+        assert len(fields["items"]["anyOf"]) == 2 and fields["maxItems"] == 1
+        by_id = {c["course_id"]: c for c in options}
+        assert browser.description.rstrip(".") in by_id[str(browser.id)]["course_evidence_options"]
+        pick = by_id[str(specialist.id)]
+        return response(
+            [
+                model_pick(
+                    specialist,
+                    skill="playwright",
+                    course_evidence=pick["course_evidence_options"][-1],
+                    job_evidence=pick["job_evidence_options"][0],
+                )
+            ]
+        )
+
+    monkeypatch.setattr(select_logic, "chat", choose)
+    result = await select_logic.rerank_candidates(
+        [winner, generic, specialist, browser],
+        ["playwright"],
+        frozenset(),
+        role=extract_role_context(jd),
+        run_id=None,
+    )
+    assert len(calls) == 2
+    assert result.course_selection_method == "model"
+    assert (result.course_a_id, result.course_b_id) == (winner.id, specialist.id)
+    assert result.course_role_topics == {str(specialist.id): ["software testing"]}
+    assert "Test Automation" in result.course_reasons[str(specialist.id)]
+
+
+async def test_generic_language_training_is_transferable_for_an_api_job(monkeypatch):
+    leader = candidate("C# with SQL", {"csharp", "sql"})
+    basic = replace(
+        candidate("Beginning C Sharp", {"csharp"}),
+        description="The curriculum covers C# console applications.",
+    )
+    jd = "Backend API Engineer\nBuild REST APIs using ASP.NET Core and C#."
+
+    async def choose(messages, **kwargs):
+        course = json.loads(messages[1]["content"])["courses"][0]
+        assert course["job_evidence_options"] == [""]
+        return response([model_pick(basic, skill="csharp", job_evidence="")])
+
+    monkeypatch.setattr(select_logic, "chat", choose)
+    result = await select_logic.rerank_candidates(
+        [leader, basic], ["csharp", "sql"], frozenset(), role=extract_role_context(jd), run_id=None
+    )
+    assert result.course_selection_method == "model"
+    assert result.course_b_id == basic.id
+    assert result.course_role_topics == {}
+    assert "Job fit" not in result.course_reasons[str(basic.id)]

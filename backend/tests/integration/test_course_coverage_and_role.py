@@ -143,9 +143,10 @@ async def test_same_gaps_same_shortlist_and_primary_different_job_picks(catalog,
     assert len(primary_prompts) == 2 and primary_prompts[0] == primary_prompts[1]
     assert {c["course_id"] for c in primary_prompts[0]["courses"]} == {str(i) for i in ids[:2]}
     assert [p["job_description"] for p in role_prompts] == [HARDWARE, DATA]
-    assert all(
-        [c["course_id"] for c in p["courses"]] == list(map(str, ids[:5])) for p in role_prompts
-    )
+    assert [[c["course_id"] for c in p["courses"]] for p in role_prompts] == [
+        [str(ids[2])],
+        [str(ids[3])],
+    ]
 
 
 async def test_two_real_options_even_when_their_tasks_are_unrelated_to_the_job(

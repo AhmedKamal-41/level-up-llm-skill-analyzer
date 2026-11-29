@@ -7,8 +7,10 @@ an occupational subject by themselves.
 
 import re
 from dataclasses import dataclass
+from functools import lru_cache
 
 from app.nlp.matcher import extract_skill_ids
+from app.nlp.taxonomy import get_skill_by_id
 
 # Unambiguous activity phrases and specialist terms, rather than employer/title exclusions.
 _SUBJECTS = {
@@ -19,9 +21,11 @@ _SUBJECTS = {
     "data science": r"data scien(?:ce|tist[s]?)|predictive model(?:ing|ling)",
     "software testing": (
         r"(?:software|hardware|firmware|manufacturing|integration|system|unit|functional|"
-        r"end.to.end|automated|performance|regression) test(?:ing|s)?|test (?:automation|software|"
+        r"end.to.end|automated|performance|regression|browser|web|scenario|visual) test(?:ing|s)?|"
+        r"test (?:automation|software|"
         r"engineering|frameworks?|equipment)|test[- ]driven|quality assurance|sdet|pytest|selenium|"
-        r"playwright|junit|testing framework"
+        r"playwright|junit|testing frameworks?|qa automation|browser automation|"
+        r"(?:web|browser) automation testing|test(?:ing)? browser workflows?"
     ),
     "hardware systems": (
         r"embedded|firmware|hardware|microcontrollers?|board bring.up|manufacturing test|i[2²]c|"
@@ -30,7 +34,7 @@ _SUBJECTS = {
     ),
     "systems administration": (
         r"linux|unix|powershell|systems? administrat(?:ion|or)|operating systems?|"
-        r"systems? scripting|linux diagnostics"
+        r"systems? scripting|linux diagnostics|server administration|user and group administration"
     ),
     "network protocols": (
         r"network(?:ing| protocols?| engineer(?:ing)?| programming| administration)|"
@@ -68,6 +72,7 @@ _SUBJECTS = {
     ),
     "cloud infrastructure": (
         r"cloud (?:engineer|architect|infrastructure|computing)|devops|site reliability|"
+        r"software deployment|release pipelines?|"
         r"infrastructure as code|kubernetes|terraform|docker|container orchestration|ci/cd"
     ),
     "game development": (
@@ -142,6 +147,23 @@ class RoleContext:
 
 def _topics(text: str) -> frozenset[str]:
     return frozenset(topic for topic, pattern in _PATTERNS.items() if pattern.search(text))
+
+
+@lru_cache(maxsize=128)
+def _gap_names(gaps: frozenset[str]) -> re.Pattern[str]:
+    names = set(gaps)
+    for gap in gaps:
+        skill = get_skill_by_id(gap)
+        if skill:
+            names.update((skill.canonical_name, *skill.aliases))
+    # Preserve the work around the tool ("run regression tests using Playwright").
+    terms = "|".join(re.escape(name) for name in sorted(names, key=len, reverse=True))
+    return re.compile(r"(?<![\w+#])(?:" + terms + r")(?![\w+#])", re.I)
+
+
+def work_topics(text: str, gaps: frozenset[str]) -> frozenset[str]:
+    """Occupational evidence that survives removing the reported missing skills."""
+    return _topics(_gap_names(gaps).sub(" ", text) if gaps else text)
 
 
 def extract_role_context(jd_text: str, *, full_duties: bool = False) -> RoleContext:
