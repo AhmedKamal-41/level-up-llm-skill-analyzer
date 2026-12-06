@@ -2,12 +2,33 @@
 
 import { apiFetch, csrfHeaders } from "./base";
 
+export const EXPERIENCE_LABELS = {
+  intern: "Intern",
+  new_grad: "New grad",
+  junior: "Junior",
+  mid: "Mid-level",
+  senior: "Senior",
+  lead: "Lead / Staff+",
+} as const;
+export type ExperienceLevel = keyof typeof EXPERIENCE_LABELS;
+
 export type Me = {
   id: string;
   email: string;
   name: string | null;
   avatar_url: string | null;
+  target_experience: ExperienceLevel | null;
 };
+
+export async function patchTargetExperience(target: ExperienceLevel): Promise<Me> {
+  const response = await apiFetch("/me/target-experience", {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json", ...csrfHeaders() },
+    body: JSON.stringify({ target_experience: target }),
+  });
+  if (!response.ok) throw new Error("Couldn’t save your target experience. Please try again.");
+  return response.json();
+}
 
 /** GET /me → the user, or null when logged out (401). Throws on network/server errors. */
 export async function fetchMe(): Promise<Me | null> {

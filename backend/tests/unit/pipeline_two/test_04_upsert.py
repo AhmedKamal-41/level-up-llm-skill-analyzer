@@ -3,6 +3,7 @@
 Needs Postgres (skip-if-no-DB via the db_sessionmaker fixture)."""
 
 import importlib
+from datetime import UTC, datetime
 
 from sqlalchemy import select
 
@@ -45,16 +46,17 @@ async def test_reupsert_refreshes_row_and_replaces_skills(
     await ensure_skill("docker")
     monkeypatch.setattr(upsert_step, "get_sessionmaker", lambda: db_sessionmaker)
 
+    published = datetime(2026, 6, 15, tzinfo=UTC)
     first = make_posting(
-        company="test-up2", gh_job_id="9", title="Old Title", content="<p>Python</p>"
-    )
+        company="test-up2", gh_job_id="9", title="Junior Developer", content="<p>Python</p>"
+    ).model_copy(update={"first_published_at": published})
     await upsert_step.run(
         JobsRefreshState(
             companies=["x"], filtered=[first], skills_by_job={"test-up2/9": ["python"]}
         )
     )
     second = make_posting(
-        company="test-up2", gh_job_id="9", title="New Title", content="<p>Docker</p>"
+        company="test-up2", gh_job_id="9", title="Senior Developer", content="<p>Docker</p>"
     ).model_copy(update={"url": "https://careers.example.com/openings?gh_jid=9"})
     await upsert_step.run(
         JobsRefreshState(
@@ -67,7 +69,9 @@ async def test_reupsert_refreshes_row_and_replaces_skills(
             await session.scalars(select(JobPosting).where(JobPosting.company == "test-up2"))
         ).all()
         assert len(jobs) == 1  # upsert on (company, gh_job_id), not a duplicate
-        assert jobs[0].title == "New Title"
+        assert jobs[0].title == "Senior Developer"
+        assert jobs[0].experience_level == "senior"
+        assert jobs[0].first_published_at == published
         assert jobs[0].url == second.url
         skills = (
             await session.scalars(select(JobSkill).where(JobSkill.job_id == jobs[0].id))

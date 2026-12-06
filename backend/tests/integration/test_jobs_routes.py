@@ -11,7 +11,7 @@ from datetime import UTC, datetime, timedelta
 import fakeredis.aioredis
 import pytest
 from httpx import ASGITransport, AsyncClient
-from sqlalchemy import NullPool, delete, text
+from sqlalchemy import NullPool, delete, select, text
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
@@ -19,12 +19,13 @@ from app.auth.sessions import create_session
 from app.config import get_settings
 from app.deps import get_db, get_redis
 from app.main import create_app
-from app.models import JobPosting, JobSkill, Skill, User, UserSkill
+from app.models import Course, CourseSkill, JobPosting, JobSkill, Skill, User, UserSkill
 from app.nlp.taxonomy import get_skill_by_id
 
 SUB_PREFIX = "jobs-test-"
 COMPANY_PREFIX = "jobs-test-"
 NOW = datetime.now(UTC)
+OBSOLETE_SKILL = "jobs-test-obsolete"
 
 
 @pytest.fixture
@@ -36,12 +37,26 @@ async def sessionmaker_() -> AsyncIterator[async_sessionmaker[AsyncSession]]:
     except Exception as exc:
         pytest.skip(f"Postgres not reachable, skipping jobs route test: {exc}")
     maker = async_sessionmaker(engine, expire_on_commit=False)
+    async with maker() as session:
+        course = Course(
+            platform="jobs-test",
+            external_id="course",
+            title="Catalog course",
+            url="https://example.com",
+        )
+        session.add(course)
+        await session.flush()
+        for key in ("python", "fastapi", "react", "typescript", "docker"):
+            session.add(CourseSkill(course_id=course.id, skill_id=key))
+        await session.commit()
     yield maker
     async with maker() as session:
+        await session.execute(delete(Course).where(Course.platform == "jobs-test"))
         await session.execute(delete(User).where(User.google_sub.startswith(SUB_PREFIX)))
         await session.execute(
             delete(JobPosting).where(JobPosting.company.startswith(COMPANY_PREFIX))
         )
+        await session.execute(delete(Skill).where(Skill.id == OBSOLETE_SKILL))
         await session.commit()
     await engine.dispose()
 
@@ -67,7 +82,9 @@ async def seed_skill(session: AsyncSession, skill_id: str) -> None:
 
 
 async def make_user(session: AsyncSession, suffix: str, skill_ids: list[str]) -> User:
-    user = User(google_sub=SUB_PREFIX + suffix, email=f"{suffix}@example.com")
+    user = User(
+        google_sub=SUB_PREFIX + suffix, email=f"{suffix}@example.com", target_experience="junior"
+    )
     session.add(user)
     await session.flush()
     for skill_id in skill_ids:
@@ -77,7 +94,13 @@ async def make_user(session: AsyncSession, suffix: str, skill_ids: list[str]) ->
 
 
 async def make_job(
-    session: AsyncSession, name: str, skill_ids: list[str], *, days_ago: int = 1
+    session: AsyncSession,
+    name: str,
+    skill_ids: list[str],
+    *,
+    days_ago: int = 1,
+    opened_days_ago: int | None = None,
+    level: str | None = "junior",
 ) -> uuid.UUID:
     job = JobPosting(
         company=f"{COMPANY_PREFIX}{name}",
@@ -87,6 +110,10 @@ async def make_job(
         url=f"https://boards.greenhouse.io/x/jobs/{name}",
         jd_text="text",
         posted_at=NOW - timedelta(days=days_ago),
+        first_published_at=NOW - timedelta(days=opened_days_ago)
+        if opened_days_ago is not None
+        else None,
+        experience_level=level,
     )
     session.add(job)
     await session.flush()
@@ -202,6 +229,74 @@ async def test_only_recent_jobs_are_returned(sessionmaker_, fake_redis) -> None:
     ids = {j["id"] for j in returned}
     assert str(fresh) in ids
     assert all("stale" not in j["title"] for j in returned)
+
+
+async def test_target_is_required_and_applies_before_ranking_or_paging(sessionmaker_, fake_redis):
+    async with sessionmaker_() as session:
+        await seed_skill(session, "python")
+        user = await make_user(session, "target", ["python"])
+        await make_job(session, "senior", ["python"], level="senior")
+        await make_job(session, "unknown", ["python"], level=None)
+        await make_job(session, "junior", [])
+        user.target_experience = None
+        await session.commit()
+
+    async with await signed_in_client(sessionmaker_, fake_redis, user) as client:
+        assert (await client.get("/jobs")).json() == []
+        async with sessionmaker_() as session:
+            active_user = await session.get(User, user.id)
+            active_user.target_experience = "junior"
+            await session.commit()
+        for sort in ("match", "newest"):
+            rows = (await client.get("/jobs", params={"sort": sort, "limit": 1})).json()
+            assert [row["experience_level"] for row in rows] == ["junior"]
+
+
+async def test_newest_uses_original_opening_date_even_if_a_role_was_recently_edited(
+    sessionmaker_, fake_redis
+):
+    async with sessionmaker_() as session:
+        await seed_skill(session, "python")
+        user = await make_user(session, "newest", ["python"])
+        await make_job(session, "older", ["python"], days_ago=0, opened_days_ago=10)
+        await make_job(session, "newer", [], days_ago=1, opened_days_ago=1)
+        await make_job(session, "undated", [], days_ago=0)
+
+    async with await signed_in_client(sessionmaker_, fake_redis, user) as client:
+        match = (await client.get("/jobs")).json()
+        newest = (await client.get("/jobs", params={"sort": "newest"})).json()
+        assert (await client.get("/jobs", params={"sort": "other"})).status_code == 422
+    assert match[0]["title"] == "older role"
+    assert [row["title"] for row in newest] == ["newer role", "older role", "undated role"]
+    assert newest[1]["first_published_at"].startswith((NOW - timedelta(days=10)).date().isoformat())
+    assert newest[2]["first_published_at"] is None
+
+
+async def test_course_mapping_and_canonical_taxonomy_control_both_chips_and_ranking(
+    sessionmaker_, fake_redis
+):
+    excluded = ["workday", "sftp", "salesforce", "opa", "genie"]
+    async with sessionmaker_() as session:
+        for key in [*excluded, "agda", "python", "docker"]:
+            await seed_skill(session, key)
+        # Simulate stale database-only skills and incorrect provider mappings.
+        session.add(
+            Skill(id=OBSOLETE_SKILL, display_name="Obsolete", category="tool", priority_rank=1)
+        )
+        course = await session.scalar(select(Course).where(Course.platform == "jobs-test"))
+        for key in [*excluded, OBSOLETE_SKILL]:
+            session.add(CourseSkill(course_id=course.id, skill_id=key))
+        user = await make_user(session, "catalog", [*excluded, OBSOLETE_SKILL, "agda", "python"])
+        session.add(UserSkill(user_id=user.id, skill_id="docker", source="removed"))
+        await make_job(session, "real", ["python", "docker"], days_ago=2)
+        await make_job(session, "hidden", [*excluded, OBSOLETE_SKILL, "agda"])
+    async with await signed_in_client(sessionmaker_, fake_redis, user) as client:
+        real, hidden = (await client.get("/jobs")).json()
+    assert (real["title"], real["overlap"]) == ("real role", 1)
+    assert [skill["id"] for skill in real["matched_skills"]] == ["python"]
+    assert [skill["id"] for skill in real["missing_skills"]] == ["docker"]
+    assert hidden["overlap"] == 0
+    assert hidden["matched_skills"] == hidden["missing_skills"] == []
 
 
 async def test_requires_authentication(sessionmaker_, fake_redis) -> None:  # type: ignore[no-untyped-def]

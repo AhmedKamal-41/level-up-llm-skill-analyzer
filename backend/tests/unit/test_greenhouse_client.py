@@ -19,6 +19,7 @@ PAYLOAD = {
             "absolute_url": "https://boards.greenhouse.io/acme/jobs/123",
             "location": {"name": "Remote - US"},
             "content": "<p>Python and FastAPI</p>",
+            "first_published": "2026-05-01T12:00:00-04:00",
             "updated_at": "2026-06-01T12:00:00-04:00",
         },
         {
@@ -63,6 +64,8 @@ def test_parse_postings_maps_greenhouse_fields() -> None:
     assert postings[1].url == PAYLOAD["jobs"][1]["absolute_url"]
     assert "FastAPI" in first.content
     assert first.updated_at.year == 2026
+    assert first.first_published_at.isoformat() == "2026-05-01T12:00:00-04:00"
+    assert postings[1].first_published_at is None
     # A null location comes through as None, not a crash.
     assert postings[1].location is None
 

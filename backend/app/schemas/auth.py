@@ -10,6 +10,12 @@ import uuid
 
 from pydantic import BaseModel, ConfigDict
 
+from app.job_experience import ExperienceLevel
+
+
+class TargetExperienceRequest(BaseModel):
+    target_experience: ExperienceLevel
+
 
 class MeResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -18,3 +24,4 @@ class MeResponse(BaseModel):
     email: str
     name: str | None
     avatar_url: str | None
+    target_experience: ExperienceLevel | None

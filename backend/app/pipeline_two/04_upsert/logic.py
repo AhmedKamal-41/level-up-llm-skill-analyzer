@@ -14,6 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.common.html import strip_html
 from app.greenhouse.client import GreenhousePosting
+from app.job_experience import classify_job_experience
 from app.models import JobPosting, JobSkill
 
 from .schemas import UpsertResult
@@ -36,13 +37,16 @@ def _job_key(posting: GreenhousePosting) -> str:
 
 
 async def _upsert_posting(session: AsyncSession, posting: GreenhousePosting) -> uuid.UUID:
+    jd_text = strip_html(posting.content)
     insert = pg_insert(JobPosting).values(
         company=posting.company,
         gh_job_id=posting.gh_job_id,
         title=posting.title,
         location=posting.location,
         url=posting.url,
-        jd_text=strip_html(posting.content),
+        jd_text=jd_text,
+        experience_level=classify_job_experience(posting.title, jd_text),
+        first_published_at=posting.first_published_at,
         posted_at=posting.updated_at,
     )
     statement = insert.on_conflict_do_update(
@@ -52,6 +56,10 @@ async def _upsert_posting(session: AsyncSession, posting: GreenhousePosting) -> 
             "location": insert.excluded.location,
             "url": insert.excluded.url,
             "jd_text": insert.excluded.jd_text,
+            "experience_level": insert.excluded.experience_level,
+            "first_published_at": func.coalesce(
+                insert.excluded.first_published_at, JobPosting.first_published_at
+            ),
             "posted_at": insert.excluded.posted_at,
             "ingested_at": func.now(),
         },

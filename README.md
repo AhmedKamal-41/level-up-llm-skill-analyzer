@@ -72,8 +72,9 @@ and persist the result. The frontend polls the run and renders the finished plan
 A second, independent pipeline runs on a six-hour cron in the same worker. It fetches postings from
 an allowlist of public Greenhouse job boards, filters them by recency and location, tags each with
 canonical skill ids using the *same* matcher the analysis pipeline uses, upserts them, and purges
-expired rows. `GET /jobs` then ranks those postings for the signed-in user by how many of each
-posting's skills the user already has.
+expired rows. Signed-in users choose a target experience level. Among postings at that level,
+`GET /jobs` counts the user's matching skills that have a course in the current catalog.
+Users can also sort by the employer's original publication date.
 
 The two pipelines never share state, but they share a vocabulary. Every skill on either side —
 résumé, job description, course, job posting — is normalized to a canonical id from one file,
@@ -91,11 +92,12 @@ coincidental.
   builds on those strengths and practices gaps taught by the selected courses.
 - **Saved plans** — every signed-in analysis is stored as an immutable snapshot and can be reopened
   or deleted from the saved-plans list.
-- **Editable skill profile** — a dashboard of the skills extracted from your most recent résumé,
-  which you can add to or trim manually; re-analyzing refreshes the extracted set without touching
-  manual entries.
-- **Ranked job matches** — recent postings from tracked Greenhouse boards, ordered by skill overlap,
-  with per-posting matched and missing skill chips.
+- **Shared skill profile.** Add or remove skills from Jobs or the dashboard. Both pages read
+  the same saved profile. Explicit additions and removals survive the next résumé analysis.
+- **Ranked job matches.** Choose intern, new grad, junior, mid-level, senior, or lead. A posting
+  needs a matching level, inferred from its title or experience requirements. Best skill match
+  ranks by the number of teachable skills you already have. Most recently opened uses the
+  employer's first publication date. Postings without that date follow the dated results.
 - **Guest runs** — one free analysis per guest browser without signing in. The result lives only in
   Redis under a one-hour TTL, is readable only by the browser that created it, and is returned
   inline; no database rows are created for a guest.
@@ -544,17 +546,19 @@ running.
 | `GET` | `/auth/google/login` | none | Redirect into the Google OAuth consent flow |
 | `GET` | `/auth/google/callback` | none | OAuth callback; upserts the user, creates the session, sets `sid` and `csrf_token` |
 | `POST` | `/auth/google/logout` | session | Revokes the Redis session and clears both cookies |
-| `GET` | `/me` | session | The current authenticated user (`401` when logged out) |
+| `GET` | `/me` | session | The signed-in user and their target experience level |
+| `PATCH` | `/me/target-experience` | session + CSRF | Save the target experience level for job matches |
 | `GET` | `/guest/session` | none | Guest status — `established`, `trial_available`, live `run_id`; never creates anything |
 | `POST` | `/guest/session` | none | "Continue as guest": issues the HttpOnly `gid` cookie if needed; never spends the allowance |
 | `POST` | `/analyze` | optional | Multipart `resume` file + `jd_text`; enqueues a run, returns `202` with `run_id`. Guests: `401 guest_session_required`, `403 guest_trial_used`, `422` invalid input |
 | `GET` | `/runs/{run_id}` | optional | Run status, UI stage, and either `plan_id` (signed in) or the inline `plan` (guest) |
 | `GET` | `/dashboard` | session | The user's skills grouped by category, with the source résumé filename and date |
-| `PATCH` | `/dashboard` | session + CSRF | Add or remove manual skills; unknown skill ids are rejected with 422 |
+| `GET` | `/dashboard/skills` | session | Search for teachable skills to add by name, ID, or alias |
+| `PATCH` | `/dashboard` | session + CSRF | Add or remove profile skills, including skills extracted from a résumé |
 | `GET` | `/plans` | session | Saved plan summaries, newest first, paginated by `limit` and `offset` |
 | `GET` | `/plans/{plan_id}` | session | One full plan: skills, courses with covered skills, and both project documents |
 | `DELETE` | `/plans/{plan_id}` | session + CSRF | Delete a saved plan |
-| `GET` | `/jobs` | session | Recent postings ranked by skill overlap, paginated by `limit` and `offset` |
+| `GET` | `/jobs` | session | Postings at the user's target level, sorted by `sort=match` (default) or `sort=newest`, paginated by `limit` and `offset` |
 
 ## Local setup
 
@@ -791,10 +795,8 @@ level-up-llm-skill-analyzer/
   candidates, but adding them is a manual step.
 - **Course coverage counts distinct skills.** A short course and a long course can have the
   same coverage count. The selection step uses their lesson descriptions to assess what they teach.
-- **The dashboard resolves skill names from a static frontend list.** `lib/mock-data/skills.ts`
-  contains a small subset of the taxonomy, so a dashboard chip for a skill outside that subset
-  displays the raw slug. The plans and jobs endpoints are unaffected — they return display names
-  from the backend.
+- **Some employers leave the experience level unclear.** Jobs without a recognizable title
+  level or experience requirement are left out of personalized results.
 - **Guest results are ephemeral.** A guest run and its plan expire from Redis one hour after the last
   write, and there is no way to recover one afterwards.
 - **Job coverage is narrow by construction.** Only 25 allowlisted Greenhouse boards are polled, only
@@ -808,8 +810,6 @@ level-up-llm-skill-analyzer/
 
 ## Future improvements
 
-- Serve the taxonomy from the API so the frontend stops relying on a static skill list for display
-  names.
 - Extend coverage of rare skills in the course catalog.
 - Add more job sources beyond Greenhouse, and widen the location filter beyond the US and Canada.
 - Distinguish required from preferred skills in the job description and weight the fit score

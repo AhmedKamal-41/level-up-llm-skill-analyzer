@@ -1,21 +1,15 @@
-"""Jobs route — ranked job matches for the current user. HTTP only.
+"""Recent Greenhouse postings matching the signed-in user's target experience."""
 
-Postings aren't owned by anyone; the *ranking* is per-user: `GET /jobs` scores every
-recent posting by how many of its skills the signed-in user has (design §9, F6), so
-two users with different skill sets get different orderings. Everything is bounded to
-the 21-day freshness window the jobs cron maintains.
-"""
-
-import uuid
 from datetime import UTC, datetime, timedelta
+from typing import Literal
 
 from fastapi import APIRouter, Depends, Query
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.deps import get_current_user, get_db
 from app.models import JobPosting, JobSkill, User, UserSkill
-from app.nlp.taxonomy import CONTEXT_ONLY_SKILL_IDS
+from app.nlp.job_skills import teachable_skill_ids
 from app.schemas.jobs import JobMatch, skill_refs
 
 router = APIRouter(tags=["jobs"])
@@ -27,69 +21,65 @@ RECENT_DAYS = 21
 async def list_jobs(
     limit: int = Query(30, ge=1, le=100),
     offset: int = Query(0, ge=0),
+    sort: Literal["match", "newest"] = "match",
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> list[JobMatch]:
-    user_skill_ids = (
-        set(
-            (await db.scalars(select(UserSkill.skill_id).where(UserSkill.user_id == user.id))).all()
-        )
-        - CONTEXT_ONLY_SKILL_IDS
-    )
+    if user.target_experience is None:
+        return []
 
-    # §9 ranking: overlap = job_skills whose skill_id the user has, most overlap first,
-    # ties broken by freshest posting. LEFT JOIN so a skill-less posting still ranks (0).
-    cutoff = datetime.now(UTC) - timedelta(days=RECENT_DAYS)
-    overlap = (
-        func.count(JobSkill.skill_id)
-        .filter(JobSkill.skill_id.in_(list(user_skill_ids)))
-        .label("overlap")
-    )
+    # One row per teachable job skill, joined to the user's active ownership (if any).
+    # Keep postings with zero matches. Score and chips use the same database snapshot.
+    owned = UserSkill.skill_id.is_not(None)
+    overlap = func.count(UserSkill.skill_id)
+    matched = func.array_agg(JobSkill.skill_id).filter(owned)
+    missing = func.array_agg(JobSkill.skill_id).filter(JobSkill.skill_id.is_not(None), ~owned)
     statement = (
-        select(JobPosting, overlap)
-        .outerjoin(JobSkill, JobSkill.job_id == JobPosting.id)
-        .where(JobPosting.posted_at > cutoff)
+        select(JobPosting, overlap, matched, missing)
+        .select_from(JobPosting)
+        .outerjoin(
+            JobSkill,
+            and_(JobSkill.job_id == JobPosting.id, JobSkill.skill_id.in_(teachable_skill_ids())),
+        )
+        .outerjoin(
+            UserSkill,
+            and_(
+                UserSkill.skill_id == JobSkill.skill_id,
+                UserSkill.user_id == user.id,
+                UserSkill.source != "removed",
+            ),
+        )
+        .where(
+            JobPosting.posted_at > datetime.now(UTC) - timedelta(days=RECENT_DAYS),
+            JobPosting.experience_level == user.target_experience,
+        )
         .group_by(JobPosting.id)
-        .order_by(overlap.desc(), JobPosting.posted_at.desc())
+    )
+    if sort == "match":
+        statement = statement.order_by(overlap.desc())
+    # Opened date first when known. Undated rows follow in source-update order.
+    statement = (
+        statement.order_by(
+            JobPosting.first_published_at.desc().nulls_last(),
+            JobPosting.posted_at.desc(),
+            JobPosting.id,
+        )
         .limit(limit)
         .offset(offset)
     )
-    rows = (await db.execute(statement)).all()
-
-    skills_by_job = await _load_job_skills(db, [job.id for job, _ in rows])
     return [
-        _to_match(job, overlap_count, skills_by_job.get(job.id, set()), user_skill_ids)
-        for job, overlap_count in rows
-    ]
-
-
-async def _load_job_skills(db: AsyncSession, job_ids: list[uuid.UUID]) -> dict[uuid.UUID, set[str]]:
-    if not job_ids:
-        return {}
-    rows = await db.execute(
-        select(JobSkill.job_id, JobSkill.skill_id).where(
-            JobSkill.job_id.in_(job_ids), JobSkill.skill_id.not_in(CONTEXT_ONLY_SKILL_IDS)
+        JobMatch(
+            id=job.id,
+            company=job.company,
+            title=job.title,
+            location=job.location,
+            url=job.url,
+            posted_at=job.posted_at.date().isoformat(),
+            first_published_at=job.first_published_at,
+            experience_level=job.experience_level,
+            overlap=count,
+            matched_skills=skill_refs(sorted(owned_ids or [])),
+            missing_skills=skill_refs(sorted(missing_ids or [])),
         )
-    )
-    skills_by_job: dict[uuid.UUID, set[str]] = {}
-    for job_id, skill_id in rows:
-        skills_by_job.setdefault(job_id, set()).add(skill_id)
-    return skills_by_job
-
-
-def _to_match(
-    job: JobPosting, overlap: int, job_skill_ids: set[str], user_skill_ids: set[str]
-) -> JobMatch:
-    matched = sorted(job_skill_ids & user_skill_ids)
-    missing = sorted(job_skill_ids - user_skill_ids)
-    return JobMatch(
-        id=job.id,
-        company=job.company,
-        title=job.title,
-        location=job.location,
-        url=job.url,
-        posted_at=job.posted_at.date().isoformat(),
-        overlap=overlap,
-        matched_skills=skill_refs(matched),
-        missing_skills=skill_refs(missing),
-    )
+        for job, count, owned_ids, missing_ids in await db.execute(statement)
+    ]

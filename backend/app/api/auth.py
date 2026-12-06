@@ -16,12 +16,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import google
 from app.auth.sessions import create_session, revoke_session
-from app.common.csrf import clear_csrf_cookie, set_csrf_cookie
+from app.common.csrf import clear_csrf_cookie, require_csrf, set_csrf_cookie
 from app.common.rate_limit import limit_auth_endpoints
 from app.config import get_settings
 from app.deps import get_current_user, get_db, get_redis
 from app.models import User
-from app.schemas.auth import MeResponse
+from app.schemas.auth import MeResponse, TargetExperienceRequest
 
 logger = logging.getLogger(__name__)
 
@@ -82,6 +82,21 @@ async def google_logout(
 @router.get("/me", response_model=MeResponse)
 async def me(response: Response, user: User = Depends(get_current_user)) -> User:
     # Identity must never be served from a cache (e.g. after sign-out, or via Back).
+    response.headers["Cache-Control"] = "no-store"
+    return user
+
+
+@router.patch(
+    "/me/target-experience", response_model=MeResponse, dependencies=[Depends(require_csrf)]
+)
+async def set_target_experience(
+    payload: TargetExperienceRequest,
+    response: Response,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> User:
+    user.target_experience = payload.target_experience
+    await db.commit()
     response.headers["Cache-Control"] = "no-store"
     return user
 

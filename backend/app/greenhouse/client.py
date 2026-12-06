@@ -42,6 +42,7 @@ class GreenhousePosting(BaseModel):
     location: str | None
     url: str
     content: str  # raw HTML job description (fetched with content=true)
+    first_published_at: datetime | None = None
     updated_at: datetime  # Greenhouse's last-updated time; stored as posted_at downstream
 
 
@@ -103,6 +104,7 @@ def parse_postings(company: str, payload: dict[str, Any]) -> list[GreenhousePost
                 url=job["absolute_url"],
                 content=job.get("content", ""),
                 updated_at=datetime.fromisoformat(job["updated_at"]),
+                first_published_at=job.get("first_published"),
             )
         )
     return postings
