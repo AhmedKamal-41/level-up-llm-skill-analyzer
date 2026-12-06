@@ -4,18 +4,13 @@ import { useRouter } from "next/navigation";
 import { CheckCircle2, ExternalLink, PlusCircle, Target } from "lucide-react";
 
 import { Button, Card, Chip, Divider } from "@/components/ui";
+import type { JobMatch } from "@/lib/api/jobs";
 import { formatDate } from "@/lib/format";
-import type { Job } from "@/lib/mock-data/jobs";
-import type { Skill } from "@/lib/mock-data/skills";
 
-type JobCardProps = {
-  job: Job;
-  matchedSkills: Skill[];
-  missingSkills: Skill[];
-};
-
-export default function JobCard({ job, matchedSkills, missingSkills }: JobCardProps) {
+export default function JobCard({ job }: { job: JobMatch }) {
   const router = useRouter();
+  const { matched_skills: matchedSkills, missing_skills: missingSkills } = job;
+  const postingUrl = getPostingUrl(job.url);
 
   return (
     <Card>
@@ -24,25 +19,25 @@ export default function JobCard({ job, matchedSkills, missingSkills }: JobCardPr
         <div className="min-w-0 flex-1">
           <h3 className="text-h5">{job.title}</h3>
           <p className="mt-1 text-[14px] text-text-muted">
-            {job.company} · {job.location} · {formatDate(job.posted_at)}
+            {[job.company, job.location, formatDate(job.posted_at)].filter(Boolean).join(" · ")}
           </p>
         </div>
       </div>
 
       <p className="mt-4 inline-flex items-center gap-1.5 text-caption uppercase tracking-wide text-text-muted">
         <Target className="size-3.5" aria-hidden />
-        Skill overlap: {job.matched_skills.length} of {job.skills.length} matched
+        Skill overlap: {matchedSkills.length} of {matchedSkills.length + missingSkills.length} matched
       </p>
 
       <div className="mt-2 flex flex-wrap gap-2">
         {matchedSkills.map((skill) => (
           <Chip key={skill.id} variant="matched" icon={<CheckCircle2 />}>
-            {skill.canonical_name}
+            {skill.display_name}
           </Chip>
         ))}
         {missingSkills.map((skill) => (
           <Chip key={skill.id} variant="missing" icon={<PlusCircle />}>
-            {skill.canonical_name}
+            {skill.display_name}
           </Chip>
         ))}
       </div>
@@ -50,9 +45,20 @@ export default function JobCard({ job, matchedSkills, missingSkills }: JobCardPr
       <Divider spacing="md" />
 
       <div className="flex flex-wrap justify-end gap-3">
-        <Button variant="secondary" leftIcon={<ExternalLink />}>
-          View posting
-        </Button>
+        {postingUrl ? (
+          <a
+            href={postingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-10 items-center gap-2 rounded-btn border border-border px-4 font-medium text-text hover:bg-bg-secondary focus-visible:outline-accent"
+          >
+            <ExternalLink className="size-4" aria-hidden />
+            View posting
+            <span className="sr-only"> for {job.title} at {job.company} (opens in a new tab)</span>
+          </a>
+        ) : (
+          <span className="self-center text-body text-text-muted">Posting link unavailable</span>
+        )}
         <Button
           onClick={() => router.push("/analyze")}
           className="whitespace-nowrap"
@@ -62,6 +68,15 @@ export default function JobCard({ job, matchedSkills, missingSkills }: JobCardPr
       </div>
     </Card>
   );
+}
+
+function getPostingUrl(url: string) {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : null;
+  } catch {
+    return null;
+  }
 }
 
 function CompanyLogo({ company }: { company: string }) {

@@ -129,6 +129,7 @@ async def test_ranking_matched_missing_and_per_user_scoping(sessionmaker_, fake_
         alice_jobs = (await client.get("/jobs")).json()
 
     assert alice_jobs[0]["id"] == str(job_py)
+    assert alice_jobs[0]["url"] == "https://boards.greenhouse.io/x/jobs/py"
     assert alice_jobs[0]["overlap"] == 2
     assert {s["id"] for s in alice_jobs[0]["matched_skills"]} == {"python", "fastapi"}
     assert alice_jobs[0]["missing_skills"] == []
