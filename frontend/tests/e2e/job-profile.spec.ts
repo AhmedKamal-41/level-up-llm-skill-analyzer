@@ -137,7 +137,8 @@ test("changing a chip updates every affected card immediately and rolls back a f
     respondToPatch();
   }
 
-  await expect(page.getByRole("alert")).toBeVisible();
+  const error = page.getByRole("region", { name: "Job matches" }).getByRole("alert");
+  await expect(error).toHaveText("Couldn’t update SQL. Please try again.");
   await expect(missing).toHaveCount(2);
   await expect(missing.last().getByText("SQL")).toHaveCSS("color", red);
   await expect(page.getByText("Skill overlap: 1 of 2 matched")).toBeVisible();
