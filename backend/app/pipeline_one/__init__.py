@@ -45,7 +45,7 @@ async def run_pipeline(state: PipelineState, *, attempt: int) -> None:
     try:
         pending = await _pending_state(state)
         if pending is not None:
-            await _run_stages(pending)
+            await _run_stages(*pending)
     except asyncio.CancelledError as exc:
         # Shutdown or Arq's execution timeout. The next delivery gets the checkpoint,
         # or only finalizes the run if the second execution was interrupted.
@@ -72,21 +72,28 @@ async def _record_failure(state: PipelineState, message: str) -> None:
     await _discard_checkpoint(state)
 
 
-async def _pending_state(state: PipelineState) -> PipelineState | None:
+async def _pending_state(state: PipelineState) -> tuple[PipelineState, int | None] | None:
     if state.is_guest:
         record = await read_guest_run(get_redis_client(), state.run_id)
-        return state if record and record["status"] in ACTIVE else None
+        if record is None or record["status"] not in ACTIVE:
+            return None
+        return state, record["current_stage"]
 
     async with get_sessionmaker()() as session:
         run = await session.get(Run, state.run_id)
         if run is None or run.status not in ACTIVE:
             return None
-        return state.model_copy(update={"user_id": run.user_id})
+        return state.model_copy(update={"user_id": run.user_id}), run.current_stage
 
 
-async def _run_stages(initial_state: PipelineState) -> None:
+async def _run_stages(initial_state: PipelineState, current_stage: int | None) -> None:
     client = get_redis_client()
     last_completed, state = await load_checkpoint(client, initial_state)
+    # Stage N is marked running only after the output from N-1 was saved.
+    if current_stage is not None and last_completed + 1 < current_stage:
+        raise PipelineStepError(
+            "Your saved analysis progress is unavailable. Please start a new analysis."
+        )
     for index in range(last_completed, len(STEP_MODULES)):
         stage_number = index + 1
         module_name = STEP_MODULES[index]

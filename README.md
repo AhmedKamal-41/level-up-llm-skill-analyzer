@@ -277,8 +277,10 @@ keeps the same trial claim throughout recovery.
 
 A checkpoint includes intermediate text, skill IDs, course choices and generated projects as
 they become available. The raw upload stays out of the checkpoint. Each save refreshes its
-one-hour expiry, and the worker removes it after completion or terminal failure. If a checkpoint
-is unavailable or incompatible, an active run restarts from its original queued inputs.
+one-hour expiry, and the worker removes it after completion or terminal failure. If the first
+stage fails, the retry can use the original upload. Once the run has reached a later stage,
+a missing, invalid or outdated checkpoint ends the run with a message that its progress could
+not be restored. The worker never silently replays earlier stages.
 User-fixable errors such as an unreadable document or missing technical skills end the run
 immediately. A second interrupted execution can trigger a bookkeeping delivery that marks the
 run failed and releases the guest's trial without executing the analysis again.
