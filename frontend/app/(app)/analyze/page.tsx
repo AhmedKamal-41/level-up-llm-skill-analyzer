@@ -65,6 +65,7 @@ export default function AnalyzePage() {
     return (
       <AnalyzeForm
         mode="signed-in"
+        needsTarget={!session.user.target_experience}
         onSessionExpired={() => {
           setSessionExpired(true);
           retry(); // re-check /me so the header drops the signed-in navigation
@@ -114,7 +115,7 @@ function viewFor(guest: GuestSession): GuestView {
 }
 
 type AnalyzeFormProps =
-  | { mode: "signed-in"; onSessionExpired: () => void }
+  | { mode: "signed-in"; needsTarget: boolean; onSessionExpired: () => void }
   | {
       mode: "guest";
       trialAvailable: boolean;
@@ -200,6 +201,13 @@ function AnalyzeForm(props: AnalyzeFormProps) {
           plan.
         </p>
       </motion.div>
+
+      {props.mode === "signed-in" && props.needsTarget && (
+        <p className="mt-5 rounded-card border border-border bg-elevated p-4 text-body">
+          <Link href="/jobs" className="font-medium text-accent underline">Complete your job profile</Link>
+          {" "}to see openings at your target experience level.
+        </p>
+      )}
 
       {props.mode === "guest" && (
         <motion.div

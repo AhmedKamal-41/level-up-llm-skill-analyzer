@@ -16,6 +16,7 @@ from datetime import datetime
 from sqlalchemy import DateTime, ForeignKey, Index, String, UniqueConstraint, Uuid, desc, func
 from sqlalchemy.orm import Mapped, mapped_column
 
+from app.job_experience import ExperienceLevel
 from app.models.base import Base
 
 
@@ -34,6 +35,9 @@ class JobPosting(Base):
     url: Mapped[str] = mapped_column(String, nullable=False)
     jd_text: Mapped[str] = mapped_column(String, nullable=False)  # HTML-stripped posting text
     posted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    experience_level: Mapped[ExperienceLevel | None] = mapped_column(String, nullable=True)
+    # The source may omit the original publication date; its update time stays separate.
+    first_published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     ingested_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )

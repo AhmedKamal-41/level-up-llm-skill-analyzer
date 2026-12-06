@@ -16,11 +16,13 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
 
-import { fetchMe, logout, type Me } from "@/lib/api/auth";
+import { fetchMe, logout, patchTargetExperience, type ExperienceLevel, type Me } from "@/lib/api/auth";
+import { notifyProfileChange, watchProfileChange } from "@/lib/useProfileRevision";
 
 export type SessionState =
   | { status: "loading" }
@@ -31,6 +33,7 @@ export type SessionState =
 type SessionContextValue = {
   session: SessionState;
   retry: () => void;
+  saveTargetExperience: (level: ExperienceLevel) => Promise<void>;
   /** Revoke the server session, drop all user state, and go to the entry screen. */
   signOut: () => Promise<void>;
 };
@@ -42,20 +45,36 @@ const SessionContext = createContext<SessionContextValue | null>(null);
 
 export default function SessionProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<SessionState>({ status: "loading" });
+  const version = useRef(0);
 
-  const load = useCallback(async () => {
-    setSession({ status: "loading" });
+  const load = useCallback(async (background = false) => {
+    const request = ++version.current;
+    if (!background) setSession({ status: "loading" });
     try {
       const user = await fetchMe();
-      setSession(user ? { status: "authenticated", user } : { status: "guest" });
+      if (request === version.current) {
+        setSession(user ? { status: "authenticated", user } : { status: "guest" });
+      }
     } catch {
-      setSession({ status: "error" });
+      if (!background && request === version.current) setSession({ status: "error" });
     }
   }, []);
 
   useEffect(() => {
     load();
   }, [load]);
+
+  const authenticated = session.status === "authenticated";
+  useEffect(() => {
+    if (authenticated) return watchProfileChange("target", () => { void load(true); }, false);
+  }, [authenticated, load]);
+
+  const saveTargetExperience = useCallback(async (target: ExperienceLevel) => {
+    const user = await patchTargetExperience(target);
+    version.current += 1;
+    setSession({ status: "authenticated", user });
+    notifyProfileChange("target");
+  }, []);
 
   // A page restored from the back/forward cache still shows whatever it rendered
   // before (e.g. the previous user's plans after sign-out). Reload it so it re-checks
@@ -81,7 +100,9 @@ export default function SessionProvider({ children }: { children: ReactNode }) {
     window.location.replace(ENTRY_PATH);
   }, []);
 
-  const value = useMemo(() => ({ session, retry: load, signOut }), [session, load, signOut]);
+  const value = useMemo(() => ({
+    session, retry: () => { void load(); }, signOut, saveTargetExperience,
+  }), [session, load, signOut, saveTargetExperience]);
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }
 

@@ -69,15 +69,14 @@ async def _merge_extracted_skills(
     session: AsyncSession, user_id: uuid.UUID, extracted_ids: list[str]
 ) -> None:
     """F5 merge (§6): replace the user's 'extracted' partition with this resume's skills,
-    leaving 'manual' rows untouched — so re-analyzing refreshes, never appends."""
+    preserving skills the user explicitly added or removed."""
     await session.execute(
         delete(UserSkill).where(UserSkill.user_id == user_id, UserSkill.source == "extracted")
     )
     for skill_id in extracted_ids:
         if is_evidence_skill(skill_id):
             continue  # Verified for this report; the global skills table has no such ID.
-        # on_conflict_do_nothing: if the user already added this skill manually, keep
-        # their manual row (the PK is (user_id, skill_id), so one row per skill).
+        # Manual additions and removals both take precedence over resume extraction.
         await session.execute(
             pg_insert(UserSkill)
             .values(user_id=user_id, skill_id=skill_id, source="extracted")

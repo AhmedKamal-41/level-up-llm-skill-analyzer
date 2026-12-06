@@ -1,16 +1,29 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { CheckCircle2, ExternalLink, PlusCircle, Target } from "lucide-react";
+import { ExternalLink, MinusCircle, PlusCircle, Target } from "lucide-react";
 
 import { Button, Card, Chip, Divider } from "@/components/ui";
+import { EXPERIENCE_LABELS } from "@/lib/api/auth";
 import type { JobMatch } from "@/lib/api/jobs";
+import type { SkillRef } from "@/lib/api/plans";
 import { formatDate } from "@/lib/format";
 
-export default function JobCard({ job }: { job: JobMatch }) {
+type JobCardProps = {
+  job: JobMatch;
+  onUpdateSkill: (skill: SkillRef, add: boolean) => void;
+  disabled: boolean;
+};
+
+export default function JobCard({ job, onUpdateSkill, disabled }: JobCardProps) {
   const router = useRouter();
   const { matched_skills: matchedSkills, missing_skills: missingSkills } = job;
+  const skillCount = matchedSkills.length + missingSkills.length;
   const postingUrl = getPostingUrl(job.url);
+  const dateLabel = job.first_published_at
+    ? `Opened ${formatDate(job.first_published_at.slice(0, 10))}`
+    : `Updated ${formatDate(job.posted_at.slice(0, 10))}`;
+  const experience = job.experience_level && EXPERIENCE_LABELS[job.experience_level];
 
   return (
     <Card>
@@ -19,26 +32,24 @@ export default function JobCard({ job }: { job: JobMatch }) {
         <div className="min-w-0 flex-1">
           <h3 className="text-h5">{job.title}</h3>
           <p className="mt-1 text-[14px] text-text-muted">
-            {[job.company, job.location, formatDate(job.posted_at)].filter(Boolean).join(" · ")}
+            {[job.company, job.location, experience, dateLabel].filter(Boolean).join(" · ")}
           </p>
         </div>
       </div>
 
       <p className="mt-4 inline-flex items-center gap-1.5 text-caption uppercase tracking-wide text-text-muted">
         <Target className="size-3.5" aria-hidden />
-        Skill overlap: {matchedSkills.length} of {matchedSkills.length + missingSkills.length} matched
+        {skillCount > 0
+          ? `Skill overlap: ${matchedSkills.length} of ${skillCount} matched`
+          : "No catalog skills identified for this posting"}
       </p>
 
       <div className="mt-2 flex flex-wrap gap-2">
         {matchedSkills.map((skill) => (
-          <Chip key={skill.id} variant="matched" icon={<CheckCircle2 />}>
-            {skill.display_name}
-          </Chip>
+          <SkillButton key={skill.id} skill={skill} add={false} disabled={disabled} onUpdate={onUpdateSkill} />
         ))}
         {missingSkills.map((skill) => (
-          <Chip key={skill.id} variant="missing" icon={<PlusCircle />}>
-            {skill.display_name}
-          </Chip>
+          <SkillButton key={skill.id} skill={skill} add disabled={disabled} onUpdate={onUpdateSkill} />
         ))}
       </div>
 
@@ -67,6 +78,31 @@ export default function JobCard({ job }: { job: JobMatch }) {
         </Button>
       </div>
     </Card>
+  );
+}
+
+function SkillButton({ skill, add, disabled, onUpdate }: {
+  skill: SkillRef;
+  add: boolean;
+  disabled: boolean;
+  onUpdate: JobCardProps["onUpdateSkill"];
+}) {
+  const action = add
+    ? `Add ${skill.display_name} to your profile`
+    : `Remove ${skill.display_name} from your profile`;
+  return (
+    <button
+      type="button"
+      aria-label={action}
+      title={action}
+      disabled={disabled}
+      onClick={() => onUpdate(skill, add)}
+      className="rounded-pill focus-visible:ring-2 focus-visible:ring-accent hover:brightness-125 disabled:opacity-60"
+    >
+      <Chip variant={add ? "missing" : "matched"} icon={add ? <PlusCircle /> : <MinusCircle />}>
+        {skill.display_name}
+      </Chip>
+    </button>
   );
 }
 
