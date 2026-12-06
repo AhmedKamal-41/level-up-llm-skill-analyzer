@@ -55,7 +55,7 @@ async def test_reupsert_refreshes_row_and_replaces_skills(
     )
     second = make_posting(
         company="test-up2", gh_job_id="9", title="New Title", content="<p>Docker</p>"
-    )
+    ).model_copy(update={"url": "https://careers.example.com/openings?gh_jid=9"})
     await upsert_step.run(
         JobsRefreshState(
             companies=["x"], filtered=[second], skills_by_job={"test-up2/9": ["docker"]}
@@ -68,6 +68,7 @@ async def test_reupsert_refreshes_row_and_replaces_skills(
         ).all()
         assert len(jobs) == 1  # upsert on (company, gh_job_id), not a duplicate
         assert jobs[0].title == "New Title"
+        assert jobs[0].url == second.url
         skills = (
             await session.scalars(select(JobSkill).where(JobSkill.job_id == jobs[0].id))
         ).all()

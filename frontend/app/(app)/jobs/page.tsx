@@ -6,10 +6,7 @@ import { motion, useReducedMotion } from "motion/react";
 import RequireSignIn from "@/components/session/RequireSignIn";
 import JobCard from "@/components/app/JobCard";
 import { fetchJobs, type JobMatch } from "@/lib/api/jobs";
-import type { SkillRef } from "@/lib/api/plans";
 import { ease } from "@/lib/motion";
-import type { Job } from "@/lib/mock-data/jobs";
-import type { Skill } from "@/lib/mock-data/skills";
 
 const cardStaggerVariants = {
   hidden: {},
@@ -60,38 +57,10 @@ function JobsContent() {
       >
         {(jobs ?? []).map((job) => (
           <motion.div key={job.id} variants={cardFadeUpVariants}>
-            <JobCard
-              job={toJob(job)}
-              matchedSkills={job.matched_skills.map(toSkill)}
-              missingSkills={job.missing_skills.map(toSkill)}
-            />
+            <JobCard job={job} />
           </motion.div>
         ))}
       </motion.div>
     </div>
   );
-}
-
-// Shape the API's JobMatch into the mock Job type JobCard already renders (ids only;
-// JobCard reads matched_skills.length and skills.length for the "X of Y" count).
-function toJob(job: JobMatch): Job {
-  return {
-    id: job.id,
-    company: job.company,
-    title: job.title,
-    location: job.location ?? "",
-    posted_at: job.posted_at,
-    skills: [...job.matched_skills, ...job.missing_skills].map((s) => s.id),
-    matched_skills: job.matched_skills.map((s) => s.id),
-    missing_skills: job.missing_skills.map((s) => s.id),
-  };
-}
-
-function toSkill(ref: SkillRef): Skill {
-  return {
-    id: ref.id,
-    canonical_name: ref.display_name,
-    category: ref.category as Skill["category"],
-    aliases: [],
-  };
 }
