@@ -5,6 +5,7 @@ no update — DELETE removes a plan, it never mutates one.
 """
 
 import uuid
+from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy import select
@@ -22,16 +23,20 @@ router = APIRouter(tags=["plans"])
 async def list_plans(
     limit: int = Query(30, ge=1, le=100),
     offset: int = Query(0, ge=0),
+    q: str = Query("", max_length=200),
+    min_fit: int = Query(0, ge=0, le=100),
+    sort: Literal["newest", "oldest"] = "newest",
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> list[PlanSummary]:
-    statement = (
-        select(Plan)
-        .where(Plan.user_id == user.id)
-        .order_by(Plan.created_at.desc())  # uses idx_plans_user_created
-        .limit(limit)
-        .offset(offset)
-    )
+    statement = select(Plan).where(Plan.user_id == user.id, Plan.fit_score >= min_fit)
+    if term := q.strip():
+        statement = statement.where(Plan.jd_text.icontains(term, autoescape=True))
+    if sort == "oldest":
+        statement = statement.order_by(Plan.created_at, Plan.id)
+    else:
+        statement = statement.order_by(Plan.created_at.desc(), Plan.id.desc())
+    statement = statement.limit(limit).offset(offset)
     plans = (await db.scalars(statement)).all()
     return [PlanSummary.from_plan(plan) for plan in plans]
 

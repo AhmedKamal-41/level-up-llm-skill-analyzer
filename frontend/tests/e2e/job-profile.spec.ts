@@ -49,8 +49,17 @@ async function mockProfile(context: BrowserContext, initialTarget: string | null
       matched_skills: jobSkills.filter((skill) => skills.has(skill.id)),
       missing_skills: jobSkills.filter((skill) => !skills.has(skill.id)),
     }));
-    jobs.sort((a, b) => (sort === "match" ? b.overlap - a.overlap : 0)
-      || b.first_published_at.localeCompare(a.first_published_at));
+    const coverage = (job: typeof jobs[number]) => {
+      const total = job.matched_skills.length + job.missing_skills.length;
+      return total ? job.overlap / total : 0;
+    };
+    jobs.sort((a, b) => {
+      if (sort === "match") {
+        const bySkill = coverage(b) - coverage(a) || b.overlap - a.overlap;
+        if (bySkill) return bySkill;
+      }
+      return b.first_published_at.localeCompare(a.first_published_at);
+    });
     return route.fulfill({ json: user.target_experience === "junior" ? jobs : [] });
   });
   return { skills, sorts };
@@ -131,8 +140,8 @@ test("changing a chip updates every affected card immediately and rolls back a f
     expect((await request).postDataJSON()).toEqual({ add: ["sql"] });
     await expect(matched).toHaveCount(2);
     await expect(matched.last().getByText("SQL")).toHaveCSS("color", green);
-    await expect(page.getByText("Skill overlap: 2 of 2 matched")).toBeVisible();
-    await expect(page.getByText("Skill overlap: 1 of 1 matched")).toBeVisible();
+    await expect(page.getByText("Skill overlap: 2 of 2 matched (100%)")).toBeVisible();
+    await expect(page.getByText("Skill overlap: 1 of 1 matched (100%)")).toBeVisible();
   } finally {
     respondToPatch();
   }
@@ -141,7 +150,7 @@ test("changing a chip updates every affected card immediately and rolls back a f
   await expect(error).toHaveText("Couldn’t update SQL. Please try again.");
   await expect(missing).toHaveCount(2);
   await expect(missing.last().getByText("SQL")).toHaveCSS("color", red);
-  await expect(page.getByText("Skill overlap: 1 of 2 matched")).toBeVisible();
-  await expect(page.getByText("Skill overlap: 0 of 1 matched")).toBeVisible();
+  await expect(page.getByText("Skill overlap: 1 of 2 matched (50%)")).toBeVisible();
+  await expect(page.getByText("Skill overlap: 0 of 1 matched (0%)")).toBeVisible();
   expect(profile.skills.has("sql")).toBe(false);
 });

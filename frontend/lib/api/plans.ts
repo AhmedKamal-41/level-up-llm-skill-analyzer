@@ -64,8 +64,22 @@ export type PlanDetail = {
   project_two_md: string;
 };
 
-export async function fetchPlanSummaries(): Promise<PlanSummary[]> {
-  const response = await apiFetch("/plans");
+export type SavedPlansQuery = {
+  q: string;
+  minFit: number | null;
+  sort: "newest" | "oldest";
+  offset: number;
+};
+
+export async function fetchPlanSummaries(
+  query: SavedPlansQuery, limit: number, signal: AbortSignal,
+): Promise<PlanSummary[]> {
+  const params = new URLSearchParams({
+    sort: query.sort, offset: String(query.offset), limit: String(limit),
+  });
+  if (query.q) params.set("q", query.q);
+  if (query.minFit !== null) params.set("min_fit", String(query.minFit));
+  const response = await apiFetch(`/plans?${params}`, { signal });
   if (!response.ok) throw new Error(`GET /plans failed: ${response.status}`);
   return response.json();
 }

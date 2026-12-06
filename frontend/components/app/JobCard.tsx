@@ -9,6 +9,8 @@ import type { JobMatch } from "@/lib/api/jobs";
 import type { SkillRef } from "@/lib/api/plans";
 import { formatDate } from "@/lib/format";
 
+const percent = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 1 });
+
 type JobCardProps = {
   job: JobMatch;
   ownedSkills: ReadonlySet<string>;
@@ -44,7 +46,7 @@ export default function JobCard({ job, ownedSkills, onUpdateSkill, disabled }: J
       <p className="mt-4 inline-flex items-center gap-1.5 text-caption uppercase tracking-wide text-text-muted">
         <Target className="size-3.5" aria-hidden />
         {skills.length > 0
-          ? `Skill overlap: ${matchedCount} of ${skills.length} matched`
+          ? `Skill overlap: ${matchedCount} of ${skills.length} matched (${percent.format(matchedCount / skills.length)})`
           : "No catalog skills identified for this posting"}
       </p>
 

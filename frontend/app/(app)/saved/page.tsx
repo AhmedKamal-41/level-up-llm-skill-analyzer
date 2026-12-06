@@ -1,14 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowUpDown, Filter } from "lucide-react";
+import { Filter } from "lucide-react";
 
 import RequireSignIn from "@/components/session/RequireSignIn";
 import PlanRow from "@/components/app/PlanRow";
-import { Button, ButtonLink, Divider } from "@/components/ui";
-import { deletePlan, fetchPlanSummaries, type PlanSummary } from "@/lib/api/plans";
+import { Button, ButtonLink, Divider, Input } from "@/components/ui";
+import { deletePlan, fetchPlanSummaries, type PlanSummary, type SavedPlansQuery } from "@/lib/api/plans";
 import { ease } from "@/lib/motion";
+
+const PAGE_SIZE = 30;
+const EMPTY_FILTERS = { q: "", minFit: null };
+type PageResult = { query: SavedPlansQuery; rows: PlanSummary[] | null };
 
 const rowStaggerVariants = {
   hidden: {},
@@ -33,25 +37,60 @@ function SavedContent() {
       transition: { duration: 0.25, ease: ease.out },
     },
   };
-  const [plans, setPlans] = useState<PlanSummary[] | null>(null);
+  const [query, setQuery] = useState<SavedPlansQuery>({ ...EMPTY_FILTERS, sort: "newest", offset: 0 });
+  const [result, setResult] = useState<PageResult | null>(null);
+  const [filterOpen, setFilterOpen] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
+  const deleting = useRef(new Set<string>());
+  const activeFilters = Number(Boolean(query.q)) + Number(query.minFit !== null);
 
   useEffect(() => {
-    fetchPlanSummaries()
-      .then(setPlans)
-      .catch(() => setPlans([]));
-  }, []);
+    const controller = new AbortController();
+    fetchPlanSummaries(query, PAGE_SIZE + 1, controller.signal)
+      .then((rows) => {
+        if (controller.signal.aborted) return;
+        if (!rows.length && query.offset > 0) {
+          // Deleting the final row on a page can move the last page back.
+          setQuery((current) => current === query ? { ...query, offset: query.offset - PAGE_SIZE } : current);
+          return;
+        }
+        setResult({ query, rows });
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setResult({ query, rows: null });
+      });
+    return () => controller.abort();
+  }, [query]);
+
+  function applyFilters(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const score = String(data.get("minFit") ?? "");
+    setQuery({ ...query, q: String(data.get("q") ?? "").trim(), minFit: score ? Number(score) : null, offset: 0 });
+    setFilterOpen(false);
+  }
+
+  function clearFilters() {
+    setQuery({ ...query, ...EMPTY_FILTERS, offset: 0 });
+    setFilterOpen(false);
+  }
 
   async function handleDelete(id: string) {
-    setPlans((current) => (current ?? []).filter((p) => p.id !== id));
+    if (deleting.current.has(id)) return;
+    deleting.current.add(id);
+    setDeleteError("");
     try {
       await deletePlan(id);
     } catch {
-      // Refetch to resync if the delete didn't land.
-      fetchPlanSummaries()
-        .then(setPlans)
-        .catch(() => setPlans([]));
+      setDeleteError("Couldn’t delete this plan. Please try again.");
+    } finally {
+      deleting.current.delete(id);
+      setQuery((current) => ({ ...current }));
     }
   }
+
+  const rows = result?.query === query ? result.rows : undefined;
+  const hasNext = Boolean(rows && rows.length > PAGE_SIZE);
 
   return (
     <div>
@@ -62,18 +101,54 @@ function SavedContent() {
             Review your saved plans and skill gap analyses.
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <Button variant="secondary" size="sm" leftIcon={<Filter />}>
-            Filter
+        <div className="flex flex-wrap items-center gap-3">
+          <Button type="button" variant="secondary" size="sm" leftIcon={<Filter />}
+            aria-expanded={filterOpen} aria-controls="plan-filters" onClick={() => setFilterOpen(!filterOpen)}>
+            {activeFilters ? `Filter (${activeFilters})` : "Filter"}
           </Button>
-          <Button variant="secondary" size="sm" leftIcon={<ArrowUpDown />}>
+          <label className="flex items-center gap-2 text-caption font-medium">
             Sort by date
-          </Button>
+            <select value={query.sort}
+              onChange={(event) => setQuery({ ...query, sort: event.target.value as SavedPlansQuery["sort"], offset: 0 })}
+              className="h-8 rounded-btn border border-border bg-elevated px-2 text-text focus-visible:outline-accent">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+          </label>
         </div>
       </header>
 
+      {filterOpen && (
+        <form id="plan-filters" onSubmit={applyFilters}
+          className="mt-5 flex flex-wrap items-end gap-4 rounded-card border border-border p-4">
+          <label className="grid min-w-0 flex-1 basis-52 gap-1 text-caption font-medium">
+            Job description keyword
+            <Input name="q" defaultValue={query.q} maxLength={200} />
+          </label>
+          <label className="grid gap-1 text-caption font-medium">
+            Minimum fit score (%)
+            <Input name="minFit" type="number" min={0} max={100} step={1} defaultValue={query.minFit ?? ""} />
+          </label>
+          <Button type="submit" size="sm">Apply filters</Button>
+          <Button type="button" variant="secondary" size="sm" onClick={clearFilters}>Clear filters</Button>
+        </form>
+      )}
+
+      {deleteError && <p role="alert" className="mt-4 text-missing-text">{deleteError}</p>}
       <div className="mt-8">
-        {plans !== null && plans.length === 0 ? (
+        {rows === undefined ? (
+          <p role="status">Loading saved plans…</p>
+        ) : rows === null ? (
+          <div className="flex items-center gap-3">
+            <p role="alert">Couldn’t load your saved plans.</p>
+            <Button variant="secondary" size="sm" onClick={() => setQuery({ ...query })}>Retry</Button>
+          </div>
+        ) : !rows.length && activeFilters ? (
+          <div className="grid justify-items-center gap-4 py-20">
+            <p>No saved plans match your filters.</p>
+            {!filterOpen && <Button variant="secondary" onClick={clearFilters}>Clear filters</Button>}
+          </div>
+        ) : !rows.length ? (
           <EmptyState />
         ) : (
           <motion.div
@@ -81,13 +156,22 @@ function SavedContent() {
             animate="visible"
             variants={rowStaggerVariants}
           >
-            {(plans ?? []).map((plan, i) => (
+            {rows.slice(0, PAGE_SIZE).map((plan, i) => (
               <motion.div key={plan.id} variants={rowFadeUpVariants}>
                 {i > 0 && <Divider spacing="none" />}
                 <PlanRow plan={plan} onDelete={handleDelete} />
               </motion.div>
             ))}
           </motion.div>
+        )}
+        {rows && (query.offset > 0 || hasNext) && (
+          <nav aria-label="Saved plans pages" className="mt-5 flex items-center gap-3">
+            <Button variant="secondary" size="sm" disabled={query.offset === 0}
+              onClick={() => setQuery({ ...query, offset: query.offset - PAGE_SIZE })}>Previous</Button>
+            <span className="text-caption">Page {query.offset / PAGE_SIZE + 1}</span>
+            <Button variant="secondary" size="sm" disabled={!hasNext}
+              onClick={() => setQuery({ ...query, offset: query.offset + PAGE_SIZE })}>Next</Button>
+          </nav>
         )}
       </div>
     </div>

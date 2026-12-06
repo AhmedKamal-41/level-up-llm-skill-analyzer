@@ -4,7 +4,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Literal
 
 from fastapi import APIRouter, Depends, Query
-from sqlalchemy import and_, func, select
+from sqlalchemy import Numeric, and_, cast, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.deps import get_current_user, get_db
@@ -56,7 +56,10 @@ async def list_jobs(
         .group_by(JobPosting.id)
     )
     if sort == "match":
-        statement = statement.order_by(overlap.desc())
+        # Divide by teachable skills on this posting. A posting with no such skills scores zero.
+        total = func.count(JobSkill.skill_id)
+        coverage = func.coalesce(cast(overlap, Numeric) / func.nullif(total, 0), 0)
+        statement = statement.order_by(coverage.desc(), overlap.desc())
     # Opened date first when known. Undated rows follow in source-update order.
     statement = (
         statement.order_by(
