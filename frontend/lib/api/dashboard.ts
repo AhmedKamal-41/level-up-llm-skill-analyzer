@@ -9,9 +9,27 @@ export type DashboardResponse = {
   skill_names: Record<string, string>;
 };
 
-export async function fetchDashboard(): Promise<DashboardResponse> {
-  const response = await apiFetch("/dashboard");
+export async function fetchDashboard(signal?: AbortSignal): Promise<DashboardResponse> {
+  const response = await apiFetch("/dashboard", { signal });
   if (!response.ok) throw new Error(`GET /dashboard failed: ${response.status}`);
+  return response.json();
+}
+
+export type DashboardPlan = {
+  id: string;
+  title: string;
+  created_at: string;
+  fit_score: number;
+};
+
+export type DashboardInsights = {
+  saved_plan_count: number;
+  recent_plans: DashboardPlan[];
+};
+
+export async function fetchDashboardInsights(signal: AbortSignal): Promise<DashboardInsights> {
+  const response = await apiFetch("/dashboard/insights", { signal });
+  if (!response.ok) throw new Error(`GET /dashboard/insights failed: ${response.status}`);
   return response.json();
 }
 

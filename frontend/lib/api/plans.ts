@@ -84,8 +84,8 @@ export async function fetchPlanSummaries(
   return response.json();
 }
 
-export async function fetchPlanDetail(id: string): Promise<PlanDetail> {
-  const response = await apiFetch(`/plans/${id}`);
+export async function fetchPlanDetail(id: string, signal?: AbortSignal): Promise<PlanDetail> {
+  const response = await apiFetch(`/plans/${id}`, { signal });
   if (!response.ok) throw new Error(`GET /plans/${id} failed: ${response.status}`);
   return response.json();
 }

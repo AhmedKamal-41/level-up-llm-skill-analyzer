@@ -23,3 +23,13 @@ export function formatDate(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
   return `${MONTHS[m - 1]} ${d}, ${y}`;
 }
+
+const providerNames: Record<string, string> = {
+  deeplearning_ai: "DeepLearning.AI",
+  coursera: "Coursera",
+  udemy: "Udemy",
+};
+
+export function courseProviderName(provider: string): string {
+  return providerNames[provider] ?? provider;
+}

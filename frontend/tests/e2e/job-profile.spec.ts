@@ -18,6 +18,9 @@ async function mockProfile(context: BrowserContext, initialTarget: string | null
     user.target_experience = route.request().postDataJSON().target_experience;
     await route.fulfill({ json: user });
   });
+  await context.route("/api/dashboard/insights", (route) => route.fulfill({
+    json: { saved_plan_count: 0, recent_plans: [] },
+  }));
   await context.route("/api/dashboard", async (route) => {
     if (route.request().method() === "PATCH") {
       expect(await route.request().headerValue("X-CSRF-Token")).toBe("test-csrf");
@@ -94,9 +97,12 @@ test("skill changes persist and update already-open jobs and dashboard tabs in b
   await dashboard.goto("/dashboard");
   await expect(dashboard.getByRole("button", { name: "Remove Python from profile" })).toBeVisible();
   const removeDashboardSkill = dashboard.getByRole("button", { name: "Remove SQL from profile" });
+  const skillTotal = dashboard.getByRole("main").getByText("Profile skills", { exact: true }).locator("..").getByRole("definition");
+  await expect(skillTotal).toHaveText("1");
 
   await addJobSkill.click();
   await expect(removeDashboardSkill).toBeVisible();
+  await expect(skillTotal).toHaveText("2");
   expect(profile.skills.has("sql")).toBe(true);
   // Reordering this tie by opening date would move the card under the user.
   const titles = page.getByRole("heading", { name: /^Junior (API|Data) Developer$/ });
@@ -110,6 +116,7 @@ test("skill changes persist and update already-open jobs and dashboard tabs in b
   await expect(removeJobSkill).toBeVisible();
   await removeJobSkill.click();
   await expect(removeDashboardSkill).toHaveCount(0);
+  await expect(skillTotal).toHaveText("1");
   await page.reload();
   await expect(addJobSkill).toBeVisible();
   expect(profile.skills.has("sql")).toBe(false);

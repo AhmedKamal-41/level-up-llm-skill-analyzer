@@ -2,6 +2,9 @@
 provides their display labels from the same taxonomy. PATCH accepts IDs only.
 """
 
+from datetime import datetime
+from uuid import UUID
+
 from pydantic import BaseModel, Field
 
 
@@ -19,3 +22,15 @@ class DashboardPatchRequest(BaseModel):
     # default to empty so a caller can send just one side.
     add: list[str] = Field(default_factory=list)
     remove: list[str] = Field(default_factory=list)
+
+
+class DashboardPlan(BaseModel):
+    id: UUID
+    title: str
+    created_at: datetime
+    fit_score: int
+
+
+class DashboardInsights(BaseModel):
+    saved_plan_count: int
+    recent_plans: list[DashboardPlan]

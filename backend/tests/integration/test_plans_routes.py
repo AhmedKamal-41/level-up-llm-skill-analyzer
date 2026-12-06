@@ -261,3 +261,48 @@ async def test_delete_plan_removes_only_the_owners_plan(sessionmaker_, fake_redi
     async with sessionmaker_() as session:
         leftover = await session.scalar(select(Plan).where(Plan.id == plan_id))
     assert leftover is None
+
+
+async def test_dashboard_insights_count_and_limit_are_scoped_to_saved_plans(
+    sessionmaker_, fake_redis
+) -> None:
+    async with sessionmaker_() as session:
+        owner = await make_user(session, "dash-insights")
+        other = await make_user(session, "dash-insights-other")
+        plans = [await make_plan(session, owner) for _ in range(9)]
+        for i, plan in enumerate(plans):
+            plan.created_at = datetime(2026, 2, 1, i // 2, tzinfo=UTC)
+            plan.fit_score = i * 10
+            plan.jd_text = f"\nRole {i}\nRequirements"
+        plans[-1].jd_text = "  "  # No title in an older report.
+        await session.commit()
+
+    async with await signed_in_client(sessionmaker_, fake_redis, other) as client:
+        assert (await client.get("/dashboard/insights")).json() == {
+            "saved_plan_count": 0,
+            "recent_plans": [],
+        }
+        client.cookies.clear()
+        assert (await client.get("/dashboard/insights")).status_code == 401
+
+    async with sessionmaker_() as session:
+        await make_plan(session, other)
+    async with await signed_in_client(sessionmaker_, fake_redis, owner) as client:
+        response = await client.get("/dashboard/insights")
+        assert response.status_code == 200
+        result = response.json()
+        assert result["saved_plan_count"] == 9
+        newest = sorted(plans, key=lambda p: (p.created_at, p.id), reverse=True)[:7]
+        recent = result["recent_plans"]
+        assert [row["id"] for row in recent] == [str(p.id) for p in newest]
+        assert [row["fit_score"] for row in recent] == [p.fit_score for p in newest]
+        assert [datetime.fromisoformat(row["created_at"]) for row in recent] == [
+            p.created_at for p in newest
+        ]
+        assert recent[0]["title"] == "Untitled analysis"
+        assert recent[1]["title"] == newest[1].jd_text.strip().splitlines()[0]
+
+        assert (await client.delete(f"/plans/{newest[0].id}")).status_code == 204
+        refreshed = (await client.get("/dashboard/insights")).json()
+        assert refreshed["saved_plan_count"] == 8
+        assert refreshed["recent_plans"][0] == recent[1]
