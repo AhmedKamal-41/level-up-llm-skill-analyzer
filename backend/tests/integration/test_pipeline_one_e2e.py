@@ -288,6 +288,32 @@ async def test_failing_step_marks_the_run_failed(sessionmaker_, monkeypatch) -> 
         await _delete_user(sessionmaker_, user_id)
 
 
+async def test_signed_in_retry_with_missing_checkpoint_does_not_restart(
+    sessionmaker_, monkeypatch
+) -> None:  # type: ignore[no-untyped-def]
+    user_id, run_id = await _make_user_and_run(sessionmaker_)
+    use_test_db(monkeypatch, sessionmaker_)
+    advance = AsyncMock(side_effect=AssertionError("an earlier stage was replayed"))
+    monkeypatch.setattr(orchestrator, "_advance_stage", advance)
+    try:
+        async with sessionmaker_() as session:
+            run = await session.get(Run, run_id)
+            run.status = "running"
+            run.current_stage = 6
+            await session.commit()
+
+        await tasks.run_pipeline_one({"job_try": 2}, str(run_id), b"resume", JD_TEXT, "resume.pdf")
+
+        advance.assert_not_awaited()
+        async with sessionmaker_() as session:
+            run = await session.get(Run, run_id)
+            assert run.status == "failed"
+            assert run.current_stage == 6
+            assert (await session.scalars(select(Plan).where(Plan.run_id == run_id))).all() == []
+    finally:
+        await _delete_user(sessionmaker_, user_id)
+
+
 def _mock_openai_and_r2(monkeypatch, moto_r2, course_ids) -> dict:  # type: ignore[no-untyped-def]
     monkeypatch.setattr(step01, "get_r2", lambda: moto_r2)
     monkeypatch.setattr(step02, "get_r2", lambda: moto_r2)

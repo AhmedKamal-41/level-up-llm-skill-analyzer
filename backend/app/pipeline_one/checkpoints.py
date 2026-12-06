@@ -36,7 +36,7 @@ async def save_checkpoint(client: redis.Redis, state: PipelineState, completed_s
 async def load_checkpoint(
     client: redis.Redis, initial_state: PipelineState
 ) -> tuple[int, PipelineState]:
-    """Restore typed intermediate results, or restart from the original queued inputs."""
+    """Return the last saved stage, or zero when no usable checkpoint exists."""
     raw = await cast("Awaitable[str | None]", client.get(_key(initial_state.run_id)))
     if raw is None:
         return 0, initial_state
