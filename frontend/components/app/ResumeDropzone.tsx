@@ -10,12 +10,14 @@ import { cn } from "@/lib/utils";
 export type SelectedFile = { name: string; size: number; file: File };
 
 type ResumeDropzoneProps = {
+  inputId: string;
   file: SelectedFile | null;
   onFileSelect: (file: SelectedFile) => void;
   onClear: () => void;
 };
 
 export default function ResumeDropzone({
+  inputId,
   file,
   onFileSelect,
   onClear,
@@ -64,7 +66,7 @@ export default function ResumeDropzone({
   }
 
   const sharedClasses = cn(
-    "h-[240px] w-full rounded-card border-[1.5px] border-dashed",
+    "min-h-[240px] w-full rounded-card border-[1.5px] border-dashed",
     "transition-colors duration-[160ms] ease-out",
     isDragOver
       ? "border-accent bg-bg-secondary"
@@ -73,59 +75,56 @@ export default function ResumeDropzone({
         : "border-border hover:bg-bg-secondary/50",
   );
 
-  if (file) {
-    return (
-      <div
-        onDragEnter={handleDragEnter}
-        onDragOver={handleDragOver}
-        onDragLeave={handleDragLeave}
-        onDrop={handleDrop}
-        className={cn(sharedClasses, "flex items-center justify-center")}
-      >
-        <div className="flex w-full max-w-[360px] items-center gap-3 px-6">
-          <FileText className="size-5 shrink-0 text-text-muted" aria-hidden />
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-body">{file.name}</p>
-            <p className="text-caption text-text-muted">
-              {formatBytes(file.size)}
-            </p>
-          </div>
-          <IconButton
-            icon={<X />}
-            aria-label="Remove file"
-            onClick={onClear}
-          />
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <button
-      type="button"
-      onClick={() => fileInputRef.current?.click()}
-      onDragEnter={handleDragEnter}
-      onDragOver={handleDragOver}
-      onDragLeave={handleDragLeave}
-      onDrop={handleDrop}
-      className={cn(
-        sharedClasses,
-        "flex flex-col items-center justify-center gap-1.5",
-        "outline-none focus-visible:ring-2 focus-visible:ring-accent/40",
-      )}
-    >
+    <>
       <input
+        id={inputId}
         ref={fileInputRef}
         type="file"
         accept=".pdf,.docx"
         onChange={handleFilePicked}
         className="hidden"
       />
-      <Upload className="size-5 text-text-muted" aria-hidden />
-      <p className="mt-1 text-body text-text">Drop your resume here</p>
-      <p className="text-caption text-text-muted">PDF or DOCX, up to 5MB</p>
-      <span className="mt-1 text-caption text-accent">or click to browse</span>
-    </button>
+      {file ? (
+        <div
+          role="group"
+          aria-label="Selected resume"
+          onDragEnter={handleDragEnter}
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
+          className={cn(sharedClasses, "flex items-center justify-center")}
+        >
+          <div className="flex w-full max-w-[360px] items-center gap-3 px-6">
+            <FileText className="size-5 shrink-0 text-text-muted" aria-hidden />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-body">{file.name}</p>
+              <p className="text-caption text-text-muted">{formatBytes(file.size)}</p>
+            </div>
+            <IconButton icon={<X />} aria-label="Remove file" onClick={onClear} />
+          </div>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => fileInputRef.current?.click()}
+          onDragEnter={handleDragEnter}
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
+          className={cn(
+            sharedClasses,
+            "flex flex-col items-center justify-center gap-1.5",
+            "outline-none focus-visible:ring-2 focus-visible:ring-accent/40",
+          )}
+        >
+          <Upload className="size-5 text-text-muted" aria-hidden />
+          <span className="mt-1 text-body text-text">Drop your resume here</span>
+          <span className="text-caption text-text-muted">PDF or DOCX, up to 5MB</span>
+          <span className="mt-1 text-caption text-accent">or click to browse</span>
+        </button>
+      )}
+    </>
   );
 }
 

@@ -2,13 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { AddProfileSkill } from "@/components/app/AddProfileSkill";
 import JobCard from "@/components/app/JobCard";
 import TargetExperiencePicker from "@/components/app/TargetExperiencePicker";
 import RequireSignIn from "@/components/session/RequireSignIn";
 import { useSession } from "@/components/session/SessionProvider";
 import { Button } from "@/components/ui";
-import { patchDashboard } from "@/lib/api/dashboard";
+import { patchDashboard, type DashboardResponse } from "@/lib/api/dashboard";
 import { fetchJobs, type JobMatch, type JobSort } from "@/lib/api/jobs";
 import type { SkillRef } from "@/lib/api/plans";
 import { useProfileRevision } from "@/lib/useProfileRevision";
@@ -47,51 +46,68 @@ type Results = {
   revision: number;
   attempt: number;
   jobs: JobMatch[] | null;
+  ownedSkills: Set<string>;
 };
 
 function JobResults({ sort, onSortChange }: { sort: JobSort; onSortChange: (sort: JobSort) => void }) {
-  const revision = useProfileRevision();
+  // Our PATCH returns the saved profile. Keep these cards in place while editing.
+  const revision = useProfileRevision(false);
   const [attempt, setAttempt] = useState(0);
   const [results, setResults] = useState<Results | null>(null);
-  const [saving, setSaving] = useState(false);
-  const savingRef = useRef(false);
+  const [edit, setEdit] = useState<{ id: string; add: boolean } | null>(null);
+  const pendingWrite = useRef<Promise<DashboardResponse> | null>(null);
   const [notice, setNotice] = useState("");
   const [editError, setEditError] = useState("");
 
   useEffect(() => {
     const controller = new AbortController();
     const request = { sort, revision, attempt };
-    fetchJobs(sort, controller.signal)
-      .then((jobs) => {
-        if (!controller.signal.aborted) setResults({ ...request, jobs });
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setResults({ ...request, jobs: null });
-      });
+    async function load() {
+      // A tab can regain focus during a save. Read the jobs after that write settles.
+      if (pendingWrite.current) await pendingWrite.current.catch(() => {});
+      if (controller.signal.aborted) return;
+      try {
+        const jobs = await fetchJobs(sort, controller.signal);
+        if (controller.signal.aborted) return;
+        const ownedSkills = new Set(jobs.flatMap((job) => job.matched_skills.map((skill) => skill.id)));
+        setResults({ ...request, jobs, ownedSkills });
+      } catch {
+        if (!controller.signal.aborted) setResults({ ...request, jobs: null, ownedSkills: new Set() });
+      }
+    }
+    void load();
     return () => controller.abort();
   }, [sort, revision, attempt]);
 
   async function updateSkill(skill: SkillRef, add: boolean) {
-    if (savingRef.current) return;
-    savingRef.current = true;
-    setSaving(true);
+    if (pendingWrite.current) return;
+    const write = patchDashboard(add ? { add: [skill.id] } : { remove: [skill.id] });
+    pendingWrite.current = write;
+    setEdit({ id: skill.id, add });
     setNotice("");
     setEditError("");
     try {
-      await patchDashboard(add ? { add: [skill.id] } : { remove: [skill.id] });
+      const dashboard = await write;
+      const ownedSkills = new Set(Object.values(dashboard.skills_by_category).flat());
+      setResults((current) => current && { ...current, ownedSkills });
       setNotice(add
         ? `${skill.display_name} added to your profile.`
         : `${skill.display_name} removed from your profile.`);
     } catch {
       setEditError(`Couldn’t update ${skill.display_name}. Please try again.`);
     } finally {
-      savingRef.current = false;
-      setSaving(false);
+      pendingWrite.current = null;
+      setEdit(null);
     }
   }
 
   const current = results?.sort === sort && results.revision === revision && results.attempt === attempt;
   const jobs = results?.sort === sort ? results.jobs : null;
+  const ownedSkills = new Set(results?.ownedSkills);
+  if (edit) {
+    if (edit.add) ownedSkills.add(edit.id);
+    else ownedSkills.delete(edit.id);
+  }
 
   return (
     <section className="mt-6" aria-label="Job matches">
@@ -107,7 +123,6 @@ function JobResults({ sort, onSortChange }: { sort: JobSort; onSortChange: (sort
             <option value="newest">Most recently opened</option>
           </select>
         </label>
-        <AddProfileSkill />
       </div>
 
       <p className="text-caption text-text-muted">
@@ -128,7 +143,7 @@ function JobResults({ sort, onSortChange }: { sort: JobSort; onSortChange: (sort
             <p>No current postings match your target experience.</p>
           )}
           {jobs?.map((job) => (
-            <JobCard key={job.id} job={job} onUpdateSkill={updateSkill} disabled={saving || !current} />
+            <JobCard key={job.id} job={job} ownedSkills={ownedSkills} onUpdateSkill={updateSkill} disabled={edit !== null || !current} />
           ))}
         </div>
       )}

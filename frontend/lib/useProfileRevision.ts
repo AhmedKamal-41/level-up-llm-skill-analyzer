@@ -33,8 +33,8 @@ export function watchProfileChange(change: ProfileChange, refresh: () => void, l
   };
 }
 
-export function useProfileRevision() {
+export function useProfileRevision(local = true) {
   const [revision, setRevision] = useState(0);
-  useEffect(() => watchProfileChange("skills", () => setRevision((n) => n + 1)), []);
+  useEffect(() => watchProfileChange("skills", () => setRevision((n) => n + 1), local), [local]);
   return revision;
 }
