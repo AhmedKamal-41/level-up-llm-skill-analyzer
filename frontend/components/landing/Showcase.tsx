@@ -6,11 +6,9 @@ import { ArrowRight, Check, GraduationCap, Sparkles, X } from "lucide-react";
 
 import GlowSection from "@/components/landing/GlowSection";
 import { ease } from "@/lib/motion";
+import { pointsPerSkill, PREFERRED_WEIGHT, REQUIRED_WEIGHT } from "@/lib/skill-score";
 
 const PREV_COMPOSITE = 62;
-
-const REQ_WEIGHT = 1;
-const PREF_WEIGHT = 0.5;
 
 type Skill = { name: string; matched: boolean };
 
@@ -44,12 +42,8 @@ const PREFERRED: ReadonlyArray<Skill> = [
 const REQ_MATCHED = REQUIRED.filter((s) => s.matched).length;
 const PREF_MATCHED = PREFERRED.filter((s) => s.matched).length;
 
-const TOTAL_WEIGHT = REQ_WEIGHT + PREF_WEIGHT;
-const COMPOSITE_PCT = Math.round(100 * (
-  REQ_WEIGHT * REQ_MATCHED / REQUIRED.length + PREF_WEIGHT * PREF_MATCHED / PREFERRED.length
-) / TOTAL_WEIGHT);
-const REQUIRED_GAIN = 100 * REQ_WEIGHT / TOTAL_WEIGHT / REQUIRED.length;
-const PREFERRED_GAIN = 100 * PREF_WEIGHT / TOTAL_WEIGHT / PREFERRED.length;
+const { required: REQUIRED_GAIN, preferred: PREFERRED_GAIN } = pointsPerSkill(REQUIRED.length, PREFERRED.length);
+const COMPOSITE_PCT = Math.round(REQ_MATCHED * REQUIRED_GAIN + PREF_MATCHED * PREFERRED_GAIN);
 
 const TOP_MISSING = [
   ...REQUIRED.filter((skill) => !skill.matched).map((skill) => ({
@@ -223,10 +217,10 @@ function CompositeCard({
 
           <div className="mt-5 flex flex-wrap items-center gap-2">
             <span className="rounded-pill border border-score/30 bg-score/10 px-2.5 py-1 font-mono text-[11px] text-score">
-              Required &times;{REQ_WEIGHT.toFixed(1)}
+              Required &times;{REQUIRED_WEIGHT.toFixed(1)}
             </span>
             <span className="rounded-pill border border-border bg-bg-secondary px-2.5 py-1 font-mono text-[11px] text-text-muted">
-              Preferred &times;{PREF_WEIGHT.toFixed(1)}
+              Preferred &times;{PREFERRED_WEIGHT.toFixed(1)}
             </span>
             <span className="rounded-pill border border-border bg-bg-secondary px-2.5 py-1 font-mono text-[11px] text-text-muted">
               ~6 weeks to close
@@ -462,7 +456,7 @@ function SkillsBreakdownCard({ reduced }: { reduced: boolean }) {
       <div className="mt-4">
         <SkillTierHeader
           tier="required"
-          weight={REQ_WEIGHT}
+          weight={REQUIRED_WEIGHT}
           matched={REQ_MATCHED}
           total={REQUIRED.length}
         />
@@ -472,7 +466,7 @@ function SkillsBreakdownCard({ reduced }: { reduced: boolean }) {
       <div className="mt-5 border-t border-border pt-5">
         <SkillTierHeader
           tier="preferred"
-          weight={PREF_WEIGHT}
+          weight={PREFERRED_WEIGHT}
           matched={PREF_MATCHED}
           total={PREFERRED.length}
         />

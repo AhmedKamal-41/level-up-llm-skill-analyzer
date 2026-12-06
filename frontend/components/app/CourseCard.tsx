@@ -3,12 +3,8 @@ import { ArrowUpRight } from "lucide-react";
 import { Card, Chip } from "@/components/ui";
 import type { PlanCourseRef, ScoreBreakdown } from "@/lib/api/plans";
 import { cn } from "@/lib/utils";
+import { courseProviderName } from "@/lib/format";
 
-const providerNames: Record<string, string> = {
-  deeplearning_ai: "DeepLearning.AI",
-  coursera: "Coursera",
-  udemy: "Udemy",
-};
 const accessLabels = { free: "Free", free_audit: "Free to audit", paid: "Paid" };
 
 const skillNames = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
@@ -45,7 +41,7 @@ export default function CourseCard({ course, breakdown }: CourseCardProps) {
   const coveredSkills = course.skills_covered ?? [];
   const reason = course.selection_reason?.trim() || coverageReason(course, breakdown);
   const courseUrl = /^https?:\/\//i.test(course.url) ? course.url : null;
-  const provider = providerNames[course.provider] ?? course.provider;
+  const provider = courseProviderName(course.provider);
   const access = course.access_type === "free_audit" && course.provider === "deeplearning_ai"
     ? "Free videos · paid labs"
     : course.access_type && accessLabels[course.access_type];

@@ -9,10 +9,15 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.common.csrf import require_csrf
 from app.deps import get_current_user, get_db
-from app.models import Resume, Skill, SkillAlias, User, UserSkill
+from app.models import Plan, Resume, Skill, SkillAlias, User, UserSkill
 from app.nlp.job_skills import teachable_skill_ids
 from app.nlp.taxonomy import CONTEXT_ONLY_SKILL_IDS
-from app.schemas.dashboard import DashboardPatchRequest, DashboardResponse
+from app.schemas.dashboard import (
+    DashboardInsights,
+    DashboardPatchRequest,
+    DashboardPlan,
+    DashboardResponse,
+)
 from app.schemas.jobs import SkillRef
 
 router = APIRouter(tags=["dashboard"])
@@ -24,6 +29,38 @@ async def get_dashboard(
     db: AsyncSession = Depends(get_db),
 ) -> DashboardResponse:
     return await build_dashboard(user, db)
+
+
+@router.get("/dashboard/insights", response_model=DashboardInsights)
+async def get_dashboard_insights(
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> DashboardInsights:
+    """Return the account total and seven most recent saved scores in one snapshot."""
+    owned = Plan.user_id == user.id
+    total = select(func.count()).select_from(Plan).where(owned).correlate(None).scalar_subquery()
+    rows = (
+        await db.execute(
+            select(Plan.id, Plan.jd_text, Plan.created_at, Plan.fit_score, total.label("total"))
+            .where(owned)
+            .order_by(Plan.created_at.desc(), Plan.id.desc())
+            .limit(7)
+        )
+    ).all()
+
+    recent = []
+    for row in rows:
+        first_line = row.jd_text.strip().partition("\n")[0].strip()
+        title = first_line[:80] + "…" if len(first_line) > 80 else first_line
+        recent.append(
+            DashboardPlan(
+                id=row.id,
+                title=title or "Untitled analysis",
+                created_at=row.created_at,
+                fit_score=row.fit_score,
+            )
+        )
+    return DashboardInsights(saved_plan_count=rows[0].total if rows else 0, recent_plans=recent)
 
 
 @router.get("/dashboard/skills", response_model=list[SkillRef])

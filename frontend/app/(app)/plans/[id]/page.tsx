@@ -21,12 +21,24 @@ function PlanContent({ params }: { params: { id: string } }) {
   const [plan, setPlan] = useState<PlanDetail | null>(null);
 
   useEffect(() => {
-    fetchPlanDetail(params.id)
+    const controller = new AbortController();
+    fetchPlanDetail(params.id, controller.signal)
       .then(setPlan)
-      .catch(() => setPlan(null));
+      .catch(() => { if (!controller.signal.aborted) setPlan(null); });
+    return () => controller.abort();
   }, [params.id]);
 
-  if (!plan) return null;
+  useEffect(() => {
+    // The course article appears after the request, so the browser's initial fragment scroll can miss it.
+    if (plan?.id !== params.id) return;
+    const id = window.location.hash.slice(1);
+    if (!id || !plan.courses.some((course) => id === `course-${course.course_id}`)) return;
+    const target = document.getElementById(id);
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "start" });
+  }, [plan, params.id]);
+
+  if (plan?.id !== params.id) return null;
 
   return (
     <div className="pb-32">
