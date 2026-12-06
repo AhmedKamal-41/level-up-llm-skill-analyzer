@@ -11,14 +11,18 @@ import { formatDate } from "@/lib/format";
 
 type JobCardProps = {
   job: JobMatch;
+  ownedSkills: ReadonlySet<string>;
   onUpdateSkill: (skill: SkillRef, add: boolean) => void;
   disabled: boolean;
 };
 
-export default function JobCard({ job, onUpdateSkill, disabled }: JobCardProps) {
+export default function JobCard({ job, ownedSkills, onUpdateSkill, disabled }: JobCardProps) {
   const router = useRouter();
-  const { matched_skills: matchedSkills, missing_skills: missingSkills } = job;
-  const skillCount = matchedSkills.length + missingSkills.length;
+  const skills = [...job.matched_skills, ...job.missing_skills].sort(
+    (a, b) => Number(ownedSkills.has(b.id)) - Number(ownedSkills.has(a.id))
+      || a.display_name.localeCompare(b.display_name),
+  );
+  const matchedCount = skills.filter((skill) => ownedSkills.has(skill.id)).length;
   const postingUrl = getPostingUrl(job.url);
   const dateLabel = job.first_published_at
     ? `Opened ${formatDate(job.first_published_at.slice(0, 10))}`
@@ -39,17 +43,20 @@ export default function JobCard({ job, onUpdateSkill, disabled }: JobCardProps) 
 
       <p className="mt-4 inline-flex items-center gap-1.5 text-caption uppercase tracking-wide text-text-muted">
         <Target className="size-3.5" aria-hidden />
-        {skillCount > 0
-          ? `Skill overlap: ${matchedSkills.length} of ${skillCount} matched`
+        {skills.length > 0
+          ? `Skill overlap: ${matchedCount} of ${skills.length} matched`
           : "No catalog skills identified for this posting"}
       </p>
 
       <div className="mt-2 flex flex-wrap gap-2">
-        {matchedSkills.map((skill) => (
-          <SkillButton key={skill.id} skill={skill} add={false} disabled={disabled} onUpdate={onUpdateSkill} />
-        ))}
-        {missingSkills.map((skill) => (
-          <SkillButton key={skill.id} skill={skill} add disabled={disabled} onUpdate={onUpdateSkill} />
+        {skills.map((skill) => (
+          <SkillButton
+            key={skill.id}
+            skill={skill}
+            add={!ownedSkills.has(skill.id)}
+            disabled={disabled}
+            onUpdate={onUpdateSkill}
+          />
         ))}
       </div>
 
@@ -95,9 +102,9 @@ function SkillButton({ skill, add, disabled, onUpdate }: {
       type="button"
       aria-label={action}
       title={action}
-      disabled={disabled}
-      onClick={() => onUpdate(skill, add)}
-      className="rounded-pill focus-visible:ring-2 focus-visible:ring-accent hover:brightness-125 disabled:opacity-60"
+      aria-disabled={disabled}
+      onClick={() => { if (!disabled) onUpdate(skill, add); }}
+      className="rounded-pill focus-visible:ring-2 focus-visible:ring-accent hover:brightness-125"
     >
       <Chip variant={add ? "missing" : "matched"} icon={add ? <PlusCircle /> : <MinusCircle />}>
         {skill.display_name}

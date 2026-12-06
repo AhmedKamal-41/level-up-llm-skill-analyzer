@@ -3,7 +3,7 @@ import { expect, test, type BrowserContext } from "@playwright/test";
 const python = { id: "python", display_name: "Python", category: "language" };
 const sql = { id: "sql", display_name: "SQL", category: "language" };
 
-async function mockProfile(context: BrowserContext, initialTarget: string | null) {
+async function mockProfile(context: BrowserContext, initialTarget: string | null, sharedSql = false) {
   const user = {
     id: "user-1", email: "tester@example.com", name: "Tester", avatar_url: null,
     target_experience: initialTarget,
@@ -40,13 +40,14 @@ async function mockProfile(context: BrowserContext, initialTarget: string | null
     const sort = new URL(route.request().url()).searchParams.get("sort") ?? "match";
     sorts.push(sort);
     const jobs = [
-      { title: "Junior API Developer", date: "2026-02-01", skill: python },
-      { title: "Junior Data Developer", date: "2026-02-02", skill: sql },
-    ].map(({ title, date, skill }) => ({
-      id: skill.id, company: "Acme", title, location: "New York", url: `https://jobs.example.org/${skill.id}`,
+      { title: "Junior API Developer", date: "2026-02-01", skills: sharedSql ? [python, sql] : [python] },
+      { title: "Junior Data Developer", date: "2026-02-02", skills: [sql] },
+    ].map(({ title, date, skills: jobSkills }) => ({
+      id: jobSkills[0].id, company: "Acme", title, location: "New York", url: `https://jobs.example.org/${jobSkills[0].id}`,
       posted_at: date, first_published_at: `${date}T12:00:00Z`, experience_level: "junior",
-      overlap: Number(skills.has(skill.id)), matched_skills: skills.has(skill.id) ? [skill] : [],
-      missing_skills: skills.has(skill.id) ? [] : [skill],
+      overlap: jobSkills.filter((skill) => skills.has(skill.id)).length,
+      matched_skills: jobSkills.filter((skill) => skills.has(skill.id)),
+      missing_skills: jobSkills.filter((skill) => !skills.has(skill.id)),
     }));
     jobs.sort((a, b) => (sort === "match" ? b.overlap - a.overlap : 0)
       || b.first_published_at.localeCompare(a.first_published_at));
@@ -78,6 +79,7 @@ test("skill changes persist and update already-open jobs and dashboard tabs in b
   const addJobSkill = page.getByRole("button", { name: "Add SQL to your profile" });
   const removeJobSkill = page.getByRole("button", { name: "Remove SQL from your profile" });
   await expect(addJobSkill).toBeVisible();
+  await expect(page.getByRole("searchbox")).toHaveCount(0);
 
   const dashboard = await context.newPage();
   await dashboard.goto("/dashboard");
@@ -87,6 +89,9 @@ test("skill changes persist and update already-open jobs and dashboard tabs in b
   await addJobSkill.click();
   await expect(removeDashboardSkill).toBeVisible();
   expect(profile.skills.has("sql")).toBe(true);
+  // Reordering this tie by opening date would move the card under the user.
+  const titles = page.getByRole("heading", { name: /^Junior (API|Data) Developer$/ });
+  await expect(titles).toHaveText(["Junior API Developer", "Junior Data Developer"]);
   await removeDashboardSkill.click();
   await expect(addJobSkill).toBeVisible();
   expect(profile.skills.has("sql")).toBe(false);
@@ -98,5 +103,45 @@ test("skill changes persist and update already-open jobs and dashboard tabs in b
   await expect(removeDashboardSkill).toHaveCount(0);
   await page.reload();
   await expect(addJobSkill).toBeVisible();
+  expect(profile.skills.has("sql")).toBe(false);
+});
+
+test("changing a chip updates every affected card immediately and rolls back a failed save", async ({ page, context }) => {
+  const profile = await mockProfile(context, "junior", true);
+  let respondToPatch!: () => void;
+  const holdPatch = new Promise<void>((resolve) => { respondToPatch = resolve; });
+  await page.route("/api/dashboard", async (route) => {
+    if (route.request().method() !== "PATCH") return route.fallback();
+    await holdPatch;
+    await route.fulfill({ status: 503, json: {} });
+  });
+
+  await page.goto("/jobs");
+  const missing = page.getByRole("button", { name: "Add SQL to your profile" });
+  const matched = page.getByRole("button", { name: "Remove SQL from your profile" });
+  await expect(missing).toHaveCount(2);
+  const red = await missing.first().getByText("SQL").evaluate((el) => getComputedStyle(el).color);
+  const green = await page.getByRole("button", { name: "Remove Python from your profile" })
+    .getByText("Python").evaluate((el) => getComputedStyle(el).color);
+  expect(red).not.toBe(green);
+
+  const request = page.waitForRequest((r) => r.method() === "PATCH" && r.url().endsWith("/api/dashboard"));
+  await missing.last().click();
+  try {
+    expect((await request).postDataJSON()).toEqual({ add: ["sql"] });
+    await expect(matched).toHaveCount(2);
+    await expect(matched.last().getByText("SQL")).toHaveCSS("color", green);
+    await expect(page.getByText("Skill overlap: 2 of 2 matched")).toBeVisible();
+    await expect(page.getByText("Skill overlap: 1 of 1 matched")).toBeVisible();
+  } finally {
+    respondToPatch();
+  }
+
+  const error = page.getByRole("region", { name: "Job matches" }).getByRole("alert");
+  await expect(error).toHaveText("Couldn’t update SQL. Please try again.");
+  await expect(missing).toHaveCount(2);
+  await expect(missing.last().getByText("SQL")).toHaveCSS("color", red);
+  await expect(page.getByText("Skill overlap: 1 of 2 matched")).toBeVisible();
+  await expect(page.getByText("Skill overlap: 0 of 1 matched")).toBeVisible();
   expect(profile.skills.has("sql")).toBe(false);
 });

@@ -248,14 +248,20 @@ function AnalyzeForm(props: AnalyzeFormProps) {
 
       <motion.div
         {...fadeUp(0.05, reduced)}
-        className="mt-8 grid gap-6 md:grid-cols-2"
+        className="mt-8 grid gap-6 md:grid-cols-2 md:gap-y-2"
       >
-        <ResumeDropzone
-          file={file}
-          onFileSelect={setFile}
-          onClear={() => setFile(null)}
-        />
-        <div>
+        <div className="grid min-w-0 gap-y-2 md:row-span-3 md:grid-rows-subgrid">
+          <label htmlFor="resume" className="block text-body font-medium">
+            Resume
+          </label>
+          <ResumeDropzone
+            inputId="resume"
+            file={file}
+            onFileSelect={setFile}
+            onClear={() => setFile(null)}
+          />
+        </div>
+        <div className="grid min-w-0 gap-y-2 md:row-span-3 md:grid-rows-subgrid">
           <label htmlFor="jd" className="block text-body font-medium">
             Job description
           </label>
@@ -264,9 +270,10 @@ function AnalyzeForm(props: AnalyzeFormProps) {
             value={jdText}
             onChange={(event) => setJdText(event.target.value)}
             placeholder="Paste the full job description here..."
-            className="mt-2 min-h-[240px]"
+            aria-describedby="jd-tip"
+            className="min-h-[240px]"
           />
-          <p className="mt-2 text-caption text-text-muted">
+          <p id="jd-tip" className="text-caption text-text-muted">
             Tip: include the full posting for the best skill match.
           </p>
         </div>
