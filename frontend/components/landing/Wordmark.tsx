@@ -3,9 +3,10 @@ import { cn } from "@/lib/utils";
 type WordmarkProps = {
   className?: string;
   textClassName?: string;
+  versionClassName?: string;
 };
 
-export default function Wordmark({ className, textClassName }: WordmarkProps) {
+export default function Wordmark({ className, textClassName, versionClassName }: WordmarkProps) {
   return (
     <div className={cn("inline-flex items-center gap-2.5", className)}>
       <span className="grid size-7 place-items-center rounded-md bg-score shadow-[0_0_12px_var(--score-glow-soft)]">
@@ -21,7 +22,10 @@ export default function Wordmark({ className, textClassName }: WordmarkProps) {
       </span>
       <span
         aria-label="Version 2"
-        className="ml-0.5 inline-flex items-center rounded-md border border-score/30 bg-score/10 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-score"
+        className={cn(
+          "ml-0.5 inline-flex items-center rounded-md border border-score/30 bg-score/10 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-score",
+          versionClassName,
+        )}
       >
         v2
       </span>

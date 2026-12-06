@@ -776,7 +776,7 @@ level-up-llm-skill-analyzer/
 │   └── pyproject.toml              Dependencies, Ruff, mypy, and pytest configuration
 ├── frontend/
 │   ├── app/
-│   │   ├── (marketing)/            Landing, about, pricing, contact, privacy, terms, resources
+│   │   ├── (marketing)/            Landing, about, contact, privacy, terms, resources
 │   │   ├── (auth)/                 Sign-in
 │   │   └── (app)/                  Analyze, running, plans, saved, dashboard, jobs
 │   ├── components/                 app/, landing/, and ui/ component groups

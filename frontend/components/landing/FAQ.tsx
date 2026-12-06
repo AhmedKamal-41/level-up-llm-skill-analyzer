@@ -45,7 +45,7 @@ export default function FAQ() {
   }
 
   return (
-    <section id="faq" className="px-6">
+    <section id="faq" className="scroll-mt-24 px-6 md:scroll-mt-16">
       <div className="mx-auto max-w-[760px] pb-[120px] pt-20 md:pb-40 md:pt-16">
         <motion.p
           {...fade(0)}

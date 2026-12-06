@@ -70,7 +70,7 @@ export default function Showcase() {
   const inView = useInView(sectionRef, VIEWPORT);
 
   return (
-    <section id="product" className="overflow-visible px-6">
+    <section id="product" className="scroll-mt-24 overflow-visible px-6 md:scroll-mt-16">
       <div
         ref={sectionRef}
         className="mx-auto max-w-[1080px] overflow-visible pb-[120px] pt-20 md:pb-40 md:pt-16"
