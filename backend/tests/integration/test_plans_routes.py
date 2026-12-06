@@ -6,6 +6,7 @@ frontend contract and that everything is scoped to the owning user.
 
 import uuid
 from collections.abc import AsyncIterator
+from datetime import UTC, datetime
 
 import fakeredis.aioredis
 import pytest
@@ -115,15 +116,18 @@ async def signed_in_client(maker, fake_redis, user) -> AsyncClient:  # type: ign
 async def test_list_plans_returns_the_users_plans_newest_first(sessionmaker_, fake_redis) -> None:  # type: ignore[no-untyped-def]
     async with sessionmaker_() as session:
         user = await make_user(session, "list")
-        await make_plan(session, user)
-        await make_plan(session, user)
+        first = await make_plan(session, user)
+        second = await make_plan(session, user)
+        first.created_at = datetime(2026, 1, 4, 10, tzinfo=UTC)
+        second.created_at = datetime(2026, 1, 4, 11, tzinfo=UTC)
+        await session.commit()
 
     async with await signed_in_client(sessionmaker_, fake_redis, user) as client:
         response = await client.get("/plans")
 
     assert response.status_code == 200
     body = response.json()
-    assert len(body) == 2
+    assert [item["id"] for item in body] == [str(second.id), str(first.id)]
     row = body[0]
     assert set(row.keys()) == {
         "id",
@@ -134,6 +138,42 @@ async def test_list_plans_returns_the_users_plans_newest_first(sessionmaker_, fa
         "missing_count",
     }
     assert row["matched_count"] == 2 and row["missing_count"] == 2
+
+
+async def test_list_filters_and_orders_only_the_owners_matches_before_paging(
+    sessionmaker_, fake_redis
+) -> None:
+    async with sessionmaker_() as session:
+        owner = await make_user(session, "filtered")
+        other = await make_user(session, "private")
+        eligible = []
+        for user, title, score, hour in [
+            (owner, "Lead 100%_QA", 80, 8),
+            (owner, "Senior 100%_QA", 90, 8),
+            (owner, "Intro to 100%_QA", 79, 7),
+            (owner, "Lead 100xxQA", 98, 6),
+            (other, "Private 100%_QA", 99, 5),
+            (owner, "Engineer 100%_QA", 82, 10),
+        ]:
+            plan = await make_plan(session, user)
+            plan.jd_text = title
+            plan.fit_score = score
+            plan.created_at = datetime(2026, 1, 5, hour, tzinfo=UTC)
+            if user is owner and title.endswith("100%_QA") and score >= 80:
+                eligible.append(plan)
+        await session.commit()
+
+    expected = [str(plan.id) for plan in sorted(eligible, key=lambda p: (p.created_at, p.id))]
+    async with await signed_in_client(sessionmaker_, fake_redis, owner) as client:
+        options = {"q": "  100%_qa  ", "min_fit": 80, "sort": "oldest"}
+        results = await client.get("/plans", params=options)
+        assert [row["id"] for row in results.json()] == expected
+        page = await client.get("/plans", params={**options, "offset": 1, "limit": 1})
+        assert [row["id"] for row in page.json()] == expected[1:2]
+        newest = await client.get("/plans", params={**options, "sort": "newest"})
+        assert [row["id"] for row in newest.json()] == expected[::-1]
+        empty = await client.get("/plans", params={**options, "min_fit": 100})
+        assert empty.json() == []
 
 
 async def test_get_plan_returns_full_detail_with_skill_objects_and_course(

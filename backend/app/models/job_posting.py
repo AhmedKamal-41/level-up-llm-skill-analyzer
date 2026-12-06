@@ -1,10 +1,9 @@
 """Greenhouse job postings (design doc §6, §9).
 
 Populated by Pipeline 2 (the 6-hour jobs cron): one row per open posting, plus the
-canonical skills it mentions. `GET /jobs` ranks postings by how many of the user's
-skills overlap `job_skills`, so the skill ids here are the SAME taxonomy slugs the
-matcher produces for resumes and JDs — symmetric extraction is what makes the overlap
-score meaningful.
+canonical skills it mentions. `GET /jobs` ranks postings by the fraction of teachable
+job skills in the user's profile, then by the number matched. Postings and résumés
+use the same canonical skill IDs.
 
   - JobPosting   one posting; (company, gh_job_id) is its natural identity
   - JobSkill     a canonical skill a posting mentions (a real FK to skills)

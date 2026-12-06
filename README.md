@@ -96,8 +96,9 @@ coincidental.
   the same saved profile. Explicit additions and removals survive the next résumé analysis.
 - **Ranked job matches.** Choose intern, new grad, junior, mid-level, senior, or lead. A posting
   needs a matching level, inferred from its title or experience requirements. Best skill match
-  ranks by the number of teachable skills you already have. Most recently opened uses the
-  employer's first publication date. Postings without that date follow the dated results.
+  ranks by the share of a posting’s teachable skills you have, then by the number matched.
+  Most recently opened uses the employer's first publication date. Postings without that date
+  follow the dated results.
 - **Guest runs** — one free analysis per guest browser without signing in. The result lives only in
   Redis under a one-hour TTL, is readable only by the browser that created it, and is returned
   inline; no database rows are created for a guest.
@@ -328,7 +329,7 @@ flowchart TD
     F5 --> Q["GET /jobs — per-user ranking"]
     Q --> Q1["Read the user's skill ids"]
     Q1 --> Q2["Count each posting's skills the user has<br/>= overlap"]
-    Q2 --> Q3["Order by overlap desc,<br/>then most recently posted"]
+    Q2 --> Q3["Rank by coverage, matched count, then opening date"]
     Q3 --> Q4["Return matched and missing<br/>skill chips per posting"]
 ```
 
@@ -555,7 +556,7 @@ running.
 | `GET` | `/dashboard` | session | The user's skills grouped by category, with the source résumé filename and date |
 | `GET` | `/dashboard/skills` | session | Search for teachable skills to add by name, ID, or alias |
 | `PATCH` | `/dashboard` | session + CSRF | Add or remove profile skills, including skills extracted from a résumé |
-| `GET` | `/plans` | session | Saved plan summaries, newest first, paginated by `limit` and `offset` |
+| `GET` | `/plans` | session | Saved plans filtered by job description (`q`) and minimum fit score (`min_fit`), sorted by `newest` or `oldest` via `sort`, then paginated by `limit` and `offset` |
 | `GET` | `/plans/{plan_id}` | session | One full plan: skills, courses with covered skills, and both project documents |
 | `DELETE` | `/plans/{plan_id}` | session + CSRF | Delete a saved plan |
 | `GET` | `/jobs` | session | Postings at the user's target level, sorted by `sort=match` (default) or `sort=newest`, paginated by `limit` and `offset` |

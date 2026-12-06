@@ -177,22 +177,83 @@ async def test_ranking_matched_missing_and_per_user_scoping(sessionmaker_, fake_
     assert {s["id"] for s in py_for_bob["missing_skills"]} == {"python", "fastapi"}
 
 
-async def test_pagination(sessionmaker_, fake_redis) -> None:  # type: ignore[no-untyped-def]
+async def test_skill_coverage_then_match_count_then_opening_date_across_pages(
+    sessionmaker_, fake_redis
+) -> None:
+    owned = [
+        "python",
+        "fastapi",
+        "react",
+        "typescript",
+        "docker",
+        "javascript",
+        "go",
+        "java",
+        "cpp",
+        "csharp",
+        "rust",
+        "ruby",
+        "kotlin",
+        "swift",
+        "scala",
+        "php",
+        "flask",
+        "django",
+        "spring-boot",
+        "angular",
+        "vue-js",
+        "node-js",
+        "express",
+        "redis",
+        "postgresql",
+        "mysql",
+        "sqlite",
+        "mongodb",
+        "git",
+        "linux",
+        "bash",
+        "kubernetes",
+        "terraform",
+    ]
+    missing = ["ansible", "pandas", "numpy", "pytorch", "kafka-streams", "apache-spark"]
+    assert len(owned) == 33
+
     async with sessionmaker_() as session:
-        await seed_skill(session, "python")
-        await session.commit()
-        user = await make_user(session, "pager", ["python"])
-        await make_job(session, "a", ["python"], days_ago=1)
-        await make_job(session, "b", ["python"], days_ago=2)
-        await make_job(session, "c", ["python"], days_ago=3)
+        course_id = await session.scalar(select(Course.id).where(Course.platform == "jobs-test"))
+        await session.execute(
+            pg_insert(CourseSkill)
+            .values([{"course_id": course_id, "skill_id": s} for s in owned + missing])
+            .on_conflict_do_nothing()
+        )
+        user = await make_user(session, "coverage", owned)
+
+        # Newer postings deliberately have fewer matches, to exercise every tie-break.
+        await make_job(session, "empty", [], opened_days_ago=0)
+        await make_job(session, "none", missing[:1], opened_days_ago=1)
+        await make_job(session, "2-of-5", owned[:2] + missing[:3], opened_days_ago=2)
+        await make_job(session, "4-of-10", owned[:4] + missing, opened_days_ago=3)
+        await make_job(session, "1-of-2", owned[:1] + missing[:1], opened_days_ago=4)
+        await make_job(session, "3-of-3-newer", owned[:3], opened_days_ago=5)
+        await make_job(session, "3-of-3-older", owned[:3], opened_days_ago=6)
+        await make_job(session, "33-of-33", owned, opened_days_ago=7)
 
     async with await signed_in_client(sessionmaker_, fake_redis, user) as client:
-        page1 = (await client.get("/jobs", params={"limit": 2, "offset": 0})).json()
-        page2 = (await client.get("/jobs", params={"limit": 2, "offset": 2})).json()
+        titles = []
+        for offset in (0, 3, 6):
+            response = await client.get("/jobs", params={"limit": 3, "offset": offset})
+            assert response.status_code == 200
+            titles.extend(row["title"] for row in response.json())
 
-    assert len(page1) == 2
-    assert len(page2) == 1
-    assert {j["id"] for j in page1}.isdisjoint({j["id"] for j in page2})
+    assert titles == [
+        "33-of-33 role",
+        "3-of-3-newer role",
+        "3-of-3-older role",
+        "1-of-2 role",
+        "4-of-10 role",
+        "2-of-5 role",
+        "empty role",
+        "none role",
+    ]
 
 
 async def test_context_only_skills_do_not_rank_or_label_existing_jobs(
