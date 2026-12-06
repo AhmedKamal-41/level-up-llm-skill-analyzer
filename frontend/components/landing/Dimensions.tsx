@@ -34,7 +34,7 @@ export default function Dimensions() {
   }
 
   return (
-    <section className="px-6">
+    <section id="skill-scoring" className="scroll-mt-24 px-6 md:scroll-mt-16">
       <div className="mx-auto max-w-[1000px] pb-[120px] pt-20 md:pb-40 md:pt-16">
         <div className="grid gap-10 md:grid-cols-[minmax(0,360px)_1fr] md:items-start md:gap-16">
           <div className="md:sticky md:top-24">

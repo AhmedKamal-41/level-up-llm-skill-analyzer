@@ -7,7 +7,7 @@ const COLUMNS = [
     heading: "Product",
     links: [
       { label: "How it works", href: "/#how-it-works" },
-      { label: "Pricing", href: "/pricing" },
+      { label: "Skill scoring", href: "/#skill-scoring" },
       { label: "Try the analysis", href: "/start" },
       { label: "Find jobs", href: "/signin" },
     ],

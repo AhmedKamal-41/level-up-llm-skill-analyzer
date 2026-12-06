@@ -35,6 +35,9 @@ const nextConfig = {
   env: process.env.NODE_ENV === "production" && process.env.API_PROXY_TARGET
     ? { NEXT_PUBLIC_API_URL: "/api" }
     : {},
+  async redirects() {
+    return [{ source: "/pricing", destination: "/", permanent: true }];
+  },
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${apiProxyTarget}/:path*` }];
   },
