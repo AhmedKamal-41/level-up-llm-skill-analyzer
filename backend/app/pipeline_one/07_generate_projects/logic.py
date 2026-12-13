@@ -1,9 +1,9 @@
-"""Step 07 logic — two portfolio projects from parallel gpt-4o calls (design §8, §15).
+"""Step 07 logic - two portfolio projects from parallel gpt-4o calls (design §8, §15).
 
 Renders the two prompts (Jinja2 files in this step's prompts/), then fires both
 gpt-4o calls at once with asyncio.gather. The calls are independent: if one fails
 (after the client's 3 retries) the other still counts, and its slot gets a
-placeholder — we only fail the whole run when BOTH fail. Cost is capped by bounding
+placeholder - we only fail the whole run when BOTH fail. Cost is capped by bounding
 output tokens and tracked by the client's per-call Logfire logging (§12).
 
 Skill ids come in; only display names go into the prompt text.
@@ -35,12 +35,12 @@ MAX_OUTPUT_TOKENS = 2000
 _PROMPTS_DIR = Path(__file__).resolve().parent / "prompts"
 _env = Environment(
     loader=FileSystemLoader(_PROMPTS_DIR),
-    autoescape=False,  # prompt text is Markdown, not HTML — do not escape
+    autoescape=False,  # prompt text is Markdown, not HTML - do not escape
     trim_blocks=True,
     lstrip_blocks=True,
 )
 
-BOTH_FAILED = "we couldn't generate your projects right now — please try again."
+BOTH_FAILED = "we couldn't generate your projects right now. Please try again."
 UNAVAILABLE_MD = (
     "## Project unavailable\n\n"
     "We couldn't generate this project right now. Re-run the analysis to try again."

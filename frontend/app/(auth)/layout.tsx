@@ -1,4 +1,4 @@
-// Minimal auth layout — no app shell, no nav. Centers the child card in the viewport.
+// Centers the auth card in the viewport without the app shell or navigation.
 
 export default function AuthLayout({
   children,

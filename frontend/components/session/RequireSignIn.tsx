@@ -11,14 +11,14 @@ import { useSession } from "./SessionProvider";
 /**
  * Renders `children` only for a signed-in user. Guests get a sign-in prompt, and the
  * children (and so their data fetches) never mount. The backend still enforces
- * ownership on every endpoint — this is the UX layer, not the security boundary.
+ * ownership on every endpoint. This component controls what the visitor sees.
  */
 export default function RequireSignIn({
   children,
   what,
 }: {
   children: ReactNode;
-  /** e.g. "your saved plans" — completes "Sign in to see …". */
+  /** Completes "Sign in to see …", e.g. "your saved plans". */
   what: string;
 }) {
   const { session } = useSession();

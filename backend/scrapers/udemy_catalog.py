@@ -394,7 +394,10 @@ def module_focus(sections, title, names):
     headings = []
     for section in sections:
         heading = re.sub(
-            r"^(?:(?:module|lesson|section|day)\s+)?\d+\s*[.:–—-]\s*", "", section, flags=re.I
+            r"^(?:(?:module|lesson|section|day)\s+)?\d+\s*[.:–\N{EM DASH}-]\s*",
+            "",
+            section,
+            flags=re.I,
         )
         if not 2 <= len(heading.split()) <= 5 or len(heading) > 42 or heading.casefold() in omit:
             continue

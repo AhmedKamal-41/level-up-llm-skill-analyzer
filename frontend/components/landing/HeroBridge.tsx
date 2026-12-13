@@ -147,7 +147,7 @@ export default function HeroBridge() {
           })}
         </motion.g>
 
-        {/* Pylons — pure outlines, no fill */}
+        {/* Unfilled pylon outlines */}
         {[X0, X1].map((px, i) => (
           <motion.g
             key={px}
@@ -248,7 +248,7 @@ export default function HeroBridge() {
           </motion.g>
         ))}
 
-        {/* Deck — thin double line */}
+        {/* Thin double line for the deck */}
         <motion.g
           initial={reduced ? undefined : { opacity: 0 }}
           animate={{ opacity: 1 }}

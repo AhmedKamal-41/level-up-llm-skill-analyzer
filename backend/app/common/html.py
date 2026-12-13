@@ -2,7 +2,7 @@
 
 Greenhouse returns posting bodies as HTML (sometimes entity-escaped). We unescape
 once so any escaped markup becomes real tags, then walk the tags collecting the text
-nodes. stdlib only — BeautifulSoup isn't worth a dependency for this. Step 3 feeds the
+nodes. stdlib only - BeautifulSoup isn't worth a dependency for this. Step 3 feeds the
 result to the shared matcher; step 4 stores it as the posting's jd_text.
 """
 

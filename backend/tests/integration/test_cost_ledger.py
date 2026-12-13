@@ -1,4 +1,4 @@
-"""Cost ledger — rows are written per call, and the >$0.50/day warning fires.
+"""Cost ledger - rows are written per call, and the >$0.50/day warning fires.
 
 Needs Postgres (real llm_calls rows). llm_calls.run_id isn't a FK, so tests clean up
 their own rows by run_id.

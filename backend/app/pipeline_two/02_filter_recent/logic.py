@@ -1,8 +1,8 @@
-"""Step 02 logic — keep recent US/Canada postings (design §9 step 2).
+"""Step 02 logic - keep recent US/Canada postings (design §9 step 2).
 
 Two filters, both must pass:
   - Recency: updated within the last 21 days (matches the purge window in step 5).
-  - Location: a US or Canada signal in the location string — a full state/province
+  - Location: a US or Canada signal in the location string - a full state/province
     name, a country marker, a "City, ST" two-letter code, or a remote-US/CA flag.
 
 The location check is a deliberate heuristic (Greenhouse location strings are free

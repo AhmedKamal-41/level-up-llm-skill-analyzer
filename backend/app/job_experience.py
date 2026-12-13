@@ -36,7 +36,7 @@ _NUMBERED_ROLE = re.compile(
 # Use the lower bound of a range and the largest required minimum across skills.
 # "Our platform has been online for six years" does not express a qualification.
 _YEARS = re.compile(
-    r"\b(?P<years>\d{1,2})(?:\s*(?:[-–—]|to)\s*\d{1,2})?\s*\+?\s*"
+    r"\b(?P<years>\d{1,2})(?:\s*(?:[-–\u2014]|to)\s*\d{1,2})?\s*\+?\s*"
     r"years?['’]?\s+(?:of\s+)?"
     r"(?:(?:[\w/+-]+\s+){0,4}experience\b|(?:building|developing|working|designing|"
     r"leading|managing|supporting|writing|programming|scripting|as an?)\b)",

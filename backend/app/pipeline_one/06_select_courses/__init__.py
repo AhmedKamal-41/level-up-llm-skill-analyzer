@@ -1,4 +1,4 @@
-"""Step 06 — Send the five retrieved courses to GPT and save its grounded selection."""
+"""Step 06 - Send the five retrieved courses to GPT and save its grounded selection."""
 
 from app.db.engine import get_sessionmaker
 from app.pipeline_one.state import PipelineState

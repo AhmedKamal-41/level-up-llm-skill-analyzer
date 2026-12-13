@@ -42,7 +42,7 @@ function ScoreCard({ label, percent, detail }: ScoreCardProps) {
     <Card className="min-w-0 px-2 py-3 text-center sm:px-4">
       <dt className="text-xs font-medium text-text-muted sm:text-sm">{label}</dt>
       <dd className="mt-2 text-[clamp(1.4rem,3vw,2rem)] font-semibold leading-none tracking-tight text-[color:var(--report-accent)]">
-        {percent === null ? "—" : `${percentages.format(percent)}%`}
+        {percent === null ? "N/A" : `${percentages.format(percent)}%`}
       </dd>
       <dd className="mt-2 text-xs leading-relaxed text-text-muted">{detail}</dd>
     </Card>

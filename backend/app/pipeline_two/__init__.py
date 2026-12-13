@@ -2,7 +2,7 @@
 
 Tiny, mirroring Pipeline 1: an ordered list of the 5 step modules and a loop that
 imports each (by string name, since the dirs start with digits) and threads the
-returned state forward. There's no per-step DB bookkeeping — the jobs refresh has no
+returned state forward. There's no per-step DB bookkeeping - the jobs refresh has no
 run row; it's a best-effort cron. If a step raises, it propagates to the task and Arq
 records the job failure (max_tries=1).
 """

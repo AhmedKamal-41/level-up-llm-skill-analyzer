@@ -2872,9 +2872,9 @@
   {
     "platform": "coursera",
     "external_id": "ts-comptia-apluscore1-advanced-networking-wireless-soho",
-    "title": "Advanced Networking — OS, Wireless & SOHO",
+    "title": "Advanced Networking: OS, Wireless & SOHO",
     "url": "https://www.coursera.org/learn/ts-comptia-apluscore1-advanced-networking-wireless-soho",
-    "description": "Total Seminars covers TCP/IP, Network Routers, Network Protocols, General Networking, and Computer Networking. Modules include OS Networking — Fundamentals and OS Networking — Advanced Topics.",
+    "description": "Total Seminars covers TCP/IP, Network Routers, Network Protocols, General Networking, and Computer Networking. Modules include OS Networking (Fundamentals) and OS Networking (Advanced Topics).",
     "skill_tags": [
       "computer-networking",
       "tcp-ip",
@@ -2892,7 +2892,7 @@
     "external_id": "ts-comptia-apluscore1-networking-essentials-tcpip",
     "title": "Networking Essentials & TCP/IP",
     "url": "https://www.coursera.org/learn/ts-comptia-apluscore1-networking-essentials-tcpip",
-    "description": "Total Seminars covers TCP/IP, Network Troubleshooting, Network Infrastructure, IT Infrastructure, and General Networking. Modules include Essentials of Networking — Foundations and Essentials of Networking — Cabling & Implementation.",
+    "description": "Total Seminars covers TCP/IP, Network Troubleshooting, Network Infrastructure, IT Infrastructure, and General Networking. Modules include Essentials of Networking (Foundations) and Essentials of Networking (Cabling & Implementation).",
     "skill_tags": [
       "tcp-ip",
       "computer-networking"

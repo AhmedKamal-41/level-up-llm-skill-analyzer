@@ -1,4 +1,4 @@
-"""Step 02 logic — staged binary -> clean text, kept as a .txt (design §8 step 2).
+"""Step 02 logic - staged binary -> clean text, kept as a .txt (design §8 step 2).
 
 Read the staged binary back from R2, parse it (pypdf for PDF, python-docx for DOCX),
 normalize the whitespace with the same cleaner the matcher uses, write the .txt to a
@@ -20,7 +20,7 @@ from app.storage.r2 import R2Storage
 from .pdf import PdfOcrError, extract_pdf
 from .schemas import ExtractTextResult
 
-UNREADABLE = "we couldn't read this file — try re-saving as PDF"
+UNREADABLE = "we couldn't read this file. Try re-saving as PDF"
 
 
 async def extract_text(staging_key: str, file_hash: str, storage: R2Storage) -> ExtractTextResult:

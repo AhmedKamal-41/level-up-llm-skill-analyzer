@@ -60,7 +60,7 @@ class CourseSkill(Base):
         Uuid, ForeignKey("courses.id", ondelete="CASCADE"), primary_key=True
     )
     # A canonical taxonomy slug, e.g. 'python'. The taxonomy lives in skills.json,
-    # not Postgres this phase, so this is a plain string — deliberately NOT a FK to
+    # not Postgres this phase, so this is a plain string - deliberately NOT a FK to
     # a skills table.
     skill_id: Mapped[str] = mapped_column(String, primary_key=True)
 

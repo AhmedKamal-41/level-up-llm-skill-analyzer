@@ -1,5 +1,5 @@
 /**
- * MOCK DATA — canonical skill taxonomy used for matching.
+ * Mock skill taxonomy for matching.
  *
  * Will be replaced by a call to the skills API (e.g. `GET /api/skills`)
  * once the backend is wired up. Keep the shape stable; screens import
@@ -25,7 +25,7 @@ export type Skill = {
   aliases: string[];
 };
 
-/** Canonical render order — code → compose → import → store → deploy → automate → other. */
+/** Render categories in pipeline order, from code through automation, then other. */
 export const SKILL_CATEGORIES: SkillCategory[] = [
   "language",
   "framework",

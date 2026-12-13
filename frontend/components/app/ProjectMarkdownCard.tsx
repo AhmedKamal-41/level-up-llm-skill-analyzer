@@ -3,8 +3,9 @@ import type { Element, ElementContent, Root } from "hast";
 import ReactMarkdown, { type Components } from "react-markdown";
 
 import { Card } from "@/components/ui";
+import { formatProjectText } from "@/lib/format";
 
-// The model sometimes wraps its whole answer in an outer ```markdown fence — strip
+// The model sometimes wraps its whole answer in an outer ```markdown fence. Strip
 // only that outer fence (inner fences, e.g. in a README outline, are left alone).
 const OUTER_FENCE_RE = /^(`{3,})(markdown|md)?[ \t]*\r?\n([\s\S]*?)\r?\n\1$/i;
 
@@ -102,10 +103,24 @@ function firstAction(list: Element): string {
     .map(headingText).join("").replace(/\s+/g, " ").trim();
 }
 
+function formatProjectNode(node: Root["children"][number]) {
+  if (node.type === "text") {
+    node.value = formatProjectText(node.value);
+    return;
+  }
+  if (node.type !== "element" || node.tagName === "pre" || node.tagName === "code") return;
+  for (const key of ["alt", "title"]) {
+    const text = node.properties[key];
+    if (typeof text === "string") node.properties[key] = formatProjectText(text);
+  }
+  node.children.forEach(formatProjectNode);
+}
+
 // Work on parsed Markdown so headings inside code blocks stay literal and inline
 // formatting, ordered lists, and reference definitions keep their normal behavior.
 function foldProjectPhases() {
   return (tree: Root) => {
+    tree.children.forEach(formatProjectNode);
     const children: Root["children"] = [];
     const blocks = tree.children.filter((child): child is Element => child.type === "element");
     const [title, pitch] = blocks;
@@ -148,7 +163,7 @@ function foldProjectPhases() {
                 ariaHidden: "true",
                 className: ["mt-1", "line-clamp-2", "text-xs", "font-normal", "leading-relaxed", "text-text-muted", "group-open:hidden"],
               },
-              children: [{ type: "text", value: action }],
+              children: [{ type: "text", value: formatProjectText(action) }],
             });
             summaryForPreview = null;
           }

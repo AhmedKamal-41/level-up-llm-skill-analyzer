@@ -2,7 +2,7 @@
 
 One PipelineState is created when an analysis is triggered and passed step to step.
 Each step reads the fields it needs and returns an *updated copy* via
-`state.model_copy(update={...})` — the state is frozen, so nothing is mutated in
+`state.model_copy(update={...})` - the state is frozen, so nothing is mutated in
 place. A field is None until the step that produces it has run; the field list below
 is roughly in production order.
 
@@ -21,7 +21,7 @@ from app.nlp.requirements import RequirementGroups
 class PipelineState(BaseModel):
     model_config = ConfigDict(frozen=True)
 
-    # Identity — who and which run. user_id is None for guests (Redis-only, no runs row).
+    # Identity - who and which run. user_id is None for guests (Redis-only, no runs row).
     run_id: uuid.UUID
     user_id: uuid.UUID | None = None
     is_guest: bool = False

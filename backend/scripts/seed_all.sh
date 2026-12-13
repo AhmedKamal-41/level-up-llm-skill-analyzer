@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# One-shot database seeding — runs the five seed steps in the required order.
+# One-shot database seeding - runs the five seed steps in the required order.
 #
 # Use it once after migrations, both for local dev and for the prod first-boot
 # seeding in docs/deploy.md §4. All seeders are idempotent, so re-running is safe.
 #
-# Needs DATABASE_URL (async driver) and OPENAI_API_KEY in the environment — locally
+# Needs DATABASE_URL (async driver) and OPENAI_API_KEY in the environment - locally
 # these come from backend/.env; against prod, export the prod values first:
 #
 #   export DATABASE_URL='postgresql+asyncpg://…prod…'

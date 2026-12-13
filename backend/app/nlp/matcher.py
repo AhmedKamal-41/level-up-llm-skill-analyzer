@@ -1,9 +1,9 @@
-"""Skill extraction — the single place text becomes a set of skill ids.
+"""Skill extraction - the single place text becomes a set of skill ids.
 
 Both pipelines (resume/JD analysis and the jobs cron) call extract_skill_ids, so
 extraction is symmetric: the same text always yields the same ids no matter which
 pipeline asks. Matching is rule-based via FlashText against the taxonomy's surface
-map — no fuzzy matching, no LLM, fully deterministic.
+map - no fuzzy matching, no LLM, fully deterministic.
 
 Two FlashText processors are built once at import and shared read-only:
 
@@ -30,7 +30,7 @@ logger = logging.getLogger(__name__)
 # AWS: S3, Lambda, EC2 is a common cloud-services list. Do not promote generic
 # lambda expressions merely because AWS is mentioned elsewhere in the paragraph.
 _AWS_LAMBDA_LIST = re.compile(
-    r"\b(?:aws|amazon web services)(?:\s+services)?\s*[(:—-]\s*"
+    r"\b(?:aws|amazon web services)(?:\s+services)?\s*[(:\u2014-]\s*"
     r"(?:(?:s3|ec2|sqs|sns|iam|dynamodb|cloudwatch|api gateway)\s*[,/]\s*)*"
     r"lambda(?=\s*[,/).;]|\s*$)",
     re.I,
@@ -138,7 +138,7 @@ _COMMAND_ARGUMENT = {
 #          "tf" alias is dropped in build_taxonomy.py instead.
 #   SAS / SSE -> their lowercase forms are NOT common English words and (FlashText
 #          being word-boundary aware) never collide inside other tokens, so they
-#          cause no FPs — they stay case-insensitive (strictly higher recall).
+#          cause no FPs - they stay case-insensitive (strictly higher recall).
 # Deliberately NOT rescued anywhere (ambiguous even uppercase):
 #   AI  -> "AI" = artificial intelligence AND Adobe Illustrator; unrescuable.
 #          Illustrator stays reachable via "Illustrator" only.
@@ -166,7 +166,7 @@ def build_keyword_processor() -> KeywordProcessor:
     add_keyword(surface_form, skill_id) makes a match return the canonical id
     rather than the matched text, so extraction is normalized for free. FlashText
     handles longest-match and word boundaries itself, including names with . / + #
-    such as Node.js, C++, and C#. Surfaces in EXCLUDED_SURFACES are skipped — they
+    such as Node.js, C++, and C#. Surfaces in EXCLUDED_SURFACES are skipped - they
     are matched case-sensitively (or not at all) instead.
     """
     keyword_processor = KeywordProcessor(case_sensitive=False)
@@ -269,8 +269,8 @@ def extract_skill_ids(text: str) -> set[str]:
 
     The input is normalized first so unicode noise does not cause misses. Both the
     case-insensitive and case-sensitive matchers run over the same cleaned text and
-    their ids are unioned. The result is always canonical ids — never surface forms
-    or aliases — and is deduped because it is a set.
+    their ids are unioned. The result is always canonical ids - never surface forms
+    or aliases - and is deduped because it is a set.
     """
     # Keep line boundaries for context checks while retaining the ordinary
     # whitespace folding (including cross-line multiword matches) in FlashText.

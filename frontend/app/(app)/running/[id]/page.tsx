@@ -33,7 +33,7 @@ export default function RunningPage({ params }: { params: { id: string } }) {
   const [failureMessage, setFailureMessage] = useState<string | null>(null);
   // 404: the report expired (guest reports live one hour), or isn't this browser's.
   const [gone, setGone] = useState(false);
-  // A guest has no saved plan to navigate to — the plan comes back inline.
+  // A guest receives the plan inline.
   const [guestPlan, setGuestPlan] = useState<PlanDetail | null>(null);
 
   // Poll the run until it completes (→ its plan) or fails.
@@ -60,10 +60,10 @@ export default function RunningPage({ params }: { params: { id: string } }) {
         }
       } catch (err) {
         if (err instanceof RunNotFoundError) {
-          if (active) setGone(true); // stop polling — it isn't coming back
+          if (active) setGone(true); // stop polling for the expired or unavailable report
           return;
         }
-        // transient network/server error — keep polling
+        // Keep polling after a transient network or server error.
       }
       if (active) setTimeout(poll, POLL_INTERVAL_MS);
     }
@@ -74,7 +74,7 @@ export default function RunningPage({ params }: { params: { id: string } }) {
     };
   }, [params.id, router]);
 
-  // Elapsed time ticker, 1 Hz — only while the run is still in progress.
+  // Update elapsed time every second while the run is in progress.
   const finished = failed || gone || guestPlan !== null;
   useEffect(() => {
     if (finished) return;

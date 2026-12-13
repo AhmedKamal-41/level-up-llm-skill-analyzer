@@ -14,7 +14,7 @@ import { ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const ANALYZE_TAB = { label: "Analyze", href: "/analyze", matchPrefixes: ["/analyze", "/running"] };
-// Private navigation — only rendered for a signed-in user.
+// Show private navigation only to signed-in users.
 const SIGNED_IN_TABS = [
   ANALYZE_TAB,
   { label: "Dashboard", href: "/dashboard", matchPrefixes: ["/dashboard"] },
@@ -31,8 +31,7 @@ const UNDERLINE_TRANSITION = {
 export default function AppNav() {
   const pathname = usePathname();
   const { session, retry } = useSession();
-  // While the session check is loading (or failed) the header stays neutral: no tabs,
-  // no account controls — nothing that could be wrong for this visitor.
+  // Show tabs and account controls once the visitor's session is known.
   const tabs =
     session.status === "authenticated"
       ? SIGNED_IN_TABS

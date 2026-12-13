@@ -1,5 +1,5 @@
 /**
- * MOCK DATA — Greenhouse-style job postings with pre-computed match
+ * Mock Greenhouse-style job postings with pre-computed match
  * results against the fictional default user.
  *
  * Will be replaced by a call to the jobs API (e.g. `GET /api/jobs`)

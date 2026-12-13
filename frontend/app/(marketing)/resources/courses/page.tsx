@@ -1,6 +1,6 @@
 import StubPage from "@/components/landing/StubPage";
 
-export const metadata = { title: "Course catalog — SkillBridge" };
+export const metadata = { title: "Course catalog | SkillBridge" };
 
 export default function CourseCatalogPage() {
   return (

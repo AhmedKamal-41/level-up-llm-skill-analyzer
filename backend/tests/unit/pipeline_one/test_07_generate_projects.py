@@ -1,4 +1,4 @@
-"""Step 07 (generate projects) — prompts, parallelism, and partial failure.
+"""Step 07 (generate projects) - prompts, parallelism, and partial failure.
 
 The LLM client is mocked, so no OpenAI is called. A fake `chat` inspects the prompt
 it receives to decide which of the two projects it is and returns tagged Markdown.
@@ -221,30 +221,30 @@ async def test_learning_resolves_valid_refs_and_checks_only_outstanding_gaps(mon
     assert "Bash check from Linux Diagnostics in Practice." in body
     assert body.count("Linux Diagnostics in Practice") == 1
     assert "Apply UDP from the project exercise" in body
-    assert "**Linux Diagnostics in Practice** — Apply Linux " in checks
-    assert "**Packet Capture Lab** — Apply TCP/IP, UDP " in checks
+    assert "**Linux Diagnostics in Practice**. Apply Linux " in checks
+    assert "**Packet Capture Lab**. Apply TCP/IP, UDP " in checks
     assert "expected result" in checks and "edge case" in checks
     assert "Bash" not in checks and "ETL" not in learning
 
 
 BOARD_PHASES = """
-### Phase 1 — Define two boards
+### Phase 1. Define two boards
 1. Label two sample boards A and B.
 2. Write down the expected temperature for each board.
 **Check:** Both entries have a name and a temperature.
-### Phase 2 — Read a board
+### Phase 2. Read a board
 1. Read the first sample.
 2. Record its measured temperature beside the expected value.
 **Check:** Board A shows the same value in both columns.
-### Phase 3 — Flag a failure
+### Phase 3. Flag a failure
 1. Raise the measured temperature of board B above the limit.
 2. Mark any board that crosses the limit as failed.
 **Check:** Only board B is marked failed.
-### Phase 4 — Repeat a reading
+### Phase 4. Repeat a reading
 1. Send the same reading for board A twice.
 2. Count the distinct boards in the report.
 **Check:** The report still contains two boards.
-### Phase 5 — Show the result
+### Phase 5. Show the result
 1. Restore the original reading for board B.
 2. Run the check again and save both reports.
 **Check:** The new report contains two passes and the saved one contains one failure.
@@ -344,7 +344,7 @@ async def test_the_two_calls_run_in_parallel(monkeypatch) -> None:  # type: igno
         started += 1
         if started == 2:
             both_started.set()
-        # Each call blocks until BOTH have started — only possible if they run
+        # Each call blocks until BOTH have started - only possible if they run
         # concurrently (asyncio.gather). Sequential execution would deadlock here.
         await both_started.wait()
         return result_with("ok")
@@ -426,7 +426,7 @@ async def test_showcase_repairs_known_gaps_and_unlisted_stack(
         showcase_inputs.append(evidence)
         if "remove_from_draft" in evidence:
             return result_with(
-                "## Release verification\n### Tech stack\n- Python — reproduce results"
+                "## Release verification\n### Tech stack\n- Python - reproduce results"
             )
         return result_with(first_draft)
 
@@ -492,14 +492,14 @@ async def test_showcase_fallback_remains_buildable_with_no_matching_skills(
 async def test_showcase_phase_tools_must_be_in_resume(monkeypatch) -> None:  # type: ignore[no-untyped-def]
     draft = (
         "## Order lookup\n### Tech stack\n- ASP.NET Core\n"
-        "### Phase 1 — Set up the app\n1. Run `dotnet new webapi`.\n"
-        "### Phase 2 — Look up an order\n1. Store the order using Entity Framework Core.\n"
+        "### Phase 1. Set up the app\n1. Run `dotnet new webapi`.\n"
+        "### Phase 2. Look up an order\n1. Store the order using Entity Framework Core.\n"
         "**Check:** Open the endpoint in a browser or tool like Postman to see a JSON response."
     )
     revised = (
         "## Order lookup\n### Tech stack\n- ASP.NET Core\n"
-        "### Phase 1 — Set up the app\n1. Run `dotnet new webapi`.\n"
-        "### Phase 2 — Look up an order\n1. Use the screen to check the JSON response.\n"
+        "### Phase 1. Set up the app\n1. Run `dotnet new webapi`.\n"
+        "### Phase 2. Look up an order\n1. Use the screen to check the JSON response.\n"
         "**Check:** Use the response to react to a missing order and make a note of the result."
     )
     prompts = []

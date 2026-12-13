@@ -38,7 +38,7 @@ export async function fetchMe(): Promise<Me | null> {
   return response.json();
 }
 
-/** POST /auth/google/logout — revokes the server session and clears its cookies. */
+/** POST /auth/google/logout revokes the server session and clears its cookies. */
 export async function logout(): Promise<void> {
   const response = await apiFetch("/auth/google/logout", {
     method: "POST",
@@ -55,7 +55,7 @@ export type GuestSession = {
   run_id: string | null;
 };
 
-/** GET /guest/session — status only; never creates an identity. */
+/** GET /guest/session reads status without creating an identity. */
 export async function fetchGuestSession(): Promise<GuestSession> {
   const response = await apiFetch("/guest/session");
   if (!response.ok) throw new Error(`GET /guest/session failed: ${response.status}`);
@@ -63,7 +63,7 @@ export async function fetchGuestSession(): Promise<GuestSession> {
 }
 
 /**
- * POST /guest/session — "Continue as guest". Establishes (or re-confirms) this
+ * POST /guest/session handles "Continue as guest" and establishes (or re-confirms) this
  * browser's guest identity. Does not spend the free analysis.
  */
 export async function establishGuestSession(): Promise<GuestSession> {

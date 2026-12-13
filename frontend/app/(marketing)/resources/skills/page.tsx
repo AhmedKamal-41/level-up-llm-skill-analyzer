@@ -1,6 +1,6 @@
 import StubPage from "@/components/landing/StubPage";
 
-export const metadata = { title: "Skills taxonomy — SkillBridge" };
+export const metadata = { title: "Skills taxonomy | SkillBridge" };
 
 export default function SkillsTaxonomyPage() {
   return (

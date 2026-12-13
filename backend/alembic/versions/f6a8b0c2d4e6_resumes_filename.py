@@ -5,7 +5,7 @@ Revises: e5f7a9b1c3d4
 Create Date: 2026-07-07
 
 The uploaded resume filename, so /dashboard can show "last updated from <file>" (F4/F5).
-Nullable — older resume rows predate it.
+Nullable - older resume rows predate it.
 """
 
 from collections.abc import Sequence

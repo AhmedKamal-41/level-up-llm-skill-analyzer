@@ -1,10 +1,10 @@
-"""Observability — the no-op config, PII redaction, and health check wiring."""
+"""Observability - the no-op config, PII redaction, and health check wiring."""
 
 from app.observability import configure_observability, redact_email, scrub_emails
 
 
 def test_configure_is_a_safe_noop_without_secrets() -> None:
-    # No LOGFIRE_TOKEN / SENTRY_DSN in the test env — this must not raise.
+    # No LOGFIRE_TOKEN / SENTRY_DSN in the test env - this must not raise.
     configure_observability("skillbridge-test")
 
     import logfire

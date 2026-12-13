@@ -1,6 +1,6 @@
 """R2 storage client tests, run against an in-process S3 mock (moto).
 
-No live bucket needed — moto intercepts the boto3 calls. Skips only if moto isn't
+No live bucket needed - moto intercepts the boto3 calls. Skips only if moto isn't
 installed. We inject a moto-backed client into R2Storage, exactly how get_r2()
 injects the real one.
 """

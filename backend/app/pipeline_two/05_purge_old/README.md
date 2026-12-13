@@ -1,8 +1,8 @@
-# Step 05 — Purge old
+# Step 05. Purge old
 
 **Purpose.** Drop postings past their freshness window so `/jobs` stays bounded.
 
-**Inputs (from state).** None — operates on the `job_postings` table directly.
+**Inputs (from state).** None. This step operates on the `job_postings` table directly.
 
 **Outputs (onto state).** `purged_count`. Deletes `job_postings` with
 `posted_at < now - 21 days` (cascading to `job_skills`).

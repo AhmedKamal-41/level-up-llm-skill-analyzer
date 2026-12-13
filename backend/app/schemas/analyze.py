@@ -15,6 +15,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
+from app.common.prose import ReportProse
 from app.models import Run
 from app.schemas.plans import PlanDetail
 
@@ -34,7 +35,7 @@ class RunStatusResponse(BaseModel):
     status: str  # queued | running | completed | failed
     current_stage: int | None  # backend step 1..8 (null before it starts)
     ui_stage: int  # StageList active index; 6 = all done
-    error_message: str | None
+    error_message: ReportProse | None
     # For a signed-in run: the saved Plan's id (the UI navigates to /plans/{id}).
     plan_id: uuid.UUID | None = None
     # For a guest run: the plan payload inline (guests have no Plan row / GET /plans).

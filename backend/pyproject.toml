@@ -1,7 +1,7 @@
 [project]
 name = "skillbridge-backend"
 version = "0.1.0"
-description = "SkillBridge backend — a FastAPI service plus one Arq worker wrapping the analysis and jobs pipelines."
+description = "SkillBridge backend - a FastAPI service plus one Arq worker wrapping the analysis and jobs pipelines."
 requires-python = ">=3.12"
 dependencies = [
     "fastapi",
@@ -15,7 +15,7 @@ dependencies = [
     "pydantic-settings",
     "authlib",
     "itsdangerous",  # required by Starlette's SessionMiddleware (signed OAuth-state cookie)
-    "httpx[http2]",  # http2 extra pulls h2 — the Greenhouse client fetches over HTTP/2
+    "httpx[http2]",  # http2 extra pulls h2 - the Greenhouse client fetches over HTTP/2
     "tenacity",
     "arq",
     "redis",
@@ -45,7 +45,7 @@ dev = [
     "pre-commit",
 ]
 
-# This is an application, not an installable library — don't try to build the root.
+# This is an application, not an installable library - don't try to build the root.
 [tool.uv]
 package = false
 
@@ -57,7 +57,7 @@ target-version = "py312"
 select = ["E", "F", "I", "B", "UP", "SIM", "RET"]
 
 # FastAPI's dependency-injection markers are meant to be called in argument
-# defaults — that's the framework's idiom, not the bug B008 warns about.
+# defaults - that's the framework's idiom, not the bug B008 warns about.
 [tool.ruff.lint.flake8-bugbear]
 extend-immutable-calls = [
     "fastapi.Depends",

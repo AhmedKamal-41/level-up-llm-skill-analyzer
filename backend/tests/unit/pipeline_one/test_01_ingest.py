@@ -1,4 +1,4 @@
-"""Step 01 (ingest) — happy path + §15 validation failures."""
+"""Step 01 (ingest) - happy path + §15 validation failures."""
 
 import hashlib
 import importlib

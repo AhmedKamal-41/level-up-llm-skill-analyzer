@@ -1,9 +1,9 @@
-"""Route tests for POST /analyze and GET /runs/{id} — signed-in AND guest.
+"""Route tests for POST /analyze and GET /runs/{id} - signed-in AND guest.
 
 The signed-in tests need Postgres (real Resume/Run rows) and skip without it. The guest
 tests need no database: guests have no DB rows. Redis is faked (one concurrency test
 also runs against a real Redis when reachable) and the Arq enqueue is a fake pool that
-records the job. OpenAI/the worker are never touched — /analyze only creates the run
+records the job. OpenAI/the worker are never touched - /analyze only creates the run
 record and enqueues.
 """
 
@@ -80,7 +80,7 @@ async def override_get_db_noop() -> AsyncIterator[None]:
 
 
 def guest_app(fake_redis, pool) -> FastAPI:  # type: ignore[no-untyped-def]
-    """The app with no database — enough for every guest path."""
+    """The app with no database - enough for every guest path."""
     app = create_app()
     app.dependency_overrides[get_db] = override_get_db_noop
     app.dependency_overrides[get_redis] = lambda: fake_redis
@@ -141,7 +141,7 @@ async def signed_in_client(maker, fake_redis, user, pool) -> AsyncClient:  # typ
 
 
 def guest_client(maker, fake_redis, pool) -> AsyncClient:  # type: ignore[no-untyped-def]
-    """An httpx client with NO session cookie — i.e. a guest."""
+    """An httpx client with NO session cookie - i.e. a guest."""
     app = app_with_overrides(maker, fake_redis, pool)
     return AsyncClient(transport=ASGITransport(app=app), base_url="http://test")
 
@@ -202,7 +202,7 @@ async def test_get_run_is_scoped_to_the_owner(sessionmaker_, fake_redis) -> None
         await session.commit()
         run_id = run.id
 
-    # `other` must not see `owner`'s run — 404, not 403.
+    # `other` must not see `owner`'s run - 404, not 403.
     async with await signed_in_client(sessionmaker_, fake_redis, other, FakeArqPool()) as client:
         response = await client.get(f"/runs/{run_id}")
 

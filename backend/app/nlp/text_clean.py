@@ -1,7 +1,7 @@
 """Normalize raw resume/JD text before skill matching.
 
-FlashText matches exact characters (case-insensitive), so stray unicode — smart
-quotes, em-dashes, and zero-width spaces pasted out of PDFs and web pages — can
+FlashText matches exact characters (case-insensitive), so stray unicode - smart
+quotes, em-dashes, and zero-width spaces pasted out of PDFs and web pages - can
 split a keyword ("Java​Script") or glue tokens together and cause misses. We
 fold those down to plain ASCII and collapse whitespace.
 
@@ -17,7 +17,7 @@ _CHARACTER_REPLACEMENTS = {
     "“": '"',  # left double quote
     "”": '"',  # right double quote
     "–": "-",  # en dash
-    "—": "-",  # em dash
+    "\u2014": "-",  # em dash
     " ": " ",  # non-breaking space
     "​": "",  # zero-width space
     "‌": "",  # zero-width non-joiner

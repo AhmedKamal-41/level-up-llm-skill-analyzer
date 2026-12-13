@@ -1548,7 +1548,7 @@
     "external_id": "etl",
     "title": "ETL Pipelines with Rust",
     "url": "https://www.coursera.org/learn/etl",
-    "description": "Pragmatic AI Labs covers ETL, Rust, Software Testing, Extract, Transform, Load, and Data Import/Export. Modules include Extract — The Input Boundary and Transform — The Business Logic Layer.",
+    "description": "Pragmatic AI Labs covers ETL, Rust, Software Testing, Extract, Transform, Load, and Data Import/Export. Modules include Extract (The Input Boundary) and Transform (The Business Logic Layer).",
     "skill_tags": [
       "etl",
       "json",

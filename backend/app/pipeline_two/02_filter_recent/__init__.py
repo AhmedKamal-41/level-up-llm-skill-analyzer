@@ -1,4 +1,4 @@
-"""Step 02 — Filter recent. Public entry point: run(state) -> state.
+"""Step 02 - Filter recent. Public entry point: run(state) -> state.
 
 Keeps postings that are recent (≤ 21 days) and located in the US or Canada.
 """

@@ -2769,7 +2769,7 @@
     "external_id": "azure-artifacts-infrastructure-as-code-pipeline-automation",
     "title": "Azure Artifacts, Infrastructure as Code, Pipeline Automation",
     "url": "https://www.coursera.org/learn/azure-artifacts-infrastructure-as-code-pipeline-automation",
-    "description": "LearnKartS covers Cloud Deployment, Application Deployment, Git (Version Control System), Command-Line Interface, and Configuration Management. Modules include Azure Artifacts and Package Management Strategy and Modern IaC on Azure — Azure Bicep and Terraform.",
+    "description": "LearnKartS covers Cloud Deployment, Application Deployment, Git (Version Control System), Command-Line Interface, and Configuration Management. Modules include Azure Artifacts and Package Management Strategy and Modern IaC on Azure (Azure Bicep and Terraform).",
     "skill_tags": [
       "terraform",
       "github",

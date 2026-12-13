@@ -33,7 +33,7 @@ In addition to base salary, employees may also be eligible to participate in an 
 We provide a full package of benefits for employees – and have unique offerings for a modern workforce, including leave programs, adoption assistance, and student loan repayment programs
 Responsibilities
 The AI Full Stack Engineer will partner with product managers, data scientists, architects, and DevOps teams to translate ambiguous business problems into production-ready systems
-You will work across the full stack — from AI/ML model development and deployment to frontend user experiences and backend services — ensuring that solutions are performant, secure, and aligned with enterprise standards
+You will work across the full stack - from AI/ML model development and deployment to frontend user experiences and backend services - ensuring that solutions are performant, secure, and aligned with enterprise standards
 Design and implement end-to-end AI-powered applications, from data pipelines and ML models to APIs and user interfaces
 Collaborate with product managers and stakeholders to translate business problems into technical specifications
 Build and optimize RAG systems leveraging embeddings, vector databases, and document pipelines

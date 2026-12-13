@@ -1,7 +1,7 @@
 # Keep the image lean and secret-free. Only app/, data/, alembic/, and the lockfiles
-# are COPYed in the Dockerfile — this also stops build context bloat.
+# are copied by the Dockerfile. These exclusions also keep the build context small.
 
-# Offline-only tooling — never in the live image (§7).
+# Offline tools excluded from the live image (§7).
 scrapers/
 
 # Tests and their fixtures.

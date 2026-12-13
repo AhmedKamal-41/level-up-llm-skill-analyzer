@@ -1,5 +1,5 @@
 {
-  "language":  {"priority_rank": 1, "description": "Programming languages — learn first; bottleneck for everything else."},
+  "language":  {"priority_rank": 1, "description": "Learn programming languages first. Other skills depend on them."},
   "framework": {"priority_rank": 2, "description": "Major frameworks built on a language."},
   "library":   {"priority_rank": 3, "description": "Libraries called from code."},
   "database":  {"priority_rank": 3, "description": "Data stores and query engines."},

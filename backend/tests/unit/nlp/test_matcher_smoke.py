@@ -1,4 +1,4 @@
-"""Smoke tests for app/nlp/matcher.py — the correctness gate for Phase 1.
+"""Smoke tests for app/nlp/matcher.py - the correctness gate for Phase 1.
 
 Each test is a concrete, hand-checked (text -> expected ids) case across the
 extraction behaviors that matter: exact canonical, id-as-surface, alias, case
@@ -7,7 +7,7 @@ no-false-positives.
 
 NOTE on examples: three of the cases in the step spec ("built with fast api",
 "postgres", "NextJS", bare "Vue") depend on aliases that the bulk alias
-generation (Phase 1, step 1) has not produced yet — those aliases do not exist in
+generation (Phase 1, step 1) has not produced yet - those aliases do not exist in
 the current taxonomy. Rather than hand-adding aliases here (which belongs in the
 taxonomy build, not in a test), each such case is substituted with an equivalent
 that exercises the same behavior using a surface form that exists today. The
@@ -99,7 +99,7 @@ def test_unicode_normalization() -> None:
     # Zero-width space inside a word must not break the match.
     assert extract_skill_ids("Java​Script") == {"javascript"}
     # Smart quotes and em-dash around a name must not block it.
-    assert extract_skill_ids("“Python” — the language") == {"python"}
+    assert extract_skill_ids("“Python” \u2014 the language") == {"python"}
     # Collapsed whitespace across newlines/tabs.
     assert extract_skill_ids("Python\t\tand\n\nDocker") == {"python", "docker"}
 
@@ -111,7 +111,7 @@ def test_realistic_resume_snippet() -> None:
         "and Redis. Comfortable with React on the frontend and some TypeScript."
     )
     # "Go" matches case-sensitively; bare "frontend" is intentionally NOT a surface
-    # (area-technique skills require their full phrase — see build_taxonomy.py), so
+    # (area-technique skills require their full phrase - see build_taxonomy.py), so
     # "on the frontend" yields nothing.
     assert extract_skill_ids(text) == {
         "python",
@@ -176,7 +176,7 @@ def test_js_suffix_does_not_leak_javascript() -> None:
 
 
 def test_bulk_generated_aliases() -> None:
-    """The spec's original alias/case/punctuation cases — now matching thanks to
+    """The spec's original alias/case/punctuation cases - now matching thanks to
     the gpt-4o-mini bulk alias pass (Phase 1, step 1). These surface forms
     ("fast api", "postgres", "nextjs", bare "vue") did not exist as aliases until
     that pass ran; they resolve to canonical ids now.

@@ -82,7 +82,7 @@ async def test_full_refresh_writes_recent_us_postings_and_purges_stale(
     await _seed_skill(sessionmaker_, "python")
     await _seed_skill(sessionmaker_, "fastapi")
 
-    # A stale row already in the table — the purge step should drop it.
+    # A stale row already in the table - the purge step should drop it.
     async with sessionmaker_() as session:
         session.add(
             JobPosting(

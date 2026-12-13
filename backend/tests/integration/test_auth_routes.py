@@ -103,7 +103,7 @@ async def db_sessionmaker() -> AsyncIterator[async_sessionmaker]:
         engine = create_async_engine(get_settings().database_url, poolclass=NullPool)
         async with engine.connect() as conn:
             await conn.execute(text("SELECT 1"))
-    except Exception as exc:  # missing config or unreachable DB — not a failure
+    except Exception as exc:  # missing config or unreachable DB - not a failure
         pytest.skip(f"Postgres not reachable, skipping auth flow test: {exc}")
 
     yield async_sessionmaker(engine, expire_on_commit=False)

@@ -2,7 +2,7 @@
 
 /**
  * The signed-in state for the whole app, from GET /me (the server session is the only
- * source of truth — nothing about the user is kept in storage).
+ * source of truth). The browser does not keep user details in local storage.
  *
  *   loading        → the check is in flight; render neutral UI
  *   authenticated  → 200, with the real user
@@ -88,7 +88,7 @@ export default function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signOut = useCallback(async () => {
-    await logout(); // throws if the server didn't confirm — the caller shows the error
+    await logout(); // the caller shows an error if the server doesn't confirm
     setSession({ status: "guest" });
     try {
       window.sessionStorage.clear();

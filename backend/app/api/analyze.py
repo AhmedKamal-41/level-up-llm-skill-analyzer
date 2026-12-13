@@ -1,19 +1,19 @@
-"""Analyze routes — trigger a run and poll it. HTTP only.
+"""Analyze routes - trigger a run and poll it. HTTP only.
 
 POST /analyze starts an analysis; GET /runs/{id} polls it. Both serve signed-in users
 AND guests. A signed-in run gets Resume + Run rows in Postgres and (eventually) a Plan;
-a guest run has NO DB rows — it lives only in a Redis record with a 1-hour TTL, and its
+a guest run has NO DB rows - it lives only in a Redis record with a 1-hour TTL, and its
 plan comes back inline from GET /runs (design §10, F3).
 
 Guests get ONE free analysis per recognized guest browser (app/auth/guest.py). The
-guest identity must already exist (POST /guest/session) — submitting never mints one,
+guest identity must already exist (POST /guest/session) - submitting never mints one,
 so two tabs / a double-click share the same identity and race for the same claim.
 Order matters for "invalid input never spends the trial": the upload is validated
 first, the claim is taken second, and the claim is released if the run can't start.
 
 The form also says which mode the user submitted from (`mode` = "user" | "guest").
 A submission from the signed-in form whose session has expired is refused with 401
-before anything else — it must never silently fall through to the guest path and
+before anything else - it must never silently fall through to the guest path and
 spend that browser's free analysis. Without `mode`, the session alone decides.
 """
 
@@ -108,7 +108,7 @@ async def _start_guest_run(
 ) -> AnalyzeResponse | Response:
     guest_key = await resolve_guest(client, request)
     if guest_key is None:
-        # No recognized guest browser — the frontend establishes one and retries.
+        # No recognized guest browser - the frontend establishes one and retries.
         return _error(
             status.HTTP_401_UNAUTHORIZED,
             "guest_session_required",
@@ -186,7 +186,7 @@ async def get_run(
                 plan_id = await db.scalar(select(Plan.id).where(Plan.run_id == run.id))
             return RunStatusResponse.from_run(run, plan_id=plan_id)
 
-    # Otherwise it may be a guest run in Redis — readable only by the browser that
+    # Otherwise it may be a guest run in Redis - readable only by the browser that
     # started it. Expired, unknown, and someone-else's all look the same: 404.
     guest_key = await resolve_guest(client, request)
     record = await read_owned_guest_run(client, run_id, guest_key)

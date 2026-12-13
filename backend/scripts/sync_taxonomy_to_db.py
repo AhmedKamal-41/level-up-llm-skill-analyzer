@@ -1,7 +1,7 @@
 """Mirror the canonical taxonomy (data/taxonomy/skills.json) into Postgres.
 
-Seed/build script (offline). Loads every skill through the taxonomy loader — which
-validates as it reads — and upserts them into the `skills` and `skill_aliases`
+Seed/build script (offline). Loads every skill through the taxonomy loader - which
+validates as it reads - and upserts them into the `skills` and `skill_aliases`
 tables so the rest of the system can join against them.
 
 Idempotent: it upserts on the primary key (skill id, alias), so re-running with the
@@ -47,7 +47,7 @@ async def run() -> None:
 async def sync(session) -> tuple[int, int]:  # type: ignore[no-untyped-def]
     """Upsert every skill + alias into the DB. Returns (skill count, alias count).
 
-    Does not commit — the caller owns the transaction, so tests can roll back.
+    Does not commit - the caller owns the transaction, so tests can roll back.
     """
     skills = get_all_skills()
     skill_rows = [

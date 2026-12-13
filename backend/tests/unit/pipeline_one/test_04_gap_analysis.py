@@ -1,4 +1,4 @@
-"""Step 04 (gap analysis) — matched/missing/fit, and the §15 zero-skills failure."""
+"""Step 04 (gap analysis) - matched/missing/fit, and the §15 zero-skills failure."""
 
 import importlib
 import uuid

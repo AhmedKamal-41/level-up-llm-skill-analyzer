@@ -220,7 +220,7 @@ function AnalyzeForm(props: AnalyzeFormProps) {
               TRIAL_USED_MESSAGE
             ) : (
               <>
-                Guest mode — one free analysis.{" "}
+                Guest mode includes one free analysis.{" "}
                 <span className="text-text-muted">Sign in to save your plans.</span>
               </>
             )}

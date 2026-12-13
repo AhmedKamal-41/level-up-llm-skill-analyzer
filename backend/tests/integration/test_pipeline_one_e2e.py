@@ -69,7 +69,7 @@ async def sessionmaker_() -> AsyncIterator[async_sessionmaker[AsyncSession]]:
         engine = create_async_engine(get_settings().database_url, poolclass=NullPool)
         async with engine.connect() as conn:
             await conn.execute(text("SELECT 1"))
-    except Exception as exc:  # DB down / not configured — not a failure
+    except Exception as exc:  # DB down / not configured - not a failure
         pytest.skip(f"Postgres not reachable, skipping e2e: {exc}")
     yield async_sessionmaker(engine, expire_on_commit=False)
     await engine.dispose()
@@ -272,7 +272,7 @@ async def test_failing_step_marks_the_run_failed(sessionmaker_, monkeypatch) -> 
     use_test_db(monkeypatch, sessionmaker_)
 
     async def failing_run(_state):  # type: ignore[no-untyped-def]
-        raise PipelineStepError("we couldn't read this file — try re-saving as PDF")
+        raise PipelineStepError("we couldn't read this file. Try re-saving as PDF")
 
     monkeypatch.setattr(step01, "run", failing_run)
 

@@ -1,11 +1,11 @@
 """The shared async Redis client.
 
-One client serves everything that touches Redis — OAuth sessions now, guest-run
+One client serves everything that touches Redis - OAuth sessions now, guest-run
 state and rate-limit counters in later phases. Built lazily and memoized, like the
 Postgres engine (app/db/engine.py), so importing this module never opens a
 connection or requires REDIS_URL to be set.
 
-decode_responses=True means reads come back as str, not bytes — sessions store and
+decode_responses=True means reads come back as str, not bytes - sessions store and
 compare plain strings.
 """
 

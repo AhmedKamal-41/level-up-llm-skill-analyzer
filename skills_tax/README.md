@@ -19,7 +19,7 @@ Rules:
 
 ## Authoring workflow
 
-The taxonomy is authored as numbered chunk files under `data/chunks/`, then merged into a single `skills_seed.json`. Don't hand-edit `skills_seed.json` — it's a build artifact.
+The taxonomy is authored as numbered chunk files under `data/chunks/`, then merged into a single `skills_seed.json`. Edit the chunk files to update the generated `skills_seed.json`.
 
 Chunk files use the same per-entry schema documented above. Each file is a JSON array. Filenames are numbered so they sort in author-intended order:
 
@@ -40,7 +40,7 @@ uv run python scripts/merge_chunks.py
 The script:
 
 - reads every `*.json` under `data/chunks/` in alphabetical order (so `01_` precedes `02_`, etc.);
-- deduplicates by `canonical_name` — the first occurrence wins, a `WARN: duplicate ...` line is printed to stderr for every drop;
+- deduplicates by `canonical_name`, keeps the first occurrence, and prints a `WARN: duplicate ...` line to stderr for each duplicate;
 - validates the merged set with the same rules as the seeder, including bundle references (each name in `bundle_expands_to` must resolve to a `canonical_name` in the merged file);
 - on success, writes `skills_seed.json` pretty-printed with 2-space indent and exits 0;
 - on validation failure, prints all errors to stderr and exits 1 without touching `skills_seed.json`;

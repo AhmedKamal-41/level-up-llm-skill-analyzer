@@ -1,4 +1,4 @@
-# Step 04 — Upsert
+# Step 04. Upsert
 
 **Purpose.** Persist the postings and their skills idempotently.
 

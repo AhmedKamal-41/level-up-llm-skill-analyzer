@@ -1,4 +1,4 @@
-"""Step 03 (extract skills) — real matcher over both texts; empty is not an error."""
+"""Step 03 (extract skills) - real matcher over both texts; empty is not an error."""
 
 import importlib
 import uuid
@@ -51,7 +51,7 @@ async def test_no_skills_yields_empty_lists_not_an_error() -> None:
 
     result = await skills_step.run(state)
 
-    # Step 03 never fails on emptiness — that's step 04's job.
+    # Step 03 never fails on emptiness - that's step 04's job.
     assert result.resume_skill_ids == []
     assert result.jd_skill_ids == []
 

@@ -2,7 +2,7 @@
 
 Field names are snake_case to match the rest of the API the frontend already
 consumes (e.g. the skills payload uses `canonical_name`, `priority_rank`). The
-frontend's avatar menu needs a display name, an email, and an avatar image — this
+frontend's avatar menu needs a display name, an email, and an avatar image - this
 is the shape /me returns.
 """
 

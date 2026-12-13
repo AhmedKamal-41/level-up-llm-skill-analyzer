@@ -1,4 +1,4 @@
-# Phase 2 — Course corpus + RAG retrieval
+# Phase 2. Course corpus + RAG retrieval
 
 ## Current production catalog
 
@@ -33,23 +33,23 @@ and its offline tooling.
 What Phase 2 added: a queryable course corpus and the retrieval/ranking that turns a
 skill gap into two recommended courses.
 
-- **DB foundation** — `courses`, `course_skills`, `course_embeddings` (+ pgvector
-  extension and an HNSW cosine index), first Alembic migration.
-- **DeepLearning.AI corpus** — a saved-HTML parser (the live site is behind a
+- **DB foundation** includes `courses`, `course_skills`, `course_embeddings` (+ pgvector
+  extension and an HNSW cosine index), and the first Alembic migration.
+- **DeepLearning.AI corpus** uses a saved-HTML parser (the live site is behind a
   Cloudflare managed challenge) + a loader. **One source this phase: DeepLearning.AI
   only.**
-- **Course → skill mapping** — `gpt-4o-mini`, precision-tuned, every id validated
-  against the taxonomy. `course_skills` holds only canonical taxonomy slugs — the
+- **Course → skill mapping** uses a precision-tuned `gpt-4o-mini` and validates every id
+  against the taxonomy. `course_skills` holds only canonical taxonomy slugs, the
   same ids the matcher produces, so retrieval is symmetric.
-- **Embeddings** — `text-embedding-3-small` (1536-d) into `course_embeddings`,
+- **Embeddings** from `text-embedding-3-small` (1536-d) go into `course_embeddings`,
   **embedded once** (no refresh cron this phase).
-- **RAG** — `app/rag/retriever.py` (gap → embed → pgvector cosine top-50) and
+- **RAG** uses `app/rag/retriever.py` (gap → embed → pgvector cosine top-50) and
   `app/rag/ranker.py` (priority-weighted coverage → Course A / Course B).
 
 ## Offline pipeline (rebuild the corpus)
 
-`scrapers/` is offline-only: **`app/` never imports it** (the reverse is fine — the
-loader/seeders import `app.*`). Raw data (`scrapers/input/`, `scrapers/output/`) is
+`scrapers/` is offline-only: **`app/` never imports it**. The
+loader/seeders can import `app.*`. Raw data (`scrapers/input/`, `scrapers/output/`) is
 gitignored; only the code is committed.
 
 ```bash
@@ -72,22 +72,22 @@ a vector (`--refresh` to redo all).
   a `level`; `duration_hours` is NULL for all (absent from the listing).
 - **231 `course_skills` rows**, **57 distinct taxonomy ids**, avg **2.06** skills/course,
   **7** courses with no skills (genuinely non-technical or too niche).
-- **112 `course_embeddings`** — including the 7 skill-less courses (empty skill set ≠
+- **112 `course_embeddings`**, including the 7 skill-less courses (empty skill set ≠
   empty text; they stay retrievable).
 - **Coverage is GenAI/LLM-weighted** (top ids: `large-language-models`,
   `generative-ai`, `machine-learning`, `agentic-ai`, `rag`, `vector-search`). The
-  corpus serves AI/LLM gaps well and is thin for non-AI gaps — expected for this
+  corpus serves AI/LLM gaps well and is thin for non-AI gaps, as expected for this
   source.
 
 ## Retrieve → rank → select (`app/rag/`)
 
-1. **Retrieve** — build a query from the missing skills' display names, embed it with
+1. **Retrieve.** Build a query from the missing skills' display names, embed it with
    the same model the corpus used, pull the cosine-nearest 50 courses over the HNSW
    index, each carrying its mapped skill set.
-2. **Rank** — score each candidate by priority-weighted coverage of the gap
+2. **Rank.** Score each candidate by priority-weighted coverage of the gap
    (`weight = {1:4, 2:3, 3:2, 4:1}` by `priority_rank`); drop courses that cover
    nothing.
-3. **Select** — Course A = highest, Course B = second. Tie-break: more skills covered,
+3. **Select.** Course A ranks highest, and Course B ranks second. Tie-break: more skills covered,
    then shorter duration, then `external_id` (so the same gap always yields the same
    two courses).
 
@@ -97,15 +97,15 @@ Honest assessment of how ranking behaves on *this* corpus (the framework is corr
 the corpus is what limits it):
 
 - The corpus is **almost entirely rank-3/rank-4 skills** (techniques/libraries), so
-  the priority weighting `{1:4,2:3,3:2,4:1}` **rarely differentiates** — most gaps
+  the priority weighting `{1:4,2:3,3:2,4:1}` **rarely differentiates** between courses. Most gaps
   produce ties.
 - **`duration_hours` is NULL for all 112 courses** (not in the DeepLearning.AI
   listing), so the "shorter course wins" tie-break is currently **inert**.
 - **Net:** among equally-relevant courses, final A/B selection falls to `external_id`
-  (alphabetical) — **deterministic but not quality-ranked**. Acceptable for a v1 /
+  (alphabetical). The result is **deterministic but not quality-ranked**. Acceptable for a v1 /
   narrow corpus.
-- **Mitigation path (future, not now):** add a real ranking signal — course
-  rating / enrollment / recency, or recover `duration_hours` from course detail
-  pages — which the existing weight + tie-break framework will use without redesign.
+- **Mitigation path (future, not now):** add a ranking signal such as course
+  rating, enrollment or recency, or recover `duration_hours` from course detail
+  pages. The existing weight + tie-break framework can use it without redesign.
   Coursera/Udemy would also add rank-1/2 (language/framework) courses that make the
   priority weighting actually fire.

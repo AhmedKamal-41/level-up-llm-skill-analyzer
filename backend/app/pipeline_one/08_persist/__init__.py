@@ -1,4 +1,4 @@
-"""Step 08 — Persist. Public entry point: run(state) -> state.
+"""Step 08 - Persist. Public entry point: run(state) -> state.
 
 Terminal step (returns the state unchanged). For a signed-in user it writes the Plan
 row and completes the run; for a guest it writes the plan into their Redis run record.

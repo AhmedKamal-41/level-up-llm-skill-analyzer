@@ -3,9 +3,8 @@
 OFFLINE tooling. Reads scrapers/output/deeplearning_ai_courses.json and upserts
 each course on (platform, external_id) using the app's async engine.
 
-Import direction note: the app must never import scrapers.*, but the reverse is
-fine and intended — offline jobs reach the same database through the app's models
-and engine. Run after the parser, with Postgres up:
+Offline jobs reach the same database through the app's models and engine.
+The app must never import scrapers.*. Run after the parser, with Postgres up:
 
     uv run python scrapers/load_courses.py
 """
@@ -16,7 +15,7 @@ import sys
 from pathlib import Path
 
 # Run directly as `python scrapers/load_courses.py`, which puts scrapers/ (not the
-# backend root) on sys.path — so add the backend root to reach the app package.
+# backend root) on sys.path, so add the backend root to reach the app package.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from sqlalchemy import func  # noqa: E402

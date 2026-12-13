@@ -1,4 +1,4 @@
-"""Text embeddings — the single place text becomes a vector.
+"""Text embeddings - the single place text becomes a vector.
 
 Both the offline course seeder and the online RAG retriever embed through here, so
 courses and gap queries land in the same vector space and cosine distance is

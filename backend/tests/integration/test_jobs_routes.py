@@ -1,4 +1,4 @@
-"""Route tests for GET /jobs — overlap ranking, matched/missing, paging, per-user.
+"""Route tests for GET /jobs - overlap ranking, matched/missing, paging, per-user.
 
 Needs Postgres (real job_postings/user_skills); Redis faked. Two users with different
 skills must get different rankings (design §9, F6).
@@ -165,13 +165,13 @@ async def test_ranking_matched_missing_and_per_user_scoping(sessionmaker_, fake_
         "matched_skills"
     ]
 
-    # Bob (react/typescript) ranks the frontend job first instead — different ranking.
+    # Bob (react/typescript) ranks the frontend job first instead - different ranking.
     async with await signed_in_client(sessionmaker_, fake_redis, bob) as client:
         bob_jobs = (await client.get("/jobs")).json()
 
     assert bob_jobs[0]["id"] == str(job_fe)
     assert bob_jobs[0]["overlap"] == 2
-    # Bob has none of the Python job's skills — it's all "missing" for him.
+    # Bob has none of the Python job's skills - it's all "missing" for him.
     py_for_bob = next(j for j in bob_jobs if j["id"] == str(job_py))
     assert py_for_bob["overlap"] == 0
     assert {s["id"] for s in py_for_bob["missing_skills"]} == {"python", "fastapi"}

@@ -1,4 +1,4 @@
-"""Arq worker configuration — the `arq app.workers.settings.WorkerSettings` process.
+"""Arq worker configuration - the `arq app.workers.settings.WorkerSettings` process.
 
 Registers the pipeline task, the 6-hour jobs cron, and points at the same Redis the
 API enqueues to. The analysis task has its own retry budget.

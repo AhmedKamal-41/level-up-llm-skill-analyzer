@@ -1,4 +1,4 @@
-"""Unit tests for the Greenhouse client — parse, allowlist (SSRF), retry, spacing.
+"""Unit tests for the Greenhouse client - parse, allowlist (SSRF), retry, spacing.
 
 httpx is mocked with MockTransport, so no network. asyncio.sleep is neutered so
 tenacity backoff and the inter-company spacing don't actually wait.

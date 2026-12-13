@@ -1,4 +1,4 @@
-"""Auth routes — HTTP only. All OAuth and session logic lives in app/auth/.
+"""Auth routes - HTTP only. All OAuth and session logic lives in app/auth/.
 
 Flow: /auth/google/login sends the user to Google; /auth/google/callback brings
 them back with a code, which we exchange for verified claims, upsert into a user,
@@ -71,7 +71,7 @@ async def google_logout(
     if session_id:
         await revoke_session(client, session_id)
 
-    # The guest `gid` cookie is deliberately left alone — signing out must not hand
+    # The guest `gid` cookie is deliberately left alone - signing out must not hand
     # back a free analysis.
     response = Response(status_code=status.HTTP_204_NO_CONTENT)
     _clear_session_cookie(response)

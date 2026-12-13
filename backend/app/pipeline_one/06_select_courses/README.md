@@ -1,4 +1,4 @@
-# Step 06 — Select courses
+# Step 06. Select courses
 
 Both recommendations use the same shortlist from step 05. The first course must teach the most distinct missing skills. A single leader wins automatically. For a tie, GPT gets only the missing skills and the tied courses' descriptions and verified mappings. It chooses which lessons teach those skills most directly.
 

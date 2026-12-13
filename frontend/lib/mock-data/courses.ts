@@ -1,5 +1,5 @@
 /**
- * MOCK DATA — recommended courses for closing skill gaps.
+ * Mock course recommendations for closing skill gaps.
  *
  * Will be replaced by a call to the courses API (e.g. `GET /api/courses`)
  * once the backend is wired up. URLs are placeholders; do not rely on
@@ -64,7 +64,7 @@ export const COURSES: Course[] = [
     title: "Grokking the Modern System Design Interview",
     provider: "Educative",
     description:
-      "Walks through 15 common system design problems — URL shortener, news feed, ride-share — with capacity planning and tradeoff analysis at each step.",
+      "Walks through capacity planning and tradeoffs for 15 common system design problems, including URL shorteners, news feeds, and ride-sharing services.",
     skills_covered: ["system-design", "distributed-systems"],
     url: "https://example.com/courses/system-design-interview",
     popularity: 79,
@@ -84,7 +84,7 @@ export const COURSES: Course[] = [
     title: "Machine Learning Specialization",
     provider: "Coursera (DeepLearning.AI)",
     description:
-      "Andrew Ng's updated ML series — supervised learning, unsupervised methods, and a full module on experimentation and A/B testing.",
+      "Andrew Ng's updated ML series covers supervised learning, unsupervised methods, and a full module on experimentation and A/B testing.",
     skills_covered: ["python", "machine-learning", "ab-testing"],
     url: "https://example.com/courses/ml-specialization",
     popularity: 91,

@@ -1,4 +1,4 @@
-"""Step 05 (retrieve courses) — pgvector retrieval over a seeded DB.
+"""Step 05 (retrieve courses) - pgvector retrieval over a seeded DB.
 
 Needs Postgres (skip-if-no-DB). The embedding call is monkeypatched so no OpenAI is
 needed: seeded courses share the exact query vector, so they're the nearest matches

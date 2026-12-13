@@ -1,6 +1,6 @@
 """Application configuration, read from the environment (a local .env in dev).
 
-Nothing here connects to anything — instantiating Settings only reads values.
+Nothing here connects to anything - instantiating Settings only reads values.
 Call get_settings() to obtain the single cached instance.
 """
 
@@ -30,7 +30,7 @@ class Settings(BaseSettings):
     r2_bucket: str
     # Storage endpoint override. Empty in production, where the endpoint is derived from
     # r2_account_id (Cloudflare R2). For local dev, set this to the MinIO URL
-    # (http://localhost:9000) to use MinIO — a free, offline, S3-compatible R2 stand-in.
+    # (http://localhost:9000) to use MinIO - a free, offline, S3-compatible R2 stand-in.
     r2_endpoint_url: str = ""
 
     # Google OAuth
@@ -41,10 +41,10 @@ class Settings(BaseSettings):
     oauth_redirect_uri: str = "http://localhost:8000/auth/google/callback"
 
     # Server-side session cookie signing (used by Starlette's SessionMiddleware,
-    # which holds the short-lived OAuth transaction state — not the app session).
+    # which holds the short-lived OAuth transaction state - not the app session).
     session_secret: str
 
-    # App session cookie (server-side, Redis-backed — see app/auth/sessions.py).
+    # App session cookie (server-side, Redis-backed - see app/auth/sessions.py).
     session_cookie_name: str = "sid"
     session_ttl_seconds: int = 604800  # 7 days
     # Secure cookies require HTTPS. False for local http dev; True in production.
@@ -58,7 +58,7 @@ class Settings(BaseSettings):
     # this is https://skillbridge.cv. Credentialed CORS can't use "*", so it's explicit.
     frontend_origin: str = "http://localhost:3000"
 
-    # Observability — optional in local dev, so they default to empty.
+    # Observability - optional in local dev, so they default to empty.
     sentry_dsn: str = ""
     logfire_token: str = ""
 

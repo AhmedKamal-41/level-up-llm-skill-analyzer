@@ -4,8 +4,8 @@ Seed/build script (offline). Reads courses from the DB, asks gpt-4o-mini which
 skills each course *teaches* (precision over recall), validates every returned id
 against the taxonomy, and writes course_skills.
 
-course_skills only ever holds canonical taxonomy slugs — the same ids the matcher
-produces — so course retrieval and gap analysis score against the same vocabulary.
+course_skills only ever holds canonical taxonomy slugs - the same ids the matcher
+produces - so course retrieval and gap analysis score against the same vocabulary.
 
     uv run python scripts/map_course_skills.py --dry-run --limit 10
     uv run python scripts/map_course_skills.py            # full run
@@ -44,18 +44,18 @@ MODEL = "gpt-4o-mini"
 
 SYSTEM_PROMPT_TEMPLATE = """\
 You are mapping a course to the technical skills it SUBSTANTIALLY TEACHES.
-Return what the course is fundamentally about — the skills a syllabus or "what
+Return what the course is fundamentally about - the skills a syllabus or "what
 you'll learn" would list, INCLUDING its core subject and domain even when the title
 frames that subject as an application. For example: a retrieval course teaches
 retrieval/RAG and vector search; an image-generation course teaches generative AI
 and computer vision; a course on building X with framework Y teaches both X's
-domain and Y. EXCLUDE only skills that are incidental — mentioned in passing, listed
+domain and Y. EXCLUDE only skills that are incidental - mentioned in passing, listed
 as prerequisites, or tangential examples the course does not actually train. A
 genuinely non-technical overview course may map to nothing. Precision still matters
 (a wrong skill is worse than a missing one), but the subject the course is ABOUT
 must be included, not dropped as "just an application".
 Choose ONLY from the allowed list below. Each line is `id (Canonical Name)`. Return
-ONLY the id — the exact slug before the parenthesis. Example: from `fastapi (FastAPI)`
+ONLY the id - the exact slug before the parenthesis. Example: from `fastapi (FastAPI)`
 return `fastapi`, never `fastapi (FastAPI)` and never `FastAPI`.
 {allowed}
 Return STRICT JSON: {{"skill_ids": ["<id>", ...]}}  (empty list if unclear)."""
@@ -220,7 +220,7 @@ async def replace_course_skills(session, course_id: uuid.UUID, skill_ids: list[s
 def report(mappings: list[Mapping], args: argparse.Namespace) -> None:
     total = len(mappings)
     if total == 0:
-        print("Nothing to map — every course already has skills (or none matched the filter).")
+        print("Nothing to map - every course already has skills (or none matched the filter).")
         return
 
     skill_counts = [len(m.accepted) for m in mappings]

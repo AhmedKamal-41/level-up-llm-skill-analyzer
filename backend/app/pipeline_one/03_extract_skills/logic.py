@@ -1,4 +1,4 @@
-"""Step 03 logic — resume + JD text -> canonical skill ids (design §8 step 3).
+"""Step 03 logic - resume + JD text -> canonical skill ids (design §8 step 3).
 
 This step does not do any matching of its own: it delegates to the one shared
 matcher (app/nlp/matcher.py) for both texts, so resumes, JDs, and (in Pipeline 2)

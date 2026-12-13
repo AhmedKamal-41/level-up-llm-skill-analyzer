@@ -1,4 +1,4 @@
-"""Step 03 — extract assessable skills and, when enabled, verify additional mentions."""
+"""Step 03 - extract assessable skills and, when enabled, verify additional mentions."""
 
 from app.config import get_settings
 from app.nlp.skill_evidence import discover_skills

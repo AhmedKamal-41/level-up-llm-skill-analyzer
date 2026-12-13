@@ -2,7 +2,7 @@
 
 The chat client calls record_call() after each completion to append an llm_calls row.
 After writing, we check the run's user's spend for the day and log a Logfire warning if
-it's over the budget — full alerting is ops, not code. Guest runs (no user) are skipped.
+it's over the budget - full alerting is ops, not code. Guest runs (no user) are skipped.
 """
 
 import uuid
@@ -56,7 +56,7 @@ async def daily_cost_for_user(
 async def _warn_if_over_daily_budget(session: AsyncSession, run_id: uuid.UUID) -> None:
     user_id = await session.scalar(select(Run.user_id).where(Run.id == run_id))
     if user_id is None:
-        return  # guest run — no user to attribute daily spend to
+        return  # guest run - no user to attribute daily spend to
     total = await daily_cost_for_user(session, user_id)
     if total > DAILY_BUDGET_USD:
         logfire.warn("llm.daily_budget_exceeded", user_id=str(user_id), total_usd=total)

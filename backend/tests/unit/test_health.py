@@ -1,4 +1,4 @@
-"""Health routes — /healthz and /readyz reflect dependency health (checks mocked)."""
+"""Health routes - /healthz and /readyz reflect dependency health (checks mocked)."""
 
 from httpx import ASGITransport, AsyncClient
 

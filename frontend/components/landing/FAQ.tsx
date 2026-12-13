@@ -23,7 +23,7 @@ const QUESTIONS = [
   },
   {
     q: "Will it work for non-engineering roles?",
-    a: "Yes — anywhere the job description names concrete tools or technologies. Product, design, data, and operations roles all extract cleanly. Roles described purely in soft terms produce thinner skill lists, which the analysis tells you up-front.",
+    a: "Yes, if the job description names specific tools or technologies. Product, design, data, and operations roles all extract cleanly. Roles described purely in soft terms produce thinner skill lists, which the analysis tells you up-front.",
   },
   {
     q: "How is this different from Jobscan or Teal?",

@@ -1,4 +1,4 @@
-"""Step 04 — Upsert. Public entry point: run(state) -> state.
+"""Step 04 - Upsert. Public entry point: run(state) -> state.
 
 Writes the filtered postings and their skills to Postgres, refreshing any that
 already exist.

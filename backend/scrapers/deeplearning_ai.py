@@ -1,6 +1,6 @@
 """Parse the DeepLearning.AI course catalogue from a saved HTML page.
 
-OFFLINE tooling. This is a PURE PARSER — no network, no Playwright. The live site
+This offline parser reads saved HTML without network access or Playwright. The live site
 is behind a Cloudflare managed challenge that only clears for a real human on a
 residential IP, so a human saves the fully-rendered listing page into
 scrapers/input/ and this script turns it into structured course rows.
@@ -11,8 +11,8 @@ calls whose chunks, concatenated and JSON-unescaped, form the React Query
 dehydrated state. Inside it each course is an object keyed by "courseId" with
 slug / name / description / type and a nested "wpData" holding courseLevel.
 
-Output: scrapers/output/deeplearning_ai_courses.json — a list of
-{external_id, title, description, url, level, duration_hours}.
+The parser writes a list of {external_id, title, description, url, level,
+duration_hours} records to scrapers/output/deeplearning_ai_courses.json.
 """
 
 import argparse
@@ -59,7 +59,7 @@ def parse_input_dir(input_dir: Path) -> tuple[list[CourseRecord], int]:
     """Parse every *.html in the directory, deduping courses by slug across files."""
     html_files = sorted(input_dir.glob("*.html"))
     if not html_files:
-        raise SystemExit(f"no .html files found in {input_dir} — save the listing page there first")
+        raise SystemExit(f"No .html files found in {input_dir}. Save the listing page there first.")
 
     by_slug: dict[str, CourseRecord] = {}
     skipped = 0

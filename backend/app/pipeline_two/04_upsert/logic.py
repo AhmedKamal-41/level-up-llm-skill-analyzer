@@ -1,4 +1,4 @@
-"""Step 04 logic — persist postings + their skills (design §9 step 4).
+"""Step 04 logic - persist postings + their skills (design §9 step 4).
 
 Each posting is upserted on its natural key (company, gh_job_id): a new posting is
 inserted, an existing one is refreshed. Then that job's job_skills are fully replaced

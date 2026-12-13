@@ -84,7 +84,7 @@ async def load_candidates_by_ids(
     """Rebuild CandidateCourses for a known set of course ids, order preserved.
 
     Step 5 stores only the retrieved ids on the pipeline state; step 6 calls this to
-    get the full candidates (skill sets, duration) it needs to rank — without
+    get the full candidates (skill sets, duration) it needs to rank - without
     re-embedding or re-querying pgvector.
     """
     if not course_ids:

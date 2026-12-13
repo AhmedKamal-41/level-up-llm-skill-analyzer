@@ -2,7 +2,7 @@
 
 Holds resume artifacts: the staged upload binary (briefly) and the extracted .txt.
 Per §11 the .txt is fetched only through short-lived signed URLs, and the client is
-locked to one bucket — it never touches a user-supplied bucket or URL, so there's no
+locked to one bucket - it never touches a user-supplied bucket or URL, so there's no
 SSRF surface here.
 
 boto3 is synchronous, so each network call runs in a thread (`asyncio.to_thread`) to
@@ -19,7 +19,7 @@ from botocore.config import Config
 
 from app.config import get_settings
 
-# How long a signed .txt URL stays valid. Short by design — just long enough for the
+# How long a signed .txt URL stays valid. Short by design - just long enough for the
 # worker (or a one-off admin fetch) to read the object.
 SIGNED_URL_TTL_SECONDS = 300
 

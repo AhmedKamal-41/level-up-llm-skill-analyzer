@@ -51,7 +51,7 @@ SYSTEMS = r"\blinux\b|\bunix\b|hardware|diagnostic|system admin|system tools|emb
 SHELL = r"\bbash\b|shell script|command.line"
 TESTING = r"\btest(?:ing|s)?\b|\bqa\b|browser automation"
 
-ZT_JD = """Test Software Developer — ZT Systems, Secaucus, NJ | Req R-105519
+ZT_JD = """Test Software Developer - ZT Systems, Secaucus, NJ | Req R-105519
 Help build the manufacturing software behind AI hardware and hyperscale cloud systems.
 What you will do
 Develop and maintain manufacturing software with an emphasis on scalability, reliability

@@ -1,4 +1,4 @@
-"""Step 02 — Extract text. Public entry point: run(state) -> state.
+"""Step 02 - Extract text. Public entry point: run(state) -> state.
 
 Turns the staged binary into normalized text, persists it as a .txt, and drops the
 staging binary. Sets resume_text and r2_text_key on the state.

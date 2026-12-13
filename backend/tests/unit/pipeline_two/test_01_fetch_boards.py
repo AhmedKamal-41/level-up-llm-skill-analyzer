@@ -1,4 +1,4 @@
-"""Step 01 (fetch boards) — stores fetched postings; empty is fine.
+"""Step 01 (fetch boards) - stores fetched postings; empty is fine.
 
 The per-company skip on 5xx/rate-limit is `fetch_boards`'s job (covered in
 tests/unit/test_greenhouse_client.py); here we just check the step wires it onto state.

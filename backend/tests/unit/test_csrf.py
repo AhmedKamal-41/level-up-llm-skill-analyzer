@@ -1,4 +1,4 @@
-"""CSRF double-submit tests — the reject paths on the two protected writes.
+"""CSRF double-submit tests - the reject paths on the two protected writes.
 
 All fakeredis, no Postgres: require_csrf runs as a route dependency, so a missing or
 mismatched token is rejected with 403 before the handler (and its DB) runs. The

@@ -5,7 +5,7 @@ endpoint, token endpoint, and JWKS itself. That means `authorize_access_token`
 does the security-critical work for us: it exchanges the code, then validates the
 returned ID token's signature against Google's JWKS and checks `aud` (our client
 id), `iss`, `exp`, and the `nonce`. We deliberately do NOT hand-roll JWT/JWKS
-verification — this is exactly the kind of crypto a well-maintained library should
+verification - this is exactly the kind of crypto a well-maintained library should
 own.
 
 PKCE is enabled via `code_challenge_method=S256`. The short-lived OAuth transaction
@@ -65,7 +65,7 @@ async def build_login_redirect(request: Request) -> RedirectResponse:
 async def fetch_verified_claims(request: Request) -> GoogleClaims:
     """Complete the callback: exchange the code and return verified identity claims.
 
-    Raises if the code is bad or the ID token fails validation — the caller turns
+    Raises if the code is bad or the ID token fails validation - the caller turns
     that into a failed sign-in.
     """
     token = await get_oauth().google.authorize_access_token(request)

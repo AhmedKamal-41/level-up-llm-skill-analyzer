@@ -1,4 +1,4 @@
-/** Analyze API client — trigger a run and poll it. */
+/** API client for triggering and polling an analysis run. */
 
 import { apiFetch } from "./base";
 import type { PlanDetail } from "./plans";
@@ -50,7 +50,7 @@ export async function createAnalysis(
   form.append("jd_text", jdText);
   form.append("mode", mode);
 
-  // Don't set Content-Type — the browser adds the multipart boundary.
+  // The browser sets Content-Type with the multipart boundary.
   const response = await apiFetch("/analyze", { method: "POST", body: form });
   if (!response.ok) {
     const body = await response.json().catch(() => null);

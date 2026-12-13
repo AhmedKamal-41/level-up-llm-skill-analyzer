@@ -10,11 +10,11 @@ Where aliases live (important): build_taxonomy.py rebuilds skills.json from
 skills_raw.json on every run, so aliases written only to skills.json would be
 wiped on the next build and break the --check idempotency contract. Therefore
 accepted aliases are written back into skills_raw.json (the single source of
-truth), and skills.json is then regenerated through build_taxonomy itself — same
+truth), and skills.json is then regenerated through build_taxonomy itself - same
 serialization, still idempotent.
 
 One consequence: technique entries and a handful of code-defined canonicals
-(Octave, OpenTofu, Pandoc) do not exist in skills_raw.json — they are Python
+(Octave, OpenTofu, Pandoc) do not exist in skills_raw.json - they are Python
 lists inside build_taxonomy.py. We cannot durably attach generated aliases to
 them via raw, so they are skipped here and logged. Their aliases are curated by
 hand in build_taxonomy.py instead.
@@ -91,7 +91,7 @@ def main() -> None:
     )
     print(
         f"Skipping {skipped_non_raw} eligible non-raw entries (techniques + "
-        f"code-defined canonicals) — their aliases live in build_taxonomy.py."
+        f"code-defined canonicals) - their aliases live in build_taxonomy.py."
     )
     if not eligible:
         print("Nothing to do.")
@@ -222,7 +222,7 @@ def call_model(client: OpenAI, batch: list[dict]) -> dict[str, list[str]]:
     """Ask gpt-4o-mini for aliases for one batch. Returns {id: [alias, ...]}.
 
     A batch that errors or returns unparseable JSON yields no suggestions rather
-    than aborting the whole run — the other batches still land.
+    than aborting the whole run - the other batches still land.
     """
     prompt = build_prompt(batch)
     try:
@@ -233,7 +233,7 @@ def call_model(client: OpenAI, batch: list[dict]) -> dict[str, list[str]]:
             messages=[{"role": "user", "content": prompt}],
         )
         data = json.loads(response.choices[0].message.content or "{}")
-    except Exception as error:  # noqa: BLE001 — one bad batch must not kill the run
+    except Exception as error:  # noqa: BLE001 - one bad batch must not kill the run
         print(f"    batch failed ({error}); skipping its entries.", file=sys.stderr)
         return {}
 
@@ -284,7 +284,7 @@ class AliasValidator:
             alias = raw_alias.strip().lower()
             reason = self._reject_reason(alias, entry["id"], own_canonical, own_aliases)
             if reason == "already present":
-                continue  # already an alias of this entry — dedupe, not a rejection
+                continue  # already an alias of this entry - dedupe, not a rejection
             if reason:
                 rejected.append({"alias": raw_alias, "reason": reason})
                 continue
@@ -320,7 +320,7 @@ class AliasValidator:
 
 def merge_into_raw(raw: list[dict], audit: dict) -> None:
     """Extend each raw entry's aliases with its accepted aliases (dedupe, keep
-    order). Matched by canonical_name — every audited id is raw-origin."""
+    order). Matched by canonical_name - every audited id is raw-origin."""
     by_canonical = {entry["canonical_name"]: entry for entry in raw}
     for record in audit.values():
         target = by_canonical.get(record["canonical"])
@@ -334,7 +334,7 @@ def merge_into_raw(raw: list[dict], audit: dict) -> None:
 
 
 def rebuild_skills_json() -> None:
-    """Regenerate skills.json from the updated raw, via build_taxonomy — same
+    """Regenerate skills.json from the updated raw, via build_taxonomy - same
     serialization, so build_taxonomy.py --check still passes."""
     entries = build_taxonomy.build_entries()
     SKILLS_PATH.write_text(build_taxonomy.render_json(entries))

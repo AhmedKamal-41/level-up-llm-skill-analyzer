@@ -1,4 +1,4 @@
-"""Step 01 logic — validate the upload and stage it to R2 (design §8 step 1, §11).
+"""Step 01 logic - validate the upload and stage it to R2 (design §8 step 1, §11).
 
 Validation happens before anything expensive: reject an oversize or non-PDF/DOCX
 file up front. Only a file that passes gets hashed and written to a temporary R2
@@ -16,8 +16,8 @@ from .schemas import IngestResult
 
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024  # 5 MB (design §3)
 
-TOO_LARGE = "That file is over 5 MB — please upload a smaller resume."
-WRONG_TYPE = "That file isn't a PDF or Word document — please upload a PDF or DOCX."
+TOO_LARGE = "That file is over 5 MB - please upload a smaller resume."
+WRONG_TYPE = "That file isn't a PDF or Word document - please upload a PDF or DOCX."
 
 
 async def ingest(file_bytes: bytes, run_id: uuid.UUID, storage: R2Storage) -> IngestResult:

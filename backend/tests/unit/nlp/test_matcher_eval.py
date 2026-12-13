@@ -7,7 +7,7 @@ and asserts micro-averaged F1 > 0.90 across all pairs.
 Only the real, human-labeled corpus counts toward the gate: the glob is the two
 top-level dirs (non-recursive), so the synthetic smoke corpus parked in
 tests/fixtures/_synthetic/ is excluded. Files whose expected set is empty (a
-low-signal fixture with no genuine skills) are skipped — they carry no F1 signal
+low-signal fixture with no genuine skills) are skipped - they carry no F1 signal
 and would only risk a divide-by-zero.
 
 If no labeled fixtures exist yet, the test skips cleanly so CI stays green until a
@@ -38,7 +38,7 @@ def load_labeled_pairs() -> list[tuple[Path, set[str]]]:
                 continue
             expected = set(json.loads(expected_path.read_text())["skill_ids"])
             if not expected:
-                continue  # low-signal fixture — no F1 signal, skip it
+                continue  # low-signal fixture - no F1 signal, skip it
             pairs.append((text_path, expected))
     return pairs
 
@@ -46,7 +46,7 @@ def load_labeled_pairs() -> list[tuple[Path, set[str]]]:
 def test_matcher_micro_f1_above_threshold() -> None:
     pairs = load_labeled_pairs()
     if not pairs:
-        pytest.skip("no labeled fixtures yet — drop <name>.txt + <name>.expected.json to enable")
+        pytest.skip("no labeled fixtures yet - drop <name>.txt + <name>.expected.json to enable")
 
     true_positives = 0
     false_positives = 0

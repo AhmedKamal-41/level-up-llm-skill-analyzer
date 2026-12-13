@@ -18,7 +18,7 @@ __pycache__/
 logs/
 *.bak
 
-# Scraper raw data — saved HTML input, generated JSON output, page cache.
+# Scraper files (saved HTML input, generated JSON output, and page cache).
 # The parser/loader code is committed; the scraped data is not source.
 scrapers/input/
 scrapers/output/

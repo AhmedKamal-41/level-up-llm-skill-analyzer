@@ -1,8 +1,8 @@
-"""Guest session routes — HTTP only. Identity + allowance logic is in app/auth/guest.py.
+"""Guest session routes - HTTP only. Identity + allowance logic is in app/auth/guest.py.
 
 POST /guest/session is what "Continue as guest" calls: it establishes the guest
 browser's identity (sets the HttpOnly `gid` cookie) or re-confirms an existing one. It
-never spends the free analysis — only a valid POST /analyze does.
+never spends the free analysis - only a valid POST /analyze does.
 
 GET /guest/session reports the same status without minting anything, so the analyze
 page can tell a returning guest (show the form) from a first-time visitor (show the
