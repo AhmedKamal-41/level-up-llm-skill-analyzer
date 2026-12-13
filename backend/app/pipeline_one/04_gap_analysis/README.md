@@ -1,4 +1,4 @@
-# Step 04 — Gap analysis
+# Step 04. Gap analysis
 
 The gap is the set of JD skills absent from the résumé. Missing skills are ordered by taxonomy priority and then ID.
 

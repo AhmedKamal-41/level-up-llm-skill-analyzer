@@ -4,8 +4,8 @@
 // https://skillbridge.cv/api/auth/google/callback.
 //
 // API_PROXY_TARGET is the backend's base URL (no trailing /api). It is server-only and
-// is read when `next build` runs — rewrites are baked into the build output — so it
-// must be set as a build-time variable in production.
+// is read when `next build` writes the rewrites into the build output. Set this
+// variable at build time in production.
 //
 // Local dev keeps working either way: the default target is the local backend, and
 // lib/api/base.ts still defaults to calling http://localhost:8000 directly when
@@ -22,8 +22,8 @@ if (
   !process.env.API_PROXY_TARGET
 ) {
   throw new Error(
-    "NEXT_PUBLIC_API_URL is a same-origin path but API_PROXY_TARGET is not set — " +
-      "/api would be proxied to localhost. Set API_PROXY_TARGET to the backend URL.",
+    "NEXT_PUBLIC_API_URL is a same-origin path but API_PROXY_TARGET is not set. " +
+      "Requests to /api would be proxied to localhost. Set API_PROXY_TARGET to the backend URL.",
   );
 }
 

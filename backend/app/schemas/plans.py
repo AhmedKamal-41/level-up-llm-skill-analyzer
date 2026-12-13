@@ -7,10 +7,10 @@ deliberate reconciliations to what the DB actually stores (design §6):
     UI can render a chip for any taxonomy skill without its own lookup table.
   - Courses embed their display fields (title/provider/description/url) because there
     is no separate courses endpoint yet; each also carries the covered skills it buys.
-  - Projects are the stored Markdown (project_one_md / project_two_md) — step 7 emits
+  - Projects are the stored Markdown (project_one_md / project_two_md) - step 7 emits
     Markdown, so that's what we return. (The mock assumed pre-structured projects.)
 
-Fields the DB has no source for — jd_title, jd_company, resume_filename — are omitted;
+Fields the DB has no source for - jd_title, jd_company, resume_filename - are omitted;
 the list view derives a heading from jd_text. Wiring those up needs a schema + pipeline
 change (extract company/title, persist the filename), tracked as a follow-up.
 """
@@ -19,6 +19,7 @@ import uuid
 
 from pydantic import BaseModel, Field
 
+from app.common.prose import ReportProse
 from app.models import Course, Plan
 from app.nlp.requirements import RequirementGroups
 from app.nlp.skill_identity import evidence_name
@@ -62,16 +63,16 @@ class ScoreBreakdown(BaseModel):
 class PlanCourseRef(BaseModel):
     course_id: uuid.UUID
     rank: int  # 1 = Course A, 2 = Course B
-    title: str
+    title: ReportProse
     provider: str
-    description: str | None
+    description: ReportProse | None
     url: str
     skills_covered: list[SkillRef]
     duration_hours: float | None = None
     level: str | None = None
     access_type: str | None = None
-    role_topics: list[str] = Field(default_factory=list)
-    selection_reason: str | None = None
+    role_topics: list[ReportProse] = Field(default_factory=list)
+    selection_reason: ReportProse | None = None
 
 
 class PlanSummary(BaseModel):
@@ -152,7 +153,7 @@ class PlanDetail(BaseModel):
         course_role_topics: dict[str, list[str]] | None = None,
         course_reasons: dict[str, str] | None = None,
     ) -> "PlanDetail":
-        """Build from raw fields — used by from_plan (a Plan row) and by the guest
+        """Build from raw fields - used by from_plan (a Plan row) and by the guest
         path (which has no Plan row, just the pipeline state)."""
         courses = []
         picks = [

@@ -1,6 +1,6 @@
 import StubPage from "@/components/landing/StubPage";
 
-export const metadata = { title: "Privacy policy — SkillBridge" };
+export const metadata = { title: "Privacy policy | SkillBridge" };
 
 export default function PrivacyPage() {
   return (

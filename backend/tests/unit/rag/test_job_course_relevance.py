@@ -7,7 +7,7 @@ from app.rag.ranker import select_courses
 from app.rag.retriever import CandidateCourse
 from app.rag.role_context import extract_role_context
 
-ZT = """Test Software Developer — ZT Systems, Secaucus, NJ | Req R-105519
+ZT = """Test Software Developer - ZT Systems, Secaucus, NJ | Req R-105519
 About us
 Our parent builds cloud infrastructure and machine learning platforms.
 Responsibilities
@@ -113,7 +113,7 @@ def test_general_role_missing_subject_specific_tech_gets_a_direct_subject_course
 
 def test_distinct_catalog_ids_with_same_title_are_used_only_when_needed() -> None:
     first = candidate("Bash: A practical guide", "Write Bash scripts.", {"bash"})
-    dup = candidate("BASH — A Practical Guide", "Scripting with Bash", {"bash"})
+    dup = candidate("BASH \u2014 A Practical Guide", "Scripting with Bash", {"bash"})
     options = select_courses([first, dup], ["bash"])
     assert options[0].course.id != options[1].course.id
     alternative = candidate("Applied Bash", "", {"bash"})
@@ -124,7 +124,7 @@ def test_distinct_catalog_ids_with_same_title_are_used_only_when_needed() -> Non
     complementary = candidate("BASH: A practical guide", "Bash on Linux.", {"bash", "linux"})
     primary, second = select_courses([first, complementary], ["bash", "linux"])
     assert primary.course == complementary and second.course == first
-    distinct = candidate("BASH — A practical guide", "Bash with Docker.", {"bash", "docker"})
+    distinct = candidate("BASH \u2014 A practical guide", "Bash with Docker.", {"bash", "docker"})
     primary, second = select_courses([complementary, distinct], ["bash", "linux", "docker"])
     assert second and primary.covered != second.covered
 

@@ -1,10 +1,10 @@
 """In-process loader for the canonical skill taxonomy.
 
-Every downstream component — the matcher, gap analysis, the audit CLI — reads the
+Every downstream component - the matcher, gap analysis, the audit CLI - reads the
 taxonomy through this module rather than touching skills.json directly. The data
 is loaded and validated once, then memoized; tests clear the cache to reload.
 
-This is pure data access. No FlashText here — the matcher (matcher.py) builds its
+This is pure data access. No FlashText here - the matcher (matcher.py) builds its
 keyword index from get_surface_to_id_map(), which is the single keyset that makes
 extraction work.
 """
@@ -123,7 +123,7 @@ def get_surface_to_id_map() -> dict[str, str]:
     pointing at the same id:
       - the canonical_name (what a JD usually writes),
       - every alias,
-      - the id itself — so slugs like csharp/cpp/fsharp are matchable even though
+      - the id itself - so slugs like csharp/cpp/fsharp are matchable even though
         the integrity test forbids storing an id as an alias.
 
     If any surface form ever resolved to two different ids the matcher would be

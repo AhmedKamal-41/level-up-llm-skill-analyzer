@@ -164,7 +164,7 @@ def fallback(
         if available and available[0][0] in matched_ids
         else "This example demonstrates transferable strengths already on your résumé."
     )
-    stack_lines = [f"- **{name}** — {use}." for _, name, use in available]
+    stack_lines = [f"- **{name}** - {use}." for _, name, use in available]
     stack = "\n".join(stack_lines) or "Use a familiar skill to construct the example."
     duty = next(
         (

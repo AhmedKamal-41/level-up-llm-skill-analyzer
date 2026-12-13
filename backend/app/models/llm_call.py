@@ -1,7 +1,7 @@
 """LLM cost ledger (design §12).
 
 One row per OpenAI chat call: which run it was for, the model, token usage, and the
-computed cost. `run_id` is a plain nullable column, NOT a foreign key — a guest run has
+computed cost. `run_id` is a plain nullable column, NOT a foreign key - a guest run has
 a run_id but no `runs` row, and this ledger is append-only observability, not
 referential data. A daily aggregate (see app/llm/cost_ledger.py) powers the
 per-user spend warning.

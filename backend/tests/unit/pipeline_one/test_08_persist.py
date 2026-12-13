@@ -1,4 +1,4 @@
-"""Step 08 (persist) — writes the Plan (signed-in) or the Redis record (guest)."""
+"""Step 08 (persist) - writes the Plan (signed-in) or the Redis record (guest)."""
 
 import asyncio
 import importlib
@@ -147,7 +147,7 @@ async def test_persist_merges_extracted_skills_preserving_manual(
         await session.flush()
         run = Run(user_id=user.id, status="running")
         session.add(run)
-        # A skill the user added by hand — must survive the merge.
+        # A skill the user added by hand - must survive the merge.
         session.add(UserSkill(user_id=user.id, skill_id="react", source="manual"))
         await session.commit()
         user_id, run_id = user.id, run.id

@@ -2,7 +2,7 @@
 
 A session is a random opaque id stored only in an HttpOnly cookie; the mapping
 session_id -> user_id lives in Redis with a sliding TTL. No JWTs, no data in the
-cookie, nothing in localStorage — logout just deletes the Redis key and the session
+cookie, nothing in localStorage - logout just deletes the Redis key and the session
 is gone.
 
 Every function takes the Redis client as an argument (the routes pass the shared
@@ -21,13 +21,13 @@ _KEY_PREFIX = "session:"
 
 # redis-py's async methods are typed with a sync/async union return, so mypy can't
 # see that awaiting them is valid. We cast the specific calls we await to their
-# real awaitable type — a known redis-py typing gap, not a real ambiguity.
+# real awaitable type - a known redis-py typing gap, not a real ambiguity.
 
 
 async def create_session(client: redis.Redis, user_id: uuid.UUID, ttl_seconds: int) -> str:
     """Create a session for a user and return its id (goes in the cookie).
 
-    The id is 32 random bytes, URL-safe encoded — unguessable, no collisions in
+    The id is 32 random bytes, URL-safe encoded - unguessable, no collisions in
     practice.
     """
     session_id = secrets.token_urlsafe(32)

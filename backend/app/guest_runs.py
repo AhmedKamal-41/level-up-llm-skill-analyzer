@@ -6,7 +6,7 @@ as it runs, and step 8 writes the finished plan payload into it instead of a Pla
 `GET /runs/{id}` reads it back. When the TTL lapses the run is gone.
 
 Each record is bound to the guest browser that started it: `owner` is that guest's key
-(app/auth/guest.py — a hash of the HttpOnly `gid` cookie), and GET /runs/{id} serves
+(app/auth/guest.py - a hash of the HttpOnly `gid` cookie), and GET /runs/{id} serves
 the record only to a request carrying the same guest cookie. Copying the run URL into
 another browser is not enough to read it.
 

@@ -1,4 +1,4 @@
-"""Rate-limit tests — the enforce() helper and the three route limits.
+"""Rate-limit tests - the enforce() helper and the three route limits.
 
 All fakeredis, no Postgres: the guest /analyze path touches no DB, and the authed +
 auth-endpoint cases mock the user / OAuth so the DB is never reached.
@@ -106,7 +106,7 @@ async def test_authed_analyze_limited_to_twenty_per_day(fake_redis) -> None:  # 
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         blocked = await client.post("/analyze", data={"jd_text": "x"}, files={"resume": PDF})
 
-    assert blocked.status_code == 429  # the 21st — rejected before any DB write
+    assert blocked.status_code == 429  # the 21st - rejected before any DB write
 
 
 async def test_auth_endpoints_limited_per_ip(fake_redis, monkeypatch) -> None:  # type: ignore[no-untyped-def]

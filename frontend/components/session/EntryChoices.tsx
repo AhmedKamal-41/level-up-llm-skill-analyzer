@@ -15,8 +15,8 @@ export function startGoogleSignIn() {
 /**
  * The two ways in: a guest with one free analysis, or Google sign-in.
  *
- * Choosing guest only establishes this browser's guest identity (POST /guest/session)
- * — no account, no Google, and the free analysis is not spent. If that call fails
+ * Choosing guest establishes this browser's guest identity (POST /guest/session)
+ * without creating an account or spending the free analysis. If that call fails
  * (e.g. offline) we still continue: the analyze page re-establishes it on submit.
  */
 export default function EntryChoices({

@@ -35,7 +35,7 @@ Uncommon Schools is a nonprofit network of high-performing public charter school
 
 Job Description
 
-Are you passionate about building AI systems that solve real operational challenges within the education sector? We're looking for a Senior Software Engineer to lead the vision setting for and deployment of AI solutions across Uncommon Schools—from intelligent agents that automate workflows to secure integrations with our core systems. In this role, you'll translate business needs into scalable AI infrastructure, mentor developers across functions, and help shape how our organization leverages generative AI. Your work will directly impact how thousands of educators and administrators work each day.
+Are you passionate about building AI systems that solve real operational challenges within the education sector? We're looking for a Senior Software Engineer to lead the vision setting for and deployment of AI solutions across Uncommon Schools, from intelligent agents that automate workflows to secure integrations with our core systems. In this role, you'll translate business needs into scalable AI infrastructure, mentor developers across functions, and help shape how our organization leverages generative AI. Your work will directly impact how thousands of educators and administrators work each day.
 
 Duties & Responsibilities
 

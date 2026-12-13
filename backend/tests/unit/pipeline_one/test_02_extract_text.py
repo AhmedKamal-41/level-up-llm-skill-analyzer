@@ -1,4 +1,4 @@
-"""Step 02 (extract text) — PDF + DOCX happy paths, and the §15 unreadable failure."""
+"""Step 02 (extract text) - PDF + DOCX happy paths, and the §15 unreadable failure."""
 
 import importlib
 import io

@@ -1,7 +1,7 @@
-"""Tests for app/nlp/taxonomy.py — the taxonomy loader.
+"""Tests for app/nlp/taxonomy.py - the taxonomy loader.
 
 These assert the loader returns the right shape and, crucially, that the surface
-map exposes ids (like "csharp") as matchable forms — the keystone of the whole
+map exposes ids (like "csharp") as matchable forms - the keystone of the whole
 matcher design.
 """
 
@@ -38,7 +38,7 @@ def test_surface_map_includes_canonical_alias_and_id() -> None:
     assert surface["python"] == "python"
     # alias form
     assert surface["py"] == "python"
-    # id form — an id that is NOT stored as an alias must still be matchable
+    # id form - an id that is NOT stored as an alias must still be matchable
     assert "csharp" not in taxonomy.get_skill_by_id("csharp").aliases
     assert surface["csharp"] == "csharp"
 

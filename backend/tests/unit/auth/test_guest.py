@@ -38,7 +38,7 @@ async def test_issued_identity_resolves_and_stores_only_a_hash(fake_redis) -> No
 
 async def test_unknown_or_missing_cookie_is_not_a_guest(fake_redis) -> None:  # type: ignore[no-untyped-def]
     assert await resolve_guest(fake_redis, request_with_cookie(None)) is None
-    # A self-minted cookie value is not honoured — identities are server-issued.
+    # A self-minted cookie value is not honoured - identities are server-issued.
     assert await resolve_guest(fake_redis, request_with_cookie("made-up-token")) is None
 
 
@@ -58,7 +58,7 @@ async def test_release_only_frees_the_claim_it_owns(fake_redis) -> None:  # type
     _token, key = await issue_guest(fake_redis)
     assert await claim_trial(fake_redis, key, "run-a") is None
 
-    await release_trial(fake_redis, key, "run-b")  # stale / someone else's — no-op
+    await release_trial(fake_redis, key, "run-b")  # stale / someone else's - no-op
     assert await trial_run_id(fake_redis, key) == "run-a"
 
     await release_trial(fake_redis, key, "run-a")

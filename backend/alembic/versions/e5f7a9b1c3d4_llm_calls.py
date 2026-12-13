@@ -24,7 +24,7 @@ def upgrade() -> None:
     op.create_table(
         "llm_calls",
         sa.Column("id", sa.Uuid(), nullable=False),
-        sa.Column("run_id", sa.Uuid(), nullable=True),  # not a FK — guests have no runs row
+        sa.Column("run_id", sa.Uuid(), nullable=True),  # not a FK - guests have no runs row
         sa.Column("model", sa.String(), nullable=False),
         sa.Column("prompt_tokens", sa.Integer(), nullable=False),
         sa.Column("completion_tokens", sa.Integer(), nullable=False),

@@ -1,4 +1,4 @@
-# Step 03 — Extract skills
+# Step 03. Extract skills
 
 Both pipelines recognize specific technologies and practices from affirmative text. A candidate’s past work and a job’s requirements are assessed separately. Generic role and paradigm terms such as OOP remain context for recommendations.
 

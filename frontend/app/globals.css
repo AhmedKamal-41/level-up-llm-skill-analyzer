@@ -14,14 +14,14 @@
   --border: #2A3A5F;
   --border-strong: #3D4F7A;
 
-  /* Primary CTA / links — blue. The "interactive action" color. */
+  /* Blue for primary actions and links. */
   --accent: #3B82F6;
   --accent-hover: #2563EB;
   --accent-glow: rgba(59, 130, 246, 0.22);
   --accent-glow-soft: rgba(59, 130, 246, 0.12);
   --on-accent: #FFFFFF;
 
-  /* Analytics / scores / recommendations — cyan + softer blue. */
+  /* Cyan and soft blue for analytics, scores, and recommendations. */
   --report-accent: #c4b5fd;
   --report-tint: rgba(167, 139, 250, 0.1);
   --score: #22D3EE;
@@ -31,16 +31,16 @@
   --score-glow: rgba(34, 211, 238, 0.18);
   --score-glow-soft: rgba(34, 211, 238, 0.10);
 
-  /* Premium / paid — neutral white. (Purple removed per design pass.) */
+  /* Neutral white for premium and paid features. (Purple removed per design pass.) */
   --premium: #F8FAFC;
   --premium-bg: rgba(248, 250, 252, 0.10);
   --premium-border: rgba(248, 250, 252, 0.28);
   --premium-glow: rgba(248, 250, 252, 0.12);
 
-  /* Decorative — muted blue. Used at low opacity for bridge illustration. */
+  /* Muted blue for the low-opacity bridge illustration. */
   --decor: #2563EB;
 
-  /* Status — matched (green / success), missing (red / gap), warning (amber / medium). */
+  /* Status colors for matches (green), gaps (red), and warnings (amber). */
   --matched-bg: rgba(16, 185, 129, 0.15);
   --matched-text: #34D399;
   --matched-border: rgba(16, 185, 129, 0.35);
@@ -153,7 +153,7 @@ html.light {
 
 @layer utilities {
   /* Subtle dotted texture so large dark areas don't look flat.
-     Applied via .noise on <body>; ~1.2% alpha — invisible at first glance. */
+     Applied via .noise on <body> at about 1.2% opacity. */
   .noise {
     background-image: radial-gradient(
       rgba(255, 255, 255, 0.012) 1px,

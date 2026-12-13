@@ -1,4 +1,4 @@
-"""Step 05 logic — drop postings older than the window (design §9 step 5).
+"""Step 05 logic - drop postings older than the window (design §9 step 5).
 
 `DELETE FROM job_postings WHERE posted_at < now - 21 days`. This is the same 21-day
 window step 02 filters on, so the table only ever holds recent postings. job_skills

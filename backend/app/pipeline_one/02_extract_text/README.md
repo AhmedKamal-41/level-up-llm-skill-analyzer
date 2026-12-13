@@ -1,4 +1,4 @@
-# Step 02 — Extract text
+# Step 02. Extract text
 
 **Purpose.** Turn the staged binary into clean plain text and drop the binary.
 
@@ -6,7 +6,7 @@
 
 **Outputs (onto state).** `resume_text` (whitespace-normalized via
 `app/nlp/text_clean.py`) and `r2_text_key` (the `.txt` written to a permanent,
-content-addressed R2 key). The staging binary is deleted — no raw resume is kept (§11).
+content-addressed R2 key). The staging binary is deleted, so no raw resume is kept (§11).
 
 Word documents are read in body order, including paragraphs in tables. PDF
 pages with selectable text use pypdf. A page with only a scan or page number

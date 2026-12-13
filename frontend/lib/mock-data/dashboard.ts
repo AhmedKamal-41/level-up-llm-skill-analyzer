@@ -1,5 +1,5 @@
 /**
- * MOCK DATA — the user's current skill profile.
+ * Mock data for the user's current skill profile.
  *
  * Will be replaced by a call to the dashboard API (e.g. `GET /api/dashboard`)
  * once the backend is wired up. The `skills_by_category` field reflects the

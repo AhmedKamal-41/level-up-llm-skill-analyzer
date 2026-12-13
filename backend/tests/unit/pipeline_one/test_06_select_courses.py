@@ -1,4 +1,4 @@
-"""Step 06 (select courses) — verified coverage and tie-break order.
+"""Step 06 (select courses) - verified coverage and tie-break order.
 
 The selection logic is pure and tested against hand-built candidates
 (runs everywhere). One DB-backed test drives run() over seeded courses to prove the
@@ -80,7 +80,7 @@ def test_tie_break_falls_back_to_external_id() -> None:
 def test_related_category_alone_cannot_fill_an_empty_slot() -> None:
     exact = candidate("E", {"python"})  # covers the gap exactly
     same_category = candidate("F", {"typescript"})  # language, like the gap
-    other_category = candidate("G", {"docker"})  # devops — not in this gap's categories
+    other_category = candidate("G", {"docker"})  # devops is outside this gap's categories
 
     result = select_logic.select_from_candidates([exact, same_category, other_category], ["python"])
 

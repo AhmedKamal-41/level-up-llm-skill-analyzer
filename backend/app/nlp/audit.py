@@ -1,4 +1,4 @@
-"""Taxonomy drift detector — a read-only CLI run periodically over recent text.
+"""Taxonomy drift detector - a read-only CLI run periodically over recent text.
 
     python -m app.nlp.audit <dir>
 
@@ -132,7 +132,7 @@ def parse_args() -> argparse.Namespace:
 def scan_directory(directory: Path, min_files: int) -> AuditReport:
     """Build the audit report for every .txt file in the directory.
 
-    Pure with respect to the filesystem output — it only reads. main() is the
+    Pure with respect to the filesystem output - it only reads. main() is the
     only thing that writes the report file.
     """
     files = sorted(directory.glob("*.txt")) if directory.is_dir() else []
@@ -181,7 +181,7 @@ def find_unmatched_candidates(text: str) -> set[str]:
     """Skill-shaped 1-3 word phrases in the text that the matcher did not match.
 
     We drop a longer phrase when a shorter flagged phrase already sits inside it,
-    so "Senior FastAPI role" collapses to just "FastAPI" — the real signal.
+    so "Senior FastAPI role" collapses to just "FastAPI" - the real signal.
     """
     tokens = [token.strip("./-") for token in TOKEN_RE.findall(text)]
     tokens = [token for token in tokens if token]
@@ -247,7 +247,7 @@ def is_name_part(token: str) -> bool:
 def print_summary(report: AuditReport, output_path: Path) -> None:
     print(f"Scanned {report['scanned_files']} file(s).")
     if report["scanned_files"] == 0:
-        print("No .txt files found — nothing to audit.")
+        print("No .txt files found - nothing to audit.")
         return
     print(f"Total skill matches: {report['total_matches']}")
     for category, count in report["matches_by_category"].items():
@@ -255,7 +255,7 @@ def print_summary(report: AuditReport, output_path: Path) -> None:
     gaps = report["candidate_gaps"]
     print(f"\nCandidate taxonomy gaps: {len(gaps)}")
     for gap in gaps:
-        print(f"  {gap['token']!r} — {gap['occurrences']}x across {len(gap['files'])} file(s)")
+        print(f"  {gap['token']!r} - {gap['occurrences']}x across {len(gap['files'])} file(s)")
     print(f"\nReport written to {output_path}")
 
 

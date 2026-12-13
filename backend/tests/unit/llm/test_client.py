@@ -1,4 +1,4 @@
-"""Unit tests for the LLM chat client — cost accounting and the retry path.
+"""Unit tests for the LLM chat client - cost accounting and the retry path.
 
 The OpenAI network call is faked; no key, no network. asyncio.sleep is neutered so
 tenacity's backoff doesn't actually wait.

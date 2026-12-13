@@ -1,4 +1,4 @@
-"""Step 03 (extract skills) — HTML strip + the shared matcher; empty is not an error."""
+"""Step 03 (extract skills) - HTML strip + the shared matcher; empty is not an error."""
 
 import importlib
 
@@ -25,7 +25,7 @@ def test_posting_with_no_known_skills_gets_empty_list(make_posting) -> None:  # 
 
     result = extract_logic.extract([posting])
 
-    # Not an error — the posting is still stored, just with no skills.
+    # Not an error - the posting is still stored, just with no skills.
     assert result.skills_by_job["test-acme/2"] == []
 
 

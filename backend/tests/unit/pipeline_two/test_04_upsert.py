@@ -1,4 +1,4 @@
-"""Step 04 (upsert) — writes postings + skills; re-upsert refreshes, no duplicates.
+"""Step 04 (upsert) - writes postings + skills; re-upsert refreshes, no duplicates.
 
 Needs Postgres (skip-if-no-DB via the db_sessionmaker fixture)."""
 

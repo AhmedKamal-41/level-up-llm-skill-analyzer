@@ -1,5 +1,5 @@
 /**
- * MOCK DATA — saved gap-analysis plans for a fictional user.
+ * Mock saved gap-analysis plans for a fictional user.
  *
  * Will be replaced by a call to the plans API (e.g. `GET /api/plans`)
  * once the backend is wired up. Each plan is the result of running a
@@ -21,7 +21,7 @@ export type PlanProject = {
 export type PlanCourse = {
   course_id: string;
   rank: number;
-  /** Subset of `course.skills_covered` ∩ `plan.missing_skills` — what this course buys you for this gap. */
+  /** Subset of `course.skills_covered` ∩ `plan.missing_skills` used to show which gaps the course covers. */
   skills_covered: string[];
 };
 
@@ -101,7 +101,7 @@ export const PLANS: Plan[] = [
           "Document the schema and mutations in a README diagram",
         ],
         readme_highlight:
-          "End-to-end demo of a real-time GraphQL stack — schema-first, subscription-based, with reconnect handling.",
+          "End-to-end demo of a schema-first GraphQL stack with real-time subscriptions and reconnect handling.",
       },
     ],
   },
@@ -154,7 +154,7 @@ export const PLANS: Plan[] = [
           "Run an A/B comparison of recommendation rules and write up the lift",
         ],
         readme_highlight:
-          "Demonstrates a full experiment loop — feature engineering, two model variants, and a written A/B writeup with confidence intervals.",
+          "Demonstrates a full experiment with feature engineering, two model variants, and an A/B test report with confidence intervals.",
       },
     ],
   },
@@ -207,7 +207,7 @@ export const PLANS: Plan[] = [
           "Run a structured walkthrough with two engineers and capture pushback",
         ],
         readme_highlight:
-          "Pairs a working prototype with a system-design spec — strong portfolio artifact for a technical PM role.",
+          "Pairs a working prototype with a system design spec for a technical PM portfolio.",
       },
     ],
   },
@@ -216,7 +216,7 @@ export const PLANS: Plan[] = [
     jd_title: "UX Researcher",
     jd_company: "Stripe",
     jd_text:
-      "Stripe's merchant onboarding team is hiring a UX researcher. You'll run mixed-methods studies — user interviews, diary studies, and quantitative analysis on flow drop-off — and partner with designers and PMs on what to ship next. Strong written communication and comfort with SQL are essential.",
+      "Stripe's merchant onboarding team is hiring a UX researcher. You'll interview users, run diary studies, and analyze where users drop off. You'll partner with designers and PMs on what to ship next. Strong written communication and comfort with SQL are essential.",
     resume_filename: "resume-research.pdf",
     created_at: "2026-03-22",
     matched_skills: [
@@ -258,7 +258,7 @@ export const PLANS: Plan[] = [
         kind: "with_course_1",
         title: "Cancellation Cohort Report",
         problem_statement:
-          "A quantitative deep-dive on subscription cancellation triggers using a public dataset. The deliverable is a polished dashboard with a written brief — the kind of artifact a designer would actually use to scope a redesign.",
+          "A quantitative deep-dive on subscription cancellation triggers using a public dataset. The deliverable is a polished dashboard with a written brief that a designer can use to scope a redesign.",
         tech_stack: ["sql", "data-visualization", "technical-writing"],
         milestones: [
           "Cluster cancellations into 4-5 cohorts using SQL window functions",

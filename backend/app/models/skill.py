@@ -2,7 +2,7 @@
 
 The canonical taxonomy lives in data/taxonomy/skills.json as the single source of
 truth; these tables are its mirror in Postgres, loaded by
-scripts/sync_taxonomy_to_db.py. Everything downstream keys off the skill id — a
+scripts/sync_taxonomy_to_db.py. Everything downstream keys off the skill id - a
 stable lowercase slug (e.g. 'python', 'fastapi', 'node-js'), a string, never a UUID.
 
   - Skill        one canonical skill (the slug is its primary key)
@@ -11,7 +11,7 @@ stable lowercase slug (e.g. 'python', 'fastapi', 'node-js'), a string, never a U
 
 Note course_skills (in course.py) stores skill_id as a plain string, NOT a FK to
 this table, because that model predates skills living in Postgres. UserSkill does
-use a real FK — a user skill must reference a skill that exists.
+use a real FK - a user skill must reference a skill that exists.
 """
 
 import uuid

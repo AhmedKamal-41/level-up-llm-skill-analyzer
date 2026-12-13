@@ -42,13 +42,13 @@ CATEGORIES = load_categories()
 def require_skills() -> None:
     """Fail cleanly (not crash) when skills.json hasn't been built yet."""
     assert not SKILLS_MISSING, (
-        f"skills.json missing at {SKILLS_PATH} — run scripts/build_taxonomy.py to generate it"
+        f"skills.json missing at {SKILLS_PATH} - run scripts/build_taxonomy.py to generate it"
     )
 
 
 def test_skills_file_exists() -> None:
     assert not SKILLS_MISSING, (
-        f"skills.json missing at {SKILLS_PATH} — run scripts/build_taxonomy.py to generate it"
+        f"skills.json missing at {SKILLS_PATH} - run scripts/build_taxonomy.py to generate it"
     )
     assert SKILLS, "skills.json is present but contains no entries"
 

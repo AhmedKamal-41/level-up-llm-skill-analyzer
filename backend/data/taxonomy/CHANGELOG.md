@@ -1,26 +1,26 @@
 # Taxonomy CHANGELOG
 
 Audit trail of every change to the canonical skill taxonomy. `skills.json` is
-generated — never hand-edited. See **Maintenance** at the bottom for the edit
+generated and must never be hand-edited. See **Maintenance** at the bottom for the edit
 workflow.
 
 ---
 
-## 2026-11-28 — Search Engine Optimization
+## 2026-11-28. Search Engine Optimization
 
 Added Search Engine Optimization and its SEO alias. The Udemy blogging workshop uses
 search keywords to help readers find posts. Its “Blog Bash” section name previously
 produced a shell programming tag.
 
-## 2026-11-28 — Expanded tools and aliases for job matching
+## 2026-11-28. Expanded tools and aliases for job matching
 
 Added 418 skills and 422 alternative names across software testing, mobile and embedded development, data and analytics, business software, cloud services and operations. For example, Parquet now matches Apache Parquet and WPF matches Windows Presentation Foundation. Existing skill IDs are preserved. The alias “Cucumber” now identifies the testing tool. “Gherkin” still identifies the language used to write its scenarios.
 
-## 2026-11-28 — Expanded assessment vocabulary
+## 2026-11-28. Expanded assessment vocabulary
 
 Added 20 concrete products, protocols, and techniques across mobile development, testing, embedded systems, operations and analytics. Added singular and plural A/B test aliases. The bare word “room” is not a global alias for the Android persistence library.
 
-## 2026-06-09 — Phase 1 alias cleanup (overly-generic drops)
+## 2026-06-09. Phase 1 alias cleanup (overly-generic drops)
 
 Building a synthetic F1 corpus surfaced six aliases that are ordinary English
 words and fire false positives on normal prose. Added them to a new
@@ -42,11 +42,11 @@ Multi-word forms (`aws glue`, `microsoft teams`, `ms teams`) are kept. Aliases
 
 ---
 
-## 2026-06-09 — Phase 1 bulk alias generation
+## 2026-06-09. Phase 1 bulk alias generation
 
 Ran `scripts/generate_aliases.py` (gpt-4o-mini, temperature 0, batches of 25)
-over the 817 eligible raw-origin entries — those with 0 aliases, or 1 alias on a
-name with likely variants — skipping obscure short language names and the 67
+over the 817 eligible raw-origin entries (those with 0 aliases, or 1 alias on a
+name with likely variants), skipping obscure short language names and the 67
 non-raw entries (techniques + code-defined canonicals) whose aliases live in
 `build_taxonomy.py`.
 
@@ -64,12 +64,12 @@ non-raw entries (techniques + code-defined canonicals) whose aliases live in
 `skills_raw.json` so the build stays idempotent (it rebuilds aliases from raw).
 This is a *programmatic, validated* update with a full audit trail in
 `data/taxonomy/aliases_generated.json` (every accepted + every rejected alias
-with its reason) — not a hand-edit. The "raw is pristine" rule below still holds
+with its reason). The "raw is pristine" rule below still holds
 for humans: raw is only ever touched by this reviewed script, never by hand.
 
 ---
 
-## 2026-06-09 — Phase 0 initial build
+## 2026-06-09. Phase 0 initial build
 
 First transform of `skills_raw.json` (1,014 pristine seed entries) into
 `skills.json` (1,095 canonical skills) via `scripts/build_taxonomy.py`. All 11
@@ -137,9 +137,9 @@ Development, Web Scraping.
 |---|---|---|
 | C | language | clang |
 | R | language | rlang, r-lang |
-| Octave | language | — |
-| Pandoc | tool | — |
-| OpenTofu | devops | — (see alias note below) |
+| Octave | language | None |
+| Pandoc | tool | None |
+| OpenTofu | devops | None (see alias note below) |
 
 ### Recategorized
 
@@ -158,7 +158,7 @@ aliases into the kept one:
 
 ### Alias collisions dropped (21 total)
 
-**Cross-entry collisions (13)** — the alias really belongs to a different
+**Cross-entry collisions (13)** occur when the alias belongs to a different
 entry's canonical/id:
 
 | alias | dropped from | belongs to |
@@ -177,7 +177,7 @@ entry's canonical/id:
 | vim | Vim Script | Vim |
 | visual basic | Visual Basic .NET | ambiguous between the two Visual Basic entries |
 
-**Redundant self-aliases (8)** — the alias equals its own entry's id/canonical
+**Redundant self-aliases (8)** occur when the alias equals its own entry's id/canonical
 (the matcher already matches canonical names), so it is removed automatically:
 
 | alias | dropped from | reason |
@@ -216,7 +216,7 @@ entry's canonical/id:
 
 ## Maintenance
 
-The taxonomy is never "done", but `skills.json` is **generated** — treat it as a
+The taxonomy is never "done", but `skills.json` is **generated**. Treat it as a
 build artifact.
 
 To change the taxonomy:
@@ -226,7 +226,7 @@ To change the taxonomy:
    Merge rules, slug overrides and collision handling live in `scripts/build_taxonomy.py`. The raw seed
    `skills_raw.json` must never be hand-edited. The one sanctioned writer to raw
    is `scripts/generate_aliases.py`, which appends machine-generated, validated
-   aliases with a full audit trail (`aliases_generated.json`) — see the
+   aliases with a full audit trail (`aliases_generated.json`). See the
    2026-06-09 Phase 1 entry above.
 2. **Re-run the build:** `uv run python scripts/build_taxonomy.py`.
 3. **Ensure the integrity tests pass:**
@@ -238,5 +238,5 @@ To change the taxonomy:
 5. **Append a dated entry to this CHANGELOG** describing what changed and why.
 
 `app/nlp/audit.py` (built in a later phase) surfaces high-frequency unmatched
-skill-shaped tokens from real resumes/JDs as candidate additions — run it
+skill-shaped tokens from real resumes/JDs as candidate additions. Run it
 monthly, review by hand, then follow the workflow above.

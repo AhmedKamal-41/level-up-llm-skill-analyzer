@@ -1,4 +1,4 @@
-"""Step 02 (filter recent) — recency window + US/Canada location heuristic."""
+"""Step 02 (filter recent) - recency window + US/Canada location heuristic."""
 
 import importlib
 from datetime import UTC, datetime, timedelta

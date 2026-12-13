@@ -1,7 +1,7 @@
 """Build the canonical skill taxonomy.
 
 Transforms data/taxonomy/skills_raw.json (the pristine seed) into
-data/taxonomy/skills.json — the single source of truth the whole system rests
+data/taxonomy/skills.json - the single source of truth the whole system rests
 on. It generates slug ids, injects priority ranks from categories.json,
 normalizes aliases, adds the technique category and a few missing canonicals,
 recategorizes RAG, merges duplicate entries, and de-conflicts alias collisions.
@@ -43,7 +43,7 @@ SLUG_OVERRIDES = {
     "Objective-C++": "objective-cpp",
 }
 
-# Technique entries (category "technique"). None exist in the raw seed — these
+# Technique entries (category "technique"). None exist in the raw seed - these
 # are the high-signal phrases JDs filter on. (canonical_name, seed aliases).
 TECHNIQUE_ENTRIES = [
     ("Machine Learning", ["ml"]),
@@ -122,7 +122,7 @@ TECHNIQUE_ENTRIES = [
     ("Web Development", ["web dev"]),
     ("Mobile Development", ["mobile dev"]),
     # Area-technique skills match only on their FULL phrase, never a bare word
-    # ("backend"/"frontend"/"full stack" are too generic — they fire on section
+    # ("backend"/"frontend"/"full stack" are too generic - they fire on section
     # headers and prose). The canonical_name already provides the base phrase
     # ("Backend Development" -> surface "backend development"); these add the
     # other unambiguous phrase forms. Bare "backend"/"frontend"/"full stack"/
@@ -218,7 +218,7 @@ CROSS_ENTRY_ALIAS_DROPS = {
 
 # Overly-generic aliases to drop: ordinary English words that slipped in (mostly
 # via the gpt-4o-mini alias pass, plus one stale seed alias) and cause false
-# positives on normal prose — e.g. "be", "do", "glue code", "cross-functional
+# positives on normal prose - e.g. "be", "do", "glue code", "cross-functional
 # teams", "batch processing". Surfaced by the matcher F1 corpus. The validator in
 # generate_aliases.py can't catch these (they collide with nothing in the
 # taxonomy), so they are dropped here at build time. Keyed by canonical_name.
@@ -235,20 +235,20 @@ OVERLY_GENERIC_ALIAS_DROPS = {
     "C#": {"cake"},  # stale seed alias; Cake is a build tool, not C#
 }
 
-# RULE — drop whole entries whose only matchable surface is a common English word
+# RULE - drop whole entries whose only matchable surface is a common English word
 # or a single character. The surface map (taxonomy.get_surface_to_id_map) always
 # emits an entry's canonical_name and id as keywords, so when the canonical IS the
-# poison word an alias-drop cannot remove it — only deleting the entry can. These
+# poison word an alias-drop cannot remove it - only deleting the entry can. These
 # esoteric one-word-named languages/tools fire on ordinary prose ("make sure",
 # "the rest", "data processing", "basic knowledge") far more often than they name
 # a real skill, so the case-insensitive matcher cannot keep them without wrecking
 # precision.
 # NOTE: the capitalized form of each of these (Make/Move/Just/Clean/Red/Reason/
 # Basic/Processing/Linear...) ALSO opens sentences in ordinary prose, so a
-# case-sensitive rescue (Part A / matcher.py) does NOT help them — they stay out.
+# case-sensitive rescue (Part A / matcher.py) does NOT help them - they stay out.
 # The one exception is R: a single uppercase letter rarely starts a prose word, so
 # R is RESTORED here and matched case-sensitively as "R" (see CASE_SENSITIVE_
-# SURFACES in matcher.py). Less is NOT restored here — see RECALL_ALIAS_ADDITIONS.
+# SURFACES in matcher.py). Less is NOT restored here - see RECALL_ALIAS_ADDITIONS.
 # Keyed by exact canonical_name.
 DROP_ENTRIES = {
     "Self",
@@ -270,7 +270,7 @@ DROP_ENTRIES = {
     "Linear",
 }
 
-# RULE — drop aliases that are ordinary words, greedy substrings, or compound
+# RULE - drop aliases that are ordinary words, greedy substrings, or compound
 # prefixes that collide with an UNRELATED skill (or with normal prose / email
 # addresses). Unlike OVERLY_GENERIC_ALIAS_DROPS these collide with a *specific*
 # wrong sense, listed in the comment. Keyed by canonical_name.
@@ -300,9 +300,9 @@ SUBSTRING_COLLISION_DROPS = {
     "TensorFlow": {"tf"},
 }
 
-# RULE — add high-value recall aliases: unambiguous skill surfaces (no English
+# RULE - add high-value recall aliases: unambiguous skill surfaces (no English
 # words) that the seed lacked. Aliases equal to the canonical (lowercased) are
-# omitted — the canonical is already a surface — to avoid an alias/canonical
+# omitted - the canonical is already a surface - to avoid an alias/canonical
 # collision. Keyed by canonical_name.
 RECALL_ALIAS_ADDITIONS = {
     "Together AI": {"together.ai"},
@@ -474,7 +474,7 @@ def main() -> None:
         on_disk = SKILLS_PATH.read_text() if SKILLS_PATH.exists() else ""
         if on_disk != rendered:
             print(
-                "skills.json is out of date — run: python scripts/build_taxonomy.py",
+                "skills.json is out of date - run: python scripts/build_taxonomy.py",
                 file=sys.stderr,
             )
             raise SystemExit(1)
@@ -482,7 +482,7 @@ def main() -> None:
         return
 
     SKILLS_PATH.write_text(rendered)
-    print(f"wrote {SKILLS_PATH} — {len(entries)} skills, {alias_count} aliases")
+    print(f"wrote {SKILLS_PATH} - {len(entries)} skills, {alias_count} aliases")
 
 
 if __name__ == "__main__":

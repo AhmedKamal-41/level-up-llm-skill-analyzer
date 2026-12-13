@@ -1,6 +1,6 @@
 """Dependency health checks for /healthz and /readyz (design §12).
 
-Each check returns a plain bool and never raises — an unreachable dependency is a
+Each check returns a plain bool and never raises - an unreachable dependency is a
 False, not a 500. /healthz uses the liveness pair (Postgres + Redis); /readyz adds the
 readiness pair (the taxonomy is loaded and OpenAI authenticates).
 """
@@ -41,7 +41,7 @@ def check_taxonomy() -> bool:
 
 
 async def check_openai() -> bool:
-    """A cheap authenticated call (models.list) — validates the key without spending."""
+    """A cheap authenticated call (models.list) - validates the key without spending."""
     try:
         client = AsyncOpenAI(api_key=get_settings().openai_api_key)
         await client.with_options(timeout=5.0).models.list()

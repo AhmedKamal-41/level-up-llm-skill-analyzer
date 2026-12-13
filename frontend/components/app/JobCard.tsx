@@ -7,7 +7,7 @@ import { Button, Card, Chip, Divider } from "@/components/ui";
 import { EXPERIENCE_LABELS } from "@/lib/api/auth";
 import type { JobMatch } from "@/lib/api/jobs";
 import type { SkillRef } from "@/lib/api/plans";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatRoleLabel } from "@/lib/format";
 
 const percent = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 1 });
 
@@ -25,6 +25,9 @@ export default function JobCard({ job, ownedSkills, onUpdateSkill, disabled }: J
       || a.display_name.localeCompare(b.display_name),
   );
   const matchedCount = skills.filter((skill) => ownedSkills.has(skill.id)).length;
+  const title = formatRoleLabel(job.title);
+  const company = formatRoleLabel(job.company);
+  const location = job.location && formatRoleLabel(job.location);
   const postingUrl = getPostingUrl(job.url);
   const dateLabel = job.first_published_at
     ? `Opened ${formatDate(job.first_published_at.slice(0, 10))}`
@@ -34,11 +37,11 @@ export default function JobCard({ job, ownedSkills, onUpdateSkill, disabled }: J
   return (
     <Card>
       <div className="flex items-start gap-3">
-        <CompanyLogo company={job.company} />
+        <CompanyLogo company={company} />
         <div className="min-w-0 flex-1">
-          <h3 className="text-h5">{job.title}</h3>
+          <h3 className="text-h5">{title}</h3>
           <p className="mt-1 text-[14px] text-text-muted">
-            {[job.company, job.location, experience, dateLabel].filter(Boolean).join(" · ")}
+            {[company, location, experience, dateLabel].filter(Boolean).join(" · ")}
           </p>
         </div>
       </div>
@@ -74,7 +77,7 @@ export default function JobCard({ job, ownedSkills, onUpdateSkill, disabled }: J
           >
             <ExternalLink className="size-4" aria-hidden />
             View posting
-            <span className="sr-only"> for {job.title} at {job.company} (opens in a new tab)</span>
+            <span className="sr-only"> for {title} at {company} (opens in a new tab)</span>
           </a>
         ) : (
           <span className="self-center text-body text-text-muted">Posting link unavailable</span>

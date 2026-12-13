@@ -1,7 +1,7 @@
 """User model (design doc §6).
 
 One row per signed-in person, keyed internally by a UUID and externally by their
-Google subject id (`google_sub`) — the only identity we trust, since Google OAuth
+Google subject id (`google_sub`) - the only identity we trust, since Google OAuth
 is the sole sign-in. Deletion is soft: `deleted_at` is set (right-to-delete) and a
 later purge job removes the row for good.
 """

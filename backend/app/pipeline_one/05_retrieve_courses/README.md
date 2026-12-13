@@ -1,4 +1,4 @@
-# Step 05 — Retrieve courses
+# Step 05. Retrieve courses
 
 The query is one embedding of the distinct catalog-backed missing skills. Each candidate course has an embedding of its mapped skills built with the same formatter and model. A report with no catalog-backed gaps skips the embedding call.
 

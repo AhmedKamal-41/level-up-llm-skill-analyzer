@@ -36,7 +36,7 @@ class Plan(Base):
 
     requirement_groups: Mapped[dict[str, list[str]] | None] = mapped_column(JSONB, nullable=True)
 
-    # The two recommended courses. Nullable per §6 DDL — a plan can be saved even if
+    # The two recommended courses. Nullable per §6 DDL - a plan can be saved even if
     # the corpus yields fewer than two candidates for a niche gap.
     course_a_id: Mapped[uuid.UUID | None] = mapped_column(
         Uuid, ForeignKey("courses.id"), nullable=True

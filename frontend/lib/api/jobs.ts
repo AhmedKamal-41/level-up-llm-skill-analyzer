@@ -1,5 +1,5 @@
 /**
- * Jobs API client — the live replacement for lib/mock-data/jobs.ts.
+ * API client for matching jobs.
  *
  * The backend ranks postings by overlap with the signed-in user's skills and returns
  * matched/missing as {id, display_name, category} objects. `location` may be null.

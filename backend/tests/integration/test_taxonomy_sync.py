@@ -2,7 +2,7 @@
 
 Needs a reachable Postgres with migrations applied (docker-compose `db` +
 `alembic upgrade head`). Like the schema test, a missing DATABASE_URL or a down
-database is a skip, not a failure — CI has no DB yet.
+database is a skip, not a failure - CI has no DB yet.
 """
 
 from collections.abc import AsyncIterator
@@ -24,7 +24,7 @@ async def db_engine() -> AsyncIterator[AsyncEngine]:
         engine = create_async_engine(get_settings().database_url, poolclass=NullPool)
         async with engine.connect() as conn:
             await conn.execute(text("SELECT 1"))
-    except Exception as exc:  # missing config or unreachable DB — not a test failure
+    except Exception as exc:  # missing config or unreachable DB - not a test failure
         pytest.skip(f"Postgres not reachable, skipping sync test: {exc}")
     yield engine
     await engine.dispose()

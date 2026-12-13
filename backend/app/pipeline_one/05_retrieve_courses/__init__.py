@@ -1,4 +1,4 @@
-"""Step 05 — Retrieve courses. Public entry point: run(state) -> state.
+"""Step 05 - Retrieve courses. Public entry point: run(state) -> state.
 
 The shortlist depends only on the missing skills. The job description is used
 later, when the second recommendation is selected.

@@ -12,7 +12,7 @@ _PREFERRED = r"preferred|desired|desirable|nice[- ]to[- ]haves?|bonus|optional"
 _HEADING = re.compile(
     rf"^(?P<label>{_REQUIRED}|{_PREFERRED})(?:\s+(?:technical\s+)?"
     r"(?:qualifications?|requirements?|experience|skills?|criteria|points?))*"
-    r"(?:\s*[:–—-]\s*|\s*$)",
+    r"(?:\s*[:–\u2014-]\s*|\s*$)",
     re.I,
 )
 # Inline markers describe their own clause, without assigning the next line a priority.

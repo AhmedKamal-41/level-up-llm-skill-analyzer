@@ -3,15 +3,15 @@
 Fetches public postings from boards-api.greenhouse.io. Two rules matter:
 
   - SSRF guard: we only ever fetch a company slug that appears in data/companies.json.
-    A slug not on that allowlist is refused before any request is built — there is no
+    A slug not on that allowlist is refused before any request is built - there is no
     path for a user-supplied slug or URL to reach httpx.
   - Politeness: 500ms between companies, and 3 tenacity retries with exponential
     backoff on transient errors (network, 429, 5xx). A 4xx like 404 (a stale slug) is
-    NOT retried — it's logged and skipped, and the existing data stays (staleness is
+    NOT retried - it's logged and skipped, and the existing data stays (staleness is
     bounded by the 21-day window).
 
 HTTP/2 is enabled: the many small GETs all hit one host, so they reuse a single
-connection. (Needs the h2 package — the httpx[http2] extra.)
+connection. (Needs the h2 package - the httpx[http2] extra.)
 """
 
 import asyncio
@@ -47,7 +47,7 @@ class GreenhousePosting(BaseModel):
 
 
 class DisallowedCompany(ValueError):
-    """A company slug that isn't on the allowlist — refused (the SSRF guard)."""
+    """A company slug that isn't on the allowlist - refused (the SSRF guard)."""
 
 
 @lru_cache(maxsize=1)
@@ -111,7 +111,7 @@ def parse_postings(company: str, payload: dict[str, Any]) -> list[GreenhousePost
 
 
 def _is_retryable(exc: BaseException) -> bool:
-    """Retry transient failures only — a 404/400 is a real answer, not a hiccup."""
+    """Retry transient failures only - a 404/400 is a real answer, not a hiccup."""
     if isinstance(exc, httpx.TransportError):
         return True
     if isinstance(exc, httpx.HTTPStatusError):

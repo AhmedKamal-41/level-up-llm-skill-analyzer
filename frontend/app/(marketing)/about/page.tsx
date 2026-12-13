@@ -1,6 +1,6 @@
 import StubPage from "@/components/landing/StubPage";
 
-export const metadata = { title: "About — SkillBridge" };
+export const metadata = { title: "About | SkillBridge" };
 
 export default function AboutPage() {
   return (

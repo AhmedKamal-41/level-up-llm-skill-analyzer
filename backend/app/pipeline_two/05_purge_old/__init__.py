@@ -1,4 +1,4 @@
-"""Step 05 — Purge old. Public entry point: run(state) -> state.
+"""Step 05 - Purge old. Public entry point: run(state) -> state.
 
 Deletes postings older than the 21-day window and records how many went.
 """

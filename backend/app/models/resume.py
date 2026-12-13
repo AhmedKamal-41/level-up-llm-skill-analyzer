@@ -1,6 +1,6 @@
 """Resume artifacts (design doc §6).
 
-We keep only the extracted .txt in R2, never the original PDF/DOCX — the binary is
+We keep only the extracted .txt in R2, never the original PDF/DOCX - the binary is
 deleted right after text extraction (§11). This row records where that .txt lives
 and the sha256 of the original upload (for dedupe / re-upload detection).
 """

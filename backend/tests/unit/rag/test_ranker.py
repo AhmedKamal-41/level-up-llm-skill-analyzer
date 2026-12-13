@@ -1,4 +1,4 @@
-"""Unit tests for the course ranker — pure, no database.
+"""Unit tests for the course ranker - pure, no database.
 
 Courses are hand-built CandidateCourse objects. Priority ranks come from the
 taxonomy file (skills.json), not the DB, so these run anywhere. Skills used and

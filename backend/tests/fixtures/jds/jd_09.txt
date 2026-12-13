@@ -28,7 +28,7 @@ Flexible schedule
 Full job description
 Join the DataAnnotation team and contribute to developing cutting-edge AI systems, while enjoying the flexibility of remote work and setting your own schedule.
 
-We are looking for an experienced Simulation Engineer - AI Trainer to help advance AI development. AI models are increasingly capable of performing complex analytical and scientific reasoning — but these systems still need practitioners with real-world quantitative experience to validate whether the outputs actually hold up in practice. That's where you come in.
+We are looking for an experienced Simulation Engineer - AI Trainer to help advance AI development. AI models are increasingly capable of performing complex analytical and scientific reasoning - but these systems still need practitioners with real-world quantitative experience to validate whether the outputs actually hold up in practice. That's where you come in.
 
 As a member of DataAnnotation's team, you'll work closely with state-of-the-art AI models on tasks like evaluating AI-generated quantitative analysis, solving technical problems, and providing feedback that directly shapes how these systems reason about data, models, and scientific problems. Whether your background is in data science, astrophysics, economics, biostatistics, operations research, or any other quantitative field, if you think rigorously about data and models, your skills are directly applicable here. Some team members fit this work alongside a full-time role, while others treat it as their primary focus.
 
@@ -48,7 +48,7 @@ Write clear technical explanations and well-documented analytical code.
 Provide feedback that directly shapes the next generation of AI models built for quantitative reasoning.
 Qualifications:
 
-2+ years of hands-on experience in a quantitative role or research environment — such as data science, statistics, economics, finance, physics, biology, epidemiology, operations research, or any adjacent field.
+2+ years of hands-on experience in a quantitative role or research environment - such as data science, statistics, economics, finance, physics, biology, epidemiology, operations research, or any adjacent field.
 Some coding experience required, with comfort writing and reviewing analytical code end-to-end.
 Practical experience with statistical methods, predictive modeling, and experiment design (e.g., A/B testing, hypothesis testing, regression, classification, time-series forecasting).
 Fluency in English (native or bilingual level) with strong writing skills.

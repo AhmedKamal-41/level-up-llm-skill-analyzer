@@ -1,4 +1,4 @@
-# Live image for both Railway services (web + worker) — same image, different start
+# Live image for both Railway services (web + worker) - same image, different start
 # command. Deliberately lean: no Playwright/browser binaries (scrapers are offline,
 # §7), no tests, no dev deps.
 

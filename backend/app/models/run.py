@@ -1,7 +1,7 @@
 """Pipeline 1 runs (design doc §6).
 
 A run is the lifecycle record of one analysis for a signed-in user; the frontend
-polls it to advance the progress UI. Guests have no row here — their run state
+polls it to advance the progress UI. Guests have no row here - their run state
 lives in Redis with a short TTL. `current_stage` (1..8) is bumped between steps by
 the orchestrator so the poller knows how far along things are.
 """

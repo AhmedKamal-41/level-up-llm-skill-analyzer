@@ -1,15 +1,15 @@
 """One-off downloader for the DeepLearning.AI course listing page.
 
-RUN THIS ON A MACHINE WITH A REAL BROWSER AND A RESIDENTIAL IP (e.g. your
-Windows laptop) — NOT in a datacenter/cloud environment. The site sits behind
+Run this on a machine with a real browser and a residential IP, such as your
+Windows laptop. The site sits behind
 a Cloudflare managed challenge that blocks datacenter IPs outright, and this
 script needs an on-screen browser window so you can clear the challenge by
 hand if one appears.
 
 Opens the courses page in a real, headed browser (your installed Chrome by
 default), pauses so you can complete any Cloudflare verification, then saves
-the fully rendered HTML to scrapers/input/deeplearning_ai_courses.html — the
-exact file scrapers/deeplearning_ai.py expects to parse.
+the fully rendered HTML to scrapers/input/deeplearning_ai_courses.html, the
+file scrapers/deeplearning_ai.py reads.
 
 Usage:
     uv run --with playwright python scrapers/fetch_deeplearning_ai.py
@@ -39,7 +39,7 @@ def main() -> None:
         default="chrome",
         help="Browser channel Playwright should launch: 'chrome' (your real "
         "installed Chrome, default) or 'chromium' (Playwright's bundled "
-        "browser — requires `playwright install chromium` first).",
+        "browser). Run `playwright install chromium` before using the latter.",
     )
     args = parser.parse_args()
 

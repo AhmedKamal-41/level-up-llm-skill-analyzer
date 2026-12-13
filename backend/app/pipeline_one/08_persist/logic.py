@@ -1,8 +1,8 @@
-"""Step 08 logic — persist the plan and complete the run (design §8 step 8).
+"""Step 08 logic - persist the plan and complete the run (design §8 step 8).
 
 For a signed-in user, persist() writes the immutable Plan snapshot, completes the run,
 and merges the resume's extracted skills into the user's dashboard (the F5 merge). For a
-guest, persist_guest() writes the plan payload into their Redis record — no DB rows.
+guest, persist_guest() writes the plan payload into their Redis record - no DB rows.
 """
 
 import uuid
@@ -85,7 +85,7 @@ async def _merge_extracted_skills(
 
 
 async def persist_guest(state: PipelineState) -> None:
-    """Write the finished plan into the guest's Redis record — no DB rows for guests."""
+    """Write the finished plan into the guest's Redis record - no DB rows for guests."""
     courses_by_id = await _load_courses(state.course_a_id, state.course_b_id)
     plan = PlanDetail.from_parts(
         plan_id=state.run_id,

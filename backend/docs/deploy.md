@@ -1,8 +1,8 @@
-# Deploy runbook — SkillBridge backend on Railway
+# Deployment runbook for the SkillBridge backend on Railway
 
-Topology (design §5): **two Railway services from one repo + one image** — a `web`
-service (FastAPI) and a `worker` service (Arq: Pipeline 1 jobs + the 6-hour jobs cron)
-— plus managed **Postgres (pgvector)**, **Redis**, and a **Cloudflare R2** bucket. The
+The topology (design §5) uses **two Railway services from one repo + one image**. The `web`
+service runs FastAPI and the `worker` service runs Arq (Pipeline 1 jobs + the 6-hour jobs cron).
+The backend also uses managed **Postgres (pgvector)**, **Redis**, and a **Cloudflare R2** bucket. The
 Next.js frontend serves `https://skillbridge.cv` and proxies `/api/:path*` to the `web`
 service's `/:path*` (`frontend/next.config.mjs`), so the browser only ever talks to one
 origin and every cookie is first-party.
@@ -24,14 +24,14 @@ shared Postgres/Redis via Railway variable references where possible.
 | Variable | Required | Prod value / example | Notes |
 |---|---|---|---|
 | `APP_ENV` | yes | `production` | Tags Logfire/Sentry env. |
-| `DATABASE_URL` | yes | `postgresql+asyncpg://…` | **Must use the `+asyncpg` driver.** Railway's Postgres gives a `postgresql://` URL — prepend `+asyncpg` (or set a reference and edit the scheme). |
+| `DATABASE_URL` | yes | `postgresql+asyncpg://…` | **Must use the `+asyncpg` driver.** Railway's Postgres gives a `postgresql://` URL. Prepend `+asyncpg` (or set a reference and edit the scheme). |
 | `REDIS_URL` | yes | `redis://…` | Railway Redis. Queue + sessions + guest runs + rate limits. |
 | `OPENAI_API_KEY` | yes | `sk-…` | Embeddings + `gpt-4o`. |
 | `R2_ACCOUNT_ID` | yes | `<cf-account-id>` | Cloudflare R2. |
 | `R2_ACCESS_KEY_ID` | yes | `<key>` | R2 API token. |
 | `R2_SECRET_ACCESS_KEY` | yes | `<secret>` | R2 API token. |
 | `R2_BUCKET` | yes | `skillbridge-resumes` | Holds extracted resume `.txt` only. |
-| `R2_ENDPOINT_URL` | no | *(empty)* | Local-dev override to point storage at MinIO. **Leave empty in prod** — the endpoint is derived from `R2_ACCOUNT_ID`. |
+| `R2_ENDPOINT_URL` | no | *(empty)* | Local-dev override to point storage at MinIO. **Leave empty in prod** so the app derives the endpoint from `R2_ACCOUNT_ID`. |
 | `GOOGLE_CLIENT_ID` | yes | `<id>.apps.googleusercontent.com` | OAuth. |
 | `GOOGLE_CLIENT_SECRET` | yes | `<secret>` | OAuth. |
 | `OAUTH_REDIRECT_URI` | yes | `https://skillbridge.cv/api/auth/google/callback` | Goes through the frontend's `/api` proxy. Must be allowlisted in the Google console (step 5). |
@@ -44,7 +44,7 @@ shared Postgres/Redis via Railway variable references where possible.
 | `SENTRY_DSN` | no | `https://…@sentry.io/…` | Empty → Sentry disabled (safe no-op). |
 | `LOGFIRE_TOKEN` | no | `<token>` | Empty → Logfire local no-op (nothing leaves the box). |
 
-There is **no plaintext-secret file** in the repo or image — everything is env-only,
+There is **no plaintext-secret file** in the repo or image. Everything is env-only,
 and a pre-commit secret scanner blocks `.env` commits. `.env.example` mirrors this list.
 
 **Frontend service** (root directory `frontend/`). Both variables are read by `next build`,
@@ -59,12 +59,12 @@ so they must be present at **build time**; change either → redeploy (rebuild) 
 
 ## 2. Provision the managed services
 
-1. **Postgres + pgvector** — add Railway's Postgres plugin. Enable pgvector: the first
+1. **Postgres + pgvector.** Add Railway's Postgres plugin. Enable pgvector: the first
    migration runs `CREATE EXTENSION IF NOT EXISTS vector`, so no manual step is needed
    as long as the image/version supports it (Railway's Postgres does). Copy its
    connection URL into `DATABASE_URL` (switch the scheme to `postgresql+asyncpg://`).
-2. **Redis** — add Railway's Redis plugin; copy its URL into `REDIS_URL`.
-3. **Cloudflare R2** — create a bucket (`skillbridge-resumes`) and an API token scoped
+2. **Redis.** Add Railway's Redis plugin; copy its URL into `REDIS_URL`.
+3. **Cloudflare R2.** Create a bucket (`skillbridge-resumes`) and an API token scoped
    to that bucket; fill the four `R2_*` vars. Egress is free; the bucket holds only the
    extracted resume `.txt` files.
 
@@ -104,7 +104,7 @@ uv run python -m app.catalog_import --verify-only
    `https://skillbridge.cv/api/auth/google/callback`; the authorized JavaScript origin is
    `https://skillbridge.cv`. Set `OAUTH_REDIRECT_URI` to exactly the redirect URI.
 2. **CORS**: `FRONTEND_ORIGIN=https://skillbridge.cv`.
-3. **Cookies**: `COOKIE_SECURE=true` + `COOKIE_SAMESITE=lax` — the API is same-origin
+3. **Cookies**: `COOKIE_SECURE=true` + `COOKIE_SAMESITE=lax`. The API is same-origin
    through the proxy, so cookies are first-party.
 
 ---
@@ -146,6 +146,6 @@ uv run python -m app.catalog_import --verify-only
 
 ## Rollback
 
-Railway keeps every build — one-click redeploy of a previous release. Migrations follow
+Railway keeps every build, so you can redeploy a previous release in one click. Migrations follow
 expand → migrate → contract (design §13), so a previous image stays compatible with the
 current schema for the common case.

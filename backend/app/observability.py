@@ -1,4 +1,4 @@
-"""Observability wiring — Logfire + Sentry (design §12, §11).
+"""Observability wiring - Logfire + Sentry (design §12, §11).
 
 Everything here is a safe no-op without secrets: Logfire only ships spans when
 LOGFIRE_TOKEN is set (`send_to_logfire="if-token-present"`), and Sentry with no DSN is
@@ -19,7 +19,7 @@ from sentry_sdk.integrations.arq import ArqIntegration
 
 from app.config import get_settings
 
-# Attribute keys whose values are PII — Logfire redacts them from every span/log.
+# Attribute keys whose values are PII - Logfire redacts them from every span/log.
 _PII_KEY_PATTERNS = [
     "email",
     "jd_text",
@@ -46,7 +46,7 @@ def configure_observability(service_name: str) -> None:
         token=settings.logfire_token or None,
         send_to_logfire="if-token-present",  # no token → local no-op, never leaves the box
         console=False,
-        inspect_arguments=False,  # we pass explicit kwargs, not f-strings — skip the magic
+        inspect_arguments=False,  # we pass explicit kwargs, not f-strings - skip the magic
         scrubbing=logfire.ScrubbingOptions(extra_patterns=_PII_KEY_PATTERNS),
     )
     logfire.instrument_sqlalchemy()
@@ -62,7 +62,7 @@ def configure_observability(service_name: str) -> None:
 
 
 def instrument_app(app: FastAPI) -> None:
-    """Trace every request (method, path, status, latency) — no request bodies."""
+    """Trace every request (method, path, status, latency) - no request bodies."""
     logfire.instrument_fastapi(app)
 
 

@@ -1,4 +1,4 @@
-# Caches and build output (regenerated — never committed)
+# Caches and build output (regenerated and never committed)
 node_modules
 .next
 out
@@ -14,7 +14,7 @@ __pycache__/
 # Local dev service logs written by scripts/dev.sh
 backend/.dev-logs/
 
-# Real secrets — never commit (would have to be rotated if exposed).
+# Keep real credentials out of Git.
 # Ignore env files anywhere in the tree; the committed *.example templates are kept.
 .env
 .env.*

@@ -1,4 +1,4 @@
-"""Step 05 (purge old) — deletes postings older than 21 days, keeps recent.
+"""Step 05 (purge old) - deletes postings older than 21 days, keeps recent.
 
 Needs Postgres (skip-if-no-DB)."""
 

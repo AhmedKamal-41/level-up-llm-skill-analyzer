@@ -2,7 +2,7 @@
 
 Needs Postgres (real user_skills rows); skips cleanly when it isn't reachable, like
 the other integration tests. Redis is faked, and get_current_user resolves the
-session the same way it does in production — we just seed the session directly.
+session the same way it does in production - we just seed the session directly.
 """
 
 import importlib
@@ -26,7 +26,7 @@ from app.models import Course, CourseSkill, Resume, Skill, SkillAlias, User, Use
 # All test users share this google_sub prefix so teardown can purge them.
 SUB_PREFIX = "dash-test-"
 
-# (id, display_name, category, priority_rank) — real taxonomy ids, upserted so the
+# (id, display_name, category, priority_rank) - real taxonomy ids, upserted so the
 # test is self-contained even on a fresh skills table.
 SEED_SKILLS = [
     ("python", "Python", "language", 1),
@@ -46,7 +46,7 @@ async def sessionmaker_() -> AsyncIterator[async_sessionmaker[AsyncSession]]:
         engine = create_async_engine(get_settings().database_url, poolclass=NullPool)
         async with engine.connect() as conn:
             await conn.execute(text("SELECT 1"))
-    except Exception as exc:  # missing config or unreachable DB — not a failure
+    except Exception as exc:  # missing config or unreachable DB - not a failure
         pytest.skip(f"Postgres not reachable, skipping dashboard test: {exc}")
 
     maker = async_sessionmaker(engine, expire_on_commit=False)

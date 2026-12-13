@@ -1,4 +1,4 @@
-"""Step 01 — Fetch boards. Public entry point: run(state) -> state.
+"""Step 01 - Fetch boards. Public entry point: run(state) -> state.
 
 Fetches every allowlisted company's postings and stores them on the state.
 """

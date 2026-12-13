@@ -1,4 +1,4 @@
-"""Tests for app/nlp/audit.py — the drift-detection CLI.
+"""Tests for app/nlp/audit.py - the drift-detection CLI.
 
 Feeds two synthetic files through scan_directory (the pure, no-write core) and
 checks the report shape, that a planted skill-shaped-but-unknown token surfaces
@@ -32,7 +32,7 @@ def test_report_shape(tmp_path: Path) -> None:
     }
     assert report["scanned_files"] == 2
     assert report["total_matches"] > 0
-    # Python is a language, PostgreSQL a database — both matched in both files.
+    # Python is a language, PostgreSQL a database - both matched in both files.
     assert report["matches_by_category"]["language"] >= 1
     assert report["matches_by_category"]["database"] >= 1
 

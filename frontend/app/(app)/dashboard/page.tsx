@@ -109,7 +109,7 @@ function DashboardContent() {
             <dt className="flex min-h-8 items-center gap-2 text-xs leading-4 text-text-muted sm:min-h-0 sm:text-sm">
               <Icon className="hidden size-4 text-[color:var(--report-accent)] sm:block" aria-hidden />{label}
             </dt>
-            <dd className="text-2xl font-semibold leading-none tracking-tight tabular-nums sm:text-3xl">{value ?? "—"}</dd>
+            <dd className="text-2xl font-semibold leading-none tracking-tight tabular-nums sm:text-3xl">{value ?? "N/A"}</dd>
           </div>
         ))}
       </dl>

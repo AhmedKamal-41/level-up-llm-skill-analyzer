@@ -23,7 +23,7 @@ embeddings, `gpt-4o-mini`, and `gpt-4o` · S3-compatible object storage.
 ![Redis](https://img.shields.io/badge/Redis-Arq%20worker-DC382D?logo=redis&logoColor=white)
 ![OpenAI](https://img.shields.io/badge/OpenAI-embeddings%20%2B%20gpt--4o-412991?logo=openai&logoColor=white)
 
-**Live demo: [skillbridge.cv](https://skillbridge.cv/)** — the first analysis runs without an
+**Live demo: [skillbridge.cv](https://skillbridge.cv/)**. The first analysis runs without an
 account.
 
 <p align="center">
@@ -76,21 +76,21 @@ expired rows. Signed-in users choose a target experience level. Among postings a
 `GET /jobs` counts the user's matching skills that have a course in the current catalog.
 Users can also sort by the employer's original publication date.
 
-The two pipelines never share state, but they share a vocabulary. Every skill on either side —
-résumé, job description, course, job posting — is normalized to a canonical id from one file,
+The two pipelines never share state, but they share a vocabulary. Every skill in a résumé, job description, course,
+or job posting is normalized to a canonical id from one file,
 `backend/data/taxonomy/skills.json`. That is what makes the scores comparable rather than
 coincidental.
 
 ## Key features
 
-- **Skill gap analysis** — matched skills, missing skills ordered by how foundational they are, and
+- **Skill gap analysis.** Shows matched skills, missing skills ordered by how foundational they are, and
   a fit score expressing the share of the job description's skills the résumé already covers.
 - **Role-specific course recommendations.** GPT reads the titles and descriptions of the five
   closest courses that teach a verified missing skill. The report shows up to two recommendations
   and explains how each relates to the work.
 - **Two portfolio projects.** The showcase uses existing résumé skills. The learning project
   builds on those strengths and practices gaps taught by the selected courses.
-- **Saved plans** — every signed-in analysis is stored as an immutable snapshot and can be reopened
+- **Saved plans.** Every signed-in analysis is stored as an immutable snapshot and can be reopened
   or deleted from the saved-plans list.
 - **Shared skill profile.** Add or remove skills from Jobs or the dashboard. Both pages read
   the same saved profile. Explicit additions and removals survive the next résumé analysis.
@@ -99,10 +99,10 @@ coincidental.
   ranks by the share of a posting’s teachable skills you have, then by the number matched.
   Most recently opened uses the employer's first publication date. Postings without that date
   follow the dated results.
-- **Guest runs** — one free analysis per guest browser without signing in. The result lives only in
+- **Guest runs.** One free analysis per guest browser without signing in. The result lives only in
   Redis under a one-hour TTL, is readable only by the browser that created it, and is returned
   inline; no database rows are created for a guest.
-- **Google sign-in** — OAuth only, no passwords stored anywhere in the system.
+- **Google sign-in.** Users sign in through OAuth. The system stores no passwords.
 
 ## Engineering highlights
 
@@ -114,7 +114,7 @@ coincidental.
   result.
 
 - **Deterministic, symmetric skill extraction.** `app/nlp/matcher.py` builds a FlashText keyword
-  trie from every surface form — canonical name, all aliases, and the id itself — mapped to the
+  trie that maps each canonical name, alias, and id to the
   canonical id, so a match *returns* the normalized id and normalization is free. There is no
   fuzzy matching and no LLM in this path: the same text always yields the same ids, and both
   pipelines call the same function, which is what makes a job posting's score comparable to a job
@@ -153,7 +153,7 @@ coincidental.
 
 - **Partial-failure tolerance in generation.** The two project generations are fired together with
   `asyncio.gather(..., return_exceptions=True)`. Each call retries three times with exponential
-  backoff on transient OpenAI errors only — a malformed request is not retried. If one call fails
+  backoff on transient OpenAI errors. A malformed request is not retried. If one call fails
   the run still completes with a placeholder in that slot; the run fails only if both fail.
 
 - **Cost accounting per run.** Every chat completion computes its own USD cost from token usage,
@@ -162,8 +162,8 @@ coincidental.
 
 - **Guest runs without database rows.** The guest-facing run record lives in Redis with a
   one-hour TTL. The pipeline writes stage transitions into that record instead of a `runs` row, and
-  the final step writes the whole plan payload into it, which `GET /runs/{run_id}` returns inline —
-  but only to the browser holding the matching guest cookie. When the TTL lapses the run is gone.
+  the final step writes the whole plan payload into it, which `GET /runs/{run_id}` returns inline
+  only to the browser holding the matching guest cookie. When the TTL lapses the run is gone.
 - **One free analysis per guest browser.** `POST /guest/session` ("Continue as guest") issues an
   opaque HttpOnly `gid` cookie; Redis stores only its SHA-256. A submission claims the allowance with
   an atomic `SET NX`, so double-clicks and parallel tabs produce one run. Invalid input is rejected
@@ -173,7 +173,7 @@ coincidental.
 - **Server-side sessions, no tokens in the browser.** Google OAuth returns verified claims that are
   upserted into a user row; the session is 32 random bytes stored in Redis, carried by an HttpOnly
   cookie, with a sliding TTL refreshed on every successful read. There are no JWTs and nothing in
-  `localStorage` — logout deletes the Redis key.
+  `localStorage`. Logging out deletes the Redis key.
 
 - **Greenhouse ingestion with an allowlist.** `app/greenhouse/client.py` refuses any company slug
   not present in `data/companies.json` before a request is even constructed, so no user-supplied
@@ -320,21 +320,21 @@ does not start with an empty feed.
 
 ```mermaid
 flowchart TD
-    Cron["Arq cron — every 6 hours"] --> F1["01 Fetch boards<br/>allowlisted company slugs only<br/>HTTP/2, 500 ms spacing, 3 retries"]
+    Cron["Arq cron (every 6 hours)"] --> F1["01 Fetch boards<br/>allowlisted company slugs only<br/>HTTP/2, 500 ms spacing, 3 retries"]
     F1 --> F2["02 Filter recent<br/>updated within 21 days<br/>AND location reads as US or Canada"]
     F2 --> F3["03 Extract skills<br/>strip posting HTML → same FlashText matcher<br/>as the analysis pipeline"]
     F3 --> F4["04 Upsert<br/>job_postings on company + gh_job_id<br/>job_skills fully replaced"]
     F4 --> F5["05 Purge old<br/>delete postings older than 21 days<br/>cascading to job_skills"]
 
-    F5 --> Q["GET /jobs — per-user ranking"]
+    F5 --> Q["GET /jobs (per-user ranking)"]
     Q --> Q1["Read the user's skill ids"]
     Q1 --> Q2["Count each posting's skills the user has<br/>= overlap"]
     Q2 --> Q3["Rank by coverage, matched count, then opening date"]
     Q3 --> Q4["Return matched and missing<br/>skill chips per posting"]
 ```
 
-Postings are not owned by anyone — the *ranking* is what is per-user, computed at read time from
-the user's `user_skills` rows. Two users with different profiles get different orderings over the
+Postings are shared. Each user’s ranking is computed at read time from
+their `user_skills` rows. Two users with different profiles get different orderings over the
 same data.
 
 ## Technology stack
@@ -404,8 +404,7 @@ it can produce a self-directed exercise. Both GPT-4o project prompts have an out
 
 **Validated structured output at corpus build time.** `scripts/map_course_skills.py` asks
 `gpt-4o-mini` at temperature 0 for strict JSON of the form `{"skill_ids": [...]}`, tuned for
-precision over recall, and then validates every returned id against the taxonomy — unknown ids are
-dropped rather than trusted. `course_skills` therefore contains only the same canonical slugs the
+precision over recall, and then validates every returned id against the taxonomy. Unknown ids are dropped. `course_skills` therefore contains only the same canonical slugs the
 matcher produces, which is what makes retrieval scoring symmetric with gap scoring.
 
 **Taxonomy drift detection.** Because extraction is dictionary-based, a technology the taxonomy does
@@ -445,8 +444,8 @@ Only mechanisms present in the code are listed here.
   salted with a value derived from `SESSION_SECRET` and the current UTC date, so the identifier is
   non-reversible and rotates daily.
 - **Upload validation before any work happens.** Files over 5 MB are rejected outright, and the file
-  type is decided by libmagic magic bytes — not the filename or the browser-declared content type —
-  with DOCX confirmed by looking for `word/document.xml` inside the archive.
+  type is detected from its contents with libmagic. Filename and browser-declared content type are ignored.
+  DOCX validation also checks for `word/document.xml` inside the archive.
 - **The original résumé is not retained.** The uploaded binary is staged, parsed, and then deleted;
   only the extracted plain text is kept, under a content-addressed key, and it is fetched through
   signed URLs valid for five minutes. The storage client is bound to one configured bucket and never
@@ -542,14 +541,14 @@ running.
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| `GET` | `/healthz` | none | Liveness — 200 only if Postgres and Redis are reachable, else 503 |
-| `GET` | `/readyz` | none | Readiness — liveness plus taxonomy loaded and OpenAI authenticating |
+| `GET` | `/healthz` | none | Returns 200 only if Postgres and Redis are reachable, else 503 |
+| `GET` | `/readyz` | none | Checks liveness, taxonomy loading, and OpenAI authentication |
 | `GET` | `/auth/google/login` | none | Redirect into the Google OAuth consent flow |
 | `GET` | `/auth/google/callback` | none | OAuth callback; upserts the user, creates the session, sets `sid` and `csrf_token` |
 | `POST` | `/auth/google/logout` | session | Revokes the Redis session and clears both cookies |
 | `GET` | `/me` | session | The signed-in user and their target experience level |
 | `PATCH` | `/me/target-experience` | session + CSRF | Save the target experience level for job matches |
-| `GET` | `/guest/session` | none | Guest status — `established`, `trial_available`, live `run_id`; never creates anything |
+| `GET` | `/guest/session` | none | Returns guest status, including `established`, `trial_available`, live `run_id`; never creates anything |
 | `POST` | `/guest/session` | none | "Continue as guest": issues the HttpOnly `gid` cookie if needed; never spends the allowance |
 | `POST` | `/analyze` | optional | Multipart `resume` file + `jd_text`; enqueues a run, returns `202` with `run_id`. Guests: `401 guest_session_required`, `403 guest_trial_used`, `422` invalid input |
 | `GET` | `/runs/{run_id}` | optional | Run status, UI stage, and either `plan_id` (signed in) or the inline `plan` (guest) |
@@ -636,7 +635,7 @@ npm run dev                              # http://localhost:3000
 
 ### One-command alternative
 
-`backend/scripts/dev.sh` performs steps 1, 3, and 4 in a single command — it starts the Docker
+`backend/scripts/dev.sh` performs steps 1, 3, and 4 in a single command. It starts the Docker
 services and waits for them to be healthy, applies migrations, launches the API, worker, and
 frontend as tracked background processes with logs under `backend/.dev-logs/`, waits for
 `/healthz`, and stops everything it started on `Ctrl-C`. It deliberately does *not* seed, because
@@ -657,7 +656,7 @@ cd backend
 | `db` | `pgvector/pgvector:pg16` | 5432 | Postgres with the `vector` extension available; health-checked with `pg_isready`; data persisted in the `pgdata` volume |
 | `redis` | `redis:7-alpine` | 6379 | Arq queue, sessions, guest runs, rate-limit counters; health-checked with `redis-cli ping` |
 | `minio` | `minio/minio:latest` | 9000 (S3), 9001 (console) | Free, offline, S3-compatible stand-in for Cloudflare R2; data in the `miniodata` volume |
-| `minio-setup` | `minio/mc:latest` | — | One-shot container that waits for MinIO, creates the `skillbridge-resumes` bucket, and exits; idempotent |
+| `minio-setup` | `minio/mc:latest` | None | One-shot container that waits for MinIO, creates the `skillbridge-resumes` bucket, and exits; idempotent |
 
 ```sh
 docker compose up -d                     # start everything
@@ -676,13 +675,12 @@ Cloudflare R2 to local path-style addressing; leaving it empty derives a Cloudfl
 
 Backend variables are read by `app/config.py`; the committed
 [`backend/.env.example`](backend/.env.example) documents each one inline and ships working local
-defaults for everything except the credentials you must supply yourself. Never commit real values —
-`.env` files are git-ignored.
+defaults for everything except the credentials you must supply yourself. Keep real values in git-ignored `.env` files.
 
 | Variable | Service | Required | Description |
 |---|---|---|---|
 | `APP_ENV` | backend | no | `development` or `production`; tags Logfire and Sentry events. Defaults to `development` |
-| `DATABASE_URL` | backend | yes | Postgres URL using the async driver — must be `postgresql+asyncpg://` |
+| `DATABASE_URL` | backend | yes | Postgres URL using the async driver. Must use `postgresql+asyncpg://` |
 | `REDIS_URL` | backend | yes | Redis URL for the Arq queue, sessions, guest runs, and rate limits |
 | `OPENAI_API_KEY` | backend | yes | Embeddings, course selection, project generation, and the offline course mapper |
 | `R2_ACCOUNT_ID` | backend | yes | Cloudflare account id; used to derive the storage endpoint when no override is set |
@@ -700,7 +698,7 @@ defaults for everything except the credentials you must supply yourself. Never c
 | `COOKIE_SAMESITE` | backend | no | `lax`, `strict`, or `none`. Defaults to `lax`, which is also correct in production because the frontend proxies `/api` same-origin |
 | `FRONTEND_ORIGIN` | backend | no | The single origin allowed to make credentialed requests. Defaults to `http://localhost:3000` |
 | `SENTRY_DSN` | backend | no | Empty disables Sentry entirely |
-| `LOGFIRE_TOKEN` | backend | no | Empty keeps Logfire local — nothing is exported |
+| `LOGFIRE_TOKEN` | backend | no | Leave empty to keep Logfire local and disable export |
 | `NEXT_PUBLIC_API_URL` | frontend | prod: yes | Base URL the browser calls. Production builds use `/api` (same-origin, proxied). Falls back to `http://localhost:8000` |
 | `API_PROXY_TARGET` | frontend | prod: yes | Backend base URL that `/api/:path*` is rewritten to (`next.config.mjs`). Read at **build** time. Defaults to `http://localhost:8000` |
 
@@ -709,19 +707,19 @@ defaults for everything except the credentials you must supply yourself. Never c
 The live application is served at **[skillbridge.cv](https://skillbridge.cv/)**. After both CI jobs pass on the current `main` commit, the release job fast-forwards `production` to that exact commit. The Railway frontend, API, and worker follow `production`. A failed check leaves the currently deployed revision in place.
 
 The repository's deployment configuration targets Railway for the backend, with the frontend
-deployed separately as a Next.js application on a different origin. The authoritative runbook —
+deployed separately as a Next.js application on a different origin. The [deployment runbook](backend/docs/deploy.md) covers the
 environment contract, provisioning order, first-boot seeding, OAuth and CORS wiring, verification,
-and rollback — is [`backend/docs/deploy.md`](backend/docs/deploy.md).
+and rollback.
 
 | Component | Where it runs | Configuration in this repository |
 |---|---|---|
-| Frontend | Railway service running Next.js at `skillbridge.cv` | `frontend/` — `next.config.mjs` proxies `/api/:path*` to the backend; build with `NEXT_PUBLIC_API_URL=/api` and `API_PROXY_TARGET` |
-| API / web service | Railway service built from `backend/Dockerfile` | [`backend/railway.toml`](backend/railway.toml) — starts `uvicorn app.main:app`, health-checks `/healthz`, restarts on failure |
-| Background worker | Railway service, same image, different start command | [`backend/railway.worker.toml`](backend/railway.worker.toml) — starts `arq app.workers.settings.WorkerSettings`; no health check |
+| Frontend | Railway service running Next.js at `skillbridge.cv` | In `frontend/`, `next.config.mjs` proxies `/api/:path*` to the backend; build with `NEXT_PUBLIC_API_URL=/api` and `API_PROXY_TARGET` |
+| API / web service | Railway service built from `backend/Dockerfile` | [`backend/railway.toml`](backend/railway.toml) starts `uvicorn app.main:app`, health-checks `/healthz`, restarts on failure |
+| Background worker | Railway service, same image, different start command | [`backend/railway.worker.toml`](backend/railway.worker.toml) starts `arq app.workers.settings.WorkerSettings`; no health check |
 | Database | Managed Postgres with pgvector | `DATABASE_URL` must use `postgresql+asyncpg://`; the first migration creates the extension and HNSW index |
 | Cache / queue | Managed Redis | `REDIS_URL`; shared by the API and the worker |
 | Object storage | Cloudflare R2 bucket, S3-compatible | Four `R2_*` variables; leave `R2_ENDPOINT_URL` empty in production |
-| Migrations | Web service pre-deploy hook | `preDeployCommand = "alembic upgrade head"` — runs once per release; the worker never repeats it |
+| Migrations | Web service pre-deploy hook | `preDeployCommand = "alembic upgrade head"` runs once per release; the worker never repeats it |
 
 Production-specific settings that differ from local development:
 
@@ -763,7 +761,7 @@ level-up-llm-skill-analyzer/
 │   │   └── main.py                 Application factory and middleware
 │   ├── alembic/                    Migrations, including the pgvector extension and HNSW index
 │   ├── data/
-│   │   ├── taxonomy/               skills.json + categories.json — the canonical vocabulary
+│   │   ├── taxonomy/               skills.json + categories.json (the canonical vocabulary)
 │   │   └── companies.json          Greenhouse board allowlist
 │   ├── docs/                       Deploy runbook, course-corpus report
 │   ├── scrapers/                   Offline course-corpus tooling; never imported by app/
@@ -821,9 +819,9 @@ level-up-llm-skill-analyzer/
 
 ## Authors
 
-- **Ahmed Ali** — [GitHub](https://github.com/AhmedKamal-41)
-- **Surjo Barua** — [GitHub](https://github.com/Surfs101)
-- **Jiayu Ouyang** — [GitHub](https://github.com/3ouyang3)
+- **Ahmed Ali** · [GitHub](https://github.com/AhmedKamal-41)
+- **Surjo Barua** · [GitHub](https://github.com/Surfs101)
+- **Jiayu Ouyang** · [GitHub](https://github.com/3ouyang3)
 - **Ibnan Hasan**
 
 ---

@@ -1,9 +1,9 @@
-"""Step 03 logic — job content -> canonical skill ids (design §9 step 3).
+"""Step 03 logic - job content -> canonical skill ids (design §9 step 3).
 
 Strips the HTML from each posting, then runs the SAME matcher Pipeline 1 uses
 (app/nlp/matcher.py). That shared extractor is the whole point: a resume, a JD, and a
 job posting are all reduced to the same id space, so the `/jobs` overlap score is
-meaningful. A posting that mentions no known skill gets an empty list — it's still a
+meaningful. A posting that mentions no known skill gets an empty list - it's still a
 real posting and is stored (step 04) with no job_skills rows.
 """
 

@@ -42,7 +42,7 @@ services:
       - miniodata:/data
 
   # One-shot: wait for MinIO, create the resumes bucket, then exit. Makes first-run
-  # setup zero-touch — no manual bucket creation. Idempotent (--ignore-existing).
+  # setup zero-touch - no manual bucket creation. Idempotent (--ignore-existing).
   minio-setup:
     image: minio/mc:latest
     depends_on:

@@ -5,7 +5,7 @@
 #   2. alembic upgrade      → schema to head
 #   3. start                → FastAPI (uvicorn), the Arq worker, and the Next.js frontend
 #
-# Ctrl-C stops everything it started (the docker services keep running — stop them with
+# Ctrl-C stops everything it started (the docker services keep running - stop them with
 # `docker compose down`). Seeding is intentionally NOT run here: two of the five seed
 # steps spend OpenAI credits. Seed separately with `scripts/seed_all.sh` once you're
 # ready (see the note this script prints if the DB looks empty).
@@ -42,7 +42,7 @@ echo -n "==> Waiting for MinIO on localhost:9000 "
 for _ in $(seq 1 30); do
   if (exec 3<>/dev/tcp/localhost/9000) 2>/dev/null; then
     exec 3>&- 3<&-
-    echo "— ready."
+    echo "- ready."
     break
   fi
   echo -n "."
@@ -54,13 +54,13 @@ done
 echo "==> Applying database migrations (alembic upgrade head)…"
 uv run alembic upgrade head
 
-# --- 3. Seeding reminder (never auto-run — the paid steps cost money) ----------
+# --- 3. Seeding reminder (never auto-run - the paid steps cost money) ----------
 
 skill_count=$(docker compose exec -T db \
   psql -U skillbridge -d skillbridge -tAc "SELECT count(*) FROM skills" 2>/dev/null || echo 0)
 if [ "${skill_count//[!0-9]/}" = "0" ]; then
   echo
-  echo "  NOTE: the database has no skills yet — it isn't seeded."
+  echo "  NOTE: the database has no skills yet - it isn't seeded."
   echo "        Guest analysis needs the taxonomy + course corpus. Seed it with:"
   echo "            scripts/seed_all.sh"
   echo "        Heads-up: the last two seed steps call OpenAI and cost money."
@@ -106,7 +106,7 @@ start frontend "cd '$frontend_dir' && exec npm run dev"
 echo -n "==> Waiting for the API on http://localhost:8000/healthz "
 for _ in $(seq 1 60); do
   if curl -fsS http://localhost:8000/healthz >/dev/null 2>&1; then
-    echo "— healthy."
+    echo "- healthy."
     break
   fi
   echo -n "."

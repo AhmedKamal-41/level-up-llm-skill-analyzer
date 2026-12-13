@@ -1,5 +1,5 @@
 /**
- * Plans API client — the live replacement for lib/mock-data/plans.ts.
+ * API client for saved plans.
  *
  * The backend returns skills as objects {id, display_name, category} and projects as
  * Markdown (the pipeline emits Markdown; the old mock assumed pre-structured
@@ -91,7 +91,7 @@ export async function fetchPlanDetail(id: string, signal?: AbortSignal): Promise
 }
 
 export async function deletePlan(id: string): Promise<void> {
-  // A non-idempotent write — send the CSRF double-submit header.
+  // Send the CSRF double-submit header for this non-idempotent write.
   const response = await apiFetch(`/plans/${id}`, { method: "DELETE", headers: csrfHeaders() });
   if (!response.ok) throw new Error(`DELETE /plans/${id} failed: ${response.status}`);
 }

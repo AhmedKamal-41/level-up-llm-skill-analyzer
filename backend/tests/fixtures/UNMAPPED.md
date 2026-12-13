@@ -3,41 +3,41 @@
 Technical skills clearly present in a fixture but with no `skills.json` entry.
 Candidates for a future taxonomy addition (NOT added now).
 
-- jd_01.txt: Vector Database (taxonomy has Vector Search technique, not a DB entry) — no entry
-- jd_04.txt: Penetration Testing — no entry
-- jd_04.txt: Incident Response — no entry
-- jd_04.txt: Threat Intelligence — no entry
-- jd_04.txt: Red Teaming — no entry
-- jd_04.txt: SIEM — no entry
-- jd_04.txt: SOAR — no entry
-- jd_06.txt: Amazon EC2 — no entry
-- jd_06.txt: CloudFormation — no entry
-- jd_06.txt: Spinnaker — no entry
-- jd_07.txt: Amazon SageMaker — no entry
-- jd_08.txt: Test Automation — no entry
-- jd_10.txt: Test Automation — no entry
-- resume_01.txt: SHAP — no entry
-- resume_02.txt: SHAP — no entry
-- resume_02.txt: sentence-transformers — no entry
-- resume_02.txt: RapidFuzz — no entry
-- resume_02.txt: Docker Compose — no entry
-- resume_03.txt: Prophet — no entry
-- resume_03.txt: SHAP — no entry
-- resume_03.txt: Docker Compose — no entry
-- resume_03.txt: Looker Studio — no entry
-- resume_03.txt: psycopg — no entry
-- resume_04.txt: Claude Code — no entry
-- resume_04.txt: networkx — no entry
-- resume_05.txt: WPF — no entry
-- resume_05.txt: Arq — no entry
-- resume_05.txt: Torchvision — no entry
-- resume_05.txt: tree-sitter — no entry
-- resume_05.txt: NetworkX — no entry
-- resume_05.txt: Firebase — no entry
-- resume_08.txt: Enzyme — no entry
-- resume_08.txt: Socket.io — no entry
-- resume_08.txt: D3.js — no entry
-- resume_08.txt: Jinja2 — no entry
-- resume_08.txt: Firebase — no entry
-- resume_10.txt: BeautifulSoup — no entry
-- resume_10.txt: Miro — no entry
+- jd_01.txt: Vector Database (taxonomy has Vector Search technique, not a DB entry) (no entry)
+- jd_04.txt: Penetration Testing (no entry)
+- jd_04.txt: Incident Response (no entry)
+- jd_04.txt: Threat Intelligence (no entry)
+- jd_04.txt: Red Teaming (no entry)
+- jd_04.txt: SIEM (no entry)
+- jd_04.txt: SOAR (no entry)
+- jd_06.txt: Amazon EC2 (no entry)
+- jd_06.txt: CloudFormation (no entry)
+- jd_06.txt: Spinnaker (no entry)
+- jd_07.txt: Amazon SageMaker (no entry)
+- jd_08.txt: Test Automation (no entry)
+- jd_10.txt: Test Automation (no entry)
+- resume_01.txt: SHAP (no entry)
+- resume_02.txt: SHAP (no entry)
+- resume_02.txt: sentence-transformers (no entry)
+- resume_02.txt: RapidFuzz (no entry)
+- resume_02.txt: Docker Compose (no entry)
+- resume_03.txt: Prophet (no entry)
+- resume_03.txt: SHAP (no entry)
+- resume_03.txt: Docker Compose (no entry)
+- resume_03.txt: Looker Studio (no entry)
+- resume_03.txt: psycopg (no entry)
+- resume_04.txt: Claude Code (no entry)
+- resume_04.txt: networkx (no entry)
+- resume_05.txt: WPF (no entry)
+- resume_05.txt: Arq (no entry)
+- resume_05.txt: Torchvision (no entry)
+- resume_05.txt: tree-sitter (no entry)
+- resume_05.txt: NetworkX (no entry)
+- resume_05.txt: Firebase (no entry)
+- resume_08.txt: Enzyme (no entry)
+- resume_08.txt: Socket.io (no entry)
+- resume_08.txt: D3.js (no entry)
+- resume_08.txt: Jinja2 (no entry)
+- resume_08.txt: Firebase (no entry)
+- resume_10.txt: BeautifulSoup (no entry)
+- resume_10.txt: Miro (no entry)

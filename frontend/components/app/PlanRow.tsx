@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Building, ChevronRight, Trash2 } from "lucide-react";
 
 import { Chip } from "@/components/ui";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatRoleLabel } from "@/lib/format";
 import type { PlanSummary } from "@/lib/api/plans";
 
 type PlanRowProps = {
@@ -15,7 +15,7 @@ type PlanRowProps = {
 // The backend doesn't store a JD title/company (no source yet), so derive a heading
 // from the first line of the job description.
 function planHeading(jdText: string): string {
-  const firstLine = jdText.trim().split("\n")[0] ?? "";
+  const firstLine = formatRoleLabel(jdText.trim().split("\n")[0] ?? "");
   if (!firstLine) return "Untitled analysis";
   return firstLine.length > 80 ? `${firstLine.slice(0, 80)}…` : firstLine;
 }

@@ -1,4 +1,4 @@
-# Scrapers — offline tooling
+# Offline tooling for scrapers
 
 Offline tooling. **Never imported by `app/`.** The reverse is fine and intended:
 these scripts import `app.models` / `app.db` to reach the same database. Runs on a

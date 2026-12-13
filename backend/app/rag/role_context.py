@@ -172,7 +172,7 @@ def extract_role_context(jd_text: str, *, full_duties: bool = False) -> RoleCont
     statements: list[str] = []
     section = "intro"
     for raw in _SENTENCE.split(jd_text):
-        line = raw.strip(" \t•*–—-")
+        line = raw.strip(" \t•*–\u2014-")
         if not line:
             continue
         if _ADMIN.match(line):
@@ -187,7 +187,9 @@ def extract_role_context(jd_text: str, *, full_duties: bool = False) -> RoleCont
         # Job boards concatenate the employer, location and requisition to a title.
         # A title such as "Test Software Developer" can legitimately begin with a verb.
         title_line = _TITLE_LABEL.sub("", line)
-        title_part = re.split(r"\s+(?:[|–—-]|at)\s+|\s*\|\s*", title_line, maxsplit=1)[0].strip()
+        title_part = re.split(r"\s+(?:[|–\u2014-]|at)\s+|\s*\|\s*", title_line, maxsplit=1)[
+            0
+        ].strip()
         if (
             not title
             and (section == "intro" or title_line != line)
@@ -262,7 +264,7 @@ def course_relevance(
         generic = re.search(
             r"^(?:(?:complete|absolute|total) )?(?:beginners?|everybody|everyone|"
             r"developers?|programmers?|professionals?|intermediate users?|advanced users?|"
-            r"everyday (?:use|tasks))\b(?:\s*[:–—-].*)?$",
+            r"everyday (?:use|tasks))\b(?:\s*[:–\u2014-].*)?$",
             audience,
         )
         terms = {

@@ -1,4 +1,4 @@
-"""Step 07 — Generate projects. Public entry point: run(state) -> state.
+"""Step 07 - Generate projects. Public entry point: run(state) -> state.
 
 Renders the two prompts from the state and generates both projects with parallel
 gpt-4o calls. Sets project_one_md and project_two_md.

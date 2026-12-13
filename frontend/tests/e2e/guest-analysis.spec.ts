@@ -20,7 +20,7 @@ test("a guest can return to the analysis form and prepare a résumé and job des
   await expect(heading).toBeVisible();
   await page.reload();
   await expect(heading).toBeVisible();
-  await expect(page.getByText("Guest mode — one free analysis.", { exact: false })).toBeVisible();
+  await expect(page.getByText("Guest mode includes one free analysis.", { exact: false })).toBeVisible();
 
   const submit = page.getByRole("button", { name: "Analyze the gap" });
   await page.getByLabel("Job description").fill("Build accessible web applications with TypeScript.");

@@ -1,4 +1,4 @@
-"""Step 04 — Gap analysis. Public entry point: run(state) -> state.
+"""Step 04 - Gap analysis. Public entry point: run(state) -> state.
 
 Compares the resume and JD skill sets into matched/missing and a fit score. Fails
 the run if either side has no skills (design §15).

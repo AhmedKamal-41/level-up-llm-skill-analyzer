@@ -62,7 +62,7 @@ def resolve_references(markdown: str, courses: list[LearningCourse]) -> str:
         if remaining:
             skills = ", ".join(remaining.values())
             checks.append(
-                f"- **{course['title']}** — Apply {skills} to a small extension of a phase above."
+                f"- **{course['title']}**. Apply {skills} to a small extension of a phase above."
             )
             practiced.update(remaining)
     if checks:

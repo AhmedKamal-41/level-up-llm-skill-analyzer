@@ -2,7 +2,7 @@
 
 The whole app reaches Postgres through the one engine built here. Everything is
 lazy: the engine is created on first use, not at import, so simply importing this
-module never requires a configured DATABASE_URL or an open database — that keeps
+module never requires a configured DATABASE_URL or an open database - that keeps
 unit tests and tooling that don't touch the DB free of a Postgres dependency.
 """
 
@@ -39,7 +39,7 @@ def get_engine() -> AsyncEngine:
 def get_sessionmaker() -> async_sessionmaker[AsyncSession]:
     """Build (once) and return the session factory bound to the engine.
 
-    expire_on_commit=False so attributes stay usable after commit — the common
+    expire_on_commit=False so attributes stay usable after commit - the common
     case when a request reads a row and serializes it in the response.
     """
     return async_sessionmaker(get_engine(), expire_on_commit=False)

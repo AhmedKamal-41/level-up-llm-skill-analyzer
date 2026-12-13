@@ -1,4 +1,4 @@
-# Step 07 — Generate projects
+# Step 07. Generate projects
 
 The showcase project uses the extracted résumé skills to demonstrate work from the job description. The learning project builds on that stack and practices gaps taught by the selected courses. The generator uses short course references in its activities. The app replaces each valid reference with the catalog title when the same action names a skill the course teaches. Remaining course-backed gaps get a practical check with an expected result. If no selected course covers a gap, the project uses self-directed practice.
 

@@ -1,7 +1,7 @@
-"""Plans routes — read and delete saved plans. HTTP only.
+"""Plans routes - read and delete saved plans. HTTP only.
 
 Every query is scoped to the current user. Plans are immutable snapshots, so there is
-no update — DELETE removes a plan, it never mutates one.
+no update - DELETE removes a plan, it never mutates one.
 """
 
 import uuid

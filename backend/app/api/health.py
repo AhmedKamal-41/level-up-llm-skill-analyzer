@@ -1,4 +1,4 @@
-"""Health routes (design §12). Routes only — the checks live in app/health.py.
+"""Health routes (design §12). Routes only - the checks live in app/health.py.
 
 /healthz is liveness: 200 iff Postgres + Redis are reachable, 503 otherwise.
 /readyz is readiness: /healthz plus the taxonomy being loaded and OpenAI authenticating.

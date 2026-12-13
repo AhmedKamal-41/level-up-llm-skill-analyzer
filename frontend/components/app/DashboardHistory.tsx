@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
+import { formatRoleLabel } from "@/lib/format";
 import type { DashboardPlan } from "@/lib/api/dashboard";
 
 const day = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -19,7 +20,7 @@ export default function DashboardHistory({ plans }: { plans: DashboardPlan[] }) 
         {plans.map((plan) => (
           <li key={plan.id}>
             <Link href={`/plans/${plan.id}`} className="group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1 rounded py-3 focus-visible:outline-accent">
-              <span className="text-sm font-medium [overflow-wrap:anywhere] group-hover:underline">{plan.title}</span>
+              <span className="text-sm font-medium [overflow-wrap:anywhere] group-hover:underline">{formatRoleLabel(plan.title)}</span>
               <span className="text-right font-mono text-sm font-medium tabular-nums">{plan.fit_score}%</span>
               <div className="col-span-2 flex items-center gap-4">
                 <time className="text-xs text-text-muted" dateTime={plan.created_at}>{day.format(new Date(plan.created_at))}</time>

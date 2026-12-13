@@ -1,4 +1,4 @@
-"""Unit tests for JobsRefreshState — construct, copy-with-update, immutability."""
+"""Unit tests for JobsRefreshState - construct, copy-with-update, immutability."""
 
 from datetime import datetime
 
@@ -47,7 +47,7 @@ def test_model_copy_update_returns_new_state_without_mutating_original() -> None
     assert updated.fetched is not None and updated.fetched[0].gh_job_id == "123"
     assert updated.skills_by_job == {"acme/123": ["python"]}
     assert updated.upserted_count == 1 and updated.purged_count == 3
-    # The original is untouched — steps thread copies, they don't mutate.
+    # The original is untouched - steps thread copies, they don't mutate.
     assert original.fetched is None
     assert original.upserted_count is None
 

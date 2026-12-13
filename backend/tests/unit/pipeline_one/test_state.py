@@ -1,4 +1,4 @@
-"""Unit tests for PipelineState — construct, copy-with-update, immutability."""
+"""Unit tests for PipelineState - construct, copy-with-update, immutability."""
 
 import uuid
 
@@ -27,7 +27,7 @@ def test_model_copy_update_returns_new_state_without_mutating_original() -> None
 
     assert updated.resume_text == "resume"
     assert updated.fit_score == 72
-    # The original is untouched — steps thread copies, they don't mutate.
+    # The original is untouched - steps thread copies, they don't mutate.
     assert original.resume_text is None
     assert original.fit_score is None
 

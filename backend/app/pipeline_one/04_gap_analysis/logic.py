@@ -1,4 +1,4 @@
-"""Step 04 logic — compare the two skill sets and score the fit (design §8 step 4).
+"""Step 04 logic - compare the two skill sets and score the fit (design §8 step 4).
 
 matched = resume ∩ jd, missing = jd − resume. Missing skills are sorted by
 priority_rank ascending (languages first, techniques last) so the UI shows the most
@@ -13,10 +13,10 @@ from app.nlp.taxonomy import get_priority_rank
 
 from .schemas import GapResult
 
-# Either side being empty means a junk upload or a soft-skills-only JD — and an empty
+# Either side being empty means a junk upload or a soft-skills-only JD - and an empty
 # JD set would also divide by zero below.
 NO_SKILLS = (
-    "we couldn't find technical skills — make sure the resume and the job "
+    "we couldn't find technical skills - make sure the resume and the job "
     "description name specific tools, languages, or practices such as SQL or unit testing."
 )
 

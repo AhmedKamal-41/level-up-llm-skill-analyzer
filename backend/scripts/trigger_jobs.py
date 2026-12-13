@@ -6,7 +6,7 @@ populate it now instead of waiting:
 
     uv run python scripts/trigger_jobs.py
 
-It only enqueues the task — the worker process must be running to pick it up.
+It only enqueues the task - the worker process must be running to pick it up.
 """
 
 import asyncio

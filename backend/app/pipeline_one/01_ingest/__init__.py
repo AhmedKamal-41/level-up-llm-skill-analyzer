@@ -1,7 +1,7 @@
-"""Step 01 — Ingest. Public entry point: run(state) -> state.
+"""Step 01 - Ingest. Public entry point: run(state) -> state.
 
 Validates the uploaded resume, hashes it, and stages the binary to R2. Drops
-file_bytes from the state afterward — once it's in R2 the raw upload has no reason
+file_bytes from the state afterward - once it's in R2 the raw upload has no reason
 to keep riding along in memory.
 """
 

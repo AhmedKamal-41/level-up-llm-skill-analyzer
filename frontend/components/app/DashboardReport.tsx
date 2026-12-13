@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Check, ChevronDown, X } from "lucide-react";
 
 import type { PlanDetail, SkillCoverage } from "@/lib/api/plans";
-import { courseProviderName, formatDate } from "@/lib/format";
+import { courseProviderName, formatDate, formatRoleLabel } from "@/lib/format";
 import { pointsPerSkill } from "@/lib/skill-score";
 
 function rankGaps(plan: PlanDetail) {
@@ -92,12 +92,12 @@ export default function DashboardReport({ plan, title }: { plan: PlanDetail; tit
                 )}
               </svg>
               <div className="text-center">
-                <p className="text-2xl font-semibold leading-none tracking-tight tabular-nums">{total ? `${percent}%` : "—"}</p>
+                <p className="text-2xl font-semibold leading-none tracking-tight tabular-nums">{total ? `${percent}%` : "N/A"}</p>
                 <p className="mt-1 text-[10px] font-medium text-text-muted">Overall match</p>
               </div>
             </div>
             <div className="min-w-0">
-              <h2 className="text-xl font-semibold leading-tight tracking-tight [overflow-wrap:anywhere] sm:text-2xl">{title}</h2>
+              <h2 className="text-xl font-semibold leading-tight tracking-tight [overflow-wrap:anywhere] sm:text-2xl">{formatRoleLabel(title)}</h2>
               <p className="mt-1.5 text-xs text-text-muted">
                 Saved <time dateTime={plan.created_at}>{formatDate(plan.created_at.slice(0, 10))}</time>
               </p>

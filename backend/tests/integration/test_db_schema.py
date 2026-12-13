@@ -1,7 +1,7 @@
 """Integration check that the Phase-2 course schema is actually in the database.
 
 Needs a reachable Postgres (the docker-compose `db`). CI has no database yet, so
-every test here skips cleanly when the engine can't connect — a missing DATABASE_URL
+every test here skips cleanly when the engine can't connect - a missing DATABASE_URL
 or a down Postgres is a skip, not a failure.
 """
 
@@ -20,7 +20,7 @@ async def db_engine() -> AsyncIterator[AsyncEngine]:
     """A fresh async engine per test, or skip if Postgres isn't reachable.
 
     pytest-asyncio gives each test its own event loop, and an asyncpg pool is bound
-    to the loop it was created on — so we build a throwaway NullPool engine here
+    to the loop it was created on - so we build a throwaway NullPool engine here
     (same DATABASE_URL the app uses) rather than the shared pooled app engine, and
     dispose it at teardown. A missing config or down database is a skip.
     """
@@ -28,7 +28,7 @@ async def db_engine() -> AsyncIterator[AsyncEngine]:
         engine = create_async_engine(get_settings().database_url, poolclass=NullPool)
         async with engine.connect() as conn:
             await conn.execute(text("SELECT 1"))
-    except Exception as exc:  # missing config or unreachable DB — not a test failure
+    except Exception as exc:  # missing config or unreachable DB - not a test failure
         pytest.skip(f"Postgres not reachable, skipping schema test: {exc}")
     yield engine
     await engine.dispose()

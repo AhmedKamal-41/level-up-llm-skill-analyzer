@@ -1,12 +1,12 @@
-"""Async OpenAI chat client — retries, and per-call cost tracking.
+"""Async OpenAI chat client - retries, and per-call cost tracking.
 
 The shared chat client for course selection and project generation. It wraps the
 OpenAI SDK with:
   - tenacity retries: 3 attempts, exponential backoff 1s/2s/4s, only on transient
-    errors (rate limit, timeout, connection, 5xx) — a bad request is not retried
+    errors (rate limit, timeout, connection, 5xx) - a bad request is not retried
     (§15). After the last attempt the original error propagates and the run fails.
   - cost accounting: usd is computed from token usage, returned on the result, logged
-    with Logfire tags (§12), and — when a run_id is given — appended to the llm_calls
+    with Logfire tags (§12), and - when a run_id is given - appended to the llm_calls
     ledger (app/llm/cost_ledger.py).
 """
 
@@ -36,7 +36,7 @@ PRICE_PER_MILLION_TOKENS = {
     "gpt-4o-mini": (0.15, 0.60),
 }
 
-# Errors worth retrying — all transient. Bad requests / auth errors are not here, so
+# Errors worth retrying - all transient. Bad requests / auth errors are not here, so
 # they surface immediately instead of wasting three attempts.
 _RETRYABLE_ERRORS = (
     RateLimitError,

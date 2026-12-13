@@ -49,7 +49,7 @@
   {
     "platform": "coursera",
     "external_id": "packt-arduino-oop-object-oriented-programming-pqpwf",
-    "title": "Arduino OOP—Object-Oriented Programming",
+    "title": "Arduino OOP (Object-Oriented Programming)",
     "url": "https://www.coursera.org/learn/packt-arduino-oop-object-oriented-programming-pqpwf",
     "description": "Packt covers Object Oriented Design, Embedded Software, Object Oriented Programming (OOP), Computer Programming, and Code Reusability. Modules include Your First Arduino Class - LED and Organize the Class in a Clear Way.",
     "skill_tags": [
@@ -4086,7 +4086,7 @@
   {
     "platform": "coursera",
     "external_id": "packt-raspberry-pi-and-arduino-go-to-the-next-level-npq2l",
-    "title": "Raspberry Pi and Arduino — Go to the Next Level",
+    "title": "Raspberry Pi and Arduino: Go to the Next Level",
     "url": "https://www.coursera.org/learn/packt-raspberry-pi-and-arduino-go-to-the-next-level-npq2l",
     "description": "Packt covers Software Installation, Internet Of Things, Python Programming, Computer Hardware, and Remote Access Systems. Modules include Installation Steps and Serial Communication Between Raspberry Pi and Arduino.",
     "skill_tags": [
@@ -4535,7 +4535,7 @@
     "external_id": "packt-suse-linux-enterprise-server-16-integration-and-practice",
     "title": "SUSE Linux Enterprise Server 16: Integration & Practice",
     "url": "https://www.coursera.org/learn/packt-suse-linux-enterprise-server-16-integration-and-practice",
-    "description": "Packt covers Patch Management, Command-Line Interface, User Accounts, Automation, and SAP Applications. Modules include Introduction to SLES for SAP Applications and Practice Exercises — 1.",
+    "description": "Packt covers Patch Management, Command-Line Interface, User Accounts, Automation, and SAP Applications. Modules include Introduction to SLES for SAP Applications and Practice Exercises 1.",
     "skill_tags": [
       "linux",
       "ansible"
