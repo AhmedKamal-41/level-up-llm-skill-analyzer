@@ -12,6 +12,7 @@ from app.nlp.skill_identity import evidence_name, is_evidence_skill
 def stub(monkeypatch, callback):
     async def chat(messages, **kwargs):
         data = json.loads(messages[1]["content"])
+        assert kwargs["model"] == "gpt-6-luna"
         assert kwargs["temperature"] == 0
         assert kwargs["response_format"]["json_schema"]["strict"]
         items = callback(data)

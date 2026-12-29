@@ -4,11 +4,12 @@ The OpenAI network call is faked; no key, no network. asyncio.sleep is neutered 
 tenacity's backoff doesn't actually wait.
 """
 
+import json
 from types import SimpleNamespace
 
 import httpx
 import pytest
-from openai import RateLimitError
+from openai import AsyncOpenAI, RateLimitError
 
 from app.llm import client as llm_client
 from app.llm.client import ChatResult, chat, compute_cost_usd
@@ -105,3 +106,70 @@ async def test_chat_gives_up_after_three_attempts(monkeypatch) -> None:  # type:
     with pytest.raises(RateLimitError):  # the real error surfaces, run will fail
         await chat(MESSAGES, model="gpt-4o")
     assert client._completions.calls == 3
+
+
+@pytest.mark.parametrize(
+    "model,limit,temperature,expected_cost",
+    [
+        ("gpt-6.1-terra", 2000, 0.7, 0.0035),
+        ("gpt-6-luna", 520, 0, 0.00035),
+    ],
+)
+async def test_chat_sends_low_latency_request_and_prices_usage(
+    monkeypatch, model, limit, temperature, expected_cost
+):
+    """Exercise the real SDK serializer without sending any traffic to OpenAI."""
+    schema = {
+        "type": "json_schema",
+        "json_schema": {
+            "name": "test_decision",
+            "strict": True,
+            "schema": {"type": "object", "properties": {}, "additionalProperties": False},
+        },
+    }
+    structured = model == "gpt-6-luna"
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        assert request.url.path == "/v1/chat/completions"
+        assert body["model"] == model
+        assert body["reasoning_effort"] == "none"
+        assert body["max_completion_tokens"] == limit
+        assert "max_tokens" not in body
+        assert body["temperature"] == temperature
+        if structured:
+            assert body["response_format"] == schema
+        else:
+            assert "response_format" not in body
+        return httpx.Response(
+            200,
+            json={
+                "id": "chatcmpl-test",
+                "object": "chat.completion",
+                "created": 1,
+                "model": model,
+                "choices": [
+                    {
+                        "index": 0,
+                        "message": {"role": "assistant", "content": "{}"},
+                        "finish_reason": "stop",
+                    }
+                ],
+                "usage": {"prompt_tokens": 1000, "completion_tokens": 500, "total_tokens": 1500},
+            },
+        )
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as transport:
+        client = AsyncOpenAI(
+            api_key="test", base_url="https://example.test/v1", http_client=transport
+        )
+        monkeypatch.setattr(llm_client, "_client", lambda: client)
+        result = await chat(
+            MESSAGES,
+            model=model,
+            max_tokens=limit,
+            temperature=temperature,
+            response_format=schema if structured else None,
+        )
+    assert result.model == model
+    assert result.cost_usd == pytest.approx(expected_cost)

@@ -140,7 +140,7 @@ def response(selections):
         }
         for s in selections
     ]
-    return ChatResult(json.dumps({"selections": picks}), "gpt-4o-mini", 10, 10, 0)
+    return ChatResult(json.dumps({"selections": picks}), "gpt-6-luna", 10, 10, 0)
 
 
 def model_pick(course, *, skill="bash", course_evidence=None, job_evidence="Linux diagnostics"):
@@ -165,6 +165,7 @@ async def test_coverage_tie_uses_identical_model_input_across_jobs_and_job_can_c
     job_messages = []
 
     async def decide(messages, **kwargs):
+        assert kwargs["model"] == "gpt-6-luna"
         payload = json.loads(messages[1]["content"])
         if "job_description" not in payload:
             coverage_messages.append(messages)
@@ -245,7 +246,7 @@ async def test_invalid_job_choices_preserve_both_verified_courses(monkeypatch, f
         monkeypatch.setattr(select_logic, "TIMEOUT_SECONDS", 0.01)
         call = slow
     elif failure == "bad_json":
-        call = AsyncMock(return_value=ChatResult("bad", "gpt-4o-mini", 0, 0, 0))
+        call = AsyncMock(return_value=ChatResult("bad", "gpt-6-luna", 0, 0, 0))
     else:
         call = AsyncMock(return_value=response(variations[failure]))
     monkeypatch.setattr(select_logic, "chat", call)

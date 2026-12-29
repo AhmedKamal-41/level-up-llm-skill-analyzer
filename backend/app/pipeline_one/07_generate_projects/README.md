@@ -6,4 +6,4 @@ The showcase prompt receives the candidate’s skills and role context filtered 
 
 The worker checks showcase drafts for identified gaps and checks the named stack and tools called for in the build steps against the résumé. A rejected draft gets one correction attempt, followed by a five-phase work sample if needed.
 
-The two calls run concurrently. A complete match needs only the showcase call. A single failed call in a two-project run leaves an unavailable message, and a run with no successful generation fails. Output is bounded by the model token limit.
+The two `gpt-6.1-terra` calls run concurrently with reasoning effort set to `none`. A complete match needs only the showcase call. A single failed call in a two-project run leaves an unavailable message, and a run with no successful generation fails. Each call has a 2,000-token completion limit.

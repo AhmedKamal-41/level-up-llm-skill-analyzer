@@ -27,7 +27,7 @@ JD = "Build and ship backend APIs."
 
 def result_with(text: str) -> ChatResult:
     return ChatResult(
-        text=text, model="gpt-4o", prompt_tokens=100, completion_tokens=200, cost_usd=0.0
+        text=text, model="gpt-6.1-terra", prompt_tokens=100, completion_tokens=200, cost_usd=0.0
     )
 
 
@@ -57,7 +57,7 @@ async def test_renders_prompts_with_evidence_for_both_projects(monkeypatch) -> N
         messages, *, model, temperature=0.7, max_tokens=None, run_id=None
     ) -> ChatResult:  # type: ignore[no-untyped-def]
         seen.append(messages)
-        assert model == "gpt-4o"
+        assert model == "gpt-6.1-terra"
         assert max_tokens == projects_logic.MAX_OUTPUT_TOKENS
         assert run_id == state.run_id
         return result_with("skillbridge" if is_skillbridge_prompt(messages) else "fast-apply")
