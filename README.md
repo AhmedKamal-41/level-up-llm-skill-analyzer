@@ -11,7 +11,7 @@ a showcase project for current strengths and a learning project for the gaps. A 
 per user by skill overlap.
 
 Next.js 14 frontend · FastAPI backend · Arq worker on Redis · PostgreSQL with pgvector · OpenAI
-embeddings, `gpt-4o-mini`, and `gpt-4o` · S3-compatible object storage.
+embeddings, `gpt-6-luna`, and `gpt-6.1-terra` · S3-compatible object storage.
 
 [![CI](https://github.com/AhmedKamal-41/level-up-llm-skill-analyzer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AhmedKamal-41/level-up-llm-skill-analyzer/actions/workflows/ci.yml)
 ![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)
@@ -21,7 +21,7 @@ embeddings, `gpt-4o-mini`, and `gpt-4o` · S3-compatible object storage.
 ![FastAPI](https://img.shields.io/badge/FastAPI-async-009688?logo=fastapi&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?logo=postgresql&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-Arq%20worker-DC382D?logo=redis&logoColor=white)
-![OpenAI](https://img.shields.io/badge/OpenAI-embeddings%20%2B%20gpt--4o-412991?logo=openai&logoColor=white)
+![OpenAI](https://img.shields.io/badge/OpenAI-GPT--6.1%20Terra%20%2B%20GPT--6%20Luna-412991?logo=openai&logoColor=white)
 
 **Live demo: [skillbridge.cv](https://skillbridge.cv/)**. The first analysis runs without an
 account.
@@ -151,12 +151,12 @@ coincidental.
   in a Logfire span tagged with run id and stage. The frontend polls `GET /runs/{run_id}` once a
   second; the API maps the backend's eight steps onto the six stages the UI displays.
 
-- **Partial-failure tolerance in generation.** The two project generations are fired together with
-  `asyncio.gather(..., return_exceptions=True)`. Each call retries three times with exponential
-  backoff on transient OpenAI errors. A malformed request is not retried. If one call fails
-  the run still completes with a placeholder in that slot; the run fails only if both fail.
+- **Partial-failure tolerance in generation.** The worker uses `asyncio.gather` for independent
+  project requests. The chat client makes up to three attempts on transient OpenAI errors.
+  If one of two projects fails, the report keeps the successful project and flags the other
+  as unavailable. The step fails if no project succeeds.
 
-- **Cost accounting per run.** Every chat completion computes its own USD cost from token usage,
+- **Cost accounting per run.** The chat client estimates USD cost from standard token rates,
   logs it structurally, and appends an `llm_calls` row attributed to the run. The ledger then sums
   the run owner's spend for the day and emits a warning past a configured daily budget.
 
@@ -261,8 +261,8 @@ flowchart TD
     S2 --> S3["03 Extract skills<br/>FlashText matcher over résumé and JD<br/>→ canonical skill ids"]
     S3 --> S4["04 Gap analysis<br/>matched = résumé ∩ JD<br/>missing = JD − résumé, priority-sorted<br/>fit_score"]
     S4 --> S5["05 Retrieve courses<br/>gap count, then skill-list cosine<br/>top five eligible courses"]
-    S5 --> S6["06 Select courses<br/>one for coverage, one for job fit"]
-    S6 --> S7["07 Generate projects<br/>two parallel gpt-4o calls<br/>fast-apply + skillbridge project"]
+    S5 --> S6["06 Select courses<br/>GPT-6 Luna · coverage and job fit"]
+    S6 --> S7["07 Generate projects<br/>GPT-6.1 Terra · showcase and learning projects"]
     S7 --> S8["08 Persist"]
 
     S8 -->|signed in| P1["Immutable Plan row<br/>run marked completed<br/>extracted skills merged into profile"]
@@ -369,9 +369,10 @@ AI and data:
 | Concern | Technology | Purpose |
 |---|---|---|
 | Embeddings | OpenAI `text-embedding-3-small`, 1536-d | Course corpus and gap queries in one vector space |
-| Generation | OpenAI `gpt-4o` | Two portfolio projects per analysis |
-| Course selection | OpenAI `gpt-4o-mini` | Reads shortlisted lesson descriptions for coverage and job fit |
-| Corpus mapping | OpenAI `gpt-4o-mini` | Offline course-to-skill mapping, validated against the taxonomy |
+| Generation | OpenAI `gpt-6.1-terra` | Showcase project and a learning project when gaps exist |
+| Course selection | OpenAI `gpt-6-luna` | Reads shortlisted lesson descriptions for coverage and job fit |
+| Optional skill verification | OpenAI `gpt-6-luna` | Checks selected excerpts for additional skills when enabled |
+| Corpus mapping | OpenAI `gpt-6-luna` | Offline course-to-skill mapping, validated against the taxonomy |
 | Vector search | PostgreSQL + pgvector | Exact cosine distance breaks ties in verified gap coverage |
 | Skill matching | FlashText | Rule-based canonical extraction from résumé, JD, and postings |
 | Document parsing | pypdf, python-docx | Text extraction from PDF and DOCX uploads |
@@ -394,16 +395,25 @@ Infrastructure, testing, and tooling:
 
 ## AI and data implementation
 
+**Model selection.** [GPT-6.1 Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra)
+writes the project briefs. [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna)
+handles structured tasks such as course selection and optional skill verification. Both models
+use `reasoning_effort="none"` to keep interactive requests responsive. The
+[model settings](backend/app/llm/models.py) are shared with the offline catalog tools.
+The embedding model and the existing course vectors stay the same.
+
 **Model inputs.** FlashText matches résumé and job text against the taxonomy. Retrieval embeds
 the missing skills. The first recommendation uses the resulting gaps and course material alone.
 Only the second decision receives the posting. The report keeps both explanations.
 
 **Project generation.** The showcase prompt uses résumé strengths and role responsibilities. The
 learning prompt receives the course titles and the gaps each one covers. When no course qualifies,
-it can produce a self-directed exercise. Both GPT-4o project prompts have an output token limit.
+it can produce a self-directed exercise. Each project has a 2,000-token completion limit.
+The worker generates both projects in parallel when it finds gaps. A complete match only
+requires the showcase project.
 
 **Validated structured output at corpus build time.** `scripts/map_course_skills.py` asks
-`gpt-4o-mini` at temperature 0 for strict JSON of the form `{"skill_ids": [...]}`, tuned for
+`gpt-6-luna` at temperature 0 for strict JSON of the form `{"skill_ids": [...]}`, tuned for
 precision over recall, and then validates every returned id against the taxonomy. Unknown ids are dropped. `course_skills` therefore contains only the same canonical slugs the
 matcher produces, which is what makes retrieval scoring symmetric with gap scoring.
 
@@ -682,7 +692,8 @@ defaults for everything except the credentials you must supply yourself. Keep re
 | `APP_ENV` | backend | no | `development` or `production`; tags Logfire and Sentry events. Defaults to `development` |
 | `DATABASE_URL` | backend | yes | Postgres URL using the async driver. Must use `postgresql+asyncpg://` |
 | `REDIS_URL` | backend | yes | Redis URL for the Arq queue, sessions, guest runs, and rate limits |
-| `OPENAI_API_KEY` | backend | yes | Embeddings, course selection, project generation, and the offline course mapper |
+| `OPENAI_API_KEY` | backend | yes | Access to `text-embedding-3-small`, `gpt-6-luna` and `gpt-6.1-terra` |
+| `SKILL_EVIDENCE_ENABLED` | worker | no | Enable additional source-based skill checks. Defaults to `false`. |
 | `R2_ACCOUNT_ID` | backend | yes | Cloudflare account id; used to derive the storage endpoint when no override is set |
 | `R2_ACCESS_KEY_ID` | backend | yes | Object-storage access key |
 | `R2_SECRET_ACCESS_KEY` | backend | yes | Object-storage secret key |
@@ -802,8 +813,8 @@ level-up-llm-skill-analyzer/
   US and Canada postings are stored, and only the last 21 days are retained.
 - **Course recommendations are limited to the retrieved five.** A specialist course outside
   that shortlist can still be relevant. The report lists missing skills that the selected courses leave uncovered.
-- **Analysis latency is dominated by generation.** The two `gpt-4o` calls in step 07 are the slowest
-  part of a run, which is why the UI polls a staged progress view rather than blocking on a response.
+- **Generation time varies.** Longer briefs and retries can extend step 07. The UI polls for
+  progress while the worker records latency, token usage and estimated cost for each call.
 - **Coverage reflects catalog tags.** A lesson can only receive credit for a mapped skill.
   New or changed skill lists are embedded during catalog import.
 

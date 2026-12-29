@@ -15,6 +15,7 @@ from openai.types.chat.completion_create_params import ResponseFormat
 from pydantic import ValidationError
 
 from app.llm.client import chat
+from app.llm.models import STRUCTURED_MODEL
 from app.nlp.skill_identity import is_evidence_skill
 from app.nlp.taxonomy import get_skill_by_id
 from app.rag.ranker import RankedCourse, rank_courses, secondary_options
@@ -23,7 +24,6 @@ from app.rag.role_context import RoleContext, extract_role_context, work_topics
 
 from .schemas import CourseDecision, CoursePick, SelectionMethod, SelectResult
 
-MODEL = "gpt-4o-mini"
 TIMEOUT_SECONDS = 12
 ROLE_INSTRUCTIONS = Path(__file__).with_name("instructions.txt").read_text()
 COVERAGE_INSTRUCTIONS = Path(__file__).with_name("coverage_instructions.txt").read_text()
@@ -261,7 +261,7 @@ async def _model_choices(
         async with asyncio.timeout(TIMEOUT_SECONDS):
             answer = await chat(
                 messages,
-                model=MODEL,
+                model=STRUCTURED_MODEL,
                 temperature=0,
                 max_tokens=520,
                 response_format=response_format,

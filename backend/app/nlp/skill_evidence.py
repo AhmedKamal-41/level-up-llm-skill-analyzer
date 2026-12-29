@@ -12,6 +12,7 @@ from openai.types.chat import ChatCompletionMessageParam
 from pydantic import BaseModel, ConfigDict
 
 from app.llm.client import chat
+from app.llm.models import STRUCTURED_MODEL
 from app.nlp.evidence_context import affirmative_text, evidence_is_affirmative
 from app.nlp.matcher import extract_skill_ids
 from app.nlp.skill_identity import PREFIX, literal_skill_match
@@ -20,7 +21,6 @@ from app.nlp.text_clean import normalize
 
 Side = Literal["resume", "jd"]
 Admission = Literal["conservative", "literal"]
-MODEL = "gpt-4o-mini"
 TIMEOUT_SECONDS = 12
 logger = logging.getLogger(__name__)
 
@@ -316,7 +316,7 @@ async def discover_skills(
         async with asyncio.timeout(TIMEOUT_SECONDS):
             answer = await chat(
                 messages,
-                model=MODEL,
+                model=STRUCTURED_MODEL,
                 temperature=0,
                 max_tokens=1600,
                 run_id=run_id,

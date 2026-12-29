@@ -1,7 +1,7 @@
-"""Step 07 logic - two portfolio projects from parallel gpt-4o calls (design §8, §15).
+"""Step 07 logic - portfolio projects from parallel model calls (design §8, §15).
 
 Renders the two prompts (Jinja2 files in this step's prompts/), then fires both
-gpt-4o calls at once with asyncio.gather. The calls are independent: if one fails
+project calls at once with asyncio.gather. The calls are independent: if one fails
 (after the client's 3 retries) the other still counts, and its slot gets a
 placeholder - we only fail the whole run when BOTH fail. Cost is capped by bounding
 output tokens and tracked by the client's per-call Logfire logging (§12).
@@ -19,6 +19,7 @@ from openai.types.chat import ChatCompletionMessageParam
 
 from app.common.errors import PipelineStepError
 from app.llm.client import chat
+from app.llm.models import PROJECT_MODEL
 from app.nlp.skill_identity import evidence_name
 from app.nlp.taxonomy import get_skill_by_id
 from app.pipeline_one.state import PipelineState
@@ -28,7 +29,6 @@ from . import showcase
 from .course_practice import LearningCourse, resolve_references
 from .schemas import GenerateResult
 
-MODEL = "gpt-4o"
 # Allow five worked phases and a demo in each brief, while bounding generation cost.
 MAX_OUTPUT_TOKENS = 2000
 
@@ -151,7 +151,7 @@ async def _generate(template: str, context: str, run_id: uuid.UUID | None) -> st
         {"role": "system", "content": _env.get_template(template).render()},
         {"role": "user", "content": context},
     ]
-    result = await chat(messages, model=MODEL, max_tokens=MAX_OUTPUT_TOKENS, run_id=run_id)
+    result = await chat(messages, model=PROJECT_MODEL, max_tokens=MAX_OUTPUT_TOKENS, run_id=run_id)
     return result.text
 
 

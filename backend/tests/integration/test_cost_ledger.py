@@ -64,13 +64,14 @@ async def test_chat_writes_the_ledger_when_given_a_run_id(maker, monkeypatch) ->
     run_id = uuid.uuid4()
     try:
         result = await llm_client.chat(
-            [{"role": "user", "content": "x"}], model="gpt-4o", run_id=run_id
+            [{"role": "user", "content": "x"}], model="gpt-6.1-terra", run_id=run_id
         )
-        assert result.cost_usd == pytest.approx((1000 * 2.50 + 500 * 10.00) / 1_000_000)
+        assert result.cost_usd == pytest.approx((1000 * 1.00 + 500 * 5.00) / 1_000_000)
 
         async with maker() as session:
             row = (await session.scalars(select(LlmCall).where(LlmCall.run_id == run_id))).one()
-            assert row.model == "gpt-4o"
+            assert row.model == "gpt-6.1-terra"
+            assert row.cost_usd == pytest.approx(result.cost_usd)
     finally:
         await _cleanup(maker, [run_id])
 

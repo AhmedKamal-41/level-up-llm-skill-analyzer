@@ -29,9 +29,12 @@ from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_ex
 
 from app.config import get_settings
 from app.llm.cost_ledger import record_call
+from app.llm.models import PROJECT_MODEL, STRUCTURED_MODEL
 
-# USD per 1,000,000 tokens, (input, output). Update when OpenAI pricing changes.
+# Standard USD per million tokens (uncached input, output). Keep historical rates.
 PRICE_PER_MILLION_TOKENS = {
+    PROJECT_MODEL: (1.00, 5.00),
+    STRUCTURED_MODEL: (0.10, 0.50),
     "gpt-4o": (2.50, 10.00),
     "gpt-4o-mini": (0.15, 0.60),
 }
@@ -122,7 +125,9 @@ async def _create_with_retries(
         model=model,
         messages=messages,
         temperature=temperature,
-        max_tokens=max_tokens,
+        # Skip the default reasoning pass to keep interactive calls within their budgets.
+        reasoning_effort="none" if model in (PROJECT_MODEL, STRUCTURED_MODEL) else omit,
+        max_completion_tokens=max_tokens if max_tokens is not None else omit,
         response_format=response_format if response_format is not None else omit,
     )
 

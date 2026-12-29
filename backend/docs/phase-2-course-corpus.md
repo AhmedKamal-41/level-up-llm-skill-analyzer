@@ -38,7 +38,7 @@ skill gap into two recommended courses.
 - **DeepLearning.AI corpus** uses a saved-HTML parser (the live site is behind a
   Cloudflare managed challenge) + a loader. **One source this phase: DeepLearning.AI
   only.**
-- **Course → skill mapping** uses a precision-tuned `gpt-4o-mini` and validates every id
+- **Course → skill mapping** uses `gpt-6-luna` with a precision-focused prompt and validates every id
   against the taxonomy. `course_skills` holds only canonical taxonomy slugs, the
   same ids the matcher produces, so retrieval is symmetric.
 - **Embeddings** from `text-embedding-3-small` (1536-d) go into `course_embeddings`,

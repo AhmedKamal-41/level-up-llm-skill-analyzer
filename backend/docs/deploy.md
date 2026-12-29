@@ -26,7 +26,7 @@ shared Postgres/Redis via Railway variable references where possible.
 | `APP_ENV` | yes | `production` | Tags Logfire/Sentry env. |
 | `DATABASE_URL` | yes | `postgresql+asyncpg://…` | **Must use the `+asyncpg` driver.** Railway's Postgres gives a `postgresql://` URL. Prepend `+asyncpg` (or set a reference and edit the scheme). |
 | `REDIS_URL` | yes | `redis://…` | Railway Redis. Queue + sessions + guest runs + rate limits. |
-| `OPENAI_API_KEY` | yes | `sk-…` | Embeddings + `gpt-4o`. |
+| `OPENAI_API_KEY` | yes | `sk-…` | Access to `text-embedding-3-small`, `gpt-6-luna` and `gpt-6.1-terra`. |
 | `R2_ACCOUNT_ID` | yes | `<cf-account-id>` | Cloudflare R2. |
 | `R2_ACCESS_KEY_ID` | yes | `<key>` | R2 API token. |
 | `R2_SECRET_ACCESS_KEY` | yes | `<secret>` | R2 API token. |

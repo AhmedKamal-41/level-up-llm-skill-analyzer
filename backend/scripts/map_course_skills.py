@@ -1,6 +1,6 @@
 """Map each course to the canonical taxonomy skill ids it genuinely teaches.
 
-Seed/build script (offline). Reads courses from the DB, asks gpt-4o-mini which
+Seed/build script (offline). Reads courses from the DB, asks GPT-6 Luna which
 skills each course *teaches* (precision over recall), validates every returned id
 against the taxonomy, and writes course_skills.
 
@@ -33,6 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from app.catalog_import import CATALOG_LOCK  # noqa: E402
 from app.config import get_settings  # noqa: E402
 from app.db.engine import get_sessionmaker  # noqa: E402
+from app.llm.models import STRUCTURED_MODEL  # noqa: E402
 from app.models import Course, CourseSkill, CourseSkillEmbedding  # noqa: E402
 from app.nlp.taxonomy import get_all_skills, get_surface_to_id_map  # noqa: E402
 
@@ -40,7 +41,6 @@ from app.nlp.taxonomy import get_all_skills, get_surface_to_id_map  # noqa: E402
 # the trailing parenthetical so the bare id validates.
 _PAREN_SUFFIX = re.compile(r"\s*\(.*\)\s*$")
 
-MODEL = "gpt-4o-mini"
 
 SYSTEM_PROMPT_TEMPLATE = """\
 You are mapping a course to the technical skills it SUBSTANTIALLY TEACHES.
@@ -89,7 +89,9 @@ async def run(args: argparse.Namespace) -> None:
 
     async with sessionmaker() as session:
         courses = await load_courses(session, args)
-        print(f"{len(courses)} course(s) to map (model={MODEL}, dry_run={args.dry_run}).")
+        print(
+            f"{len(courses)} course(s) to map (model={STRUCTURED_MODEL}, dry_run={args.dry_run})."
+        )
 
         mappings: list[Mapping] = []
         for index, course in enumerate(courses, start=1):
@@ -109,7 +111,7 @@ async def run(args: argparse.Namespace) -> None:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Map courses to taxonomy skill ids via gpt-4o-mini."
+        description="Map courses to taxonomy skill ids via GPT-6 Luna."
     )
     parser.add_argument(
         "--dry-run", action="store_true", help="Call the LLM and report; write nothing."
@@ -182,7 +184,8 @@ async def map_course(client: AsyncOpenAI, system_prompt: str, course: CourseRow)
     """Ask the model which skills the course teaches; return the raw id list."""
     user_prompt = f"Course title: {course.title}\nCourse description: {course.description or ''}"
     response = await client.chat.completions.create(
-        model=MODEL,
+        model=STRUCTURED_MODEL,
+        reasoning_effort="none",
         temperature=0,
         response_format={"type": "json_object"},
         messages=[

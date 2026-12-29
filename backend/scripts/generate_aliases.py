@@ -1,4 +1,4 @@
-"""Bulk-generate skill aliases with gpt-4o-mini.
+"""Bulk-generate skill aliases with GPT-6 Luna.
 
 Most of the 1,095 canonical skills have zero or very few aliases. That is the
 single biggest precision risk in the system: skill extraction is rule-based
@@ -40,6 +40,9 @@ from openai import OpenAI
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_taxonomy  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from app.llm.models import STRUCTURED_MODEL  # noqa: E402
+
 TAXONOMY_DIR = Path(__file__).resolve().parent.parent / "data" / "taxonomy"
 RAW_PATH = TAXONOMY_DIR / "skills_raw.json"
 SKILLS_PATH = TAXONOMY_DIR / "skills.json"
@@ -47,7 +50,6 @@ BACKUP_PATH = TAXONOMY_DIR / "skills.json.bak"
 AUDIT_PATH = TAXONOMY_DIR / "aliases_generated.json"
 ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
 
-MODEL = "gpt-4o-mini"
 BATCH_SIZE = 25
 MAX_ALIASES_PER_ENTRY = 5
 
@@ -87,7 +89,7 @@ def main() -> None:
     skipped_non_raw = count_non_raw_eligible(skills, raw_canonicals, already_done)
     print(
         f"{len(eligible)} eligible raw-origin entries to process "
-        f"(batch size {BATCH_SIZE}, model {MODEL})."
+        f"(batch size {BATCH_SIZE}, model {STRUCTURED_MODEL})."
     )
     print(
         f"Skipping {skipped_non_raw} eligible non-raw entries (techniques + "
@@ -130,7 +132,7 @@ def main() -> None:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Bulk-generate skill aliases via gpt-4o-mini.")
+    parser = argparse.ArgumentParser(description="Bulk-generate skill aliases via GPT-6 Luna.")
     parser.add_argument(
         "--dry-run",
         action="store_true",
@@ -219,7 +221,7 @@ def count_non_raw_eligible(skills: list[dict], raw_canonicals: set[str], done: s
 
 
 def call_model(client: OpenAI, batch: list[dict]) -> dict[str, list[str]]:
-    """Ask gpt-4o-mini for aliases for one batch. Returns {id: [alias, ...]}.
+    """Ask GPT-6 Luna for aliases for one batch. Returns {id: [alias, ...]}.
 
     A batch that errors or returns unparseable JSON yields no suggestions rather
     than aborting the whole run - the other batches still land.
@@ -227,7 +229,8 @@ def call_model(client: OpenAI, batch: list[dict]) -> dict[str, list[str]]:
     prompt = build_prompt(batch)
     try:
         response = client.chat.completions.create(
-            model=MODEL,
+            model=STRUCTURED_MODEL,
+            reasoning_effort="none",
             temperature=0,
             response_format={"type": "json_object"},
             messages=[{"role": "user", "content": prompt}],
